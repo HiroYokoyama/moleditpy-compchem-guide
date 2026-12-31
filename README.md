@@ -35,6 +35,7 @@ Which calculation answers which question, from single atoms to biomolecules and 
 | English | 日本語 |
 | :--- | :--- |
 | [Theory of Electronic Structure](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/ELECTRONIC_STRUCTURE.html) | [電子状態の理論](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/ELECTRONIC_STRUCTURE_JP.html) |
+| [Excited States in Detail](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/EXCITED_DETAILS.html) | [励起状態の詳しい説明](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/EXCITED_DETAILS_JP.html) |
 | [Comparing Wavefunction Methods](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/WAVEFUNCTION.html) | [波動関数法の比較](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/WAVEFUNCTION_JP.html) |
 | [How DFT Came About, and Its Functionals](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/DFT.html) | [DFT の成り立ちと汎関数](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/DFT_JP.html) |
 | [DFT in Detail](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/DFT_DETAILS.html) | [DFT の詳しい説明](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/DFT_DETAILS_JP.html) |
