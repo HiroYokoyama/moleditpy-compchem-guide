@@ -1074,10 +1074,10 @@ def karplus():
 
 def dye_wavelengths():
     dyes = json.loads((EXAMPLES / "orca_wavelengths" / "values.json").read_text())["dyes"]
-    names = {"stilbene": "trans-Stilbene", "azobenzene": "Azobenzene", "anthracene": "Anthracene", "perylene": "Perylene", "coumarin1": "Coumarin 1", "dans": "DANS", "nilered": "Nile red", "crystalviolet": "Crystal violet"}
+    names = {"stilbene": "trans-Stilbene", "azobenzene": "Azobenzene", "anthracene": "Anthracene", "perylene": "Perylene", "coumarin1": "Coumarin 1", "dans": "DANS", "nilered": "Nile red", "crystalviolet": "Crystal violet", "carotene": "β-Carotene"}
     style = (("PBE", ORANGE, "o"), ("B3LYP", "#e0a030", "s"), ("PBE0", GREEN, "D"), ("M062X", "#8a5fb0", "v"), ("CAM-B3LYP", "#5fa3dd", "^"), ("wB97X-D3", BLUE, "h"))
     order = sorted(names, key=lambda n: dyes[n]["measured_nm"])
-    fig, ax = plt.subplots(figsize=(7.2, 5.4))
+    fig, ax = plt.subplots(figsize=(7.2, 5.9))
     for y, n in enumerate(order):
         ax.axhline(y, color="#d5dbe3", lw=0.8, zorder=0)
         ax.plot([dyes[n]["measured_nm"]] * 2, [y - 0.32, y + 0.32], color=INK, lw=2.6, solid_capstyle="butt", label="Measured" if y == 0 else None)

@@ -284,7 +284,8 @@ The measured absorption maxima [19] are compared with the first strong band from
 | DANS | benzene | 432 | 642 | 516 | 486 | 408 | 407 | 379 |
 | Nile red | 1,4-dioxane | 519 | 544 | 496 | 484 | 451 | 452 | 439 |
 | Crystal violet | water | 591 | 574 | 509 | 498 | 470 | 457 | 441 |
-| Mean absolute error (eV) | | | 0.48 | 0.31 | 0.27 | 0.24 | 0.26 | 0.32 |
+| β-Carotene | hexane | 451 | 708 | 614 | 595 | 521 | 520 | 493 |
+| Mean absolute error (eV) | | | 0.53 | 0.35 | 0.32 | 0.25 | 0.28 | 0.31 |
 
 ![Calculated and measured absorption wavelengths of dyes](../img/dye_wavelengths.png)
 
@@ -297,6 +298,7 @@ The more HF exchange, the shorter the wavelength. The best functional differs be
 - *ω*B97X-D3 and M06-2X are close for stilbene and anthracene, B3LYP for coumarin 1 and Nile red
 - The absorption of DANS involves charge transfer from the dimethylamino group to the nitro group ([Section 4](#4-valence-rydberg-and-charge-transfer-states)). PBE is 0.9 eV too low, while CAM-B3LYP and M06-2X agree within 0.2 eV
 - For the cation crystal violet, every functional gives too short a wavelength. The energy is 0.3 eV too high with B3LYP and 0.7 eV with *ω*B97X-D3
+- For β-carotene, with its long conjugation, every functional gives too long a wavelength instead. The energy is 1.0 eV too low with PBE and 0.2 eV too low with *ω*B97X-D3
 
 To choose a functional, first calculate molecules of similar structure whose spectra are known.
 
