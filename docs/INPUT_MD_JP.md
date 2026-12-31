@@ -202,6 +202,8 @@ LAMMPS では、力場の係数も入力スクリプトかデータファイル�
 
 ## 8. MoleditPy で使う
 
+MoleditPy の操作とプラグインの入れ方は、[MoleditPy の使い方](INPUT_MOLEDITPY_JP.md)で説明しています。
+
 表 6. 使えるプラグイン。
 
 | すること | プラグイン |

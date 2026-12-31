@@ -155,6 +155,8 @@ Table 3. Symptoms and what to do.
 
 ## 8. In MoleditPy
 
+How to use MoleditPy and install plugins is explained in [Using MoleditPy](INPUT_MOLEDITPY.md).
+
 Table 4. Plugins for these models.
 
 | Task | Plugin |

@@ -1,0 +1,126 @@
+# MoleditPy の使い方
+
+[English](INPUT_MOLEDITPY.md) ・ [トップ](../index_JP.html)
+
+[MoleditPy](https://hiroyokoyama.github.io/python_molecular_editor/) は、分子を描いて立体構造を作り、計算の準備をする無料のソフトウェアです。計算プログラムの入力を作る機能や、結果を見る機能は、プラグインで加えます。このページでは、酢酸エチルを例に、分子を描くところから、ORCA で計算して結果を見るところまでを説明します。
+
+## 目次
+
+- [1. インストール](#1-インストール)
+- [2. 分子を描く](#2-分子を描く)
+- [3. 立体構造にする](#3-立体構造にする)
+- [4. 測る、保存する](#4-測る保存する)
+- [5. プラグインを入れる](#5-プラグインを入れる)
+- [6. ORCA の入力を作る](#6-orca-の入力を作る)
+- [7. 結果を見る](#7-結果を見る)
+- [8. ほかのプラグイン](#8-ほかのプラグイン)
+- [さらに詳しく](#さらに詳しく)
+
+## 1. インストール
+
+Python 3.9 以上が必要です。Windows では PowerShell、macOS と Linux ではターミナルで、次の 2 行を順に実行します。
+
+```
+python -m pip install moleditpy-installer
+python -m moleditpy_installer
+```
+
+終わったら `moleditpy` で起動します。うまくいかないときは、[クイックスタート](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Quick-Start-JP)を見てください。
+
+## 2. 分子を描く
+
+画面の左が 2D の図、右が 3D の構造です。作り方は 2 つあります。
+
+- 描く：上のツールバーで元素や結合を選び、左の画面をクリック、ドラッグする。環は「Templates」から選ぶ
+- SMILES から作る：「File > Import > SMILES...」に、酢酸エチルなら `CCOC(C)=O` と入力する
+
+水素は自動で補われます。画面の右下に出る分子式（C4H8O2）で、描き間違いがないかを確かめます。間違えたときは `Ctrl+Z` で戻します。
+
+## 3. 立体構造にする
+
+「Convert 2D to 3D」を押すと、水素の付いた立体構造ができます。
+
+![2D の図と 3D の構造を並べた MoleditPy の画面](../img/moleditpy_main.png)
+
+図 1. 酢酸エチル。左が 2D の図、右が 3D の構造。
+
+3D の画面は、左ドラッグで回り、ホイールで大きさが変わります。この構造は力場で最適化したもので、計算の出発点になります。力場が見つけるのは近くの安定な形なので、柔らかい分子では[配座探索](MOLECULE_JP.md#2-配座)が必要です。もう一度「Convert 2D to 3D」を押すと、2D の図から作り直すので、3D で加えた変更は消えることがあります。
+
+## 4. 測る、保存する
+
+「3D Select」を押し、3D の構造の原子を順にクリックします。
+
+| 選ぶ原子の数 | 表示される値 |
+| ---: | :--- |
+| 2 | 距離 |
+| 3 | 結合角 |
+| 4 | 二面角 |
+
+- 「File > Save Project」：2D と 3D をまとめて保存する。あとで続きを編集できる
+- 「Export 3D」：構造を XYZ ファイルや MOL ファイル、画面を画像として書き出す
+
+## 5. プラグインを入れる
+
+1. [プラグインの一覧](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/)から、使いたいプラグインをダウンロードする
+2. 「Plugin > Plugin Manager...」を開き、ダウンロードしたファイル（`.py` または `.zip`）を画面にドロップする
+3. 表示された名前と作者を確かめて、画面を閉じる。閉じたときに読み込まれる
+
+何種類も入れるときや、更新をまとめて行うときは、[Plugin Installer](https://github.com/HiroYokoyama/moleditpy-plugins/wiki/Plugin-Plugin-Installer-JP) が便利です。プラグインは MoleditPy と同じ権限で動くプログラムなので、信頼できる作者のものだけを入れてください。
+
+## 6. ORCA の入力を作る
+
+[ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro) を入れると、「File > Export > ORCA Input...」が加わります。3D の構造を作ってから開きます。
+
+![ORCA の入力を作る画面](../img/moleditpy_orca_input.png)
+
+図 2. 酢酸エチルの構造最適化と振動計算の入力。
+
+1. 「Simple Input Line」に計算方法を書く。ここでは `! r2SCAN-3c TightOpt Freq`（構造最適化と振動計算）。「Builder...」で項目から選んでもよい
+2. 「Charge」と「Mult」で、電荷とスピン多重度を確かめる。酢酸エチルは 0 と 1
+3. 「Processors」と「MaxCore」を、計算機に合わせる。`MaxCore` は 1 コアあたりのメモリ
+4. 右の「Input Preview」を見て、「Save ORCA Input File...」で保存する
+
+保存したファイルを ORCA で計算します。ORCA は別に用意します。計算のしかたと、方法の選び方は、[ORCA、Gaussian、xTB の使い方](INPUT_MOLECULE_JP.md)を見てください。
+
+```
+/path/to/orca ethyl-acetate-opt.inp > ethyl-acetate-opt.out
+```
+
+## 7. 結果を見る
+
+[ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer) を入れ、出力ファイル（`.out`）を MoleditPy の画面にドロップします。
+
+![酢酸エチルの出力を開いた画面](../img/moleditpy_analyzer.png)
+
+図 3. 最適化した構造と、ORCA Result Analyzer。
+
+結果に含まれる項目のボタンが使えるようになります。まず「Status」が「Terminated normally」であることを確かめます。「Frequencies」を開くと、振動数の一覧と、原子の動きを見られます。安定構造なら、虚振動はありません。「Open Spectrum」で IR スペクトルを描けます。
+
+![酢酸エチルの IR スペクトルの計算値](../img/ethyl_acetate_ir.png)
+
+図 4. r²SCAN-3c で計算した、酢酸エチルの IR スペクトル。1788 cm⁻¹ が C=O 伸縮、1251 cm⁻¹ と 1055 cm⁻¹ が C–O 伸縮です。
+
+このページの入力と出力は [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_ethyl_acetate) に置いてあります。ORCA がなくても、出力を開いて結果の見方を試せます。NMR の計算結果も入っています。
+
+## 8. ほかのプラグイン
+
+表 1. 目的とプラグイン。
+
+| すること | プラグイン |
+| :--- | :--- |
+| MoleditPy の中で量子化学計算をする | [PySCF Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=PySCF%20Calculator) |
+| 半経験的方法で最適化する | [xTB Optimizer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=xTB%20Optimizer) |
+| 配座を探す | [Conformational Search](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Conformational%20Search) |
+| 計算機に投入して、結果を受け取る | [Job Manager](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Job%20Manager) |
+| Gaussian を使う | [ORCA、Gaussian、xTB の使い方](INPUT_MOLECULE_JP.md#8-moleditpy-で使う) |
+| 結晶や表面を計算する | [Quantum ESPRESSO と VASP の使い方](INPUT_PERIODIC_JP.md#9-moleditpy-で使う) |
+| 分子動力学を行う | [GROMACS、LAMMPS、OpenMM の使い方](INPUT_MD_JP.md#8-moleditpy-で使う) |
+| 機械学習ポテンシャルを使う | [機械学習ポテンシャルの使い方](INPUT_MLIP_JP.md#8-moleditpy-で使う) |
+
+ORCA などの計算プログラムがないときは、[PySCF Calculator のチュートリアル](https://hiroyokoyama.github.io/moleditpy_pyscf-calculator/tutorial/index.html)で、計算を最初から最後まで試せます。
+
+## さらに詳しく
+
+- [画像付き入門](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Your-First-Molecule-JP)
+- [ユーザーマニュアル](https://github.com/HiroYokoyama/python_molecular_editor/wiki/User-Manual-JP)
+- [プラグインの使い方](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins-JP)

@@ -202,6 +202,8 @@ Read the warnings of `grompp` before silencing them with `-maxwarn`.
 
 ## 8. In MoleditPy
 
+How to use MoleditPy and install plugins is explained in [Using MoleditPy](INPUT_MOLEDITPY.md).
+
 Table 6. Plugins for these programs.
 
 | Task | Plugin |

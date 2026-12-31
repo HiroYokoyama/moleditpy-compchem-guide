@@ -172,6 +172,7 @@ Terms and the sections that explain them.
 - Message passing: [Machine-learning potentials](ML_POTENTIALS.md#2-symmetries-to-respect)
 - Meta-GGA: [DFT](DFT.md#meta-gga)
 - Metadynamics: [Molecular dynamics](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events)
+- MoleditPy: [Using MoleditPy](INPUT_MOLEDITPY.md)
 - Monte Carlo: [Molecular dynamics](MOLECULAR_DYNAMICS.md#monte-carlo)
 - MP2: [Electronic structure](ELECTRONIC_STRUCTURE.md#perturbation-theory-mp2), [Wavefunction methods](WAVEFUNCTION.md#3-perturbation-theory-mp2)
 - Multipole expansion: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#1-electrostatics)
