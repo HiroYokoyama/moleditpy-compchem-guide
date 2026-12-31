@@ -19,7 +19,7 @@
 - DLPNO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#計算量)
 - GFN2-xTB：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#6-半経験的方法)
 - GGA：[DFT](DFT_JP.md#gga)
-- GMTKN55：[汎関数の比較](DFT_COMPARISON_JP.md#1-比較で何を測るか)
+- GMTKN55：[汎関数の比較](DFT_COMPARISON_JP.md#1-ベンチマークの見方)
 - GTO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#sto-と-gto)
 - *k* 点：[周期系](PERIODIC_SYSTEMS_JP.md#2-ブロッホの定理と-k-点)
 - LCAO 近似：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#3-lcao-近似と基底関数)
@@ -34,7 +34,7 @@
 - SMD：[分子間力と溶媒](INTERMOLECULAR_JP.md#連続体モデル)、[何がわかるか](SCOPE_JP.md#3-どれくらい合うか)
 - STO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#sto-と-gto)
 - TD-DFT：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#8-励起状態)
-- WTMAD-2：[汎関数の比較](DFT_COMPARISON_JP.md#1-比較で何を測るか)
+- WTMAD-2：[汎関数の比較](DFT_COMPARISON_JP.md#1-ベンチマークの見方)
 
 ## あ行
 
@@ -105,7 +105,7 @@
 - 表面：[周期系](PERIODIC_SYSTEMS_JP.md#7-表面)
 - ファインチューニング：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#4-汎用モデル)
 - フォノン：[周期系](PERIODIC_SYSTEMS_JP.md#6-求められる量)
-- 複合法：[汎関数の比較](DFT_COMPARISON_JP.md#5-目的からの選び方)
+- 複合法：[汎関数の比較](DFT_COMPARISON_JP.md#5-目的に合わせた選び方)
 - ブロッホの定理：[周期系](PERIODIC_SYSTEMS_JP.md#2-ブロッホの定理と-k-点)
 - 分極関数：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#分極関数)
 - 分散力：[分子間力と溶媒](INTERMOLECULAR_JP.md#2-分散力の補正)
@@ -123,7 +123,7 @@
 ## や行
 
 - ヤコブのはしご：[DFT](DFT_JP.md#5-汎関数の種類)、[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#ヤコブのはしご)
-- 有効内殻ポテンシャル：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#入れ方)
+- 有効内殻ポテンシャル：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#計算への取り入れ方)
 
 ## ら行
 

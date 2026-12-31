@@ -65,7 +65,7 @@ Bursch and coworkers give detailed recommendations by task, including basis sets
 | Noncovalent interactions | Dispersion, BSSE | Range-separated hybrid with dispersion |
 | Reactions of metal complexes | Share of HF exchange, static correlation | r²SCAN or PBE0, and compare the two |
 
-Composite methods such as r²SCAN-3c [4] combine a functional with a matching small basis set and corrections for dispersion and BSSE. They are used as a fixed package, without changing the parts.
+Composite methods bundle a functional, a basis set made for it, and corrections. r²SCAN-3c [4] combines r²SCAN with the small triple-zeta basis set mTZVPP, the dispersion correction D4 and the BSSE correction gCP. gCP is a simple correction that estimates the BSSE from the structure alone. Since the corrections are already included, do not add D4 or a counterpoise correction on top.
 
 The cheap and the expensive functional can share the work: optimize the structure with the first and calculate the energy at that structure with the second. All species of a reaction must be treated the same way.
 
