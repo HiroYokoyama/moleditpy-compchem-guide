@@ -154,6 +154,8 @@ A fitted functional is accurate for systems like those it was trained on, but le
 | *ω*B97X-D [16] | 15 | 22% to 100% | 0.2 | Included (-D), fitted together |
 | *ω*B97M-V [15] | 12 | 15% to 100% | 0.3 | Included (VV10), fitted together |
 
+The 3 parameters of B3LYP were determined with PW91 correlation, and were not fitted again when LYP replaced it.
+
 The parameters of a dispersion correction belong to their functional as well: D3(BJ) has 3 for each functional [17], and those of another one must not be used.
 
 #### Tuning *ω* for one molecule
@@ -166,8 +168,8 @@ $$
 
 The *ω* that makes *J* smallest is used. Often the same condition for the anion is added. The method improves orbital energies, gaps and charge-transfer excitations, but has limits:
 
-- *ω* depends on the molecule. In conjugated chains, 1/*ω* grows almost in proportion to the length [19]
-- Energies calculated with different *ω* cannot be compared. If each molecule has its own *ω*, errors in binding energies can reach several eV [20]. For reactions, use one *ω* for all
+- *ω* depends on the molecule. In polyenes and oligoacenes, 1/*ω* grows almost linearly with the length of the chain. It levels off at about 10 units in oligothiophenes, and after 5–6 units in alkanes [19]
+- Energies calculated with different *ω* cannot be compared. If each molecule has its own *ω*, the energy of two separated parts no longer equals the sum of their separate energies. In diatomic molecules this error can reach several eV, so binding energies are not reliable [20]. For reactions, use one *ω* for all
 - Changing *ω* or the share of HF exchange until one result agrees with an experiment is a fit to one number, and says little about other systems
 
 ## 6. Reading the names
