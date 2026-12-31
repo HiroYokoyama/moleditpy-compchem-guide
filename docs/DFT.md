@@ -1,0 +1,169 @@
+# How DFT Came About, and Its Functionals
+
+[日本語](DFT_JP.md) · [Home](../index.md)
+
+The ideas behind density functional theory, the kinds of functionals and how they differ. See [Theory of Electronic Structure](ELECTRONIC_STRUCTURE.md) for its place among the other methods.
+
+## Contents
+
+- [1. The density in place of the wavefunction](#1-the-density-in-place-of-the-wavefunction)
+- [2. History](#2-history)
+- [3. The Hohenberg–Kohn theorems](#3-the-hohenbergkohn-theorems)
+- [4. The Kohn–Sham method](#4-the-kohnsham-method)
+- [5. Kinds of functionals](#5-kinds-of-functionals)
+- [6. Reading the names](#6-reading-the-names)
+- [7. How to choose](#7-how-to-choose)
+- [8. Plugins for MoleditPy](#8-plugins-for-moleditpy)
+- [References](#references)
+
+## 1. The density in place of the wavefunction
+
+The wavefunction of *N* electrons depends on 3*N* coordinates. Even for water with its 10 electrons these are 30 dimensions, far too many to handle directly. The electron density *ρ*(***r***) is a function in 3 dimensions, however many electrons there are. If the energy can be found from the density alone, the problem becomes much smaller.
+
+## 2. History
+
+| Year | Event | Meaning |
+| :--- | :--- | :--- |
+| 1927 | Thomas–Fermi model | First attempt to write even the kinetic energy with the density; molecules do not bind |
+| 1964 | Hohenberg–Kohn theorems [1] | Proof that the density is enough |
+| 1965 | Kohn–Sham equations [2] | A practical method that uses orbitals |
+| 1980 | Accurate calculation of the uniform electron gas [3] | Basis of the correlation in LDA |
+| 1988 | B88 exchange [4], LYP correlation [5] | GGA becomes accurate enough for chemistry |
+| 1993 to 1994 | Mixing of HF exchange [6], B3LYP [7] | Wide use in chemistry |
+| 1996 | PBE [8] | Becomes the standard for solids |
+| 1998 | Nobel Prize in Chemistry (Kohn, Pople) | |
+| 2010 | D3 dispersion correction [9] | Weak interactions become routine |
+| 2015 | SCAN [10] | A meta-GGA that satisfies all known exact constraints |
+
+The failure of the Thomas–Fermi model showed how hard it is to get the kinetic energy directly from the density. Kohn and Sham solved this by returning to orbitals for this part alone.
+
+## 3. The Hohenberg–Kohn theorems
+
+There are two theorems:
+
+1. The density of the ground state belongs to one external potential only, that is, to one arrangement of the nuclei. The density therefore determines all properties, including the energy.
+2. The correct density gives the lowest energy.
+
+The 1st one can be understood without the proof. The cusps of the density show where the nuclei are, their steepness gives the atomic numbers, and the integral gives the number of electrons. This is all that is needed to write down the Hamiltonian.
+
+The theorems say that a functional exists that gives the energy from the density. They do not say what it looks like.
+
+## 4. The Kohn–Sham method
+
+Consider electrons that do not interact but have the same density as the real system:
+
+$$
+\left[ -\frac{1}{2}\nabla^2 + v_{\mathrm{ext}}(\mathbf{r}) + \int \frac{\rho(\mathbf{r}')}{|\mathbf{r}-\mathbf{r}'|}\,d\mathbf{r}' + v_{\mathrm{xc}}(\mathbf{r}) \right] \phi_i = \varepsilon_i \phi_i, \qquad \rho(\mathbf{r}) = \sum_i^{\mathrm{occ}} |\phi_i(\mathbf{r})|^2
+$$
+
+This looks much like the HF equations, with the exchange term replaced by the exchange-correlation potential *v*<sub>xc</sub>:
+
+$$
+v_{\mathrm{xc}}(\mathbf{r}) = \frac{\delta E_{\mathrm{xc}}[\rho]}{\delta \rho(\mathbf{r})}
+$$
+
+The orbitals give most of the kinetic energy exactly. The small rest, and all of exchange and correlation, go into *E*<sub>xc</sub>.
+
+Kohn–Sham orbitals are a tool to build the density. Their shapes are useful in chemistry, but differences of their energies are not excitation energies. With the exact functional, only the energy of the highest occupied orbital has a direct meaning: it is the ionization energy with the opposite sign.
+
+## 5. Kinds of functionals
+
+### LDA
+
+Each point takes the value of a uniform electron gas of the same density:
+
+$$
+E_{\mathrm{xc}}^{\mathrm{LDA}} = \int \rho(\mathbf{r})\,\varepsilon_{\mathrm{xc}}(\rho(\mathbf{r}))\,d\mathbf{r}
+$$
+
+In molecules, where the density changes quickly, bonds come out too strong.
+
+### GGA
+
+The gradient of the density is added, which tells how quickly it changes. PBE was derived from physical conditions, while the B88 part of BLYP has one parameter fitted to noble gas atoms.
+
+### Meta-GGA
+
+The kinetic energy density *τ* is added. It distinguishes regions of covalent bonds, metallic bonds and weak interactions. r²SCAN [11] removes the numerical instability of SCAN and works for molecules and solids.
+
+### Hybrid functionals
+
+Part of the exchange is taken from HF:
+
+$$
+E_{\mathrm{xc}} = a E_{\mathrm{x}}^{\mathrm{HF}} + (1-a) E_{\mathrm{x}}^{\mathrm{DFT}} + E_{\mathrm{c}}^{\mathrm{DFT}}
+$$
+
+| Functional | HF exchange | Notes |
+| :--- | ---: | :--- |
+| TPSSh | 10 % | Often used for transition metal complexes |
+| B3LYP | 20 % | Long record with organic molecules |
+| PBE0 [12] | 25 % | Share derived from theory |
+| M06-2X | 54 % | Thermochemistry and barriers of main group elements; not for transition metals |
+
+More HF exchange reduces the self-interaction error but makes systems with static correlation worse. The spin states of transition metals are sensitive to its share: HF exchange tends to favor high spin, and GGA low spin.
+
+### Range-separated functionals
+
+The functional changes with the distance between the electrons:
+
+$$
+\frac{1}{r_{12}} = \frac{\operatorname{erfc}(\omega r_{12})}{r_{12}} + \frac{\operatorname{erf}(\omega r_{12})}{r_{12}}
+$$
+
+The 1st term is the short range and the 2nd the long range. CAM-B3LYP and *ω*B97X-D use more HF exchange at long range, which improves charge transfer. HSE, used for solids, does the opposite: it has HF exchange only at short range, which makes the calculation faster.
+
+### Double hybrids
+
+Correlation of MP2 type is mixed in as well as HF exchange [13]. They are accurate, but their cost and dependence on the basis set are close to those of MP2.
+
+## 6. Reading the names
+
+| Part | Meaning | Example |
+| :--- | :--- | :--- |
+| Exchange first, correlation second | B (B88) + LYP | BLYP |
+| The number 3 | 3 mixing parameters | B3LYP |
+| 0 at the end | Hybrid with 25 % HF exchange | PBE0 |
+| h at the end | Hybrid | TPSSh |
+| CAM-, LC-, *ω* | Range-separated | CAM-B3LYP |
+| -D3(BJ), -D4 | Dispersion correction | PBE0-D3(BJ) |
+| -V | Nonlocal correlation VV10 | *ω*B97M-V [14] |
+| B2, (2) | Double hybrid | B2PLYP |
+
+The same name can stand for different things in different programs. The energy of B3LYP depends on which of the VWN formulas is used for the local correlation. Check this before comparing values from two programs.
+
+## 7. How to choose
+
+1. Look for a paper that compares functionals on systems like yours. For general molecules, GMTKN55 [15] helps
+2. Add a dispersion correction
+3. Use 2 or 3 functionals from different rungs and see whether the conclusion stays the same
+4. If it does not, check with CCSD(T) or experiment
+
+Changing the functional until the result agrees is fitting, not prediction. Choose it before you see the answer.
+
+## 8. Plugins for MoleditPy
+
+| Purpose | Plugins |
+| :--- | :--- |
+| Calculation inside MoleditPy | [PySCF Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=PySCF%20Calculator), [Tblite Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Tblite%20Calculator) |
+| Quantum chemistry input | [ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro), [Gaussian Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Input%20Generator%20Pro), [GAMESS Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Input%20Generator%20Pro), [Q-Chem Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Q-Chem%20Input%20Generator), [Psi4 Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Psi4%20Input%20Generator) |
+| Input for periodic systems | [VASP Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=VASP%20Input%20Generator), [Quantum ESPRESSO Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Quantum%20ESPRESSO%20Input%20Generator), [CP2K Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CP2K%20Input%20Generator) |
+| Orbitals and energies | [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer), [Gaussian Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Result%20Analyzer), [GAMESS Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Result%20Analyzer), [Molden Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Molden%20Analyzer) |
+
+## References
+
+1. P. Hohenberg, W. Kohn, *Phys. Rev.* **1964**, *136*, B864–B871. [doi:10.1103/PhysRev.136.B864](https://doi.org/10.1103/PhysRev.136.B864)
+2. W. Kohn, L. J. Sham, *Phys. Rev.* **1965**, *140*, A1133–A1138. [doi:10.1103/PhysRev.140.A1133](https://doi.org/10.1103/PhysRev.140.A1133)
+3. D. M. Ceperley, B. J. Alder, *Phys. Rev. Lett.* **1980**, *45*, 566–569. [doi:10.1103/PhysRevLett.45.566](https://doi.org/10.1103/PhysRevLett.45.566)
+4. A. D. Becke, *Phys. Rev. A* **1988**, *38*, 3098–3100. [doi:10.1103/PhysRevA.38.3098](https://doi.org/10.1103/PhysRevA.38.3098)
+5. C. Lee, W. Yang, R. G. Parr, *Phys. Rev. B* **1988**, *37*, 785–789. [doi:10.1103/PhysRevB.37.785](https://doi.org/10.1103/PhysRevB.37.785)
+6. A. D. Becke, *J. Chem. Phys.* **1993**, *98*, 5648–5652. [doi:10.1063/1.464913](https://doi.org/10.1063/1.464913)
+7. P. J. Stephens, F. J. Devlin, C. F. Chabalowski, M. J. Frisch, *J. Phys. Chem.* **1994**, *98*, 11623–11627. [doi:10.1021/j100096a001](https://doi.org/10.1021/j100096a001)
+8. J. P. Perdew, K. Burke, M. Ernzerhof, *Phys. Rev. Lett.* **1996**, *77*, 3865–3868. [doi:10.1103/PhysRevLett.77.3865](https://doi.org/10.1103/PhysRevLett.77.3865)
+9. S. Grimme, J. Antony, S. Ehrlich, H. Krieg, *J. Chem. Phys.* **2010**, *132*, 154104. [doi:10.1063/1.3382344](https://doi.org/10.1063/1.3382344)
+10. J. Sun, A. Ruzsinszky, J. P. Perdew, *Phys. Rev. Lett.* **2015**, *115*, 036402. [doi:10.1103/PhysRevLett.115.036402](https://doi.org/10.1103/PhysRevLett.115.036402)
+11. J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, J. Sun, *J. Phys. Chem. Lett.* **2020**, *11*, 8208–8215. [doi:10.1021/acs.jpclett.0c02405](https://doi.org/10.1021/acs.jpclett.0c02405)
+12. C. Adamo, V. Barone, *J. Chem. Phys.* **1999**, *110*, 6158–6170. [doi:10.1063/1.478522](https://doi.org/10.1063/1.478522)
+13. S. Grimme, *J. Chem. Phys.* **2006**, *124*, 034108. [doi:10.1063/1.2148954](https://doi.org/10.1063/1.2148954)
+14. N. Mardirossian, M. Head-Gordon, *J. Chem. Phys.* **2016**, *144*, 214110. [doi:10.1063/1.4952647](https://doi.org/10.1063/1.4952647)
+15. L. Goerigk, A. Hansen, C. Bauer, S. Ehrlich, A. Najibi, S. Grimme, *Phys. Chem. Chem. Phys.* **2017**, *19*, 32184–32215. [doi:10.1039/C7CP04913G](https://doi.org/10.1039/C7CP04913G)

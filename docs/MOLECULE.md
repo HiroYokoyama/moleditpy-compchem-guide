@@ -1,6 +1,6 @@
 # Calculations on Molecules
 
-[日本語](MOLECULE_JP.md) · [Map of computational chemistry](../index.md)
+[日本語](MOLECULE_JP.md) · [Home](../index.md)
 
 How to study the structure, reactions and properties of a single molecule with quantum chemistry: how to choose the method, and how much the errors matter.
 
@@ -137,7 +137,7 @@ Wavefunction analysis is explained on another site: [Reading a Wavefunction](htt
 - Properties change in an aggregate or crystal: use a cluster model or periodic boundary conditions
 - There are too many conformers, or temperature matters: average over MD
 
-Section 6 of the [map](../index.md) shows which method to turn to.
+Section 6 of the [map](MAP.md) shows which method to turn to.
 
 ## 8. Plugins for MoleditPy
 

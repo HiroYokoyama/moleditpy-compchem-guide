@@ -1,6 +1,6 @@
 # A Map of Computational Chemistry
 
-[日本語](index_JP.md)
+[日本語](MAP_JP.md) · [Home](../index.md)
 
 DFT, MD, AIMD and MLIP are not items of one list. DFT and MLIP give the energy, MD moves the atoms, and AIMD is a combination of both. This page divides a calculation into three choices:
 
@@ -10,6 +10,19 @@ DFT, MD, AIMD and MLIP are not items of one list. DFT and MLIP give the energy, 
 
 It is written for readers who have run one kind of calculation and want to see how the other fields relate to it.
 
+## Contents
+
+- [1. What to look at](#1-what-to-look-at)
+- [2. How to get the energy](#2-how-to-get-the-energy)
+- [3. How to treat the structure](#3-how-to-treat-the-structure)
+- [4. Combining 2 and 3](#4-combining-2-and-3)
+- [5. How to include the surroundings](#5-how-to-include-the-surroundings)
+- [6. Starting from the question](#6-starting-from-the-question)
+- [7. Where errors come from](#7-where-errors-come-from)
+- [8. Scales above the atoms](#8-scales-above-the-atoms)
+- [9. Plugins for MoleditPy](#9-plugins-for-moleditpy)
+- [References](#references)
+
 ## 1. What to look at
 
 A larger system does not only have more atoms. Each step adds a problem that could be left out before.
@@ -17,12 +30,12 @@ A larger system does not only have more atoms. Each step adds a problem that cou
 | System | Typical questions | What is new | Usual methods |
 | :--- | :--- | :--- | :--- |
 | Atoms | Ionization energies, spin states | Electron correlation, relativistic effects | Wavefunction methods |
-| Molecules | Structure, reactions, spectra | Bond rearrangement, conformers | DFT, CCSD(T) |
-| Aggregates (complexes, clusters) | Binding strength, arrangement | Dispersion, many arrangements | DFT with dispersion correction, xTB |
-| Solutions, liquids | Solubility, p*K*<sub>a</sub>, solvent structure | Thermal motion, statistical averages | Continuum models, MD |
-| Polymers, biomolecules | Folding, binding affinity | Long time scales | Classical MD, QM/MM |
-| Crystals | Bands, lattice constants, elasticity | Periodicity, *k* points | Plane-wave DFT |
-| Surfaces, interfaces | Adsorption, catalysis, electrodes | Periodicity together with disorder | DFT of slab models, MLIP |
+| [Molecules](MOLECULE.md) | Structure, reactions, spectra | Bond rearrangement, conformers | DFT, CCSD(T) |
+| [Aggregates (complexes, clusters)](INTERMOLECULAR.md) | Binding strength, arrangement | Dispersion, many arrangements | DFT with dispersion correction, xTB |
+| [Solutions, liquids](INTERMOLECULAR.md) | Solubility, p*K*<sub>a</sub>, solvent structure | Thermal motion, statistical averages | Continuum models, MD |
+| [Polymers, biomolecules](MOLECULAR_DYNAMICS.md) | Folding, binding affinity | Long time scales | Classical MD, QM/MM |
+| [Crystals](PERIODIC_SYSTEMS.md) | Bands, lattice constants, elasticity | Periodicity, *k* points | Plane-wave DFT |
+| [Surfaces, interfaces](PERIODIC_SYSTEMS.md) | Adsorption, catalysis, electrodes | Periodicity together with disorder | DFT of slab models, MLIP |
 
 ## 2. How to get the energy
 
@@ -30,11 +43,11 @@ All methods take the positions of the atoms and return an energy and forces. The
 
 | Method | Treatment of the electrons | Cost | Watch out for |
 | :--- | :--- | :--- | :--- |
-| Wavefunction methods (MP2, CCSD(T)) | Approximate wavefunction | *N*⁵ for MP2, *N*⁷ for CCSD(T) | Small systems only; strong dependence on the basis set |
-| DFT [1, 2] | From the electron density | *N*³ to *N*⁴ | Results depend on the functional; dispersion needs a correction [3] |
+| [Wavefunction methods](ELECTRONIC_STRUCTURE.md) (MP2, CCSD(T)) | Approximate wavefunction | *N*⁵ for MP2, *N*⁷ for CCSD(T) | Small systems only; strong dependence on the basis set |
+| [DFT](DFT.md) [1, 2] | From the electron density | *N*³ to *N*⁴ | Results depend on the functional; dispersion needs a correction [3] |
 | Semiempirical methods (GFN2-xTB [4], PM7) | Fewer integrals, made up for by parameters | *N*³ with a small prefactor | Large errors for barriers and unusual bonds |
-| Machine-learning potentials (MLIP) [5, 6] | Not solved; learned from DFT or similar data | *N* | Unreliable for structures far from the training data |
-| Classical force fields | Not solved; formulas for bonds, charges and van der Waals terms | *N* to *N* log *N* | Bonds usually cannot rearrange |
+| [Machine-learning potentials](ML_POTENTIALS.md) (MLIP) [5, 6] | Not solved; learned from DFT or similar data | *N* | Unreliable for structures far from the training data |
+| [Classical force fields](MOLECULAR_DYNAMICS.md) | Not solved; formulas for bonds, charges and van der Waals terms | *N* to *N* log *N* | Bonds usually cannot rearrange |
 | Coarse-grained models | Not solved; several atoms become one particle | *N* | Atomic detail is lost |
 
 *N* is the size of the system. With CCSD(T), a system twice as large takes about 2⁷ = 128 times the work. DLPNO-CCSD(T) [7], which uses local correlation, slows this growth greatly and reaches hundreds of atoms.
@@ -64,7 +77,7 @@ MD has different names, depending on where the forces come from.
 
 AIMD solves for the electrons at every step, so bonds can rearrange. In return, a few hundred atoms for tens of ps are usual. Classical MD reaches µs but usually cannot describe reactions. MLIP MD fills the gap.
 
-![Typical numbers of atoms and simulated times](img/scales.png)
+![Typical numbers of atoms and simulated times](../img/scales.png)
 
 Figure 1. The range of common calculations: dynamics above, single structures below. The borders are a guide and move with the computer and the settings.
 
@@ -104,15 +117,18 @@ If a result does not agree with experiment, look at these causes one by one. Imp
 
 Checking the model and the sampling often helps more than a more accurate method.
 
-## 8. Pages on each field
+## 8. Scales above the atoms
 
-| Page | State |
-| :--- | :--- |
-| [Molecules](docs/MOLECULE.md): conformers, choice of method, free energy, reactions | Available |
-| Aggregates: dispersion, binding energies | Planned |
-| Solutions and MD: force fields, ensembles, equilibration | Planned |
-| Crystals and surfaces: periodicity, *k* points, slabs | Planned |
-| Machine-learning potentials: training, validation, limits | Planned |
+At sizes where atoms can no longer be counted, the variables are quantities that combine many of them. This site is about the chemistry of molecules and only names the methods.
+
+| Method | Variables | Used for |
+| :--- | :--- | :--- |
+| Kinetic Monte Carlo | States and the rate constants between them | Catalysis, crystal growth |
+| Dissipative particle dynamics (DPD) | Lumps of molecules | Phase separation, micelles |
+| Phase-field method | Fields of phase and composition | Growth of microstructures |
+| Finite elements, fluid dynamics | Fields of stress, temperature and flow | Parts, reactors |
+
+Calculations at a lower scale pass values upward. Barriers from DFT give the rate constants of kinetic models, and viscosities or elastic moduli from MD enter continuum calculations. The errors of these values are passed on as well.
 
 ## 9. Plugins for MoleditPy
 

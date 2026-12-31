@@ -1,0 +1,199 @@
+# Theory of Electronic Structure
+
+[日本語](ELECTRONIC_STRUCTURE_JP.md) · [Home](../index.md)
+
+What wavefunction methods and DFT solve, and where they approximate. Equations are in atomic units.
+
+## Contents
+
+- [1. Starting point: the Schrödinger equation](#1-starting-point-the-schrödinger-equation)
+- [2. Hartree–Fock](#2-hartreefock)
+- [3. Basis sets](#3-basis-sets)
+- [4. Methods for electron correlation](#4-methods-for-electron-correlation)
+- [5. Density functional theory (DFT)](#5-density-functional-theory-dft)
+- [6. Semiempirical methods](#6-semiempirical-methods)
+- [7. Forces and excited states](#7-forces-and-excited-states)
+- [8. Choosing a method](#8-choosing-a-method)
+- [9. Plugins for MoleditPy](#9-plugins-for-moleditpy)
+- [References](#references)
+
+## 1. Starting point: the Schrödinger equation
+
+Nuclei are much heavier than electrons, so the electrons are solved for with the nuclei at rest (Born–Oppenheimer approximation). The Hamiltonian of the electrons is
+
+$$
+\hat{H} = -\frac{1}{2}\sum_i \nabla_i^2 - \sum_i \sum_A \frac{Z_A}{|\mathbf{r}_i - \mathbf{R}_A|} + \sum_{i<j} \frac{1}{|\mathbf{r}_i - \mathbf{r}_j|}
+$$
+
+Its terms are the kinetic energy of the electrons, the attraction by the nuclei and the repulsion between electrons. With the repulsion between the nuclei added, the energy becomes a function of their positions. This is the potential energy surface, on which optimizations and MD take place.
+
+The 3rd term is the difficult one. It ties the motion of all electrons together, so there is no exact solution. The methods below differ in how they treat it.
+
+## 2. Hartree–Fock
+
+Each electron is placed in an orbital and moves in the average field of the others. The wavefunction is a single Slater determinant, which changes sign when two electrons are exchanged, as the Pauli principle requires. The orbitals follow from
+
+$$
+\hat{f}\,\phi_i = \varepsilon_i \phi_i, \qquad \hat{f} = -\frac{1}{2}\nabla^2 - \sum_A \frac{Z_A}{|\mathbf{r} - \mathbf{R}_A|} + \hat{J} - \hat{K}
+$$
+
+*J* is the electrostatic repulsion between the electron clouds and *K* the exchange interaction. Both depend on the orbitals, so the equations are solved again and again until the orbitals no longer change. This is the SCF calculation.
+
+HF recovers about 99 % of the total energy, but the remaining 1 % or so is as large as the energies that matter in chemistry. It is called the correlation energy:
+
+$$
+E_{\mathrm{corr}} = E_{\mathrm{exact}} - E_{\mathrm{HF}}
+$$
+
+Correlation is divided into two kinds:
+
+- Dynamic correlation: electrons avoid each other. It exists in every molecule and is also the origin of dispersion.
+- Static correlation: several electron configurations have similar energies. It appears when bonds break and in diradicals.
+
+## 3. Basis sets
+
+Orbitals are written as sums of functions centered on the atoms. Finding the coefficients becomes a matrix eigenvalue problem:
+
+$$
+\phi_i = \sum_\mu C_{\mu i}\,\chi_\mu, \qquad \mathbf{F}\mathbf{C} = \mathbf{S}\mathbf{C}\boldsymbol{\varepsilon}
+$$
+
+Molecules are usually calculated with Gaussian functions, crystals with plane waves. Gaussian basis sets grow by these additions:
+
+| Addition | Purpose | Example |
+| :--- | :--- | :--- |
+| Split valence | Adjusts the extent of the orbitals | Double zeta, triple zeta |
+| Polarization functions | Distortion toward bonds, correlation | The d in 6-31G(d) |
+| Diffuse functions | Electrons far from the nuclei | The aug in aug-cc-pVTZ |
+
+The correlation energy converges slowly with the basis set. In systematic series such as cc-pV*X*Z the error falls with the 3rd power of *X*, which allows extrapolation to the limit [1]:
+
+$$
+E_X = E_{\mathrm{CBS}} + A X^{-3}
+$$
+
+With a small basis set, two molecules that approach each other borrow functions, and their binding looks too strong. The page on [intermolecular forces](INTERMOLECULAR.md) treats this basis set superposition error (BSSE).
+
+## 4. Methods for electron correlation
+
+### Perturbation theory (MP2)
+
+Correlation is treated as a small correction [2]. For closed shells the MP2 energy is
+
+$$
+E^{(2)} = \sum_{ij}^{\mathrm{occ}} \sum_{ab}^{\mathrm{vir}} \frac{\langle ij|ab\rangle \left( 2\langle ij|ab\rangle - \langle ij|ba\rangle \right)}{\varepsilon_i + \varepsilon_j - \varepsilon_a - \varepsilon_b}
+$$
+
+The denominator is the energy difference between occupied and empty orbitals. Where it is small, as in metals and long conjugated molecules, the correction becomes too large.
+
+### Coupled cluster (CCSD(T))
+
+Excitations of one, two and more electrons enter through an exponential:
+
+$$
+|\Psi\rangle = e^{\hat{T}} |\Phi_{\mathrm{HF}}\rangle, \qquad \hat{T} = \hat{T}_1 + \hat{T}_2 + \cdots
+$$
+
+Thanks to the exponential, two distant molecules calculated together have the same energy as the sum of both calculated alone (size consistency). CCSD(T) solves for excitations of 1 and 2 electrons and adds those of 3 electrons by perturbation theory [3]. It is the usual reference for molecules that one configuration describes well.
+
+### Cost
+
+| Method | Dependence on the size *N* | Twice the system |
+| :--- | :--- | ---: |
+| HF | *N*⁴ (formally) | 16 times |
+| MP2 | *N*⁵ | 32 times |
+| CCSD | *N*⁶ | 64 times |
+| CCSD(T) | *N*⁷ | 128 times |
+| Full configuration interaction (FCI) | Factorial | Small molecules only |
+
+Correlation between distant pairs of electrons is small. DLPNO methods [4] make use of this, and their cost grows almost linearly with *N* for large systems.
+
+### Multireference methods
+
+If static correlation is large, CASSCF considers all configurations within a set of important orbitals, the active space. CASPT2 or NEVPT2 adds dynamic correlation. The result depends on the active space, so its choice needs chemical judgment.
+
+## 5. Density functional theory (DFT)
+
+Hohenberg and Kohn showed that the electron density *ρ* alone determines the energy of the ground state [5]. However many electrons there are, the density is a function in 3 dimensions. Kohn and Sham replaced the system by electrons that do not interact but have the same density [6]:
+
+$$
+E[\rho] = T_{\mathrm{s}}[\rho] + \int v_{\mathrm{ext}}(\mathbf{r})\,\rho(\mathbf{r})\,d\mathbf{r} + \frac{1}{2}\iint \frac{\rho(\mathbf{r})\rho(\mathbf{r}')}{|\mathbf{r}-\mathbf{r}'|}\,d\mathbf{r}\,d\mathbf{r}' + E_{\mathrm{xc}}[\rho]
+$$
+
+Everything unknown is put into the exchange-correlation term *E*<sub>xc</sub>. The theory itself is exact; only the form of *E*<sub>xc</sub> is approximate.
+
+### Jacob's ladder
+
+Functionals are sorted into rungs by the information they use [7].
+
+| Rung | Added information | Examples |
+| :--- | :--- | :--- |
+| LDA | Density at the point | SVWN |
+| GGA | Gradient of the density | PBE [8], BP86 |
+| Meta-GGA | Kinetic energy density | TPSS, r²SCAN |
+| Hybrid | HF exchange | B3LYP [9], PBE0 |
+| Double hybrid | Empty orbitals (correlation of MP2 type) | B2PLYP |
+
+Higher rungs are more accurate on average, but not for every system. Unlike wavefunction methods, DFT has no systematic way toward the exact result.
+
+### Well-known errors
+
+| Error | Cause | Effect | Remedy |
+| :--- | :--- | :--- | :--- |
+| Self-interaction | An electron repels its own density | Electrons spread too far; barriers and gaps are too small | Add HF exchange |
+| Missing dispersion | No correlation between distant places | Stacking and adsorption are too weak | D3, D4, VV10 |
+| Static correlation | One determinant as the starting point | Bond breaking, some metal complexes | Multireference methods |
+
+A review [10] explains the background. Range-separated functionals use more HF exchange the farther apart the electrons are, which reduces the errors of charge transfer.
+
+## 6. Semiempirical methods
+
+Most integrals are left out or replaced by simple formulas, with parameters fitted to experiments or accurate calculations. Only the valence electrons are treated, with a minimal basis set, which is 2 to 3 orders of magnitude faster than DFT. GFN2-xTB [11] was made for structures, vibrations and noncovalent interactions. Treat its reaction energies as estimates and confirm them with DFT.
+
+## 7. Forces and excited states
+
+Optimization and MD need the forces, the derivatives of the energy:
+
+$$
+\mathbf{F}_A = -\frac{\partial E}{\partial \mathbf{R}_A}
+$$
+
+HF and DFT give them analytically, in about the time needed for the energy. They include a correction for basis functions that move with the atoms, the Pulay forces.
+
+Excited states are often calculated with TD-DFT, which solves for the response of the ground-state density to an oscillating field. It is practical for excitations of 1 electron; those of 2 electrons do not appear in the usual approximation.
+
+## 8. Choosing a method
+
+| Situation | Method |
+| :--- | :--- |
+| Organic molecules up to 100 atoms | Hybrid DFT with dispersion correction |
+| Tens of atoms, accuracy of 1 kcal/mol | DLPNO-CCSD(T) with extrapolation |
+| Structures with hundreds of atoms | GGA or meta-GGA, or GFN2-xTB |
+| Spin states of transition metal complexes | Compare several functionals; multireference methods if needed |
+| Charge-transfer excitations | TD-DFT with a range-separated functional |
+
+The page on [molecules](MOLECULE.md) describes the practical steps, and that on [periodic systems](PERIODIC_SYSTEMS.md) the application to crystals.
+
+## 9. Plugins for MoleditPy
+
+| Purpose | Plugins |
+| :--- | :--- |
+| Calculation inside MoleditPy | [PySCF Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=PySCF%20Calculator), [Tblite Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Tblite%20Calculator) |
+| Quantum chemistry input | [ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro), [Gaussian Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Input%20Generator%20Pro), [GAMESS Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Input%20Generator%20Pro), [Q-Chem Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Q-Chem%20Input%20Generator), [Psi4 Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Psi4%20Input%20Generator) |
+| Multireference and coupled cluster input | [OpenMolcas Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OpenMolcas%20Input%20Generator), [Molpro Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Molpro%20Input%20Generator), [CFOUR Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CFOUR%20Input%20Generator) |
+| Orbitals and energies | [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer), [Gaussian Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Result%20Analyzer), [GAMESS Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Result%20Analyzer), [Molden Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Molden%20Analyzer) |
+| Comparing orbitals | [Orbital Comparator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Orbital%20Comparator) |
+
+## References
+
+1. T. Helgaker, W. Klopper, H. Koch, J. Noga, *J. Chem. Phys.* **1997**, *106*, 9639–9646. [doi:10.1063/1.473863](https://doi.org/10.1063/1.473863)
+2. C. Møller, M. S. Plesset, *Phys. Rev.* **1934**, *46*, 618–622. [doi:10.1103/PhysRev.46.618](https://doi.org/10.1103/PhysRev.46.618)
+3. K. Raghavachari, G. W. Trucks, J. A. Pople, M. Head-Gordon, *Chem. Phys. Lett.* **1989**, *157*, 479–483. [doi:10.1016/S0009-2614(89)87395-6](https://doi.org/10.1016/S0009-2614%2889%2987395-6)
+4. C. Riplinger, B. Sandhoefer, A. Hansen, F. Neese, *J. Chem. Phys.* **2013**, *139*, 134101. [doi:10.1063/1.4821834](https://doi.org/10.1063/1.4821834)
+5. P. Hohenberg, W. Kohn, *Phys. Rev.* **1964**, *136*, B864–B871. [doi:10.1103/PhysRev.136.B864](https://doi.org/10.1103/PhysRev.136.B864)
+6. W. Kohn, L. J. Sham, *Phys. Rev.* **1965**, *140*, A1133–A1138. [doi:10.1103/PhysRev.140.A1133](https://doi.org/10.1103/PhysRev.140.A1133)
+7. J. P. Perdew, K. Schmidt, *AIP Conf. Proc.* **2001**, *577*, 1–20. [doi:10.1063/1.1390175](https://doi.org/10.1063/1.1390175)
+8. J. P. Perdew, K. Burke, M. Ernzerhof, *Phys. Rev. Lett.* **1996**, *77*, 3865–3868. [doi:10.1103/PhysRevLett.77.3865](https://doi.org/10.1103/PhysRevLett.77.3865)
+9. A. D. Becke, *J. Chem. Phys.* **1993**, *98*, 5648–5652. [doi:10.1063/1.464913](https://doi.org/10.1063/1.464913)
+10. A. J. Cohen, P. Mori-Sánchez, W. Yang, *Chem. Rev.* **2012**, *112*, 289–320. [doi:10.1021/cr200107z](https://doi.org/10.1021/cr200107z)
+11. C. Bannwarth, S. Ehlert, S. Grimme, *J. Chem. Theory Comput.* **2019**, *15*, 1652–1671. [doi:10.1021/acs.jctc.8b01176](https://doi.org/10.1021/acs.jctc.8b01176)

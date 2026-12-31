@@ -1,0 +1,114 @@
+# What Computational Chemistry Can Tell You
+
+[日本語](SCOPE_JP.md) · [Home](../index.md)
+
+Which questions a calculation can answer, how accurate the answers are, and which questions are hard. Use this page to judge whether your question suits a calculation before you start.
+
+## Contents
+
+- [1. What calculations are good at](#1-what-calculations-are-good-at)
+- [2. What can be calculated](#2-what-can-be-calculated)
+- [3. How well results agree](#3-how-well-results-agree)
+- [4. Questions that are hard to answer](#4-questions-that-are-hard-to-answer)
+- [5. What limits the range of a method](#5-what-limits-the-range-of-a-method)
+- [6. Before you trust a result](#6-before-you-trust-a-result)
+- [7. Plugins for MoleditPy](#7-plugins-for-moleditpy)
+- [References](#references)
+
+## 1. What calculations are good at
+
+- Seeing what experiments cannot: transition states, short-lived intermediates, the distribution of electrons, the motion of atoms
+- Explaining: which interaction matters, why a certain product forms
+- Assigning experimental results: peaks in spectra, configurations, adsorption structures
+- Comparing: trends with the substituent, catalyst or solvent
+- Narrowing down: choosing what to try from many candidates
+
+All of these ask for differences or trends. Errors of the same kind cancel in a difference, so differences agree better than absolute values.
+
+## 2. What can be calculated
+
+| Field | What you learn | Main methods |
+| :--- | :--- | :--- |
+| Structure | Bond lengths, conformers, crystal structures, adsorption sites | DFT, xTB, MLIP |
+| Thermodynamics | Heats of reaction, equilibrium constants, binding strength, stability of phases | DFT, CCSD(T), free-energy calculations |
+| Kinetics | Barriers, selectivity, rate-limiting step | DFT with transition state theory |
+| Spectroscopy | Infrared, Raman, NMR, UV/Vis, EPR, XPS | DFT, TD-DFT |
+| Electronic properties | Orbitals, charges, bands, densities of states, redox potentials | DFT, *GW* |
+| Motion and transport | Diffusion coefficients, viscosity, ion conduction | MD |
+| Collective structure | Solvation, self-assembly, membranes, motion of proteins | Classical MD, coarse-grained MD |
+| Mechanics | Elastic moduli, phonons, thermal expansion | Plane-wave DFT, MLIP |
+
+## 3. How well results agree
+
+Rough errors of standard methods used properly. They vary a lot between systems, so check against experimental values close to your own case.
+
+| Quantity | Method | Typical error |
+| :--- | :--- | :--- |
+| Bond length | DFT | 0.01 to 0.02 Å |
+| Lattice constant | GGA (PBE) | About 1 % too long |
+| Vibrational frequency | DFT, after scaling | 10 to 40 cm⁻¹ |
+| Reaction energy, barrier | Hybrid DFT | 2 to 5 kcal/mol |
+| Reaction energy | CCSD(T), basis set limit | About 1 kcal/mol |
+| ¹H chemical shift | DFT, after linear regression | 0.1 to 0.2 ppm |
+| ¹³C chemical shift | DFT, after linear regression | 2 to 3 ppm |
+| Excitation energy | TD-DFT | 0.2 to 0.4 eV |
+| Band gap | GGA | Too small, by up to about half |
+| Solvation free energy, neutral molecules | SMD [1] | Around 1 kcal/mol |
+| Solvation free energy, ions | SMD [1] | About 4 kcal/mol |
+| Difference in binding affinity, similar ligands | Free-energy calculations | Around 1 kcal/mol |
+
+The goal of 1 kcal/mol is called chemical accuracy. At room temperature it corresponds to a factor of 5.4 in an equilibrium constant or rate. CCSD(T) reaches it for molecules that one electron configuration describes well.
+
+## 4. Questions that are hard to answer
+
+| Question | Why it is hard | What can be done |
+| :--- | :--- | :--- |
+| What % yield will this reaction give? | Side reactions, concentrations, mixing and workup matter | Compare the barriers of competing paths |
+| Can this molecule be made? | There are countless routes | Thermodynamics and barriers of the steps of a given route |
+| Absolute reaction rates | The error of the barrier enters exponentially | Ratios between similar reactions |
+| All unknown reaction paths | Only the paths that were tried are calculated | Automatic searches widen the range |
+| Melting point, solubility | A small difference between two phases decides | Predict an order; free-energy calculations |
+| Crystal form | Polymorphs often differ by less than 1 kcal/mol | Narrow down the candidates |
+| Processes that take seconds | MD reaches ms at most | Coarse graining, enhanced sampling, kinetic models |
+| Strongly correlated electrons, as in some multinuclear metal complexes | One configuration is not enough | Multireference methods, together with experiment |
+
+A calculation answers a question about the model it was given. The lowest path it finds is the lowest of those that were tried.
+
+## 5. What limits the range of a method
+
+Every method rests on assumptions. Outside them a calculation can finish normally and still give a wrong result.
+
+| Method | Assumption | Where it fails |
+| :--- | :--- | :--- |
+| Calculations at fixed structures | Nuclei are classical, and the electrons stay in one state | Tunneling of hydrogen, decay after light absorption |
+| DFT | An approximate functional works for similar systems | Charge transfer, strong correlation, dispersion without a correction |
+| CCSD(T) | One electron configuration dominates | Bond breaking, diradicals |
+| Transition state theory | The barrier is crossed once, without return | Reactions without a barrier, solvent that lags behind |
+| Classical force fields | The bonds stay the same | Reactions, proton transfer |
+| Machine-learning potentials | Structures resemble the training data | New elements, bond breaking, high temperature and pressure |
+| Continuum solvent | The solvent is an averaged dielectric | Strong hydrogen bonds, ion pairs |
+
+## 6. Before you trust a result
+
+1. Is the calculation converged: optimization, SCF, frequencies, sampling?
+2. Does the conclusion stay the same with other settings: functional, basis set, *k* points, starting structure?
+3. Does the method reproduce experiments on similar systems?
+4. Which is larger, the accuracy you need or the error of the method?
+
+The 4th question matters most. If two paths differ by 1 kcal/mol and the error is 3 kcal/mol, the calculation cannot tell which one is preferred.
+
+In a paper, give the program and its version, the method, basis set, solvent model, temperature and standard state, and the coordinates, so that others can repeat the calculation.
+
+## 7. Plugins for MoleditPy
+
+| Purpose | Plugins |
+| :--- | :--- |
+| Quantum chemistry input | [ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro), [Gaussian Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Input%20Generator%20Pro), [GAMESS Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Input%20Generator%20Pro), [Q-Chem Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Q-Chem%20Input%20Generator), [Psi4 Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Psi4%20Input%20Generator) |
+| Calculation inside MoleditPy | [PySCF Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=PySCF%20Calculator), [Tblite Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Tblite%20Calculator) |
+| Reaction energy diagrams | [Reaction Energy Diagram](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Reaction%20Energy%20Diagram) |
+| Preparing and analyzing MD | [MD System Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20System%20Builder), [Trajectory Analysis](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Trajectory%20Analysis) |
+| Crystals and surfaces | [CIF Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CIF%20Viewer), [Slab Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Slab%20Builder) |
+
+## References
+
+1. A. V. Marenich, C. J. Cramer, D. G. Truhlar, *J. Phys. Chem. B* **2009**, *113*, 6378–6396. [doi:10.1021/jp810292n](https://doi.org/10.1021/jp810292n)
