@@ -176,8 +176,6 @@ ORCA と xTB の[出力のサンプル](https://github.com/HiroYokoyama/moleditp
 
 MoleditPy の操作とプラグインの入れ方は、[MoleditPy の使い方](INPUT_MOLEDITPY_JP.md)で説明しています。
 
-ここまでのような入力は、プラグインを使うと画面上で簡単に作れます。結果も、グラフや立体図ですぐに確かめられます。
-
 表 4. 使えるプラグイン。
 
 | すること | プラグイン |
@@ -186,8 +184,6 @@ MoleditPy の操作とプラグインの入れ方は、[MoleditPy の使い方](
 | 結果を見る | [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer)、[Gaussian Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Result%20Analyzer) |
 | xTB で最適化する | [xTB Optimizer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=xTB%20Optimizer) |
 | 計算機に投入する | [Job Manager](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Job%20Manager) |
-
-すぐに試したいときは、[PySCF Calculator のチュートリアル](https://hiroyokoyama.github.io/moleditpy_pyscf-calculator/tutorial/index.html)があります。MoleditPy の中で PySCF を使い、分子の計算を最初から最後まで行えます。
 
 ## さらに詳しく
 

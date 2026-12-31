@@ -2,7 +2,7 @@
 
 [English](INPUT_MOLEDITPY.md) ・ [トップ](../index_JP.html)
 
-[MoleditPy](https://hiroyokoyama.github.io/python_molecular_editor/) は、分子を描いて立体構造を作り、計算の準備をする無料のソフトウェアです。計算プログラムの入力を作る機能や、結果を見る機能は、プラグインで加えます。このページでは、酢酸エチルを例に、分子を描くところから、ORCA で計算して結果を見るところまでを説明します。Gaussian、GAMESS、Quantum ESPRESSO、VASP でも、同じ流れで使えます。
+[MoleditPy](https://hiroyokoyama.github.io/python_molecular_editor/) は、分子を描いて立体構造を作り、計算の準備をするソフトウェアです。計算プログラムの入力を作る機能や、結果を見る機能は、プラグインで加えます。このページでは、酢酸エチルを例に、分子を描くところから、ORCA で計算して結果を見るところまでを説明します。Gaussian、GAMESS、Quantum ESPRESSO、VASP でも、同じ流れで使えます。
 
 ## 目次
 
@@ -115,7 +115,7 @@ python -m moleditpy_installer
 
 図 6. r²SCAN-3c で計算した、酢酸エチルの IR スペクトル。1788 cm⁻¹ が C=O 伸縮、1251 cm⁻¹ と 1055 cm⁻¹ が C–O 伸縮です。
 
-このページの入力と出力は [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_ethyl_acetate) に置いてあります。ORCA がなくても、出力を開いて結果の見方を試せます。NMR の計算結果も入っています。
+このページの入力と出力は [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_ethyl_acetate) に置いてあります。出力は、ORCA がなくても開けます。NMR の計算結果も入っています。
 
 ## 8. ほかの計算プログラム
 
@@ -144,7 +144,7 @@ Gaussian、GAMESS、Quantum ESPRESSO、VASP でも、流れは同じです。右
 
 ## 9. そのほかのプラグイン
 
-プラグインは 120 種類以上あります。表 2 はその一部で、全体は[プラグインの一覧](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/)から探せます。
+表 2 に、目的ごとの例を示します。すべてのプラグインは[一覧](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/)にあります。
 
 表 2. 目的とプラグイン。
 
@@ -159,10 +159,9 @@ Gaussian、GAMESS、Quantum ESPRESSO、VASP でも、流れは同じです。右
 | MD の系を作る、トラジェクトリを見る | [MD System Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20System%20Builder)、[MD Trajectory Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20Trajectory%20Viewer) |
 | 発表用の図を作る | [Advanced Rendering](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Advanced%20Rendering)、[Blender Export](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Blender%20Export) |
 
-ORCA などの計算プログラムがないときは、[PySCF Calculator のチュートリアル](https://hiroyokoyama.github.io/moleditpy_pyscf-calculator/tutorial/index.html)で、計算を最初から最後まで試せます。
-
 ## さらに詳しく
 
 - [画像付き入門](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Your-First-Molecule-JP)
 - [ユーザーマニュアル](https://github.com/HiroYokoyama/python_molecular_editor/wiki/User-Manual-JP)
 - [プラグインの使い方](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins-JP)
+- [PySCF Calculator のチュートリアル](https://hiroyokoyama.github.io/moleditpy_pyscf-calculator/tutorial/index.html)
