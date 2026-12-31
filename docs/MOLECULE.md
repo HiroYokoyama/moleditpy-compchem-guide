@@ -21,14 +21,18 @@ Figure 1. An example of a calculated property: the electrostatic potential in co
 
 ## 1. Steps of a study
 
-| Step | Usual methods | Result |
-| :--- | :--- | :--- |
-| 1. Search conformers | GFN2-xTB, force fields | Candidate structures |
-| 2. Optimize | DFT with a medium basis set such as def2-SVP | Stable structures, transition states |
-| 3. Calculate frequencies | Same method as step 2 | Type of stationary point, thermal corrections |
-| 4. Recalculate the energy | DFT with a large basis set, DLPNO-CCSD(T) | Electronic energy |
-| 5. Add the solvent | CPCM, SMD | Effect of solvation |
-| 6. Calculate properties | Depends on the aim (section 6) | Spectra, charges and more |
+Not every study needs all the steps. The basic ones are the optimization and the frequencies; add the others according to the molecule and the aim.
+
+| Step | When | Usual methods | Result |
+| :--- | :--- | :--- | :--- |
+| 1. Search conformers | The molecule has rotatable bonds or flexible rings | GFN2-xTB, force fields | Candidate structures |
+| 2. Optimize | Almost always | DFT with a medium basis set such as def2-SVP | Stable structures, transition states |
+| 3. Calculate frequencies | Almost always | Same method as step 2 | Type of stationary point, thermal corrections |
+| 4. Recalculate the energy | Reaction energies, barriers and conformer energies are needed | DFT with a large basis set, DLPNO-CCSD(T) | Electronic energy |
+| 5. Add the solvent | The comparison is with an experiment in solution | CPCM, SMD | Effect of solvation |
+| 6. Calculate properties | Spectra, charges and the like are needed | Depends on the aim (section 6) | Spectra, charges and more |
+
+Benzene and other rigid molecules have only one conformer, so step 1 is not needed. Include the solvent from step 2 for ions and other molecules whose structure changes in solution.
 
 Structures come out well even at a fairly low level, while energies depend strongly on the method. This is why steps 2 and 4 usually differ. Frequencies have no meaning unless they use the same method as the optimization.
 
