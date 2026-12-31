@@ -4,7 +4,7 @@
 
 This page shows the input for three programs side by side, and how to read the results. The example is an optimization and frequency calculation of water. The syntax is that of ORCA 6, Gaussian 16 and xtb 6.7. For the choice of method, see [Calculations on Molecules](MOLECULE.md).
 
-Only the basic steps are covered. The [MoleditPy plugins](#8-in-moleditpy) let you prepare the input and analyze the results on screen, and the [links](#further-information) at the end lead to the details of each program.
+Only the basic steps are covered; the [links](#further-information) at the end lead to the details.
 
 ## Contents
 
@@ -173,6 +173,8 @@ The same keyword can mean different things.
 Calculate all molecules of a reaction with the same program and the same settings.
 
 ## 8. In MoleditPy
+
+The input can also be prepared, and the results viewed, on screen with plugins.
 
 Table 4. Plugins for these programs.
 
