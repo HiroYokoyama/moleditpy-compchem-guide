@@ -24,7 +24,7 @@ Table 1. Examples of pretrained models.
 | Model | Suited to | Trained on | Charge and spin |
 | :--- | :--- | :--- | :--- |
 | MACE-OFF23 [1] | Neutral organic molecules (H, C, N, O, F, P, S, Cl, Br, I) | ωB97M-D3(BJ)/def2-TZVPPD | Cannot be set |
-| AIMNet2 | Organic molecules and ions | ωB97M-D3 and others | Charge is set |
+| AIMNet2 | Organic molecules and ions | ωB97M-D3 or B97-3c, depending on the model | Charge is set. For open-shell systems, use the model `aimnet2-nse` |
 | UMA (`omol`) | A wide range of molecules, metal complexes | ωB97M-V/def2-TZVPD | Both are set |
 | MACE-MP-0 | Inorganic crystals | PBE (+*U*) | Cannot be set |
 
