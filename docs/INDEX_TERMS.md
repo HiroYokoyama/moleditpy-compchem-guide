@@ -19,6 +19,7 @@ Terms and the sections that explain them.
 
 ## B
 
+- B2PLYP: [DFT](DFT.md#double-hybrids)
 - B3LYP: [DFT](DFT.md#hybrid-functionals)
 - Band gap: [Periodic systems](PERIODIC_SYSTEMS.md#why-band-gaps-are-too-small)
 - Band structure: [Periodic systems: details](PERIODIC_DETAILS.md#how-bands-form)
@@ -116,6 +117,7 @@ Terms and the sections that explain them.
 
 ## G
 
+- GAMESS: [Using MoleditPy](INPUT_MOLEDITPY.md#8-other-programs)
 - Gaussian (program): [ORCA, Gaussian and xTB](INPUT_MOLECULE.md#3-gaussian)
 - Generalized Born model: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#cavities-in-the-shape-of-the-molecule)
 - GFN-FF: [Electronic structure](ELECTRONIC_STRUCTURE.md#choosing-a-gfn-method)
@@ -207,6 +209,7 @@ Terms and the sections that explain them.
 - Phonons: [Periodic systems: details](PERIODIC_DETAILS.md#7-phonons), [QE and VASP](INPUT_PERIODIC.md#7-density-of-states-and-phonons)
 - p*K*<sub>a</sub>: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#acidity-and-redox-potentials)
 - Plane waves: [Periodic systems](PERIODIC_SYSTEMS.md#3-plane-waves-and-the-cutoff)
+- Plugins (MoleditPy): [Using MoleditPy](INPUT_MOLEDITPY.md#5-installing-plugins)
 - PM7: [Electronic structure](ELECTRONIC_STRUCTURE.md#two-families)
 - Polarizability: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#2-induction)
 - Polarizable force fields: [MD in detail](MD_DETAILS.md#water-and-polarization)
