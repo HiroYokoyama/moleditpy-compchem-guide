@@ -213,7 +213,9 @@ $$
 
 For helium, extrapolation from T and Q leaves an error of only 0.11 kcal/mol, less than quintuple zeta. The HF energy is treated separately. F12 methods take another way: they put the distance between the electrons into the wavefunction and need much smaller basis sets [10].
 
-What follows from this depends on the method:
+A figure in [Comparing Wavefunction Methods](WAVEFUNCTION.md#6-raising-both-method-and-basis-set) shows why both method and basis set have to be raised.
+
+How large the basis set has to be depends on the method:
 
 - DFT converges about as fast as HF, so triple zeta is usually enough
 - MP2 and CCSD(T) need at least triple zeta, with extrapolation or F12

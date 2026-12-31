@@ -112,6 +112,8 @@ No forces are needed, and moves that do not exist in reality are allowed, such a
 
 ## 5. Steps of a simulation
 
+For the input files, see [Using GROMACS, LAMMPS and OpenMM](INPUT_MD.md).
+
 1. Fill the box with molecules. For a protein, add solvent and ions
 2. Minimize the energy to remove overlapping atoms
 3. Heat to the target temperature in NVT

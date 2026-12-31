@@ -11,9 +11,10 @@ How the wavefunction methods for electron correlation work, how accurate they ar
 - [3. Perturbation theory: MP2](#3-perturbation-theory-mp2)
 - [4. Coupled cluster](#4-coupled-cluster)
 - [5. Breaking a bond](#5-breaking-a-bond)
-- [6. Multireference methods](#6-multireference-methods)
-- [7. Larger molecules](#7-larger-molecules)
-- [8. Choosing a method](#8-choosing-a-method)
+- [6. Raising both method and basis set](#6-raising-both-method-and-basis-set)
+- [7. Multireference methods](#7-multireference-methods)
+- [8. Larger molecules](#8-larger-molecules)
+- [9. Choosing a method](#9-choosing-a-method)
 - [References](#references)
 
 ## 1. Overview
@@ -161,22 +162,71 @@ Table 5. Numbers from the calculations of Figure 1. The share of the correlation
 | RHF | 0 % | 237 |
 | MP2 | 96.4 % | 149 |
 | CISD | 95.8 % | 163 |
-| CCSD | 98.9 % | 139 |
+| CCSD | 98.8 % | 139 |
 | CCSD(T) | 99.8 % | 110 |
 | CASSCF | 11.7 % | 108 |
-| NEVPT2 | 89.6 % | 130 |
+| NEVPT2 | 89.5 % | 130 |
 | FCI | 100 % | 126 |
 
-The FCI values are approximations from a kind of selected CI (ICE-CI in ORCA). CASSCF places 8 electrons in the 5 orbitals that come from 2s and 2p of fluorine and 1s of hydrogen.
+FCI includes all 9363600 determinants of 8 electrons in 18 orbitals. CASSCF places 8 electrons in the 5 orbitals that come from 2s and 2p of fluorine and 1s of hydrogen.
 
 - Near the equilibrium distance, CCSD(T) is the most accurate
 - Beyond 2 Å, the CCSD(T) curve passes a maximum and falls. The energy falls although the bond is broken, because the triple excitations added by perturbation become too large
 - CASSCF has the right shape but lacks dynamic correlation, so the bond energy comes out too small
 - NEVPT2 recovers a smaller share at the equilibrium distance, yet its whole curve is close to FCI. Its error is nearly the same at every distance and cancels in differences
 
+Where a bond is nearly broken, several states lie close in energy, and even FCI can converge to the wrong one. Calculate several states and choose the one you want.
+
 Chemistry needs energy differences. Errors that stay the same between the structures compared matter more than accuracy at one point.
 
-## 6. Multireference methods
+[Inputs and outputs](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/wavefunction) of the main calculations are on GitHub.
+
+## 6. Raising both method and basis set
+
+The error of a calculation comes from the method and from the basis set. Improving only one leaves the error of the other.
+
+![Error by method and basis set](../img/method_basis.png)
+
+Figure 2. Error in the energy of the helium atom (kcal/mol), by method (vertical) and basis set cc-pV*X*Z (horizontal). The right-hand column is the limit of an infinitely large basis set.
+
+- However large the basis set, HF does not get better than 26.4 kcal/mol, as it lacks correlation
+- Even FCI has an error of 10.1 kcal/mol with the D basis set
+- The top right corner is the exact solution. The limit of FCI agrees with the exact value to 0.02 kcal/mol
+
+The exact solution here is that of the Schrödinger equation with the nucleus at rest and without relativistic effects.
+
+### Approaching a complete basis
+
+A basis that can describe an orbital of any shape is called complete. It needs infinitely many functions. In practice one builds a series of basis sets that grows by a fixed rule and estimates its limit (CBS).
+
+In cc-pV*X*Z, functions that lower the correlation energy by similar amounts form one step. Each step adds one more set of functions to every angular momentum, and a first set of the next higher one.
+
+Table 6. Sets of functions in cc-pV*X*Z.
+
+| *X* | H, He | Number | C, N, O | Number |
+| :--- | :--- | ---: | :--- | ---: |
+| D | 2s1p | 5 | 3s2p1d | 14 |
+| T | 3s2p1d | 14 | 4s3p2d1f | 30 |
+| Q | 4s3p2d1f | 30 | 5s4p3d2f1g | 55 |
+| 5 | 5s4p3d2f1g | 55 | 6s5p4d3f2g1h | 91 |
+| 6 | 6s5p4d3f2g1h | 91 | 7s6p5d4f3g2h1i | 140 |
+
+The limit is found as follows.
+
+1. Separate the HF energy from the correlation energy
+2. The HF energy converges fast, so take the value of the largest basis set
+3. Extrapolate the correlation energy from the two largest basis sets with the [*X*⁻³ formula](ELECTRONIC_STRUCTURE.md#convergence-of-the-correlation-energy)
+4. Add the two
+
+Extrapolating the correlation energy of helium gives an error of 0.11 kcal/mol from T and Q, and 0.02 kcal/mol from 5 and 6. Without extrapolation, sextuple zeta is off by 0.18 kcal/mol.
+
+- For anions and weak interactions, use the series aug-cc-pV*X*Z, which has diffuse functions
+- To include the correlation of the core, use the series cc-pCV*X*Z
+- D deviates too much from the rule. Extrapolate from T or larger
+
+For molecules, FCI and a large basis set cannot be used together. MP2 in a large basis set and a higher method in a small one are combined to estimate the top right of Figure 2 ([section 8](#8-larger-molecules)).
+
+## 7. Multireference methods
 
 Where several configurations are equally important, the calculation starts from several. Examples are breaking bonds, diradicals, crossings of excited states and complexes with several open-shell metals.
 
@@ -184,7 +234,7 @@ Where several configurations are equally important, the calculation starts from 
 
 One selects the important orbitals and electrons and performs FCI among them [12]. The selection is the active space, written CAS(*n*,*m*) for *n* electrons in *m* orbitals. The shapes of the orbitals are optimized together with the weights of the configurations.
 
-Table 6. Examples of active spaces.
+Table 7. Examples of active spaces.
 
 | System | Orbitals in the active space | Example |
 | :--- | :--- | :--- |
@@ -203,7 +253,7 @@ Table 6. Examples of active spaces.
 
 CASSCF contains mainly static correlation. To compare energies, the dynamic correlation has to be added.
 
-Table 7. Ways to add dynamic correlation to CASSCF.
+Table 8. Ways to add dynamic correlation to CASSCF.
 
 | Method | Character |
 | :--- | :--- |
@@ -211,9 +261,9 @@ Table 7. Ways to add dynamic correlation to CASSCF.
 | NEVPT2 [14] | Denominators rarely come close to 0, and no adjustment is needed |
 | MRCI [15] | Variational and accurate. Expensive, and not size consistent |
 
-## 7. Larger molecules
+## 8. Larger molecules
 
-Table 8. Ways to reduce the cost or the basis set problem.
+Table 9. Ways to reduce the cost or the basis set problem.
 
 | Technique | What it does | Caution |
 | :--- | :--- | :--- |
@@ -226,9 +276,9 @@ DLPNO-CCSD(T) offers the thresholds LoosePNO, NormalPNO and TightPNO. Use TightP
 
 A lower method in a large basis set and a higher one in a small basis set can also be combined. For example, take MP2 at the basis set limit and add the difference between CCSD(T) and MP2 in a small basis set.
 
-## 8. Choosing a method
+## 9. Choosing a method
 
-Table 9. Methods by purpose.
+Table 10. Methods by purpose.
 
 | Purpose | Method |
 | :--- | :--- |

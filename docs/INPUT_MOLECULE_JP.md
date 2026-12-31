@@ -154,6 +154,8 @@ ORCA の DLPNO-CCSD(T) は、`! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF` のよ
 - メモリ不足：コア数を減らすか、1 コアあたりのメモリを増やす
 - SCF が収束しない：まず、電荷、スピン多重度、構造の間違いを疑う
 
+ORCA と xTB の[出力の見本](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples)を GitHub に置いてあります。
+
 ## 7. 値を比べるときの注意
 
 同じ名前のキーワードでも、中身が違うことがあります。
@@ -175,6 +177,8 @@ ORCA の DLPNO-CCSD(T) は、`! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF` のよ
 | 結果を見る | [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer)、[Gaussian Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Result%20Analyzer) |
 | xTB で最適化する | [xTB Optimizer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=xTB%20Optimizer) |
 | 計算機に投入する | [Job Manager](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Job%20Manager) |
+
+すぐに試したいときは、[PySCF Calculator のチュートリアル](https://hiroyokoyama.github.io/moleditpy_pyscf-calculator/tutorial/index.html)があります。MoleditPy の中で PySCF を使い、分子の計算を最初から最後まで行えます。
 
 ## 公式の説明書
 
