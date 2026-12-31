@@ -53,8 +53,7 @@
 - MBAR：[分子動力学](MOLECULAR_DYNAMICS_JP.md#7-自由エネルギーとまれな現象)
 - meta-GGA：[DFT](DFT_JP.md#meta-gga)
 - MP2：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#摂動論mp2)、[波動関数法](WAVEFUNCTION_JP.md#3-摂動論mp2)
-- NEB 法：[周期系](PERIODIC_SYSTEMS_JP.md#触媒反応と電極)
-- NEB：[反応の詳しい説明](REACTION_DETAILS_JP.md#2-遷移状態を探す)
+- NEB 法：[周期系](PERIODIC_SYSTEMS_JP.md#触媒反応と電極)、[反応の詳しい説明](REACTION_DETAILS_JP.md#2-遷移状態を探す)
 - NEVPT2：[波動関数法](WAVEFUNCTION_JP.md#動的相関を加える)
 - OpenMM：[GROMACS、LAMMPS、OpenMM](INPUT_MD_JP.md#6-設定の対応)
 - ORCA：[ORCA、Gaussian、xTB](INPUT_MOLECULE_JP.md#2-orca)
@@ -109,7 +108,6 @@
 - 軌道エネルギー：[DFT の詳しい説明](DFT_DETAILS_JP.md#7-軌道エネルギーの意味)
 - 吸着：[周期系](PERIODIC_SYSTEMS_JP.md#7-表面)
 - 虚振動：[分子](MOLECULE_JP.md#4-停留点と反応)
-- 組み合わせ則：[MD の詳しい説明](MD_DETAILS_JP.md#組み合わせ則)
 - 計算水素電極：[周期系](PERIODIC_SYSTEMS_JP.md#触媒反応と電極)
 - 経路積分 MD：[MD の詳しい説明](MD_DETAILS_JP.md#10-原子核の量子効果)
 - 欠陥：[周期系](PERIODIC_SYSTEMS_JP.md#8-欠陥と乱れ)
@@ -122,6 +120,7 @@
 - 構造因子：[MD の詳しい説明](MD_DETAILS_JP.md#構造)
 - コーン・シャム法：[DFT](DFT_JP.md#4-コーンシャム法)
 - 固有反応座標：[分子](MOLECULE_JP.md#4-停留点と反応)
+- 混合則：[MD の詳しい説明](MD_DETAILS_JP.md#混合則)
 
 ## さ行
 
