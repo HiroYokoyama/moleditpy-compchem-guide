@@ -28,13 +28,13 @@ Not every study needs all the steps. The basic ones are the optimization and the
 | 1. Search conformers | The molecule has rotatable bonds or flexible rings | GFN2-xTB, force fields | Candidate structures |
 | 2. Optimize | Almost always | DFT with a medium basis set such as def2-SVP | Stable structures, transition states |
 | 3. Calculate frequencies | Almost always | Same method as step 2 | Type of stationary point, thermal corrections |
-| 4. Recalculate the energy | Reaction energies, barriers and conformer energies are needed | DFT with a large basis set, DLPNO-CCSD(T) | Electronic energy |
+| 4. Recalculate the energy | Energies are compared, and the method of step 2 is not accurate enough | DFT with a large basis set, DLPNO-CCSD(T) | Electronic energy |
 | 5. Add the solvent | The comparison is with an experiment in solution | CPCM, SMD | Effect of solvation |
 | 6. Calculate properties | Spectra, charges and the like are needed | Depends on the aim (section 6) | Spectra, charges and more |
 
 Benzene and other rigid molecules have only one conformer, so step 1 is not needed. Include the solvent from step 2 for ions and other molecules whose structure changes in solution.
 
-Structures come out well even at a fairly low level, while energies depend strongly on the method. This is why steps 2 and 4 usually differ. Frequencies have no meaning unless they use the same method as the optimization.
+Structures come out well even at a fairly low level, while energies depend strongly on the method. This is why step 4 uses a higher level than step 2. It is not needed when only the structure or the vibrations are of interest, or when step 2 already used a method that is accurate enough, such as a suitable functional with a triple-zeta basis set. Frequencies have no meaning unless they use the same method as the optimization.
 
 ## 2. Conformers
 
