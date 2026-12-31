@@ -364,6 +364,8 @@ Absorption, emission and photochemistry need states above the ground state. TD-D
 
 For 284 excited states of 35 organic molecules, the mean absolute error was 0.11 eV with CASPT2 (with the IPEA shift) and 0.13 eV with NEVPT2 [28]. Both need a suitable active space.
 
+How TD-DFT works is explained in [Excited States in Detail](EXCITED_DETAILS.md#2-linear-response-and-td-dft).
+
 ### Where TD-DFT fails
 
 | Case | What happens | Remedy |
@@ -373,6 +375,8 @@ For 284 excited states of 35 organic molecules, the mean absolute error was 0.11
 | Excitations of 2 electrons | Absent in the usual approximation | Multireference methods |
 | Ground and excited state close in energy, as at a conical intersection | The surfaces have the wrong shape near the crossing [30] | Multireference methods |
 
+Calculated examples are in [Excited States in Detail](EXCITED_DETAILS.md#4-valence-rydberg-and-charge-transfer-states).
+
 ### Comparing with experiment
 
 - Absorption: the excitation energy at the ground-state structure is compared with the maximum of the band. This is an approximation, because vibrations shift the maximum.
@@ -380,6 +384,8 @@ For 284 excited states of 35 organic molecules, the mean absolute error was 0.11
 - Solvent: during absorption only the electrons of the solvent adjust, during emission from a relaxed state its molecules have also turned. Continuum models treat the two cases differently.
 
 Check the character of a state by its orbitals or its difference density before you compare it. The order of states can change with the functional.
+
+The kinds of excitation energy, the shape of bands and the solvent are explained in [Excited States in Detail](EXCITED_DETAILS.md#1-the-energies-of-absorption-and-emission).
 
 ## 9. Relativistic effects
 

@@ -1,5 +1,6 @@
 """Draw the figures of the guide into img/. Needs matplotlib and scipy."""
 import re
+from math import factorial
 from pathlib import Path
 
 import matplotlib
@@ -533,6 +534,93 @@ def dissociation():
     fig.savefig(OUT / "dissociation.png", dpi=130)
 
 
+def franck_condon():
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.8, 4.1), gridspec_kw={"width_ratios": [1.15, 1]})
+    q = np.linspace(-3.2, 5.1, 400)
+    w, shift, top = 0.16, 1.9, 3.4
+    low, high = 0.5 * w * q**2, top + 0.5 * w * (q - shift) ** 2
+    a.plot(q[low < 0.82], low[low < 0.82], color=INK, lw=2)
+    a.plot(q[high < top + 0.82], high[high < top + 0.82], color=BLUE, lw=2)
+    for n in range(5):
+        for x0, e0, c in ((0, 0, INK), (shift, top, BLUE)):
+            half = np.sqrt(2 * n + 1)
+            a.plot([x0 - half, x0 + half], [e0 + (n + 0.5) * w] * 2, color=c, lw=0.7, alpha=0.6)
+    arrow = {"arrowstyle": "-|>", "lw": 1.6, "shrinkA": 0, "shrinkB": 0}
+    a.annotate("", (0, top + 0.5 * w * shift**2), (0, 0.5 * w), arrowprops={**arrow, "color": ORANGE})
+    a.annotate("", (shift, 0.5 * w * shift**2), (shift, top + 0.5 * w), arrowprops={**arrow, "color": GREEN})
+    a.text(-0.12, 1.9, "vertical\nabsorption", ha="right", fontsize=9, color=INK)
+    a.text(shift + 0.12, 1.9, "vertical\nemission", ha="left", fontsize=9, color=INK)
+    a.text(-3.35, 0.7, "ground\nstate", fontsize=9, color=INK, ha="right", va="center")
+    a.text(5.3, 4.1, "excited\nstate", fontsize=9, color=INK, ha="left", va="center")
+    a.set_xlim(-5.2, 7.4)
+    a.set_xticks([])
+    a.set_yticks([])
+    a.set_xlabel("Structure")
+    a.set_ylabel("Energy")
+    a.set_title("(a)", fontsize=11, color=INK)
+    s = shift**2 / 2
+    grid = np.linspace(-1.7, 1.7, 900)
+    for sign, c, name, at in ((1, ORANGE, "absorption", 0.75), (-1, GREEN, "emission", -0.75)):
+        band = np.zeros_like(grid)
+        for n in range(12):
+            height = np.exp(-s) * s**n / factorial(n)
+            b.vlines(sign * n * w, 0, height, color=c, lw=1.5)
+            band += height * np.exp(-(((grid - sign * n * w) / 0.075) ** 2))
+        b.plot(grid, band, color=c, lw=1.6)
+        b.text(at, 0.33, name, fontsize=9, color=INK, ha="center")
+    b.annotate("0-0", (0, 0.17), (0, 0.4), fontsize=9, color=INK, ha="center", arrowprops={"arrowstyle": "-", "color": "#8d939c"})
+    b.set_xlim(-1.15, 1.15)
+    b.set_ylim(0, 0.45)
+    b.set_yticks([])
+    b.set_xlabel("Energy from the 0-0 line (eV)")
+    b.set_ylabel("Intensity")
+    b.set_title("(b)", fontsize=11, color=INK)
+    plain(a)
+    plain(b)
+    fig.tight_layout()
+    fig.savefig(OUT / "franck_condon.png", dpi=130)
+
+
+def excited_table(prefix):
+    text = (EXAMPLES / "orca_excited" / "energies.txt").read_text()
+    rows = sorted((float(x), float(e)) for x, e in re.findall("^" + re.escape(prefix) + r"_([\d.]+)\s+(\S+)", text, re.M))
+    return np.array(rows).T
+
+
+def charge_transfer():
+    fig, ax = plt.subplots(figsize=(5.8, 4.1))
+    for name, c, label in CT_LINES:
+        r, e = excited_table("ct_" + name)
+        ax.plot(r, e, "o-", color=c, lw=1.9, ms=4.5)
+        ax.text(12.2, e[-1], label, color=INK, fontsize=10, va="center")
+    ax.set_xlabel("Distance between the molecules (\u00c5)")
+    ax.set_ylabel("Energy of the charge-transfer state (eV)")
+    ax.set_xlim(4.7, 15.4)
+    ax.set_ylim(4, 13.5)
+    ax.set_xticks([5, 6, 7, 8, 10, 12])
+    plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "charge_transfer.png", dpi=130)
+
+
+CT_LINES = [("ref", INK, r"$I_\mathrm{D} - A_\mathrm{A} - 1/R$"), ("wB97X", GREEN, r"$\omega$B97X"), ("PBE0", ORANGE, "PBE0"), ("PBE", BLUE, "PBE")]
+
+
+def triplet_h2():
+    fig, ax = plt.subplots(figsize=(5.8, 4.1))
+    for name, c, label, x, y in (("exact", INK, "exact (FCI)", 0.95, 9.0), ("tda", ORANGE, "TDA", 2.2, -1.1), ("full", BLUE, "TD-DFT", 1.0, 1.3)):
+        r, e = excited_table("h2_" + name)
+        ax.plot(r, e, "o-", color=c, lw=1.9, ms=4)
+        ax.text(x, y, label, color=INK, fontsize=10)
+    ax.set_xlabel("H\u2013H distance (\u00c5)")
+    ax.set_ylabel("Lowest triplet excitation (eV)")
+    ax.axhline(0, color="#8d939c", lw=0.8, zorder=0)
+    ax.set_ylim(-1.6, 13)
+    plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "triplet_h2.png", dpi=130)
+
+
 if __name__ == "__main__":
     scales()
     ladder()
@@ -551,3 +639,6 @@ if __name__ == "__main__":
     enhancement()
     fractional()
     dissociation()
+    franck_condon()
+    charge_transfer()
+    triplet_h2()

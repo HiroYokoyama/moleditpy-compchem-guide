@@ -1,0 +1,254 @@
+# Excited States in Detail
+
+[日本語](EXCITED_DETAILS_JP.md) · [Home](../index.html)
+
+This page explains the ideas behind [Excited states](ELECTRONIC_STRUCTURE.md#8-excited-states) more deeply: which energy a calculation gives, how TD-DFT works and where its errors come from, and what happens after the light is absorbed.
+
+## Contents
+
+- [1. The energies of absorption and emission](#1-the-energies-of-absorption-and-emission)
+- [2. Linear response and TD-DFT](#2-linear-response-and-td-dft)
+- [3. The shape and strength of a band](#3-the-shape-and-strength-of-a-band)
+- [4. Valence, Rydberg and charge-transfer states](#4-valence-rydberg-and-charge-transfer-states)
+- [5. Singlets and triplets](#5-singlets-and-triplets)
+- [6. The character of a state](#6-the-character-of-a-state)
+- [7. Solvent](#7-solvent)
+- [8. After absorption](#8-after-absorption)
+- [9. Crossings of states](#9-crossings-of-states)
+- [10. Other methods](#10-other-methods)
+- [References](#references)
+
+## 1. The energies of absorption and emission
+
+Nuclei hardly move while a molecule absorbs light. The calculated excitation energy at the structure of the ground state is therefore called vertical. Afterwards the structure relaxes on the surface of the excited state.
+
+![Absorption and emission between two states](../img/franck_condon.png)
+
+Figure 1. (a) Energies of two states against the structure, with the vibrational levels. (b) Bands of absorption and emission, for 2 harmonic states with the same frequency (0.16 eV) and *S* = 1.8 (section 3).
+
+| Energy | Structures | What it is compared with |
+| :--- | :--- | :--- |
+| Vertical absorption | Both states at the ground-state minimum | Approximately the maximum of the absorption band |
+| Adiabatic | Each state at its own minimum | |
+| 0-0 | Adiabatic, plus the difference in zero-point energy | The 0-0 line of a resolved spectrum |
+| Vertical emission | Both states at the excited-state minimum | Approximately the maximum of the fluorescence band |
+
+Only the 0-0 energy is an exact counterpart of a measured line. For the first singlet state of formaldehyde (n→π\*), TD-DFT with PBE0 and aug-cc-pVTZ gives:
+
+| Energy | Value (eV) |
+| :--- | ---: |
+| Vertical absorption | 4.00 |
+| Adiabatic | 3.73 |
+| 0-0 | 3.64 |
+| Vertical emission | 3.14 |
+
+The C=O bond grows from 1.197 to 1.283 Å and the molecule becomes pyramidal, so absorption and emission are far apart. The measured 0-0 line lies at 3.50 eV [1].
+
+## 2. Linear response and TD-DFT
+
+The Runge–Gross theorem extends DFT to potentials that change with time [2]. For a weak field, the first-order change of the density is enough. The density responds infinitely strongly at the excitation energies *ω*, and this condition leads to the Casida equations [3]:
+
+$$
+\begin{pmatrix}\mathbf{A} & \mathbf{B}\\ \mathbf{B} & \mathbf{A}\end{pmatrix}\begin{pmatrix}\mathbf{X}\\ \mathbf{Y}\end{pmatrix} = \omega\begin{pmatrix}\mathbf{1} & \mathbf{0}\\ \mathbf{0} & -\mathbf{1}\end{pmatrix}\begin{pmatrix}\mathbf{X}\\ \mathbf{Y}\end{pmatrix}
+$$
+
+***X*** contains excitations from occupied orbitals *i* to empty orbitals *a*, and ***Y*** the reverse, which are allowed because the ground state is correlated. For a functional without HF exchange,
+
+$$
+A_{ia,jb} = \delta_{ij}\delta_{ab}(\varepsilon_a-\varepsilon_i) + (ia|f_{\mathrm{H}}+f_{\mathrm{xc}}|jb), \qquad B_{ia,jb} = (ia|f_{\mathrm{H}}+f_{\mathrm{xc}}|bj)
+$$
+
+*f*<sub>H</sub> is the repulsion 1/*r*<sub>12</sub>, and *f*<sub>xc</sub> the derivative of the exchange-correlation potential with respect to the density. The excitation energy is thus a difference of orbital energies, corrected by the interaction between the two orbitals.
+
+- **Adiabatic approximation**: the exact *f*<sub>xc</sub> depends on the frequency. In practice that of the ground-state functional is used. This removes excitations of 2 electrons from the spectrum
+- **Tamm–Dancoff approximation (TDA)** [4]: ***Y*** is neglected, which leaves ***AX*** = *ω* ***X***. Energies are often close to those of the full equations, but the intensities no longer obey the sum rule. With HF orbitals and the exchange of HF, TDA is the CIS method
+
+## 3. The shape and strength of a band
+
+The oscillator strength *f* measures how strongly a state absorbs. In atomic units,
+
+$$
+f = \frac{2}{3}\,\omega\,|\boldsymbol{\mu}_{0n}|^2, \qquad \boldsymbol{\mu}_{0n} = \langle\Psi_0|\hat{\boldsymbol{\mu}}|\Psi_n\rangle
+$$
+
+***μ***<sub>0*n*</sub> is the transition dipole moment. *f* is proportional to the area of the band on an energy scale, not to its height. Strong π→π\* bands have *f* of about 0.1 to 1. The n→π\* band of formaldehyde has *f* = 0 at the planar structure because of symmetry. It is seen in the experiment only because vibrations break the symmetry (vibronic coupling).
+
+### Vibrational structure
+
+The transition dipole changes little with the structure. The intensity of each vibrational line then follows the overlap of the vibrational wavefunctions (Franck–Condon principle). For a harmonic vibration of the same frequency in both states, starting from the lowest level,
+
+$$
+I_{0\to n} \propto \frac{e^{-S}S^n}{n!}
+$$
+
+The Huang–Rhys factor *S* grows with the square of the displacement of the minimum. If *S* is small, the 0-0 line is the strongest one. If it is large, the maximum lies several quanta higher, near the vertical energy.
+
+### Drawing a spectrum
+
+Calculated lines are usually replaced by Gaussian curves of a chosen width, about 0.3 to 0.4 eV at half height for solutions. The width is not a result of the calculation. Broaden on the energy scale and convert afterwards, *λ* (nm) = 1240/*ω* (eV). The same error in energy has a different size in wavelength:
+
+| Energy (eV) | Wavelength (nm) | 0.3 eV lower (nm) |
+| ---: | ---: | ---: |
+| 4.0 | 310 | 335 |
+| 2.0 | 620 | 729 |
+
+Compare energies, not wavelengths, when you judge a method.
+
+## 4. Valence, Rydberg and charge-transfer states
+
+- **Valence states**: the electron stays within the bonds of the molecule. The orbitals overlap well, and most functionals work
+- **Rydberg states**: the electron goes to a large, diffuse orbital. It feels the attraction −1/*r* of the ion that is left, but the potential of GGA falls off much faster
+- **Charge-transfer states**: the electron goes from a donor to an acceptor
+
+The next table shows vertical energies of formaldehyde with aug-cc-pVTZ, at the PBE0 structure. The last column is an estimate of full CI [5], at a slightly different structure.
+
+| State | PBE | PBE0 | *ω*B97X | EOM-CCSD | Reference |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Singlet n→π\* (valence) | 3.86 | 4.00 | 4.02 | 4.09 | 3.98 |
+| Singlet n→3s (Rydberg) | 5.82 | 6.71 | 7.29 | 7.21 | 7.23 |
+
+### Charge transfer at long distance
+
+If a donor and an acceptor are separated by *R*, the energy has a simple limit (atomic units):
+
+$$
+\omega_{\mathrm{CT}} \approx I_{\mathrm{D}} - A_{\mathrm{A}} - \frac{1}{R}
+$$
+
+*I*<sub>D</sub> is the ionization energy of the donor and *A*<sub>A</sub> the electron affinity of the acceptor. The last term is the attraction between the two ions.
+
+In TD-DFT with a GGA, the occupied and the empty orbital do not overlap, so all the integrals in *A* and *B* vanish. Only *ε*<sub>*a*</sub> − *ε*<sub>*i*</sub> remains [6]. This has two faults: the attraction is missing, and the difference of the orbital energies is far below *I*<sub>D</sub> − *A*<sub>A</sub>. HF exchange adds the attraction in proportion to its share *a* at long distance, as −*a*/*R*.
+
+![Energy of a charge-transfer state against the distance](../img/charge_transfer.png)
+
+Figure 2. The lowest state in which an electron moves from tetrafluoroethylene to ethylene, in parallel planes at a distance *R* (TDA, def2-SVP). The dark line is the formula above, with *I*<sub>D</sub> and *A*<sub>A</sub> from CCSD energies of the separate molecules in the same basis set.
+
+| Method | At 6 Å (eV) | At 12 Å (eV) | Difference (eV) |
+| :--- | ---: | ---: | ---: |
+| PBE | 5.08 | 5.14 | 0.05 |
+| PBE0 | 7.21 | 7.57 | 0.36 |
+| *ω*B97X | 10.16 | 11.41 | 1.25 |
+| *I*<sub>D</sub> − *A*<sub>A</sub> − 1/*R* | 11.45 | 12.65 | 1.20 |
+
+The differences were taken before rounding. The attraction alone changes by 1.20 eV between 6 and 12 Å. *ω*B97X has 100% HF exchange at long range and follows it, PBE0 follows about 25% of it, and PBE almost nothing. *ω*B97X still lies 1.2 to 1.3 eV below the formula, because its orbital energies are not exact either.
+
+For a large molecule or a solution, GGA gives many false charge-transfer states below the real ones.
+
+## 5. Singlets and triplets
+
+Excitation of 1 electron from a closed shell gives a singlet and a triplet. The triplet is lower, because electrons of parallel spin avoid each other. The gap is about twice the exchange integral *K* of the two orbitals:
+
+$$
+E_{\mathrm{S}} - E_{\mathrm{T}} \approx 2K_{ia}
+$$
+
+It is small when the orbitals hardly overlap, as for n→π\* and charge-transfer states. Molecules for thermally activated delayed fluorescence (TADF) are designed in this way.
+
+### Triplet instability
+
+If the ground state is close to breaking its symmetry ([Static correlation and broken symmetry](DFT_DETAILS.md#6-static-correlation-and-broken-symmetry)), the full equations give triplet energies that are too low, and finally imaginary ones [7].
+
+![Lowest triplet excitation of hydrogen against the distance](../img/triplet_h2.png)
+
+Figure 3. The lowest triplet excitation of H₂ with PBE and def2-QZVPP. The full equations (TD-DFT) have a real solution up to 1.6 Å, but not at 1.7 Å.
+
+At 1.4 Å, the exact value is 3.45 eV, TDA gives 3.49 eV and the full equations 2.75 eV. Beyond about 2.2 Å, TDA also falls below 0, because the energy of the restricted ground state is too high there.
+
+More HF exchange makes the instability stronger. For the triplet π→π\* state of formaldehyde (aug-cc-pVTZ, reference 6.06 eV [5]), the full equations give 5.39 eV with PBE0 and only 2.45 eV with HF. For triplet states, TDA is the safer choice.
+
+### Spin–orbit coupling
+
+Transitions between singlets and triplets are forbidden without spin–orbit coupling. The rate of intersystem crossing grows with the square of the coupling and is larger for a small energy gap [8]. El-Sayed's rule [9] says that the coupling is large if the kind of orbital changes with the spin, for example from n→π\* to π→π\*. The change of the orbital compensates the change of the spin. For planar formaldehyde (TDA, PBE0/def2-TZVP):
+
+| Pair of states | Coupling (cm⁻¹) |
+| :--- | ---: |
+| Singlet n→π\* and triplet n→π\* | 0 |
+| Singlet n→π\* and triplet π→π\* | 44 |
+| Ground state and triplet n→π\* | 62 |
+
+Heavy atoms increase the coupling strongly.
+
+## 6. The character of a state
+
+A state is often a mixture of many pairs of orbitals, and a list of them is hard to read. Natural transition orbitals (NTO) [10] transform the occupied and the empty orbitals separately, so that the excitation is written with as few pairs as possible:
+
+$$
+\mathbf{T} = \mathbf{U}\,\boldsymbol{\Lambda}\,\mathbf{V}^{\mathrm{T}}
+$$
+
+***T*** is the matrix of the excitation amplitudes. The columns of ***U*** are the orbitals the electron leaves (hole), and those of ***V*** the ones it enters (particle). The squares of the diagonal elements of ***Λ*** give the weight of each pair. One pair near 100% means a simple excitation. Several pairs of similar weight mean that the state cannot be described by a single pair, as for π→π\* states of benzene.
+
+The difference density between the states also contains the relaxation of the other electrons. Use it to see how much charge is really moved.
+
+## 7. Solvent
+
+A polar solvent lowers the state with the larger dipole moment more. A state that is more polar than the ground state shifts to lower energy, as many π→π\* states do. The n→π\* states of carbonyls shift to higher energy, because the excitation takes away the lone pair that accepts hydrogen bonds.
+
+A solvent responds in 2 parts: its electrons at once, described by the square of the refractive index (1.78 for water), and its molecules in picoseconds, described by the static permittivity (78).
+
+| Process | Electrons of the solvent | Orientation of the solvent |
+| :--- | :--- | :--- |
+| Absorption (nonequilibrium) | Follow the excited state | Remain as for the ground state |
+| Optimization of the excited state (equilibrium) | Follow the excited state | Follows the excited state |
+| Emission (nonequilibrium) | Follow the ground state | Remains as for the excited state |
+
+Linear response in a continuum [11] describes the response of the solvent through the transition density. For a charge-transfer state this density is small, and the effect of the changed dipole is missed. State-specific methods use the density of the excited state itself. Hydrogen bonds need explicit molecules of the solvent ([Adding solvent molecules](INTERMOLECULAR.md#adding-solvent-molecules)).
+
+## 8. After absorption
+
+Kasha's rule [12]: a molecule emits from the lowest excited state of a given spin, whichever state absorbed the light. Higher states are close to each other and relax in picoseconds or less. Exceptions such as azulene have a large gap between the first and the second excited state.
+
+| Process | Change of spin | Typical time |
+| :--- | :--- | :--- |
+| Internal conversion between excited states | No | 10 fs to 10 ps |
+| Fluorescence | No | 1 to 100 ns |
+| Intersystem crossing | Yes | 1 ps to 1 μs |
+| Phosphorescence | Yes | 1 μs to seconds |
+
+The radiative rate follows from the emission energy and the oscillator strength at the structure of the excited state:
+
+$$
+k_{\mathrm{r}} \approx \frac{f\,\tilde{\nu}^2}{1.5\ \mathrm{s\,cm^{-2}}}
+$$
+
+*ν̃* is the wavenumber in cm⁻¹. With 25000 cm⁻¹ (3.1 eV) and *f* = 0.5, the rate is 2 × 10⁸ s⁻¹ and the lifetime 5 ns. Competing processes without light shorten it.
+
+## 9. Crossings of states
+
+Two states of the same spin cross at a conical intersection. For *N* atoms, the energies are equal in 3*N* − 8 of the 3*N* − 6 dimensions. In the other 2, the surfaces separate like a double cone. Molecules return to the ground state through such points in well below 1 ps, so they decide the products of many photoreactions.
+
+TD-DFT treats the ground state separately from the excited ones, and the coupling between them is missing. Near a crossing with the ground state, the surfaces have the wrong number of dimensions of contact [13]. The Kohn–Sham calculation itself also becomes unstable. Crossings between two excited states are described in the right form. For the ground state, use CASSCF with NEVPT2 or CASPT2, or spin-flip TD-DFT, which starts from a triplet and obtains both states as excitations.
+
+States with 2 excited electrons, such as the 2¹A<sub>g</sub> state of long polyenes, are missing or much too high.
+
+## 10. Other methods
+
+| Method | Idea | Note |
+| :--- | :--- | :--- |
+| CIS | Single excitations from HF | No correlation; valence energies often 0.5 to 2 eV too high [14] |
+| ADC(2) [15] | Perturbation theory for the response, second order | Charge transfer is correct; needs a good HF ground state |
+| EOM-CCSD [16] | Excitations from the CCSD ground state | Good for 1-electron excitations; poor for 2-electron ones |
+| CASSCF with NEVPT2 or CASPT2 | Several configurations, then correlation | Needs a suitable active space |
+| GW with BSE [17] | Orbital energies from GW, then the attraction of the electron and the hole | Standard for the optical spectra of solids; charge transfer is correct |
+
+To check a TD-DFT result, compare a GGA, a hybrid and a range-separated functional first. If a state moves by much more than the others, it probably has charge-transfer or Rydberg character. Then check a smaller model with ADC(2) or EOM-CCSD.
+
+## References
+
+1. D. J. Clouthier, D. A. Ramsay, *Annu. Rev. Phys. Chem.* **1983**, *34*, 31–58. [doi:10.1146/annurev.pc.34.100183.000335](https://doi.org/10.1146/annurev.pc.34.100183.000335)
+2. E. Runge, E. K. U. Gross, *Phys. Rev. Lett.* **1984**, *52*, 997–1000. [doi:10.1103/PhysRevLett.52.997](https://doi.org/10.1103/PhysRevLett.52.997)
+3. M. E. Casida, M. Huix-Rotllant, *Annu. Rev. Phys. Chem.* **2012**, *63*, 287–323. [doi:10.1146/annurev-physchem-032511-143803](https://doi.org/10.1146/annurev-physchem-032511-143803)
+4. S. Hirata, M. Head-Gordon, *Chem. Phys. Lett.* **1999**, *314*, 291–299. [doi:10.1016/S0009-2614(99)01149-5](https://doi.org/10.1016/S0009-2614(99)01149-5)
+5. P.-F. Loos, A. Scemama, A. Blondel, Y. Garniron, M. Caffarel, D. Jacquemin, *J. Chem. Theory Comput.* **2018**, *14*, 4360–4379. [doi:10.1021/acs.jctc.8b00406](https://doi.org/10.1021/acs.jctc.8b00406)
+6. A. Dreuw, J. L. Weisman, M. Head-Gordon, *J. Chem. Phys.* **2003**, *119*, 2943–2946. [doi:10.1063/1.1590951](https://doi.org/10.1063/1.1590951)
+7. M. J. G. Peach, M. J. Williamson, D. J. Tozer, *J. Chem. Theory Comput.* **2011**, *7*, 3578–3585. [doi:10.1021/ct200651r](https://doi.org/10.1021/ct200651r)
+8. C. M. Marian, *WIREs Comput. Mol. Sci.* **2012**, *2*, 187–203. [doi:10.1002/wcms.83](https://doi.org/10.1002/wcms.83)
+9. M. A. El-Sayed, *J. Chem. Phys.* **1963**, *38*, 2834–2838. [doi:10.1063/1.1733610](https://doi.org/10.1063/1.1733610)
+10. R. L. Martin, *J. Chem. Phys.* **2003**, *118*, 4775–4777. [doi:10.1063/1.1558471](https://doi.org/10.1063/1.1558471)
+11. R. Cammi, B. Mennucci, *J. Chem. Phys.* **1999**, *110*, 9877–9886. [doi:10.1063/1.478861](https://doi.org/10.1063/1.478861)
+12. M. Kasha, *Discuss. Faraday Soc.* **1950**, *9*, 14–19. [doi:10.1039/DF9500900014](https://doi.org/10.1039/DF9500900014)
+13. B. G. Levine, C. Ko, J. Quenneville, T. J. Martínez, *Mol. Phys.* **2006**, *104*, 1039–1051. [doi:10.1080/00268970500417762](https://doi.org/10.1080/00268970500417762)
+14. A. Dreuw, M. Head-Gordon, *Chem. Rev.* **2005**, *105*, 4009–4037. [doi:10.1021/cr0505627](https://doi.org/10.1021/cr0505627)
+15. A. Dreuw, M. Wormit, *WIREs Comput. Mol. Sci.* **2015**, *5*, 82–95. [doi:10.1002/wcms.1206](https://doi.org/10.1002/wcms.1206)
+16. J. F. Stanton, R. J. Bartlett, *J. Chem. Phys.* **1993**, *98*, 7029–7039. [doi:10.1063/1.464746](https://doi.org/10.1063/1.464746)
+17. X. Blase, I. Duchemin, D. Jacquemin, P.-F. Loos, *J. Phys. Chem. Lett.* **2020**, *11*, 7371–7382. [doi:10.1021/acs.jpclett.0c01875](https://doi.org/10.1021/acs.jpclett.0c01875)

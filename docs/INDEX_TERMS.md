@@ -31,9 +31,11 @@ Terms and the sections that explain them.
 
 ## C
 
+- Casida equations: [Excited states in detail](EXCITED_DETAILS.md#2-linear-response-and-td-dft)
 - CASPT2: [Wavefunction methods](WAVEFUNCTION.md#adding-dynamic-correlation)
 - CASSCF: [Electronic structure](ELECTRONIC_STRUCTURE.md#multireference-methods), [Wavefunction methods](WAVEFUNCTION.md#casscf)
 - CCSD(T): [Electronic structure](ELECTRONIC_STRUCTURE.md#coupled-cluster-ccsdt), [Wavefunction methods](WAVEFUNCTION.md#4-coupled-cluster)
+- Charge-transfer state: [Excited states in detail](EXCITED_DETAILS.md#charge-transfer-at-long-distance)
 - Chemical accuracy: [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - Coarse-grained models: [A map of the field](MAP.md#2-how-to-get-the-energy)
 - Composite methods: [Comparing functionals](DFT_COMPARISON.md#6-composite-methods)
@@ -41,6 +43,7 @@ Terms and the sections that explain them.
 - Complete basis set limit (CBS): [Wavefunction methods](WAVEFUNCTION.md#approaching-a-complete-basis)
 - Configuration interaction (CI): [Wavefunction methods](WAVEFUNCTION.md#2-configuration-interaction-and-fci)
 - Conformers: [Molecules](MOLECULE.md#2-conformers)
+- Conical intersection: [Excited states in detail](EXCITED_DETAILS.md#9-crossings-of-states)
 - Conical intersections: [Electronic structure](ELECTRONIC_STRUCTURE.md#where-td-dft-fails)
 - Continuum model: [Intermolecular forces](INTERMOLECULAR.md#continuum-models)
 - Contracted GTO: [Electronic structure](ELECTRONIC_STRUCTURE.md#contracting-gtos)
@@ -71,6 +74,7 @@ Terms and the sections that explain them.
 ## E
 
 - Effective core potential: [Electronic structure](ELECTRONIC_STRUCTURE.md#how-to-include-them)
+- El-Sayed's rule: [Excited states in detail](EXCITED_DETAILS.md#spinorbit-coupling)
 - Ensembles: [Molecular dynamics](MOLECULAR_DYNAMICS.md#ensembles)
 - Entropy: [Intermolecular forces](INTERMOLECULAR.md#free-energy)
 - Equation of state: [Periodic systems: details](PERIODIC_DETAILS.md#equation-of-state)
@@ -83,6 +87,7 @@ Terms and the sections that explain them.
 - FCI: [Wavefunction methods](WAVEFUNCTION.md#how-fci-is-built)
 - Fine-tuning: [Machine-learning potentials](ML_POTENTIALS.md#4-general-purpose-models)
 - Force field: [Molecular dynamics](MOLECULAR_DYNAMICS.md#2-classical-force-fields)
+- Franck–Condon principle: [Excited states in detail](EXCITED_DETAILS.md#vibrational-structure)
 - Free energy: [Molecular dynamics](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events), [Molecules](MOLECULE.md#5-kinds-of-energy)
 - Full configuration interaction: [Electronic structure](ELECTRONIC_STRUCTURE.md#the-equation-is-known-but-cannot-be-solved)
 
@@ -115,6 +120,7 @@ Terms and the sections that explain them.
 
 ## K
 
+- Kasha's rule: [Excited states in detail](EXCITED_DETAILS.md#8-after-absorption)
 - *k* points: [Periodic systems](PERIODIC_SYSTEMS.md#2-blochs-theorem-and-k-points)
 - Kohn–Sham method: [DFT](DFT.md#4-the-kohnsham-method)
 
@@ -140,6 +146,7 @@ Terms and the sections that explain them.
 
 ## N
 
+- Natural transition orbitals: [Excited states in detail](EXCITED_DETAILS.md#6-the-character-of-a-state)
 - NEB method: [Periodic systems](PERIODIC_SYSTEMS.md#catalysis-and-electrodes)
 - NEVPT2: [Wavefunction methods](WAVEFUNCTION.md#adding-dynamic-correlation)
 
@@ -148,6 +155,7 @@ Terms and the sections that explain them.
 - OpenMM: [GROMACS, LAMMPS and OpenMM](INPUT_MD.md#6-matching-settings)
 - Orbital energies: [DFT in detail](DFT_DETAILS.md#7-what-orbital-energies-mean)
 - ORCA: [ORCA, Gaussian and xTB](INPUT_MOLECULE.md#2-orca)
+- Oscillator strength: [Excited states in detail](EXCITED_DETAILS.md#3-the-shape-and-strength-of-a-band)
 
 ## P
 
@@ -172,6 +180,7 @@ Terms and the sections that explain them.
 - Radial distribution function: [Molecular dynamics](MOLECULAR_DYNAMICS.md#6-what-can-be-obtained)
 - Range-separated functionals: [DFT](DFT.md#range-separated-functionals)
 - Relativistic effects: [Electronic structure](ELECTRONIC_STRUCTURE.md#9-relativistic-effects)
+- Rydberg state: [Excited states in detail](EXCITED_DETAILS.md#4-valence-rydberg-and-charge-transfer-states)
 
 ## S
 
@@ -192,11 +201,13 @@ Terms and the sections that explain them.
 
 ## T
 
+- TDA: [Excited states in detail](EXCITED_DETAILS.md#2-linear-response-and-td-dft)
 - TD-DFT: [Electronic structure](ELECTRONIC_STRUCTURE.md#8-excited-states)
 - Thermostat: [Molecular dynamics](MOLECULAR_DYNAMICS.md#ensembles)
 - Time step: [Molecular dynamics](MOLECULAR_DYNAMICS.md#time-step)
 - Transition state: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
 - *T*₁ diagnostic: [Wavefunction methods](WAVEFUNCTION.md#is-it-safe-to-use-the-t-diagnostic)
+- Triplet instability: [Excited states in detail](EXCITED_DETAILS.md#triplet-instability)
 
 ## U
 
@@ -207,6 +218,7 @@ Terms and the sections that explain them.
 
 - VASP: [QE and VASP](INPUT_PERIODIC.md#3-vasp)
 - Velocity Verlet: [Molecular dynamics](MOLECULAR_DYNAMICS.md#1-solving-the-equations-of-motion)
+- Vertical excitation energy: [Excited states in detail](EXCITED_DETAILS.md#1-the-energies-of-absorption-and-emission)
 
 ## W
 
@@ -219,4 +231,5 @@ Terms and the sections that explain them.
 
 ## Z
 
+- 0-0 energy: [Excited states in detail](EXCITED_DETAILS.md#1-the-energies-of-absorption-and-emission)
 - Zero-point energy: [Molecules](MOLECULE.md#5-kinds-of-energy)

@@ -8,9 +8,11 @@
 
 ## A–Z
 
+- 0-0 エネルギー：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#1-吸収と発光のエネルギー)
 - AIMD：[分子動力学](MOLECULAR_DYNAMICS_JP.md#8-aimd)
 - AIMNet2：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#4-汎用モデル)
 - B3LYP：[DFT](DFT_JP.md#ハイブリッド)
+- Casida 方程式：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#2-線形応答と-td-dft)
 - CASPT2：[波動関数法](WAVEFUNCTION_JP.md#動的相関を加える)
 - CASSCF：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#多参照法)、[波動関数法](WAVEFUNCTION_JP.md#casscf)
 - CBS（基底関数極限）：[波動関数法](WAVEFUNCTION_JP.md#完全な基底に近づける)
@@ -23,6 +25,7 @@
 - DIIS：[DFT の詳しい説明](DFT_DETAILS_JP.md#scf-の収束)
 - DLPNO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#計算量)、[波動関数法](WAVEFUNCTION_JP.md#8-大きな分子で使う)
 - DMRG：[波動関数法](WAVEFUNCTION_JP.md#fci-に近づける方法)
+- El-Sayed 則：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#スピン軌道相互作用)
 - FCI：[波動関数法](WAVEFUNCTION_JP.md#fci-の組み立て方)
 - Gaussian（プログラム）：[ORCA、Gaussian、xTB](INPUT_MOLECULE_JP.md#3-gaussian)
 - GFN-FF：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#gfn-法の使い分け)
@@ -33,6 +36,7 @@
 - GTO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#sto-と-gto)
 - Janak の定理：[DFT の詳しい説明](DFT_DETAILS_JP.md#7-軌道エネルギーの意味)
 - *k* 点：[周期系](PERIODIC_SYSTEMS_JP.md#2-ブロッホの定理と-k-点)
+- Kasha 則：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#8-吸収のあと)
 - LAMMPS：[GROMACS、LAMMPS、OpenMM](INPUT_MD_JP.md#6-設定の対応)
 - LCAO 近似：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#3-lcao-近似と基底関数)
 - LDA：[DFT](DFT_JP.md#lda)
@@ -53,6 +57,7 @@
 - quasi-RRHO：[分子](MOLECULE_JP.md#5-エネルギーの種類)
 - SMD：[分子間力と溶媒](INTERMOLECULAR_JP.md#連続体モデル)、[何がわかるか](SCOPE_JP.md#3-どれくらい合うか)
 - STO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#sto-と-gto)
+- TDA：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#2-線形応答と-td-dft)
 - TD-DFT：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#8-励起状態)
 - *T*₁ 診断：[波動関数法](WAVEFUNCTION_JP.md#使ってよいかを確かめるt-診断)
 - UMA：[機械学習ポテンシャルの使い方](INPUT_MLIP_JP.md#1-モデルを選ぶ)
@@ -63,7 +68,7 @@
 ## あ行
 
 - アンサンブル：[分子動力学](MOLECULAR_DYNAMICS_JP.md#アンサンブル)
-- 円錐交差：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#td-dft-が合わない場合)
+- 円錐交差：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#td-dft-が合わない場合)、[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#9-状態の交差)
 - エントロピー：[分子間力と溶媒](INTERMOLECULAR_JP.md#自由エネルギー)
 
 ## か行
@@ -92,14 +97,18 @@
 ## さ行
 
 - サイズ無矛盾性：[波動関数法](WAVEFUNCTION_JP.md#途中で打ち切ると)
+- 三重項不安定性：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#三重項不安定性)
 - 仕事関数：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#仕事関数)
 - 時間刻み：[分子動力学](MOLECULAR_DYNAMICS_JP.md#時間刻み)
 - 自己相互作用誤差：[DFT](DFT_JP.md#ハイブリッド)、[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#よく知られた誤差)
+- 自然遷移軌道：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#6-状態の性質を調べる)
 - 自由エネルギー：[分子動力学](MOLECULAR_DYNAMICS_JP.md#7-自由エネルギーとまれな現象)、[分子](MOLECULE_JP.md#5-エネルギーの種類)
 - 周期境界：[分子動力学](MOLECULAR_DYNAMICS_JP.md#3-周期境界と長距離力)
 - シュレーディンガー方程式：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#1-出発点シュレーディンガー方程式)
 - 状態方程式：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#状態方程式)
 - 状態密度：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#状態密度)、[QE と VASP](INPUT_PERIODIC_JP.md#7-状態密度とフォノン)
+- 振動子強度：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#3-吸収帯の形と強さ)
+- 垂直励起エネルギー：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#1-吸収と発光のエネルギー)
 - スピン軌道相互作用：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#9-相対論効果)
 - スピン混入：[DFT の詳しい説明](DFT_DETAILS_JP.md#スピン混入)
 - スメアリング：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#金属とスメアリング)
@@ -121,6 +130,7 @@
 - 短縮 GTO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#gto-を束ねる)
 - 長距離補正：[DFT](DFT_JP.md#長距離補正)
 - ディラック：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#方程式はわかっているが解けない)
+- 電荷移動状態：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#離れた分子の間の電荷移動)
 - Δ 学習：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#7-δ-学習)
 - 統計誤差：[分子動力学](MOLECULAR_DYNAMICS_JP.md#統計誤差)
 - 動径分布関数：[分子動力学](MOLECULAR_DYNAMICS_JP.md#6-何が求まるか)
@@ -147,6 +157,7 @@
 - ファインチューニング：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#4-汎用モデル)
 - フォノン：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#7-フォノン)、[QE と VASP](INPUT_PERIODIC_JP.md#7-状態密度とフォノン)
 - 複合法（composite 法）：[汎関数の比較](DFT_COMPARISON_JP.md#6-複合法composite-法)
+- フランク・コンドンの原理：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#振動構造)
 - ブリルアンゾーン：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#逆格子とブリルアンゾーン)
 - ブロッホの定理：[周期系](PERIODIC_SYSTEMS_JP.md#2-ブロッホの定理と-k-点)
 - 分極関数：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#分極関数)
@@ -172,6 +183,7 @@
 ## ら行
 
 - 力場：[分子動力学](MOLECULAR_DYNAMICS_JP.md#2-古典力場)
+- リュードベリ状態：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#4-原子価状態リュードベリ状態電荷移動状態)
 - 粒子メッシュ Ewald 法：[分子動力学](MOLECULAR_DYNAMICS_JP.md#3-周期境界と長距離力)
 - 励起状態：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#8-励起状態)
 - 連続体モデル：[分子間力と溶媒](INTERMOLECULAR_JP.md#連続体モデル)
