@@ -30,6 +30,7 @@ Terms and the sections that explain them.
 - Chemical accuracy: [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - Coarse-grained models: [A map of the field](MAP.md#2-how-to-get-the-energy)
 - Computational hydrogen electrode: [Periodic systems](PERIODIC_SYSTEMS.md#catalysis-and-electrodes)
+- Conical intersections: [Electronic structure](ELECTRONIC_STRUCTURE.md#where-td-dft-fails)
 - Conformers: [Molecules](MOLECULE.md#2-conformers)
 - Continuum model: [Intermolecular forces](INTERMOLECULAR.md#continuum-models)
 - Contracted GTO: [Electronic structure](ELECTRONIC_STRUCTURE.md#contracting-gtos)
@@ -52,10 +53,11 @@ Terms and the sections that explain them.
 
 ## E
 
+- Effective core potential: [Electronic structure](ELECTRONIC_STRUCTURE.md#how-to-include-them)
 - Ensembles: [Molecular dynamics](MOLECULAR_DYNAMICS.md#ensembles)
 - Entropy: [Intermolecular forces](INTERMOLECULAR.md#free-energy)
 - Equivariant models: [Machine-learning potentials](ML_POTENTIALS.md#2-symmetries-to-respect)
-- Excited states: [Electronic structure](ELECTRONIC_STRUCTURE.md#7-forces-and-excited-states)
+- Excited states: [Electronic structure](ELECTRONIC_STRUCTURE.md#8-excited-states)
 
 ## F
 
@@ -128,6 +130,7 @@ Terms and the sections that explain them.
 ## R
 
 - Range-separated functionals: [DFT](DFT.md#range-separated-functionals)
+- Relativistic effects: [Electronic structure](ELECTRONIC_STRUCTURE.md#9-relativistic-effects)
 
 ## S
 
@@ -136,6 +139,7 @@ Terms and the sections that explain them.
 - Semiempirical methods: [Electronic structure](ELECTRONIC_STRUCTURE.md#6-semiempirical-methods)
 - Slab model: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
 - SMD: [Intermolecular forces](INTERMOLECULAR.md#continuum-models), [What it can tell you](SCOPE.md#3-how-well-results-agree)
+- Spin–orbit coupling: [Electronic structure](ELECTRONIC_STRUCTURE.md#9-relativistic-effects)
 - Standard state: [Molecules](MOLECULE.md#5-kinds-of-energy)
 - Static correlation: [Electronic structure](ELECTRONIC_STRUCTURE.md#2-hartreefock)
 - Statistical error: [Molecular dynamics](MOLECULAR_DYNAMICS.md#statistical-error)
@@ -144,7 +148,7 @@ Terms and the sections that explain them.
 
 ## T
 
-- TD-DFT: [Electronic structure](ELECTRONIC_STRUCTURE.md#7-forces-and-excited-states)
+- TD-DFT: [Electronic structure](ELECTRONIC_STRUCTURE.md#8-excited-states)
 - Thermostat: [Molecular dynamics](MOLECULAR_DYNAMICS.md#ensembles)
 - Time step: [Molecular dynamics](MOLECULAR_DYNAMICS.md#time-step)
 - Transition state: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
