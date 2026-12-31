@@ -6,7 +6,7 @@ How to study the structure, reactions and properties of a single molecule with q
 
 ![Electrostatic potential of benzene](../img/esp_benzene.png)
 
-Figure 1. An example of a calculated property: the electrostatic potential in color on a surface of the electron density of benzene. Seen from above the ring. It is negative (red) above and below the ring and positive (blue) on the side of the hydrogens.
+Figure 1. An example of a calculated property: the electrostatic potential in color on a surface of the electron density of benzene, seen from above the ring. It is negative (red) above and below the ring and positive (blue) on the side of the hydrogens.
 
 ## Contents
 
@@ -65,7 +65,7 @@ If several conformers lie within 2 kcal/mol, compare the average weighted by the
 | Range-separated | *ω*B97X-D, CAM-B3LYP | Charge-transfer excitations, diffuse electrons |
 | Double hybrid | B2PLYP, *ω*B97M(2) | Among the most accurate in DFT; cost similar to MP2 |
 
-A dispersion correction (D3, D4 or VV10) is standard, also for small molecules. B3LYP/6-31G(d) without it can agree with experiment because errors happen to cancel, and is no longer recommended [2]. GMTKN55 [3] compares the functionals.
+A dispersion correction (D3, D4 or VV10) is standard, also for small molecules. B3LYP/6-31G(d) without it can agree with experiment because errors happen to cancel, and is no longer recommended [2]. GMTKN55 [3] compares the functionals; for some of its numbers, see [Comparing DFT Functionals](DFT_COMPARISON.md).
 
 ### Basis set
 

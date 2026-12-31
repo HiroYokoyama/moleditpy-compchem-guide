@@ -2,7 +2,7 @@
 
 [日本語](INPUT_MOLECULE_JP.md) · [Home](../index.html)
 
-This page shows the input for three programs side by side, and how to read the results. The example is an optimization and frequency calculation of water. The syntax is that of ORCA 6, Gaussian 16 and xtb 6.7. For the choice of method, see [Calculations on molecules](MOLECULE.md).
+This page shows the input for three programs side by side, and how to read the results. The example is an optimization and frequency calculation of water. The syntax is that of ORCA 6, Gaussian 16 and xtb 6.7. For the choice of method, see [Calculations on Molecules](MOLECULE.md).
 
 ## Contents
 
@@ -17,6 +17,8 @@ This page shows the input for three programs side by side, and how to read the r
 - [Official manuals](#official-manuals)
 
 ## 1. Which one to use
+
+Table 1. What each program is good for.
 
 | Program | Good for |
 | :--- | :--- |
@@ -116,7 +118,7 @@ The most stable conformer is in `crest_best.xyz`, and all conformers found are i
 
 ## 5. Matching keywords
 
-Table 1. How to ask for the same thing.
+Table 2. How to ask for the same thing.
 
 | Calculation | ORCA | Gaussian | xTB |
 | :--- | :--- | :--- | :--- |
@@ -137,7 +139,7 @@ DLPNO-CCSD(T) in ORCA also needs the auxiliary basis set for correlation (`/C`),
 
 A normal end does not mean that the optimization converged. Check from the top.
 
-Table 2. Text to look for in the output.
+Table 3. Text to look for in the output.
 
 | Question | ORCA | Gaussian | xTB |
 | :--- | :--- | :--- | :--- |
@@ -170,7 +172,7 @@ Calculate all molecules of a reaction with the same program and the same setting
 
 ## 8. In MoleditPy
 
-Table 3. Plugins for these programs.
+Table 4. Plugins for these programs.
 
 | Task | Plugin |
 | :--- | :--- |

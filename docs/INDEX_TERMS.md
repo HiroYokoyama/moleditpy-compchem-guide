@@ -18,6 +18,7 @@ Terms and the sections that explain them.
 
 - B3LYP: [DFT](DFT.md#hybrid-functionals)
 - Band gap: [Periodic systems](PERIODIC_SYSTEMS.md#why-band-gaps-are-too-small)
+- Band structure: [Periodic systems](PERIODIC_SYSTEMS.md#6-what-can-be-obtained)
 - Basis set: [Electronic structure](ELECTRONIC_STRUCTURE.md#3-the-lcao-approximation-and-basis-sets), [Molecules](MOLECULE.md#basis-set)
 - Basis set superposition error: [Intermolecular forces](INTERMOLECULAR.md#basis-set-superposition-error-bsse)
 - Binding energy: [Intermolecular forces](INTERMOLECULAR.md#3-binding-energies)
@@ -80,6 +81,7 @@ Terms and the sections that explain them.
 - GFN2-xTB: [Electronic structure](ELECTRONIC_STRUCTURE.md#6-semiempirical-methods)
 - GGA: [DFT](DFT.md#gga)
 - GMTKN55: [Comparing functionals](DFT_COMPARISON.md#1-what-a-benchmark-measures)
+- GROMACS: [GROMACS, LAMMPS and OpenMM](INPUT_MD.md#2-gromacs-input)
 - GTO: [Electronic structure](ELECTRONIC_STRUCTURE.md#sto-and-gto)
 
 ## H
@@ -104,12 +106,14 @@ Terms and the sections that explain them.
 
 ## L
 
+- LAMMPS: [GROMACS, LAMMPS and OpenMM](INPUT_MD.md#6-matching-settings)
 - Lattice constant: [Periodic systems](PERIODIC_SYSTEMS.md#3-plane-waves-and-the-cutoff), [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - LCAO approximation: [Electronic structure](ELECTRONIC_STRUCTURE.md#3-the-lcao-approximation-and-basis-sets)
 - LDA: [DFT](DFT.md#lda)
 
 ## M
 
+- MACE: [Using machine-learning potentials](INPUT_MLIP.md#1-choosing-a-model)
 - MBAR: [Molecular dynamics](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events)
 - Message passing: [Machine-learning potentials](ML_POTENTIALS.md#2-symmetries-to-respect)
 - Meta-GGA: [DFT](DFT.md#meta-gga)
@@ -125,6 +129,7 @@ Terms and the sections that explain them.
 
 ## O
 
+- OpenMM: [GROMACS, LAMMPS and OpenMM](INPUT_MD.md#6-matching-settings)
 - ORCA: [ORCA, Gaussian and xTB](INPUT_MOLECULE.md#2-orca)
 
 ## P
@@ -145,6 +150,7 @@ Terms and the sections that explain them.
 
 ## R
 
+- Radial distribution function: [Molecular dynamics](MOLECULAR_DYNAMICS.md#6-what-can-be-obtained)
 - Range-separated functionals: [DFT](DFT.md#range-separated-functionals)
 - Relativistic effects: [Electronic structure](ELECTRONIC_STRUCTURE.md#9-relativistic-effects)
 
@@ -173,6 +179,7 @@ Terms and the sections that explain them.
 
 ## U
 
+- UMA: [Using machine-learning potentials](INPUT_MLIP.md#1-choosing-a-model)
 - Unseen systems: [Machine-learning potentials](ML_POTENTIALS.md#systems-the-model-has-not-seen)
 
 ## V

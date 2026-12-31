@@ -2,7 +2,7 @@
 
 [日本語](PERIODIC_SYSTEMS_JP.md) · [Home](../index.html)
 
-What is added when DFT is extended from molecules to crystals, and how to choose the settings. For DFT itself, see [How DFT Came About](DFT.md). For the input files, see [Using VASP and Quantum ESPRESSO](INPUT_PERIODIC.md).
+What is added when DFT is extended from molecules to crystals, and how to choose the settings. For DFT itself, see [How DFT Came About, and Its Functionals](DFT.md). For the input files, see [Using VASP and Quantum ESPRESSO](INPUT_PERIODIC.md).
 
 ## Contents
 
@@ -55,7 +55,7 @@ $$
 \frac{1}{2}|\mathbf{k}+\mathbf{G}|^2 \le E_{\mathrm{cut}}
 $$
 
-Raising the cutoff *E*<sub>cut</sub> improves the accuracy systematically. Plane waves do not depend on the positions of the atoms, so there is no BSSE and there are no Pulay forces. When the cell changes shape, however, the number of plane waves changes, which causes an error in the stress. Use a higher cutoff to optimize lattice constants.
+Raising the cutoff *E*<sub>cut</sub> improves the accuracy systematically. Plane waves do not depend on the positions of the atoms, so there is no BSSE and there are no Pulay forces. When the size or shape of the cell changes, however, the number of plane waves below a given cutoff changes. A program that keeps the plane waves of the first cell during the optimization then has an error in the stress (Pulay stress). Use a higher cutoff to optimize lattice constants.
 
 Core orbitals oscillate too quickly for plane waves. A pseudopotential replaces the effect of the core, or the PAW method [2] treats the region near the nuclei separately. VASP [3] uses PAW. Each pseudopotential has a recommended cutoff.
 
