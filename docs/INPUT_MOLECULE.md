@@ -4,6 +4,8 @@
 
 This page shows the input for three programs side by side, and how to read the results. The example is an optimization and frequency calculation of water. The syntax is that of ORCA 6, Gaussian 16 and xtb 6.7. For the choice of method, see [Calculations on Molecules](MOLECULE.md).
 
+Only the basic steps are covered. The [MoleditPy plugins](#8-in-moleditpy) let you prepare the input and analyze the results on screen, and the [links](#further-information) at the end lead to the details of each program.
+
 ## Contents
 
 - [1. Which one to use](#1-which-one-to-use)
@@ -14,7 +16,7 @@ This page shows the input for three programs side by side, and how to read the r
 - [6. Checking the results](#6-checking-the-results)
 - [7. Before comparing values](#7-before-comparing-values)
 - [8. In MoleditPy](#8-in-moleditpy)
-- [Official manuals](#official-manuals)
+- [Further information](#further-information)
 
 ## 1. Which one to use
 
@@ -183,11 +185,13 @@ Table 4. Plugins for these programs.
 
 To try a calculation right away, see the [PySCF Calculator tutorials](https://hiroyokoyama.github.io/moleditpy_pyscf-calculator/tutorial/index.html). They run calculations on molecules from start to finish inside MoleditPy, with PySCF.
 
-## Official manuals
+## Further information
 
-For details and the current syntax, see the official manuals.
+For the meaning of the settings and the current syntax, see the official manuals.
 
-- [ORCA 6 manual](https://www.faccts.de/docs/orca/6.0/manual/)
+- [ORCA manual](https://www.faccts.de/docs/orca/6.1/manual/)
+- [ORCA tutorials](https://www.faccts.de/docs/orca/6.1/tutorials/): official step-by-step examples of reactions, spectra, excited states and more
+- [ORCA Input Library](https://sites.google.com/site/orcainputlibrary/): sample input for many tasks, with advice on the settings. It has not been updated for ORCA 6, so check the keywords in the manual
 - [Gaussian 16 keywords](https://gaussian.com/keywords/)
 - [xtb documentation](https://xtb-docs.readthedocs.io/)
 - [CREST documentation](https://crest-lab.github.io/crest-docs/)
