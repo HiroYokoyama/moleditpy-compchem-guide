@@ -2,7 +2,7 @@
 
 [日本語](MOLECULAR_DYNAMICS_JP.md) · [Home](../index.html)
 
-Molecular dynamics follows the motion of the atoms and gives the properties of a system at a temperature. This page covers the theory shared by classical MD, AIMD and MLIP MD, and the reasons behind the settings.
+Molecular dynamics follows the motion of the atoms and gives the properties of a system at a temperature. This page covers the theory shared by classical MD, AIMD and MLIP MD, and the reasons behind the settings. Force fields and methods for each system are in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md#6-molecular-dynamics).
 
 ## Contents
 

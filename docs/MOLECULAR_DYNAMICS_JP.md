@@ -2,7 +2,7 @@
 
 [English](MOLECULAR_DYNAMICS.md) ・ [トップ](../index_JP.html)
 
-原子の動きを追い、ある温度での性質を求める方法です。古典 MD、AIMD、MLIP-MD に共通する理論と、設定の考え方を説明します。
+原子の動きを追い、ある温度での性質を求める方法です。古典 MD、AIMD、MLIP-MD に共通する理論と、設定の考え方を説明します。対象ごとの力場と手法は、[目的別のおすすめ手法](RECOMMENDED_METHODS_JP.md#6-分子動力学)にあります。
 
 ## 目次
 

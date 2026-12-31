@@ -55,6 +55,8 @@ Much HF exchange does harm. M06-2X, strong in Table 1, is a poor choice for meta
 
 ## 5. Choosing by purpose
 
+Specific combinations of functional and basis set are in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md#2-molecules-structures-and-energies).
+
 Bursch and coworkers give detailed recommendations by task, including basis sets [3]. The reasoning behind them:
 
 Table 2. What decides the error for each purpose.

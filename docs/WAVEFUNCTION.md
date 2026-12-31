@@ -292,6 +292,8 @@ The thresholds of DLPNO are compared in [Wavefunction Methods in Detail](WAVEFUN
 
 ## 9. Choosing a method
 
+Combinations for each purpose, including DFT, are in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md#2-molecules-structures-and-energies).
+
 Table 10. Methods by purpose.
 
 | Purpose | Method |

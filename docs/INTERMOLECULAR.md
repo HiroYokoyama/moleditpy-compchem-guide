@@ -2,7 +2,7 @@
 
 [日本語](INTERMOLECULAR_JP.md) · [Home](../index.html)
 
-The forces between molecules, and how to calculate them and the effect of a solvent.
+The forces between molecules, and how to calculate them and the effect of a solvent. The standard methods for binding energies and solvation are in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md#2-molecules-structures-and-energies).
 
 ![HIV-1 protease with an inhibitor](../img/hiv_protease.png)
 

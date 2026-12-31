@@ -2,7 +2,7 @@
 
 [日本語](INPUT_PERIODIC_JP.md) · [Home](../index.html)
 
-This page shows the input for two programs side by side, and how to read the results. The example is the optimization of crystalline silicon. The syntax is that of Quantum ESPRESSO (QE) 7 and VASP 6. For the meaning of *k* points and cutoffs, see [DFT of Periodic Systems](PERIODIC_SYSTEMS.md).
+This page shows the input for two programs side by side, and how to read the results. The example is the optimization of crystalline silicon. The syntax is that of Quantum ESPRESSO (QE) 7 and VASP 6. For the meaning of *k* points and cutoffs, see [DFT of Periodic Systems](PERIODIC_SYSTEMS.md). Functionals for each purpose are in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md#5-crystals-and-surfaces).
 
 Only the basic steps are covered; the [links](#further-information) at the end lead to the details.
 

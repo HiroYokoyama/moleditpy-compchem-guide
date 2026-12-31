@@ -2,7 +2,7 @@
 
 [English](INPUT_PERIODIC.md) ・ [トップ](../index_JP.html)
 
-ケイ素の結晶の構造最適化を例に、2 つのプログラムの入力と、結果の見方を並べて説明します。Quantum ESPRESSO（QE）7 と VASP 6 の書き方です。*k* 点やカットオフの意味は[周期系の DFT](PERIODIC_SYSTEMS_JP.md)を見てください。
+ケイ素の結晶の構造最適化を例に、2 つのプログラムの入力と、結果の見方を並べて説明します。Quantum ESPRESSO（QE）7 と VASP 6 の書き方です。*k* 点やカットオフの意味は[周期系の DFT](PERIODIC_SYSTEMS_JP.md)を見てください。目的ごとの汎関数は、[目的別のおすすめ手法](RECOMMENDED_METHODS_JP.md#5-結晶と表面)にあります。
 
 基本の操作だけを扱います。細かい設定は、末尾の[リンク](#さらに詳しく)から探せます。
 

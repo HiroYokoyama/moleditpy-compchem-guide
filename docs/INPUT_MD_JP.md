@@ -2,7 +2,7 @@
 
 [English](INPUT_MD.md) ・ [トップ](../index_JP.html)
 
-水の MD を例に、GROMACS の入力ファイルと計算の流れを説明し、LAMMPS と OpenMM での書き方と対応させます。理論は[分子動力学と統計力学](MOLECULAR_DYNAMICS_JP.md)を見てください。
+水の MD を例に、GROMACS の入力ファイルと計算の流れを説明し、LAMMPS と OpenMM での書き方と対応させます。理論は[分子動力学と統計力学](MOLECULAR_DYNAMICS_JP.md)を見てください。対象ごとの力場は、[目的別のおすすめ手法](RECOMMENDED_METHODS_JP.md#6-分子動力学)にあります。
 
 ## 目次
 
