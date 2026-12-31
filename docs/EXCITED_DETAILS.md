@@ -16,6 +16,7 @@ This page explains the ideas behind [Excited states](ELECTRONIC_STRUCTURE.md#8-e
 - [8. After absorption](#8-after-absorption)
 - [9. Crossings of states](#9-crossings-of-states)
 - [10. Other methods](#10-other-methods)
+- [11. Differences between methods](#11-differences-between-methods)
 - [References](#references)
 
 ## 1. The energies of absorption and emission
@@ -239,6 +240,55 @@ States with 2 excited electrons, such as the 2¹A<sub>g</sub> state of long poly
 
 To check a TD-DFT result, compare a GGA, a hybrid and a range-separated functional first. If a state moves by much more than the others, it probably has charge-transfer or Rydberg character. Then check a smaller model with ADC(2) or EOM-CCSD.
 
+## 11. Differences between methods
+
+### Small molecules
+
+Vertical excitation energies of 10 small molecules were calculated and compared with theoretical values from high-level wavefunction methods [18]. The basis set is always aug-cc-pVTZ.
+
+| Method | n→π\* (6 states) | π→π\* (8 states) | Rydberg 3s (6 states) |
+| :--- | ---: | ---: | ---: |
+| PBE | 0.48 (−0.48) | 0.39 (−0.28) | 1.02 (−1.02) |
+| B3LYP | 0.14 (−0.14) | 0.39 (−0.18) | 0.70 (−0.70) |
+| PBE0 | 0.09 (−0.09) | 0.36 (−0.08) | 0.41 (−0.41) |
+| M06-2X | 0.17 (−0.14) | 0.30 (+0.02) | 0.23 (−0.19) |
+| CAM-B3LYP | 0.05 (+0.01) | 0.34 (−0.07) | 0.25 (−0.25) |
+| *ω*B97X-D3 | 0.06 (+0.05) | 0.32 (−0.02) | 0.16 (+0.05) |
+| CASSCF | 0.26 (+0.14) | 0.71 (+0.67) | — |
+| FIC-NEVPT2 | 0.14 (+0.14) | 0.19 (+0.07) | — |
+
+The values are mean absolute errors, with the mean signed errors in parentheses (eV).
+
+![Errors of the excitation energies for each method](../img/wavelength_errors.png)
+
+Figure 5. The errors in the table for each state. Every point is one state.
+
+- Rydberg states come out 1 eV too low with the GGA functional PBE. The error shrinks with more HF exchange, and *ω*B97X-D3, which reaches 100% at long range, agrees best
+- n→π\* states agree within 0.1 eV on average with the range-separated functionals
+- π→π\* states are off by 0.3 to 0.4 eV on average with every functional. The lowest state of benzene is 0.2 to 0.5 eV too high, and the strong band of butadiene 0.4 to 0.8 eV too low. No choice of functional corrects both
+- CASSCF alone lacks dynamic correlation and puts π→π\* states up to 1.4 eV too high. With NEVPT2 the mean error falls to 0.2 eV
+
+The NEVPT2 result depends on the active space. The strong band of butadiene (theoretical value 6.22 eV) lies at 5.68 eV with only the 4 π orbitals in the active space, and at 6.63 eV with 8 π orbitals.
+
+### Absorption wavelengths of dyes
+
+The measured absorption maxima [19] are compared with the first strong band from TD-DFT. The structures are optimized with PBE0-D3(BJ)/def2-SVP, the excitations use def2-TZVP, and the solvent is included with CPCM.
+
+| Molecule | Solvent | Measured (nm) | PBE | B3LYP | PBE0 | M06-2X | CAM-B3LYP | *ω*B97X-D3 |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| *trans*-Stilbene | hexane | 294 | 356 | 336 | 328 | 310 | 313 | 305 |
+| Azobenzene | benzene | 319 | 380 | 355 | 345 | 320 | 327 | 318 |
+| Anthracene | cyclohexane | 356 | 432 | 397 | 387 | 358 | 362 | 351 |
+| Perylene | cyclohexane | 436 | 505 | 465 | 452 | 416 | 420 | 404 |
+| Coumarin 1 | ethanol | 373 | 414 | 364 | 353 | 329 | 328 | 318 |
+| Mean absolute error (eV) | | | 0.54 | 0.31 | 0.26 | 0.16 | 0.19 | 0.20 |
+
+The more HF exchange, the shorter the wavelength. The best functional differs between molecules: *ω*B97X-D3 and M06-2X are close for stilbene and anthracene, B3LYP for coumarin 1. To choose a functional, first calculate molecules of similar structure whose spectra are known.
+
+The same error of 0.1 eV is 7 nm at 300 nm but 29 nm at 600 nm. Compare methods by energy, not by wavelength. The vertical excitation energy is also not exactly the absorption maximum ([Section 3](#3-the-shape-and-strength-of-a-band)).
+
+The inputs, outputs and all values are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_wavelengths).
+
 ## References
 
 1. D. J. Clouthier, D. A. Ramsay, *Annu. Rev. Phys. Chem.* **1983**, *34*, 31–58. [doi:10.1146/annurev.pc.34.100183.000335](https://doi.org/10.1146/annurev.pc.34.100183.000335)
@@ -258,3 +308,5 @@ To check a TD-DFT result, compare a GGA, a hybrid and a range-separated function
 15. A. Dreuw, M. Wormit, *WIREs Comput. Mol. Sci.* **2015**, *5*, 82–95. [doi:10.1002/wcms.1206](https://doi.org/10.1002/wcms.1206)
 16. J. F. Stanton, R. J. Bartlett, *J. Chem. Phys.* **1993**, *98*, 7029–7039. [doi:10.1063/1.464746](https://doi.org/10.1063/1.464746)
 17. X. Blase, I. Duchemin, D. Jacquemin, P.-F. Loos, *J. Phys. Chem. Lett.* **2020**, *11*, 7371–7382. [doi:10.1021/acs.jpclett.0c01875](https://doi.org/10.1021/acs.jpclett.0c01875)
+18. P.-F. Loos, M. Boggio-Pasqua, A. Blondel, F. Lipparini, D. Jacquemin, *arXiv* **2025**, 2506.11590. [doi:10.48550/arXiv.2506.11590](https://doi.org/10.48550/arXiv.2506.11590)
+19. M. Taniguchi, J. S. Lindsey, *Photochem. Photobiol.* **2018**, *94*, 290–327. [doi:10.1111/php.12860](https://doi.org/10.1111/php.12860)

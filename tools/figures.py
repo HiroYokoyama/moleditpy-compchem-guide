@@ -1,4 +1,5 @@
 """Draw the figures of the guide into img/. Needs matplotlib and scipy."""
+import json
 import re
 from math import factorial
 from pathlib import Path
@@ -1013,6 +1014,24 @@ def md_methane():
     fig.savefig(OUT / "md_methane.png", dpi=130)
 
 
+def wavelength_errors():
+    states = json.loads((EXAMPLES / "orca_wavelengths" / "values.json").read_text())["states"]
+    methods = ["PBE", "B3LYP", "PBE0", "M062X", "CAM-B3LYP", "wB97X-D3", "CASSCF", "NEVPT2"]
+    fig, ax = plt.subplots(figsize=(7.2, 4))
+    for k, (kind, c, mark, label) in enumerate((("n-pi*", BLUE, "o", "n→π*"), ("pi-pi*", ORANGE, "s", "π→π*"), ("Rydberg 3s", GREEN, "^", "Rydberg 3s"))):
+        for i, m in enumerate(methods):
+            e = [s["calculated_eV"][m] - s["reference_eV"] for s in states if s["type"] == kind and m in s["calculated_eV"]]
+            ax.plot([i + (k - 1) * 0.23] * len(e), e, mark, color=c, ms=5.5, mec="white", mew=0.6, label=label if i == 0 else None)
+    ax.axhline(0, color=INK, lw=0.9)
+    ax.set_xticks(range(len(methods)), [m.replace("M062X", "M06-2X").replace("wB97X", "ωB97X") for m in methods], fontsize=9)
+    ax.set_ylabel("Error (eV)")
+    plain(ax)
+    ax.legend(frameon=False, ncol=3, loc="upper left", fontsize=9.5)
+    ax.set_ylim(-1.7, 1.9)
+    fig.tight_layout()
+    fig.savefig(OUT / "wavelength_errors.png", dpi=130)
+
+
 if __name__ == "__main__":
     scales()
     ladder()
@@ -1049,3 +1068,4 @@ if __name__ == "__main__":
     md_transport()
     md_blocks()
     md_methane()
+    wavelength_errors()

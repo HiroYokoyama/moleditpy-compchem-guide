@@ -8,6 +8,7 @@ Terms and the sections that explain them.
 
 ## A
 
+- Absorption wavelengths, comparison of methods: [Excited states in detail](EXCITED_DETAILS.md#absorption-wavelengths-of-dyes)
 - Active learning: [Machine-learning potentials](ML_POTENTIALS.md#active-learning)
 - Active space: [Wavefunction methods](WAVEFUNCTION.md#casscf)
 - Adiabatic connection: [DFT in detail](DFT_DETAILS.md#3-the-adiabatic-connection-and-hybrid-functionals)
