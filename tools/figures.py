@@ -1,0 +1,51 @@
+"""Draw the figures of the guide into img/. Needs matplotlib."""
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
+
+OUT = Path(__file__).resolve().parent.parent / "img"
+
+# name, atoms (log10), simulated time in s (log10), color; typical ranges, not limits
+MD = [
+    ("Ab initio MD", (1, 3), (-13, -10), "#1f5fa8"),
+    ("Semiempirical MD", (1.3, 3.5), (-12, -8.7), "#2a9d8f"),
+    ("MD with machine-\nlearning potentials", (2, 6), (-11.5, -7), "#c8641b"),
+    ("Classical MD", (3.3, 7.3), (-9.5, -5), "#8a4fbf"),
+    ("Coarse-grained MD", (4.3, 8), (-7.5, -3), "#666666"),
+]
+LABEL = [(1.12, -12.75), (1.42, -9.25), (2.5, -10.95), (4.5, -8.6), (5.7, -3.65)]
+STATIC = [("CCSD(T)", (0.2, 1.5), "#1f5fa8"), ("DFT", (0.2, 2.9), "#4b86c6"), ("Semiempirical (xTB)", (0.2, 3.7), "#2a9d8f")]
+
+
+def scales():
+    fig, (top, low) = plt.subplots(2, 1, figsize=(7.2, 6.4), sharex=True, height_ratios=(3.6, 1))
+    for (name, x, y, color), (lx, ly) in zip(MD, LABEL):
+        top.add_patch(FancyBboxPatch((x[0], y[0]), x[1] - x[0], y[1] - y[0], boxstyle="round,pad=0,rounding_size=0.18",
+                                     fc=color + "22", ec=color, lw=1.4))
+        top.text(lx, ly, name, color=color, fontsize=9.5, va="center", weight="bold")
+    top.set_ylim(-13.5, -2.6)
+    top.set_yticks([-12, -9, -6, -3], ["ps", "ns", "µs", "ms"])
+    top.set_ylabel("simulated time")
+    top.set_title("Dynamics", loc="left", fontsize=10)
+    for i, (name, x, color) in enumerate(STATIC):
+        low.barh(-i, x[1] - x[0], left=x[0], height=0.62, color=color + "33", edgecolor=color)
+        low.text(x[1] + 0.12, -i, name, va="center", fontsize=9.5, color=color, weight="bold")
+    low.set_yticks([])
+    low.set_title("Single structures", loc="left", fontsize=10)
+    low.set_xlim(0, 8.4)
+    low.set_xticks(range(0, 9), ["1", "10", "10²", "10³", "10⁴", "10⁵", "10⁶", "10⁷", "10⁸"])
+    low.set_xlabel("number of atoms")
+    for ax in (top, low):
+        ax.grid(alpha=0.25)
+        ax.set_axisbelow(True)
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(OUT / "scales.png", dpi=130)
+
+
+if __name__ == "__main__":
+    scales()
