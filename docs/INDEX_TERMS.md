@@ -181,8 +181,7 @@ Terms and the sections that explain them.
 
 - Natural orbitals: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#8-density-matrices-and-casscf)
 - Natural transition orbitals: [Excited states in detail](EXCITED_DETAILS.md#6-the-character-of-a-state)
-- NEB: [Reactions in detail](REACTION_DETAILS.md#2-finding-a-transition-state)
-- NEB method: [Periodic systems](PERIODIC_SYSTEMS.md#catalysis-and-electrodes)
+- NEB method: [Periodic systems](PERIODIC_SYSTEMS.md#catalysis-and-electrodes), [Reactions in detail](REACTION_DETAILS.md#2-finding-a-transition-state)
 - NEVPT2: [Wavefunction methods](WAVEFUNCTION.md#adding-dynamic-correlation)
 - Normal modes: [Reactions in detail](REACTION_DETAILS.md#the-hessian-and-normal-modes)
 
