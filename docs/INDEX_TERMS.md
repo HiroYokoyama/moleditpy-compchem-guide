@@ -29,7 +29,7 @@ Terms and the sections that explain them.
 - CCSD(T): [Electronic structure](ELECTRONIC_STRUCTURE.md#coupled-cluster-ccsdt)
 - Chemical accuracy: [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - Coarse-grained models: [A map of the field](MAP.md#2-how-to-get-the-energy)
-- Composite methods: [Comparing functionals](DFT_COMPARISON.md#5-choosing-by-purpose)
+- Composite methods: [Comparing functionals](DFT_COMPARISON.md#6-composite-methods)
 - Computational hydrogen electrode: [Periodic systems](PERIODIC_SYSTEMS.md#catalysis-and-electrodes)
 - Conical intersections: [Electronic structure](ELECTRONIC_STRUCTURE.md#where-td-dft-fails)
 - Conformers: [Molecules](MOLECULE.md#2-conformers)
