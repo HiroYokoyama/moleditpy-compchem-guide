@@ -1,6 +1,6 @@
 # DFT の成り立ちと汎関数
 
-[English](DFT.md) ・ [トップ](../index_JP.md)
+[English](DFT.md) ・ [トップ](../index_JP.html)
 
 密度汎関数理論がどのような考えでできたか、汎関数にはどんな種類があり、何が違うかを説明します。電子状態の計算全体の中での位置づけは、[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md)を見てください。
 

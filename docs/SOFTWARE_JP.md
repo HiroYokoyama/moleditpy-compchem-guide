@@ -1,6 +1,6 @@
 # 計算化学のソフトウェア
 
-[English](SOFTWARE.md) ・ [トップ](../index_JP.md)
+[English](SOFTWARE.md) ・ [トップ](../index_JP.html)
 
 よく使われるプログラムを、計算の種類ごとにまとめます。すべてを挙げた表ではありません。
 

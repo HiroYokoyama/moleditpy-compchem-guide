@@ -1,6 +1,6 @@
 # Calculations on Molecules
 
-[日本語](MOLECULE_JP.md) · [Home](../index.md)
+[日本語](MOLECULE_JP.md) · [Home](../index.html)
 
 How to study the structure, reactions and properties of a single molecule with quantum chemistry: how to choose the method, and how much the errors matter.
 

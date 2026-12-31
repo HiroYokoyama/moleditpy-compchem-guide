@@ -1,6 +1,6 @@
 # Molecular Dynamics and Statistical Mechanics
 
-[日本語](MOLECULAR_DYNAMICS_JP.md) · [Home](../index.md)
+[日本語](MOLECULAR_DYNAMICS_JP.md) · [Home](../index.html)
 
 Molecular dynamics follows the motion of the atoms and gives the properties of a system at a temperature. This page covers the theory shared by classical MD, AIMD and MLIP MD, and the reasons behind the settings.
 

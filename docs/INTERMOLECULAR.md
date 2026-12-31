@@ -1,6 +1,6 @@
 # Intermolecular Forces, Aggregates and Solutions
 
-[日本語](INTERMOLECULAR_JP.md) · [Home](../index.md)
+[日本語](INTERMOLECULAR_JP.md) · [Home](../index.html)
 
 The forces between molecules, and how to calculate them and the effect of a solvent.
 

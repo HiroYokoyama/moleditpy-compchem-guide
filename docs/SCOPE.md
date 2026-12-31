@@ -1,6 +1,6 @@
 # What Computational Chemistry Can Tell You
 
-[日本語](SCOPE_JP.md) · [Home](../index.md)
+[日本語](SCOPE_JP.md) · [Home](../index.html)
 
 Which questions a calculation can answer, how accurate the answers are, and which questions are hard. Use this page to judge whether your question suits a calculation before you start.
 

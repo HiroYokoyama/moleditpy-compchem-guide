@@ -1,6 +1,6 @@
 # 分子間力、集合体、溶液
 
-[English](INTERMOLECULAR.md) ・ [トップ](../index_JP.md)
+[English](INTERMOLECULAR.md) ・ [トップ](../index_JP.html)
 
 分子が集まったときに働く力と、溶媒の効果をどう計算するかを説明します。
 

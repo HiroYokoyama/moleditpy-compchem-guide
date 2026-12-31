@@ -1,6 +1,6 @@
 # How DFT Came About, and Its Functionals
 
-[日本語](DFT_JP.md) · [Home](../index.md)
+[日本語](DFT_JP.md) · [Home](../index.html)
 
 The ideas behind density functional theory, the kinds of functionals and how they differ. See [Theory of Electronic Structure](ELECTRONIC_STRUCTURE.md) for its place among the other methods.
 

@@ -1,6 +1,6 @@
 # Machine-Learning Potentials (MLIP)
 
-[日本語](ML_POTENTIALS_JP.md) · [Home](../index.md)
+[日本語](ML_POTENTIALS_JP.md) · [Home](../index.html)
 
 These potentials learn energies and forces from DFT or similar calculations and come close to the accuracy of DFT at a speed nearer to that of a force field. This page explains how they work and how to check where they can be used.
 
