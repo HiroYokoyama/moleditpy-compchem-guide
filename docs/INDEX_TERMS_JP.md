@@ -16,8 +16,8 @@
 - CBS（完全基底極限）：[波動関数法](WAVEFUNCTION_JP.md#完全な基底に近づける)
 - CCSD(T)：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#結合クラスター法ccsdt)、[波動関数法](WAVEFUNCTION_JP.md#4-結合クラスター法)
 - CREST：[ORCA、Gaussian、xTB](INPUT_MOLECULE_JP.md#4-xtb-と-crest)
-- DFT+*U*：[周期系](PERIODIC_SYSTEMS_JP.md#dftu)
 - DFT：[DFT](DFT_JP.md#4-コーンシャム法)、[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#5-密度汎関数理論dft)
+- DFT+*U*：[周期系](PERIODIC_SYSTEMS_JP.md#dftu)
 - diffuse 関数：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#diffuse-関数)
 - DLPNO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#計算量)、[波動関数法](WAVEFUNCTION_JP.md#8-大きな分子で使う)
 - DMRG：[波動関数法](WAVEFUNCTION_JP.md#fci-に近づける方法)
@@ -64,10 +64,10 @@
 - カウンターポイズ法：[分子間力と溶媒](INTERMOLECULAR_JP.md#基底関数重なり誤差bsse)
 - 化学的精度：[何がわかるか](SCOPE_JP.md#3-どれくらい合うか)
 - 拡散係数：[分子動力学](MOLECULAR_DYNAMICS_JP.md#6-何が求まるか)
+- 学習していない系：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#学習していない系)
 - 活性空間：[波動関数法](WAVEFUNCTION_JP.md#casscf)
 - カットオフ：[周期系](PERIODIC_SYSTEMS_JP.md#3-平面波とカットオフ)
 - 完全配置間相互作用：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#方程式はわかっているが解けない)
-- 学習していない系：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#学習していない系)
 - 基底関数：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#3-lcao-近似と基底関数)、[分子](MOLECULE_JP.md#基底関数)
 - 基底関数重なり誤差：[分子間力と溶媒](INTERMOLECULAR_JP.md#基底関数重なり誤差bsse)
 - 吸着：[周期系](PERIODIC_SYSTEMS_JP.md#7-表面)
@@ -76,17 +76,17 @@
 - 欠陥：[周期系](PERIODIC_SYSTEMS_JP.md#8-欠陥と乱れ)
 - 結合エネルギー：[分子間力と溶媒](INTERMOLECULAR_JP.md#3-結合エネルギー)
 - 格子定数：[周期系](PERIODIC_SYSTEMS_JP.md#3-平面波とカットオフ)、[何がわかるか](SCOPE_JP.md#3-どれくらい合うか)
-- 固有反応座標：[分子](MOLECULE_JP.md#4-停留点と反応)
 - コーン・シャム法：[DFT](DFT_JP.md#4-コーンシャム法)
+- 固有反応座標：[分子](MOLECULE_JP.md#4-停留点と反応)
 
 ## さ行
 
-- 周期境界：[分子動力学](MOLECULAR_DYNAMICS_JP.md#3-周期境界と長距離力)
-- シュレーディンガー方程式：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#1-出発点シュレーディンガー方程式)
 - サイズ無矛盾性：[波動関数法](WAVEFUNCTION_JP.md#途中で打ち切ると)
 - 時間刻み：[分子動力学](MOLECULAR_DYNAMICS_JP.md#時間刻み)
 - 自己相互作用の誤差：[DFT](DFT_JP.md#ハイブリッド)、[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#よく知られた誤差)
 - 自由エネルギー：[分子動力学](MOLECULAR_DYNAMICS_JP.md#7-自由エネルギーとまれな現象)、[分子](MOLECULE_JP.md#5-エネルギーの種類)
+- 周期境界：[分子動力学](MOLECULAR_DYNAMICS_JP.md#3-周期境界と長距離力)
+- シュレーディンガー方程式：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#1-出発点シュレーディンガー方程式)
 - スピン軌道相互作用：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#9-相対論効果)
 - スラブ模型：[周期系](PERIODIC_SYSTEMS_JP.md#7-表面)
 - 静的相関：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#2-ハートリーフォック法)
@@ -104,8 +104,8 @@
 - 長距離補正：[DFT](DFT_JP.md#長距離補正)
 - ディラック：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#方程式はわかっているが解けない)
 - Δ 学習：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#7-δ-学習)
-- 動径分布関数：[分子動力学](MOLECULAR_DYNAMICS_JP.md#6-何が求まるか)
 - 統計誤差：[分子動力学](MOLECULAR_DYNAMICS_JP.md#統計誤差)
+- 動径分布関数：[分子動力学](MOLECULAR_DYNAMICS_JP.md#6-何が求まるか)
 - 同変モデル：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#2-守るべき対称性)
 
 ## な行
@@ -116,11 +116,11 @@
 
 ## は行
 
+- ハートリー・フォック法：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#2-ハートリーフォック法)
 - 配座：[分子](MOLECULE_JP.md#2-配座)
 - 配置間相互作用（CI）：[波動関数法](WAVEFUNCTION_JP.md#2-配置間相互作用と-fci)
 - ハイブリッド：[DFT](DFT_JP.md#ハイブリッド)
 - 半経験的方法：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#6-半経験的方法)
-- ハートリー・フォック法：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#2-ハートリーフォック法)
 - バンドギャップ：[周期系](PERIODIC_SYSTEMS_JP.md#バンドギャップが小さく出る理由)
 - バンド構造：[周期系](PERIODIC_SYSTEMS_JP.md#6-求められる量)
 - 標準状態：[分子](MOLECULE_JP.md#5-エネルギーの種類)
@@ -133,8 +133,8 @@
 - 分散力：[分子間力と溶媒](INTERMOLECULAR_JP.md#2-分散力の補正)
 - 平面波：[周期系](PERIODIC_SYSTEMS_JP.md#3-平面波とカットオフ)
 - ホーエンベルグ・コーンの定理：[DFT](DFT_JP.md#3-ホーエンベルグコーンの定理)
-- ボルン・オッペンハイマー近似：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#1-出発点シュレーディンガー方程式)
 - ポテンシャルエネルギー面：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#1-出発点シュレーディンガー方程式)
+- ボルン・オッペンハイマー近似：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#1-出発点シュレーディンガー方程式)
 
 ## ま行
 

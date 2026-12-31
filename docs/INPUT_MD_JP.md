@@ -155,17 +155,17 @@ gmx msd -f md.xtc -s md.tpr -sel "name OW" -beginfit 100 -endfit 1000 -o msd.xvg
 
 ## 5. ほかの分子を入れる
 
-力場に含まれていない分子では、電荷とパラメーターを用意します。
+力場に含まれていない分子では、電荷とパラメータを用意します。
 
 1. 分子の構造を作り、電荷の合計とプロトン化の状態を決める
-2. OpenFF や GAFF で、結合、角度、ファンデルワールスのパラメーターを割り当てる
+2. OpenFF や GAFF で、結合、角度、ファンデルワールスのパラメータを割り当てる
 3. 部分電荷を決める。力場が指定する方法を使う（GAFF なら AM1-BCC か RESP）
 4. できた `.itp` を `topol.top` から読み込み、`[ molecules ]` に数を書く
 5. 1 分子だけで最小化と短い MD を行い、形が崩れないか見る
 
 - `[ molecules ]` の順番は、`.gro` の分子の順番と同じにする
 - 系全体の電荷は、イオンを加えて 0 にする（`gmx genion`）
-- 二面角のパラメーターは誤差が出やすい。大事な回転は DFT のエネルギーと比べる
+- 二面角のパラメータは誤差が出やすい。大事な回転は DFT のエネルギーと比べる
 
 タンパク質では、`gmx pdb2gmx` が構造から `.top` を作ります。欠けた残基は、先に補います。
 
@@ -179,7 +179,7 @@ gmx msd -f md.xtc -s md.tpr -sel "name OW" -beginfit 100 -endfit 1000 -o msd.xvg
 | 回数 | `nsteps = 1000000` | `run 1000000` | `simulation.step(1000000)` |
 | カットオフ 10 Å | `rvdw = 1.0`、`rcoulomb = 1.0` | `pair_style lj/cut/coul/long 10.0` | `nonbondedCutoff=1*nanometer` |
 | 長距離の静電力 | `coulombtype = PME` | `kspace_style pppm 1.0e-4` | `nonbondedMethod=PME` |
-| 水素の結合の固定 | `constraints = h-bonds` | `fix shake` | `constraints=HBonds` |
+| 水素を含む結合の固定 | `constraints = h-bonds` | `fix shake` | `constraints=HBonds` |
 | 温度 | `tcoupl = V-rescale` | `fix nvt temp` | `LangevinMiddleIntegrator` |
 | 圧力 | `pcoupl = C-rescale` | `fix npt iso` | `MonteCarloBarostat` |
 | 座標の保存 | `nstxout-compressed` | `dump` | `DCDReporter` |
@@ -207,10 +207,10 @@ LAMMPS では、力場の係数も入力スクリプトかデータファイル�
 | すること | プラグイン |
 | :--- | :--- |
 | 箱に分子や水を詰める | [MD System Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20System%20Builder) |
-| 力場のパラメーターを作る | [Force Field Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Force%20Field%20Builder) |
+| 力場のパラメータを作る | [Force Field Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Force%20Field%20Builder) |
 | 入力を作る | [GROMACS Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GROMACS%20Input%20Generator)、[LAMMPS Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=LAMMPS%20Input%20Generator)、[OpenMM Script Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OpenMM%20Script%20Generator) |
 | 軌跡を見る、解析する | [MD Trajectory Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20Trajectory%20Viewer)、[Trajectory Analysis](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Trajectory%20Analysis) |
-| 計算機に送る | [Job Manager](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Job%20Manager) |
+| 計算機に投入する | [Job Manager](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Job%20Manager) |
 
 ## 公式の説明書
 
