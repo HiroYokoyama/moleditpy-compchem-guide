@@ -43,9 +43,9 @@ A harmonic frequency is not the same quantity as a measured fundamental *ν*. Th
 | Vibration | Measured | HF | PBE | B3LYP | PBE0 |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | CH₂ out of plane | 1167 | 1338 | 1151 | 1201 | 1205 |
-| CH₂ rock | 1249 | 1372 | 1223 | 1267 | 1267 |
+| CH₂ rock | 1249 | 1371 | 1223 | 1267 | 1267 |
 | CH₂ scissor | 1500 | 1651 | 1481 | 1532 | 1530 |
-| C=O stretch | 1746 | 1995 | 1763 | 1815 | 1850 |
+| C=O stretch | 1746 | 1994 | 1763 | 1815 | 1850 |
 | CH symmetric stretch | 2783 | 3086 | 2790 | 2878 | 2900 |
 | CH antisymmetric stretch | 2843 | 3155 | 2836 | 2934 | 2961 |
 

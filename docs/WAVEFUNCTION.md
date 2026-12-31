@@ -284,7 +284,7 @@ Table 9. Ways to reduce the cost or the basis set problem.
 | DLPNO [16] | Drops distant electron pairs and treats only close ones in detail | The value depends on the thresholds |
 | F12 | Puts the distance between electrons into the wavefunction | Uses its own basis sets |
 
-DLPNO-CCSD(T) offers the thresholds LoosePNO, NormalPNO and TightPNO. Use TightPNO for weak interactions and conformer energies [17]. For systems with a small band gap, (T1), which approximates the triple excitations less, is more accurate [18].
+DLPNO-CCSD(T) offers the thresholds LoosePNO, NormalPNO and TightPNO. Use TightPNO for weak interactions and conformer energies [17]. For systems with a small energy difference between the HOMO and the LUMO, (T1), which approximates the triple excitations less, is more accurate [18].
 
 A lower method in a large basis set and a higher one in a small basis set can also be combined. For example, take MP2 at the basis set limit and add the difference between CCSD(T) and MP2 in a small basis set.
 
