@@ -101,6 +101,8 @@ For a transition state, check that the imaginary mode moves along the reaction i
 
 Figure 3. The IRC of the isomerization of HCN to HNC (PBE0/def2-TZVP). From the transition state, the path runs down to HCN on one side and to HNC on the other. The barrier from HCN is 46.7 kcal/mol, and HNC lies 14.0 kcal/mol above HCN (electronic energies).
 
+How to find a transition state is explained in [Reactions in Detail](REACTION_DETAILS.md#2-finding-a-transition-state).
+
 The Eyring equation [4] gives the rate from the free energy of activation Δ*G*<sup>‡</sup>:
 
 > *k* = (*k*<sub>B</sub>*T* / *h*) exp(−Δ*G*<sup>‡</sup> / *RT*)
@@ -113,6 +115,8 @@ The Eyring equation [4] gives the rate from the free energy of activation Δ*G*<
 | 30 | 6.4 × 10⁻¹⁰ | 35 years |
 
 An error of 1 kcal/mol changes the rate at room temperature by a factor of 5.4. Differences between similar reactions are more reliable than absolute rates, because errors cancel.
+
+Selectivity, tunneling and [isotope effects](REACTION_DETAILS.md#5-tunneling-and-isotope-effects) are explained in [Reactions in Detail](REACTION_DETAILS.md#4-from-free-energy-to-the-rate).
 
 ## 5. Kinds of energy
 
@@ -133,6 +137,8 @@ Two points are easy to get wrong:
 
 - Standard state: gas-phase calculations refer to 1 atm. To convert to 1 mol/L in solution, add +1.89 kcal/mol per molecule at 298 K. A reaction that joins two molecules into one becomes 1.89 kcal/mol more favorable.
 - Low frequencies: vibrations below 100 cm⁻¹ are not harmonic, which leads to large errors in the entropy. The quasi-RRHO correction [5], which treats them more like free rotations, is often used.
+
+The formulas behind *G*, with an example, are in [Reactions in Detail](REACTION_DETAILS.md#3-from-vibrations-to-free-energy).
 
 ## 6. Properties
 

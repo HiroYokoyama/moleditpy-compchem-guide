@@ -26,6 +26,7 @@
 - DLPNO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#計算量)、[波動関数法](WAVEFUNCTION_JP.md#8-大きな分子で使う)
 - DMRG：[波動関数法](WAVEFUNCTION_JP.md#fci-に近づける方法)
 - El-Sayed 則：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#スピン軌道相互作用)
+- energetic span モデル：[反応の詳しい説明](REACTION_DETAILS_JP.md#触媒サイクル)
 - FCI：[波動関数法](WAVEFUNCTION_JP.md#fci-の組み立て方)
 - Gaussian（プログラム）：[ORCA、Gaussian、xTB](INPUT_MOLECULE_JP.md#3-gaussian)
 - GFN-FF：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#gfn-法の使い分け)
@@ -47,6 +48,7 @@
 - meta-GGA：[DFT](DFT_JP.md#meta-gga)
 - MP2：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#摂動論mp2)、[波動関数法](WAVEFUNCTION_JP.md#3-摂動論mp2)
 - NEB 法：[周期系](PERIODIC_SYSTEMS_JP.md#触媒反応と電極)
+- NEB：[反応の詳しい説明](REACTION_DETAILS_JP.md#2-遷移状態を探す)
 - NEVPT2：[波動関数法](WAVEFUNCTION_JP.md#動的相関を加える)
 - OpenMM：[GROMACS、LAMMPS、OpenMM](INPUT_MD_JP.md#6-設定の対応)
 - ORCA：[ORCA、Gaussian、xTB](INPUT_MOLECULE_JP.md#2-orca)
@@ -73,6 +75,7 @@
 
 ## か行
 
+- カーティン・ハメットの原理：[反応の詳しい説明](REACTION_DETAILS_JP.md#選択性と誤差)
 - カウンターポイズ法：[分子間力と溶媒](INTERMOLECULAR_JP.md#基底関数重なり誤差bsse)
 - 化学的精度：[何がわかるか](SCOPE_JP.md#3-どれくらい合うか)
 - 拡散係数：[分子動力学](MOLECULAR_DYNAMICS_JP.md#6-何が求まるか)
@@ -80,6 +83,7 @@
 - 活性空間：[波動関数法](WAVEFUNCTION_JP.md#casscf)
 - カットオフ：[周期系](PERIODIC_SYSTEMS_JP.md#3-平面波とカットオフ)
 - 完全配置間相互作用：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#方程式はわかっているが解けない)
+- 基準振動：[反応の詳しい説明](REACTION_DETAILS_JP.md#ヘシアンと基準振動)
 - 基底関数：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#3-lcao-近似と基底関数)、[分子](MOLECULE_JP.md#基底関数)
 - 基底関数重なり誤差：[分子間力と溶媒](INTERMOLECULAR_JP.md#基底関数重なり誤差bsse)
 - 擬ポテンシャル：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#擬ポテンシャルと-paw)
@@ -116,14 +120,18 @@
 - 静的相関：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#2-ハートリーフォック法)
 - 積分グリッド：[DFT の詳しい説明](DFT_DETAILS_JP.md#積分グリッド)
 - 遷移状態：[分子](MOLECULE_JP.md#4-停留点と反応)
+- 遷移状態理論：[反応の詳しい説明](REACTION_DETAILS_JP.md#4-自由エネルギーから速度へ)
+- 選択性：[反応の詳しい説明](REACTION_DETAILS_JP.md#選択性と誤差)
 - ゼロ点エネルギー：[分子](MOLECULE_JP.md#5-エネルギーの種類)
 - 相関エネルギー：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#2-ハートリーフォック法)
 - 相対論効果：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#9-相対論効果)
 - 速度 Verlet 法：[分子動力学](MOLECULAR_DYNAMICS_JP.md#1-運動方程式を解く)
+- 速度論的同位体効果：[反応の詳しい説明](REACTION_DETAILS_JP.md#速度論的同位体効果)
 - 粗視化：[計算化学の地図](MAP_JP.md#2-エネルギーをどう求めるか)
 
 ## た行
 
+- 対称数：[反応の詳しい説明](REACTION_DETAILS_JP.md#3-振動から自由エネルギーへ)
 - 対称性の破れた解：[DFT の詳しい説明](DFT_DETAILS_JP.md#6-静的相関と対称性の破れ)
 - 多参照法：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#多参照法)
 - 断熱接続：[DFT の詳しい説明](DFT_DETAILS_JP.md#3-断熱接続とハイブリッド汎関数)
@@ -138,6 +146,7 @@
 
 ## な行
 
+- トンネル効果：[反応の詳しい説明](REACTION_DETAILS_JP.md#5-トンネル効果と同位体効果)
 - 二重ハイブリッド：[DFT](DFT_JP.md#二重ハイブリッド)
 - 熱浴：[分子動力学](MOLECULAR_DYNAMICS_JP.md#アンサンブル)
 - 能動学習：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#能動学習)
@@ -162,7 +171,9 @@
 - ブロッホの定理：[周期系](PERIODIC_SYSTEMS_JP.md#2-ブロッホの定理と-k-点)
 - 分極関数：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#分極関数)
 - 分散力：[分子間力と溶媒](INTERMOLECULAR_JP.md#2-分散力の補正)
+- 分配関数：[反応の詳しい説明](REACTION_DETAILS_JP.md#3-振動から自由エネルギーへ)
 - 平面波：[周期系](PERIODIC_SYSTEMS_JP.md#3-平面波とカットオフ)
+- ヘシアン：[反応の詳しい説明](REACTION_DETAILS_JP.md#ヘシアンと基準振動)
 - ホーエンベルグ・コーンの定理：[DFT](DFT_JP.md#3-ホーエンベルグコーンの定理)
 - ポテンシャルエネルギー面：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#1-出発点シュレーディンガー方程式)
 - ボルン有効電荷：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#極性のある結晶)
