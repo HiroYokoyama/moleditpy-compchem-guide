@@ -33,6 +33,10 @@ $$
 
 The eigenvectors ***q***<sub>*k*</sub> are the normal modes. A molecule of *N* atoms has 3*N* − 6 of them (3*N* − 5 if it is linear); the rest are translation and rotation. If *λ* is negative, the wavenumber is imaginary: the energy falls along this mode. A transition state has exactly 1 such mode, and programs print it as a negative number.
 
+![The imaginary mode of the transition state from HCN to HNC](../img/hcn_ts_mode.png)
+
+Figure 2. The imaginary mode of the transition state of HCN → HNC (1124i cm⁻¹, PBE0/def2-TZVP). Carbon is black, nitrogen blue and hydrogen white. The arrow shows the displacement: hydrogen moves from carbon to nitrogen.
+
 This analysis holds only at a stationary point of the same method. Elsewhere the slope mixes with the curvature.
 
 ## 2. Finding a transition state
@@ -62,7 +66,7 @@ $$
 
 ![Energy along the reaction path of chloride and chloromethane](../img/sn2_path.png)
 
-Figure 2. The IRC of Cl⁻ + CH₃Cl → ClCH₃ + Cl⁻ in the gas phase (*ω*B97X-D3 [6]/def2-TZVPD). One half was calculated; the other is its mirror image. The dashed line is the energy of the separated reactants.
+Figure 3. The IRC of Cl⁻ + CH₃Cl → ClCH₃ + Cl⁻ in the gas phase (*ω*B97X-D3 [6]/def2-TZVPD). One half was calculated; the other is its mirror image. The dashed line is the energy of the separated reactants.
 
 In the gas phase, this S<sub>N</sub>2 reaction first forms a complex, 10.4 kcal/mol below the reactants. The transition state lies 15.1 kcal/mol above the complex, but only 4.7 kcal/mol above the separated reactants. A solvent such as water stabilizes the small chloride ion most, so the well almost disappears and the barrier becomes much higher.
 
@@ -96,7 +100,7 @@ When 2 molecules become 1, translation and rotation of a free molecule are lost.
 
 ![Entropy of one vibration against its wavenumber](../img/quasi_rrho.png)
 
-Figure 3. The contribution *TS* of 1 vibration at 298.15 K. The quasi-RRHO curve changes from a free rotor to the harmonic oscillator around 100 cm⁻¹.
+Figure 4. The contribution *TS* of 1 vibration at 298.15 K. The quasi-RRHO curve changes from a free rotor to the harmonic oscillator around 100 cm⁻¹.
 
 The entropy of a harmonic oscillator grows without limit as the frequency goes to 0. At 20 cm⁻¹, *TS* is 1.98 kcal/mol, and halving the frequency adds 0.41. Such modes are twists and motions of whole fragments, which are not harmonic, and their frequencies carry large relative errors.
 
