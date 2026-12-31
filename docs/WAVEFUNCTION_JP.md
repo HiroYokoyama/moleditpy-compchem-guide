@@ -292,6 +292,8 @@ DLPNO の基準は[詳しい説明](WAVEFUNCTION_DETAILS_JP.md#7-局所的な相
 
 ## 9. 選び方
 
+DFT も含めた目的ごとの組み合わせは、[目的別のおすすめ手法](RECOMMENDED_METHODS_JP.md#2-分子構造とエネルギー)にあります。
+
 表 10. 目的に合わせた方法。
 
 | 目的 | 方法 |

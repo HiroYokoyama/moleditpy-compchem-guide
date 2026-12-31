@@ -417,6 +417,8 @@ The consequences are of two kinds:
 
 ## 10. Choosing a method
 
+Specific combinations for each purpose are in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md).
+
 | Situation | Method |
 | :--- | :--- |
 | Organic molecules up to 100 atoms | Hybrid DFT with dispersion correction |

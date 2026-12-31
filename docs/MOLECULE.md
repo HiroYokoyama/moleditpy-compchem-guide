@@ -59,6 +59,8 @@ If several conformers lie within 2 kcal/mol, compare the average weighted by the
 
 ## 3. Choosing the method
 
+Combinations for each purpose are in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md#2-molecules-structures-and-energies).
+
 ### Functional
 
 | Type | Examples | Features |

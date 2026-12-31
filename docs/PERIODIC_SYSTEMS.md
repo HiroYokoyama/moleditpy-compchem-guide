@@ -77,6 +77,8 @@ For an example with silicon and copper, see the [details](PERIODIC_DETAILS.md#4-
 
 ## 5. Choosing the functional
 
+Methods for each purpose, with points to watch, are also listed in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md#5-crystals-and-surfaces).
+
 | Aim | Functional |
 | :--- | :--- |
 | Structure, lattice constants | PBE [4], or PBEsol, made for solids |

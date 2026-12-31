@@ -2,7 +2,7 @@
 
 [日本語](SPECTRA_DETAILS_JP.md) · [Home](../index.html)
 
-This page explains how to calculate infrared, Raman, NMR and EPR spectra and compare them with experiment. The files of the calculated examples are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_spectra).
+This page explains how to calculate infrared, Raman, NMR and EPR spectra and compare them with experiment. The files of the calculated examples are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_spectra). The standard method for each spectrum is in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md#3-molecules-spectra-and-excited-states).
 
 ## Contents
 

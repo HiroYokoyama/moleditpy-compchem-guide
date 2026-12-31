@@ -2,7 +2,7 @@
 
 [日本語](REACTION_DETAILS_JP.md) · [Home](../index.html)
 
-This page explains the reactions of [Calculations on Molecules](MOLECULE.md) more deeply: how the energy surface leads to a transition state, how vibrations become free energies, and how free energies become rates.
+This page explains the reactions of [Calculations on Molecules](MOLECULE.md) more deeply: how the energy surface leads to a transition state, how vibrations become free energies, and how free energies become rates. The standard methods for structures, barriers and energies are in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md#2-molecules-structures-and-energies).
 
 ## Contents
 

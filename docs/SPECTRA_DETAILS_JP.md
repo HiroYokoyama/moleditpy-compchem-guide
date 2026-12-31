@@ -2,7 +2,7 @@
 
 [English](SPECTRA_DETAILS.md) ・ [トップ](../index_JP.html)
 
-赤外・ラマン、NMR、EPR のスペクトルを計算で求め、実測と比べる方法を説明します。計算例のファイルは [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_spectra) に置いてあります。
+赤外・ラマン、NMR、EPR のスペクトルを計算で求め、実測と比べる方法を説明します。計算例のファイルは [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_spectra) に置いてあります。スペクトルごとの標準の手法は、[目的別のおすすめ手法](RECOMMENDED_METHODS_JP.md#3-分子スペクトルと励起状態)にあります。
 
 ## 目次
 

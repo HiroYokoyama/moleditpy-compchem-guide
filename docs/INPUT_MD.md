@@ -2,7 +2,7 @@
 
 [日本語](INPUT_MD_JP.md) · [Home](../index.html)
 
-The input files and steps of an MD simulation in GROMACS, with water as the example, and how to write the same settings in LAMMPS and OpenMM. For the theory, see [Molecular Dynamics and Statistical Mechanics](MOLECULAR_DYNAMICS.md).
+The input files and steps of an MD simulation in GROMACS, with water as the example, and how to write the same settings in LAMMPS and OpenMM. For the theory, see [Molecular Dynamics and Statistical Mechanics](MOLECULAR_DYNAMICS.md). Force fields for each system are in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md#6-molecular-dynamics).
 
 ## Contents
 

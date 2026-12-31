@@ -2,7 +2,7 @@
 
 [日本語](EXCITED_DETAILS_JP.md) · [Home](../index.html)
 
-This page explains the ideas behind [Excited states](ELECTRONIC_STRUCTURE.md#8-excited-states) more deeply: which energy a calculation gives, how TD-DFT works and where its errors come from, and what happens after the light is absorbed.
+This page explains the ideas behind [Excited states](ELECTRONIC_STRUCTURE.md#8-excited-states) more deeply: which energy a calculation gives, how TD-DFT works and where its errors come from, and what happens after the light is absorbed. The methods to try first are in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md#3-molecules-spectra-and-excited-states).
 
 ## Contents
 

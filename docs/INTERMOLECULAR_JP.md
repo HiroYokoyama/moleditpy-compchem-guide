@@ -2,7 +2,7 @@
 
 [English](INTERMOLECULAR.md) ・ [トップ](../index_JP.html)
 
-分子の間に働く力と、溶媒の効果の計算方法を説明します。
+分子の間に働く力と、溶媒の効果の計算方法を説明します。結合エネルギーと溶媒和の標準の手法は、[目的別のおすすめ手法](RECOMMENDED_METHODS_JP.md#2-分子構造とエネルギー)にあります。
 
 ![HIV-1 プロテアーゼと阻害剤](../img/hiv_protease.png)
 

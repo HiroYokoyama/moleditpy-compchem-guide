@@ -191,6 +191,8 @@ The kinds of dispersion correction are compared in [DFT in Detail](DFT_DETAILS.m
 
 ## 7. How to choose
 
+The functionals and basis sets to try first are in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md#2-molecules-structures-and-energies).
+
 1. Look for a paper that compares functionals on systems like yours. For general molecules, GMTKN55 [21] helps; [Comparing DFT Functionals](DFT_COMPARISON.md) shows some of its numbers
 2. Add a dispersion correction
 3. Use 2 or 3 functionals from different rungs and see whether the conclusion stays the same

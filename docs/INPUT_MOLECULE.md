@@ -2,7 +2,7 @@
 
 [日本語](INPUT_MOLECULE_JP.md) · [Home](../index.html)
 
-This page shows the input for three programs side by side, and how to read the results. The example is an optimization and frequency calculation of water. The syntax is that of ORCA 6, Gaussian 16 and xtb 6.7. For the choice of method, see [Calculations on Molecules](MOLECULE.md).
+This page shows the input for three programs side by side, and how to read the results. The example is an optimization and frequency calculation of water. The syntax is that of ORCA 6, Gaussian 16 and xtb 6.7. For the choice of method, see [Calculations on Molecules](MOLECULE.md). Example keywords for each purpose are in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md#8-orca-input).
 
 Only the basic steps are covered; the [links](#further-information) at the end lead to the details.
 
