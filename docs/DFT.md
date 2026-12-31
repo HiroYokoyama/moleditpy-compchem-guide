@@ -145,7 +145,7 @@ The same name can stand for different things in different programs. The energy o
 
 ## 7. How to choose
 
-1. Look for a paper that compares functionals on systems like yours. For general molecules, GMTKN55 [16] helps
+1. Look for a paper that compares functionals on systems like yours. For general molecules, GMTKN55 [16] helps; [Comparing DFT Functionals](DFT_COMPARISON.md) shows some of its numbers
 2. Add a dispersion correction
 3. Use 2 or 3 functionals from different rungs and see whether the conclusion stays the same
 4. If it does not, check with CCSD(T) or experiment
