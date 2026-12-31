@@ -73,6 +73,22 @@ $$
 
 The *x*<sub>*ij*</sub> are the anharmonic constants. Overtones and combination bands follow as well. The Hessian has to be calculated many times, so the method suits small molecules. It cannot be used as it is for soft torsions, or when levels of similar energy mix (Fermi resonance).
 
+VPT2 with B3LYP/def2-QZVPP gives the following for water and formaldehyde (cm⁻¹).
+
+| Molecule | Vibration | Measured [1] | Harmonic | VPT2 | VPT2 − measured |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| Water | Bend | 1595 | 1630 | 1577 | −18 |
+| Water | OH symmetric stretch | 3657 | 3807 | 3636 | −21 |
+| Water | OH antisymmetric stretch | 3756 | 3907 | 3724 | −32 |
+| Formaldehyde | CH₂ out of plane | 1167 | 1201 | 1182 | +15 |
+| Formaldehyde | CH₂ rock | 1249 | 1268 | 1246 | −3 |
+| Formaldehyde | CH₂ scissor | 1500 | 1532 | 1499 | −1 |
+| Formaldehyde | C=O stretch | 1746 | 1816 | 1790 | +44 |
+| Formaldehyde | CH symmetric stretch | 2783 | 2878 | 2728 | −55 |
+| Formaldehyde | CH antisymmetric stretch | 2843 | 2935 | 2771 | −72 |
+
+The mean absolute error drops from 75 to 29 cm⁻¹. What remains includes the error of the functional: the anharmonicity of the C=O stretch is only 26 cm⁻¹, and most of its deviation comes from the harmonic frequency. Near the CH stretches lie levels such as the combination of scissor and rock (2715 cm⁻¹ calculated). VPT2 values are uncertain when levels are this close.
+
 ### Intensities and line shapes
 
 The infrared intensity depends on the change of the dipole moment along the vibrational coordinate *Q*.
