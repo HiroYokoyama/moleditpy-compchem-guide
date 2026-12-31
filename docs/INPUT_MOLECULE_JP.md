@@ -148,16 +148,16 @@ ORCA の DLPNO-CCSD(T) は、`! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF` のよ
 | 電子エネルギー | `FINAL SINGLE POINT ENERGY` | `SCF Done` | `TOTAL ENERGY` |
 | 自由エネルギー | `Final Gibbs free energy` | `Sum of electronic and thermal Free Energies` | `TOTAL FREE ENERGY` |
 
-最適化ではエネルギーが何度も出るので、最後の値を使います。虚の振動数は、安定構造なら 0 個、遷移状態なら 1 個です。出力では負の値で表示されます。
+最適化ではエネルギーが何度も出るので、最後の値を使います。虚振動は、安定構造なら 0 個、遷移状態なら 1 個です。出力では、振動数が負の値で表示されます。
 
 ### うまくいかないとき
 
 - 最適化が収束しない：最後の構造から続ける。初めの構造が悪ければ、xTB で整えてからやり直す
-- 小さい虚の振動数が残る：その振動の向きに原子を少しずらし、もう一度最適化する
+- 小さい虚振動が残る：その振動の向きに原子を少しずらし、もう一度最適化する
 - メモリ不足：コア数を減らすか、1 コアあたりのメモリを増やす
 - SCF が収束しない：まず、電荷、スピン多重度、構造の間違いを疑う
 
-ORCA と xTB の[出力の見本](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples)を GitHub に置いてあります。
+ORCA と xTB の[出力のサンプル](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples)を GitHub に置いてあります。
 
 ## 7. 値を比べるときの注意
 

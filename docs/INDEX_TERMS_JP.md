@@ -13,7 +13,7 @@
 - B3LYP：[DFT](DFT_JP.md#ハイブリッド)
 - CASPT2：[波動関数法](WAVEFUNCTION_JP.md#動的相関を加える)
 - CASSCF：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#多参照法)、[波動関数法](WAVEFUNCTION_JP.md#casscf)
-- CBS（完全基底極限）：[波動関数法](WAVEFUNCTION_JP.md#完全な基底に近づける)
+- CBS（基底関数極限）：[波動関数法](WAVEFUNCTION_JP.md#完全な基底に近づける)
 - CCSD(T)：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#結合クラスター法ccsdt)、[波動関数法](WAVEFUNCTION_JP.md#4-結合クラスター法)
 - CREST：[ORCA、Gaussian、xTB](INPUT_MOLECULE_JP.md#4-xtb-と-crest)
 - DFT：[DFT](DFT_JP.md#4-コーンシャム法)、[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#5-密度汎関数理論dft)
@@ -86,7 +86,7 @@
 
 - サイズ無矛盾性：[波動関数法](WAVEFUNCTION_JP.md#途中で打ち切ると)
 - 時間刻み：[分子動力学](MOLECULAR_DYNAMICS_JP.md#時間刻み)
-- 自己相互作用の誤差：[DFT](DFT_JP.md#ハイブリッド)、[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#よく知られた誤差)
+- 自己相互作用誤差：[DFT](DFT_JP.md#ハイブリッド)、[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#よく知られた誤差)
 - 自由エネルギー：[分子動力学](MOLECULAR_DYNAMICS_JP.md#7-自由エネルギーとまれな現象)、[分子](MOLECULE_JP.md#5-エネルギーの種類)
 - 周期境界：[分子動力学](MOLECULAR_DYNAMICS_JP.md#3-周期境界と長距離力)
 - シュレーディンガー方程式：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#1-出発点シュレーディンガー方程式)
