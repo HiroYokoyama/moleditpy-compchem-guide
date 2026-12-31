@@ -82,6 +82,10 @@ Calculations to be compared must share the cutoff and the density of *k* points.
 
 Band gaps from GGA can be as small as about half the experimental value, for two reasons. The self-interaction error raises the occupied orbitals, and GGA lacks the jump of the exchange-correlation potential when one electron is added. Because of this jump, the Kohn–Sham gap differs from the experimental one even with the exact functional.
 
+![Band structure of silicon](../img/si_bands.png)
+
+Figure 2. Bands of silicon with PBE, relative to the top of the occupied bands. The top of the occupied bands is at Γ and the bottom of the empty ones is near X (indirect gap). The gap, shaded, is 0.65 eV; the experimental value is 1.17 eV at low temperature.
+
 ### DFT+*U*
 
 GGA spreads d and f electrons too far. *U* adds the missing repulsion between electrons on the same atom:

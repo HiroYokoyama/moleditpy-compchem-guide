@@ -135,6 +135,8 @@ K_POINTS automatic
 mpirun -np 16 pw.x -in si.in > si.out
 ```
 
+入力と出力は、6 節のバンドの計算も含めて [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/qe_silicon) に置いてあります。
+
 ## 4. 設定の対応
 
 表 1. 同じことをするための書き方。
