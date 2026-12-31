@@ -56,6 +56,8 @@ $$
 \left[ -\frac{1}{2}\nabla^2 + v_{\mathrm{ext}}(\mathbf{r}) + \int \frac{\rho(\mathbf{r}')}{|\mathbf{r}-\mathbf{r}'|}\,d\mathbf{r}' + v_{\mathrm{xc}}(\mathbf{r}) \right] \phi_i = \varepsilon_i \phi_i, \qquad \rho(\mathbf{r}) = \sum_i^{\mathrm{occ}} |\phi_i(\mathbf{r})|^2
 $$
 
+和は、電子が入ったスピン軌道についてとります。
+
 形は HF 方程式とよく似ていて、交換の項が交換相関ポテンシャル *v*<sub>xc</sub> に置き換わっています。
 
 $$
