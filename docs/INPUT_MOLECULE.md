@@ -26,7 +26,7 @@ Table 1. What each program is good for.
 | ORCA | DFT in general, r²SCAN-3c, accurate energies with DLPNO-CCSD(T) |
 | Gaussian | DFT in general, transition states and reaction paths, spectroscopy. Many papers to compare with |
 
-Searching conformers with CREST, refining them with xTB and optimizing with ORCA or Gaussian saves computer time.
+For a flexible molecule, searching conformers with CREST, refining them with xTB and optimizing with ORCA or Gaussian saves computer time.
 
 ## 2. ORCA
 

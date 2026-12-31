@@ -26,7 +26,7 @@
 | ORCA | DFT 全般、r²SCAN-3c、DLPNO-CCSD(T) による高精度のエネルギー |
 | Gaussian | DFT 全般、遷移状態と反応経路、分光。比べられる論文が多い |
 
-CREST で配座を探し、xTB で構造を整え、ORCA か Gaussian で最適化すると、計算時間を節約できます。
+柔らかい分子では、CREST で配座を探し、xTB で構造を整え、ORCA か Gaussian で最適化すると、計算時間を節約できます。
 
 ## 2. ORCA
 
