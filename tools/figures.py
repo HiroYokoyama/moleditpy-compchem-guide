@@ -1094,6 +1094,33 @@ def dye_wavelengths():
     fig.savefig(OUT / "dye_wavelengths.png", dpi=130)
 
 
+def ubiquitin():
+    folder = EXAMPLES / "gromacs_ubiquitin"
+    rmsd, rmsf = np.loadtxt(folder / "rmsd.txt"), np.loadtxt(folder / "rmsf.txt")
+    fig, (left, right) = plt.subplots(1, 2, figsize=(9.6, 3.7), width_ratios=(1, 1.15))
+    for i in range(3):
+        left.plot(rmsd[:, 0], rmsd[:, 1 + i], color=ORANGE, lw=0.8, alpha=0.75, label="Residues 1–76" if i == 0 else None)
+        left.plot(rmsd[:, 0], rmsd[:, 4 + i], color=BLUE, lw=0.8, alpha=0.75, label="Residues 1–70" if i == 0 else None)
+    left.set_xlabel("Time (ns)")
+    left.set_ylabel("RMSD (Å)")
+    left.set_xlim(0, 50)
+    left.set_ylim(0, 4)
+    core = rmsf[:70]
+    right.fill_between(core[:, 0], core[:, 5:].min(axis=1), core[:, 5:].max(axis=1), color=BLUE, alpha=0.25, lw=0)
+    right.plot(core[:, 0], core[:, 5:].mean(axis=1), color=BLUE, lw=1.6, label="MD")
+    right.plot(core[:, 0], np.sqrt(3 * core[:, 1] / (8 * np.pi**2)), color=INK, lw=1.4, ls="--", label="From B factors")
+    right.set_xlabel("Residue")
+    right.set_ylabel("Fluctuation (Å)")
+    right.set_xlim(1, 70)
+    right.set_ylim(0, 2)
+    for ax, name in ((left, "(a)"), (right, "(b)")):
+        ax.set_title(name, loc="left", fontsize=10.5, color=INK)
+        plain(ax)
+        for line in ax.legend(frameon=False, fontsize=9.5, loc="upper right", ncol=2).get_lines():
+            line.set(lw=2, alpha=1)
+    fig.tight_layout()
+    fig.savefig(OUT / "ubiquitin.png", dpi=130)
+
 
 if __name__ == "__main__":
     scales()
@@ -1135,3 +1162,4 @@ if __name__ == "__main__":
     nmr_errors()
     karplus()
     dye_wavelengths()
+    ubiquitin()

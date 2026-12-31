@@ -117,9 +117,23 @@ Here ⟨*u*²⟩ is the mean square displacement of an atom from its average pos
 
 Several independent runs show the spread better than one long run. The frequency of a change seen only once cannot be determined.
 
+### Example: ubiquitin
+
+Ubiquitin (76 residues, PDB 1UBQ [5]) was placed in water with 0.15 mol/L NaCl by the steps above, and run 3 times for 50 ns with different initial velocities.
+
+![RMSD and fluctuations of ubiquitin](../img/ubiquitin.png)
+
+Figure 1. For the Cα atoms, (a) RMSD from the crystal structure in the 3 runs, and (b) fluctuation of each residue after 5 ns. In (b) the structures are fitted on residues 1–70; the blue line is the mean of the 3 runs and the band spans the minimum to the maximum. The dashed line is converted from the B factors of the crystal with the equation above.
+
+- The RMSD over all residues averages 1.7 to 2.1 Å and jumps up and down. Over residues 1–70 it settles at 0.9 to 1.0 Å in all 3 runs
+- The difference comes from the mobile C-terminus (residues 71–76). When the RMSD is large, first recompute it without the mobile parts
+- The mean fluctuation is 0.57 Å both in MD and from the B factors. The loop of residues 8–10 fluctuates 1.3 to 2.1 times as much in MD as in the crystal
+
+The inputs and tables of the results are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/gromacs_ubiquitin).
+
 ## 6. Docking
 
-Docking places a drug in the pocket and varies its orientation and shape to find poses with a good score. AutoDock Vina [5] is one of the programs. A molecule takes seconds to minutes, so many candidates can be screened.
+Docking places a drug in the pocket and varies its orientation and shape to find poses with a good score. AutoDock Vina [6] is one of the programs. A molecule takes seconds to minutes, so many candidates can be screened.
 
 - Good at: proposing binding poses, reducing a large library to a few candidates
 - Poor at: ranking binding strength. The score treats protein motion, water and entropy only roughly
@@ -146,17 +160,17 @@ A factor of 10 in *K*<sub>d</sub> is 1.4 kcal/mol. An error of 1 kcal/mol change
 | Method | What is calculated | Cost | Use |
 | :--- | :--- | :--- | :--- |
 | Docking score | One pose | Low | Selecting candidates |
-| MM/PBSA, MM/GBSA [6] | Interactions at MD structures plus continuum solvation | Medium | Rough ranking of similar molecules. Do not use the absolute values |
+| MM/PBSA, MM/GBSA [7] | Interactions at MD structures plus continuum solvation | Medium | Rough ranking of similar molecules. Do not use the absolute values |
 | Relative free energy | Drug A is gradually changed into drug B | High | Differences between molecules with the same scaffold |
 | Absolute free energy | The interactions of the drug are gradually removed | Higher | Molecules with different scaffolds |
 
-Relative free energies use a thermodynamic cycle [7].
+Relative free energies use a thermodynamic cycle [8].
 
 $$
 \Delta\Delta G = \Delta G_{\mathrm{A \to B}}^{\mathrm{complex}} - \Delta G_{\mathrm{A \to B}}^{\mathrm{solvent}}
 $$
 
-The change from A to B, which does not happen in reality, is calculated in the protein and in water, and the difference is taken. For similar molecules the deviation from experiment is about 1 kcal/mol [8]. Errors grow when:
+The change from A to B, which does not happen in reality, is calculated in the protein and in water, and the difference is taken. For similar molecules the deviation from experiment is about 1 kcal/mol [9]. Errors grow when:
 
 - A and B bind in different orientations
 - The total charge changes
@@ -166,14 +180,14 @@ The principle and the choice of intermediate states are in [Molecular Dynamics i
 
 ## 8. Enzyme reactions
 
-| | QM/MM [9] | Cluster model [10] |
+| | QM/MM [10] | Cluster model [11] |
 | :--- | :--- | :--- |
 | Idea | Quantum chemistry for the reacting part, a force field for the rest | Only the active site, with a dielectric around it |
 | Size | The whole system, with 50 to several hundred QM atoms | 100 to 300 atoms |
 | Field and steric constraints of the surroundings | Included | Approximated by fixing atoms at the edge |
 | Difficulties | Treatment of the boundary, many structures | Depends on the part cut out |
 
-QM/MM was proposed in 1976 to study the reaction of lysozyme [11]. A calculation proceeds as follows.
+QM/MM was proposed in 1976 to study the reaction of lysozyme [12]. A calculation proceeds as follows.
 
 1. Run MD with the substrate bound and select several arrangements that can react
 2. Choose the QM region: the substrate, catalytic residues, metals with their ligands, and waters taking part in the reaction
@@ -206,10 +220,11 @@ A measured rate constant *k*<sub>cat</sub> can be converted to a barrier with [t
 2. J. Jumper, R. Evans, A. Pritzel, et al., *Nature* **2021**, *596*, 583–589. [doi:10.1038/s41586-021-03819-2](https://doi.org/10.1038/s41586-021-03819-2)
 3. M. H. M. Olsson, C. R. Søndergaard, M. Rostkowski, J. H. Jensen, *J. Chem. Theory Comput.* **2011**, *7*, 525–537. [doi:10.1021/ct100578z](https://doi.org/10.1021/ct100578z)
 4. C. Tian, K. Kasavajhala, K. A. A. Belfon, L. Raguette, H. Huang, A. N. Migues, J. Bickel, Y. Wang, J. Pincay, Q. Wu, C. Simmerling, *J. Chem. Theory Comput.* **2020**, *16*, 528–552. [doi:10.1021/acs.jctc.9b00591](https://doi.org/10.1021/acs.jctc.9b00591)
-5. O. Trott, A. J. Olson, *J. Comput. Chem.* **2010**, *31*, 455–461. [doi:10.1002/jcc.21334](https://doi.org/10.1002/jcc.21334)
-6. S. Genheden, U. Ryde, *Expert Opin. Drug Discov.* **2015**, *10*, 449–461. [doi:10.1517/17460441.2015.1032936](https://doi.org/10.1517/17460441.2015.1032936)
-7. A. S. J. S. Mey, B. K. Allen, H. E. Bruce Macdonald, J. D. Chodera, et al., *Living J. Comput. Mol. Sci.* **2020**, *2*, 18378. [doi:10.33011/livecoms.2.1.18378](https://doi.org/10.33011/livecoms.2.1.18378)
-8. L. Wang, Y. Wu, Y. Deng, B. Kim, et al., *J. Am. Chem. Soc.* **2015**, *137*, 2695–2703. [doi:10.1021/ja512751q](https://doi.org/10.1021/ja512751q)
-9. H. M. Senn, W. Thiel, *Angew. Chem. Int. Ed.* **2009**, *48*, 1198–1229. [doi:10.1002/anie.200802019](https://doi.org/10.1002/anie.200802019)
-10. P. E. M. Siegbahn, F. Himo, *WIREs Comput. Mol. Sci.* **2011**, *1*, 323–336. [doi:10.1002/wcms.13](https://doi.org/10.1002/wcms.13)
-11. A. Warshel, M. Levitt, *J. Mol. Biol.* **1976**, *103*, 227–249. [doi:10.1016/0022-2836(76)90311-9](https://doi.org/10.1016/0022-2836%2876%2990311-9)
+5. S. Vijay-Kumar, C. E. Bugg, W. J. Cook, *J. Mol. Biol.* **1987**, *194*, 531–544. [doi:10.1016/0022-2836(87)90679-6](https://doi.org/10.1016/0022-2836%2887%2990679-6)
+6. O. Trott, A. J. Olson, *J. Comput. Chem.* **2010**, *31*, 455–461. [doi:10.1002/jcc.21334](https://doi.org/10.1002/jcc.21334)
+7. S. Genheden, U. Ryde, *Expert Opin. Drug Discov.* **2015**, *10*, 449–461. [doi:10.1517/17460441.2015.1032936](https://doi.org/10.1517/17460441.2015.1032936)
+8. A. S. J. S. Mey, B. K. Allen, H. E. Bruce Macdonald, J. D. Chodera, et al., *Living J. Comput. Mol. Sci.* **2020**, *2*, 18378. [doi:10.33011/livecoms.2.1.18378](https://doi.org/10.33011/livecoms.2.1.18378)
+9. L. Wang, Y. Wu, Y. Deng, B. Kim, et al., *J. Am. Chem. Soc.* **2015**, *137*, 2695–2703. [doi:10.1021/ja512751q](https://doi.org/10.1021/ja512751q)
+10. H. M. Senn, W. Thiel, *Angew. Chem. Int. Ed.* **2009**, *48*, 1198–1229. [doi:10.1002/anie.200802019](https://doi.org/10.1002/anie.200802019)
+11. P. E. M. Siegbahn, F. Himo, *WIREs Comput. Mol. Sci.* **2011**, *1*, 323–336. [doi:10.1002/wcms.13](https://doi.org/10.1002/wcms.13)
+12. A. Warshel, M. Levitt, *J. Mol. Biol.* **1976**, *103*, 227–249. [doi:10.1016/0022-2836(76)90311-9](https://doi.org/10.1016/0022-2836%2876%2990311-9)
