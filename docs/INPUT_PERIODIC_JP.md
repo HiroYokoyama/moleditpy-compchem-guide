@@ -279,6 +279,8 @@ matdyn.x < matdyn.in > matdyn.out
 
 ## 9. MoleditPy で使う
 
+MoleditPy の操作とプラグインの入れ方は、[MoleditPy の使い方](INPUT_MOLEDITPY_JP.md)で説明しています。
+
 ここまでのような入力は、プラグインを使うと画面上で簡単に作れます。結果も、グラフや立体図ですぐに確かめられます。
 
 表 4. 使えるプラグイン。

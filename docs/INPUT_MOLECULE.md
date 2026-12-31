@@ -174,6 +174,8 @@ Calculate all molecules of a reaction with the same program and the same setting
 
 ## 8. In MoleditPy
 
+How to use MoleditPy and install plugins is explained in [Using MoleditPy](INPUT_MOLEDITPY.md).
+
 With the plugins, input like the examples above is easy to prepare on screen, and the results can be checked at once as plots and 3D views.
 
 Table 4. Plugins for these programs.

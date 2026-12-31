@@ -279,6 +279,8 @@ The files for the density of states of copper, the phonons of silicon and the co
 
 ## 9. In MoleditPy
 
+How to use MoleditPy and install plugins is explained in [Using MoleditPy](INPUT_MOLEDITPY.md).
+
 With the plugins, input like the examples above is easy to prepare on screen, and the results can be checked at once as plots and 3D views.
 
 Table 4. Plugins for these programs.

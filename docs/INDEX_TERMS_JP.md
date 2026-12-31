@@ -52,6 +52,7 @@
 - MACE：[機械学習ポテンシャルの使い方](INPUT_MLIP_JP.md#1-モデルを選ぶ)
 - MBAR：[分子動力学](MOLECULAR_DYNAMICS_JP.md#7-自由エネルギーとまれな現象)
 - meta-GGA：[DFT](DFT_JP.md#meta-gga)
+- MoleditPy：[MoleditPy の使い方](INPUT_MOLEDITPY_JP.md)
 - MP2：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#摂動論mp2)、[波動関数法](WAVEFUNCTION_JP.md#3-摂動論mp2)
 - NEB 法：[周期系](PERIODIC_SYSTEMS_JP.md#触媒反応と電極)、[反応の詳しい説明](REACTION_DETAILS_JP.md#2-遷移状態を探す)
 - NEVPT2：[波動関数法](WAVEFUNCTION_JP.md#動的相関を加える)

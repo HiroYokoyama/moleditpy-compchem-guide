@@ -3,6 +3,7 @@
 | Folder | Program | Contents |
 | :--- | :--- | :--- |
 | `orca_water/` | ORCA 6.1.1 | Optimization and frequencies of water, PBE0-D3(BJ)/def2-TZVP with SMD |
+| `orca_ethyl_acetate/` | ORCA 6.1.1 | Ethyl acetate: optimization and frequencies with r2SCAN-3c, then NMR shieldings and H-H couplings with PBE0/pcJ-2 at that geometry |
 | `xtb_water/` | xtb 6.7.1 | `xtb water.xyz --ohess tight --alpb water --chrg 0 --uhf 0 -P 4` |
 | `xtb_hcn/` | xtb 6.7.1 | HCN (`--opt`) and the transition state to HNC at the PBE0 structure (single point), with `--gfn 1` and `--gfn 2` |
 | `gromacs_water/` | GROMACS 2025.3 | Liquid water, SPC/E: minimization, NVT, NPT and 2 ns of production. `run.txt` lists the main results |
