@@ -180,7 +180,7 @@ gmx msd -f md.xtc -s md.tpr -sel "name OW" -beginfit 100 -endfit 1000 -o msd.xvg
 | 圧力 | `pcoupl = C-rescale` | `fix npt iso` | `MonteCarloBarostat` |
 | 座標の保存 | `nstxout-compressed` | `dump` | `DCDReporter` |
 
-LAMMPS では、力場の係数も入力スクリプトかデータファイルに書きます。`fix npt` は温度と圧力の両方を保つので、`fix nvt` や `fix nve` と同時に使いません。
+LAMMPS では、力場の係数も入力スクリプトかデータファイルに書きます。`fix npt` は温度と圧力の両方を保つので、`fix nvt` や `fix nve` と同時に使いません。水を例にした LAMMPS の入力一式と出力は [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/lammps_water) に置いてあります。
 
 ## 7. 止まったとき
 

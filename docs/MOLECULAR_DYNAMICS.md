@@ -141,6 +141,10 @@ Half the error takes 4 times the length. Running 3 or more simulations from diff
 | Infrared spectrum | Fourier transform of the time correlation of the dipole |
 | Free energy | Methods of section 7 |
 
+![Radial distribution function of water](../img/rdf_water.png)
+
+Figure 2. *g*(*r*) between the oxygen atoms of liquid water (SPC/E, 298 K). The first peak, at 2.7 Å, is the neighbors joined by hydrogen bonds, and the second, at 4.5 Å, reflects their tetrahedral arrangement. Farther away the order is lost and *g*(*r*) approaches 1.
+
 The Einstein relation gives the diffusion coefficient:
 
 $$

@@ -135,6 +135,8 @@ A safe way to choose pseudopotentials is a list with recommended cutoffs, such a
 mpirun -np 16 pw.x -in si.in > si.out
 ```
 
+The input and output files, including the bands of section 6, are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/qe_silicon).
+
 ## 4. Matching settings
 
 Table 1. How to ask for the same thing.

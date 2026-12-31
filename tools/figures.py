@@ -1,4 +1,5 @@
 """Draw the figures of the guide into img/. Needs matplotlib and scipy."""
+import re
 from pathlib import Path
 
 import matplotlib
@@ -207,6 +208,110 @@ def sto_gto():
     fig.savefig(OUT / "sto_gto.png", dpi=130)
 
 
+EXAMPLES = OUT.parent / "examples"
+INK = "#15253c"
+BLUE = "#1f5fa8"
+
+# H-C-C-H angle in degrees and energy in hartree, relaxed scan of ethane with r2SCAN-3c
+ETHANE = [(-60, -79.79184680), (-30, -79.78974712), (0, -79.78743272), (30, -79.78974733), (60, -79.79184785)]
+
+
+def plain(ax):
+    ax.spines[["top", "right"]].set_visible(False)
+
+
+def rotation():
+    angle, e = np.array(ETHANE).T
+    e = (e - e.min()) * 627.5095
+    x = np.linspace(-60, 60, 241)
+    fig, ax = plt.subplots(figsize=(5.8, 3.7))
+    ax.plot(x, e.max() / 2 * (1 + np.cos(np.radians(3 * x))), color=BLUE, lw=1.8)
+    ax.plot(angle, e, "o", color=BLUE, ms=7)
+    ax.text(0, e.max() + 0.13, "eclipsed", ha="center", color=INK, fontsize=10)
+    for s in (-1, 1):
+        ax.text(s * 61, 0.62, "staggered", ha="center", color=INK, fontsize=10)
+    ax.set_xlabel("H\u2013C\u2013C\u2013H angle (degrees)")
+    ax.set_ylabel("Energy (kcal/mol)")
+    ax.set_xticks(range(-60, 61, 30))
+    ax.set_xlim(-76, 76)
+    ax.set_ylim(-0.12, 3.3)
+    plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "ethane_rotation.png", dpi=130)
+
+
+def irc():
+    """Energy against the mass-weighted path length, from the trajectory written by ORCA."""
+    mass = {"H": 1.00783, "C": 12.0, "N": 14.00307}
+    lines = (EXAMPLES / "orca_hcn_irc" / "irc_IRC_Full_trj.xyz").read_text().splitlines()
+    n = int(lines[0]) + 2
+    frames = [lines[i : i + n] for i in range(0, len(lines) - n + 1, n)]
+    e = np.array([float(re.search(r"-\d+\.\d+", f[1])[0]) for f in frames])
+    w = np.sqrt([mass[row.split()[0]] for row in frames[0][2:]])[:, None]
+    xyz = [w * np.array([row.split()[1:4] for row in f[2:]], float) for f in frames]
+    s = np.concatenate([[0], np.cumsum([np.linalg.norm(b - a) for a, b in zip(xyz, xyz[1:])])])
+    top = e.argmax()
+    s = s - s[top]
+    e = (e - e.min()) * 627.5095
+    if e[0] > e[-1]:
+        s, e = -s[::-1], e[::-1]
+    fig, ax = plt.subplots(figsize=(5.8, 3.8))
+    ax.plot(s, e, "-o", color=BLUE, lw=1.8, ms=3.5)
+    ax.text(0, e.max() + 2, "transition state", ha="center", color=INK, fontsize=10)
+    ax.text(s[0], e[0] + 5, "HCN", ha="left", color=INK, fontsize=10)
+    ax.text(s[-1], e[-1] + 5, "HNC", ha="right", color=INK, fontsize=10)
+    ax.set_xlabel("Path length (amu$^{1/2}$ \u00c5)")
+    ax.set_ylabel("Energy (kcal/mol)")
+    ax.set_ylim(-2, e.max() + 7)
+    plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "irc_hcn.png", dpi=130)
+    print("IRC: barrier %.1f, HNC %.1f kcal/mol" % (e.max(), e[-1]))
+
+
+def bands():
+    text = (EXAMPLES / "qe_silicon" / "si.bands.gnu").read_text().strip()
+    b = [np.array([row.split() for row in block.split("\n")], float) for block in text.split("\n\n")]
+    vbm, cbm = b[3][:, 1].max(), b[4][:, 1].min()
+    x = b[0][:, 0]
+    fig, ax = plt.subplots(figsize=(5.8, 4.4))
+    ax.axhspan(0, cbm - vbm, color="#c8641b", alpha=0.18, lw=0)
+    for k, band in enumerate(b):
+        ax.plot(x, band[:, 1] - vbm, color=BLUE if k < 4 else "#c8641b", lw=1.7)
+    ticks = [x[0], x[40], x[86], x[102], x[-1]]
+    for t in ticks[1:-1]:
+        ax.axvline(t, color="#b5b9c0", lw=0.8, zorder=0)
+    ax.set_xticks(ticks, ["L", "\u0393", "X", "U, K", "\u0393"])
+    ax.set_xlim(x[0], x[-1])
+    ax.set_ylim(-13, 7)
+    ax.set_ylabel("Energy (eV)")
+    ax.text(0.03, -12.3, "occupied", color=BLUE, fontsize=10)
+    ax.text(0.03, 5.9, "empty", color="#c8641b", fontsize=10)
+    plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "si_bands.png", dpi=130)
+    print("Si: gap %.2f eV, at Gamma %.2f eV" % (cbm - vbm, b[4][40, 1] - b[3][40, 1]))
+
+
+def rdf():
+    rows = [row.split() for row in (EXAMPLES / "gromacs_water" / "rdf.xvg").read_text().splitlines() if row[:1] not in "#@"]
+    r, g = np.array(rows, float).T
+    r *= 10
+    fig, ax = plt.subplots(figsize=(5.8, 3.7))
+    ax.axhline(1, color="#b5b9c0", lw=1)
+    ax.plot(r, g, color=BLUE, lw=1.8)
+    ax.text(3.0, 2.95, "nearest neighbors", color=INK, fontsize=10)
+    ax.text(4.5, 1.2, "second shell", ha="center", color=INK, fontsize=10)
+    ax.set_xlabel("O\u2013O distance $r$ (\u00c5)")
+    ax.set_ylabel("$g(r)$")
+    ax.set_xlim(2, 9)
+    ax.set_ylim(0, 3.3)
+    plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "rdf_water.png", dpi=130)
+    print("RDF: first peak", r[g.argmax()], g.max())
+
+
 if __name__ == "__main__":
     scales()
     ladder()
@@ -214,3 +319,7 @@ if __name__ == "__main__":
     sto_gto()
     bond()
     method_basis()
+    rotation()
+    irc()
+    bands()
+    rdf()

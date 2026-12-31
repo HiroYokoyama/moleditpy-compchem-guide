@@ -6,7 +6,7 @@ How to study the structure, reactions and properties of a single molecule with q
 
 ![Electrostatic potential of benzene](../img/esp_benzene.png)
 
-Figure 1. An example of a calculated property: the electrostatic potential in color on a surface of the electron density of benzene. It is negative (red) above and below the ring and positive (blue) on the side of the hydrogens.
+Figure 1. An example of a calculated property: the electrostatic potential in color on a surface of the electron density of benzene. Seen from above the ring. It is negative (red) above and below the ring and positive (blue) on the side of the hydrogens.
 
 ## Contents
 
@@ -35,6 +35,10 @@ Structures come out well even at a fairly low level, while energies depend stron
 ## 2. Conformers
 
 The number of conformers grows quickly with the number of rotatable bonds. Optimizing one structure only leads to the nearest minimum, which need not be the most stable one. An automatic search such as CREST [1] collects candidates, and those of low energy are recalculated with DFT.
+
+![Energy of ethane against the rotation about the C–C bond](../img/ethane_rotation.png)
+
+Figure 2. Rotation about the C–C bond of ethane (r²SCAN-3c). At each angle, everything else was optimized. The curve is a cosine that repeats every 120°. The barrier of 2.8 kcal/mol is low, so the bond rotates freely at room temperature.
 
 The difference in free energy, Δ*G* = *G*₂ − *G*₁, sets the ratio of two conformers:
 
@@ -88,6 +92,10 @@ Frequencies show what kind of structure an optimization has found.
 | 2 or more | Neither; optimize again without symmetry |
 
 For a transition state, check that the imaginary mode moves along the reaction in question, and follow the intrinsic reaction coordinate (IRC) to see which reactants and products it connects. Imaginary frequencies smaller than 50 to 100 cm⁻¹ can come from a coarse integration grid or loose convergence.
+
+![Energy along the reaction path from HCN to HNC](../img/irc_hcn.png)
+
+Figure 3. The IRC of the isomerization of HCN to HNC (PBE0/def2-TZVP). From the transition state, the path runs down to HCN on one side and to HNC on the other. The barrier from HCN is 46.7 kcal/mol, and HNC lies 14.0 kcal/mol above HCN (electronic energies).
 
 The Eyring equation [4] gives the rate from the free energy of activation Δ*G*<sup>‡</sup>:
 

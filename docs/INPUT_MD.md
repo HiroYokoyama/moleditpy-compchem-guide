@@ -180,7 +180,7 @@ Table 2. How to write the same thing. LAMMPS with `units real`.
 | Pressure | `pcoupl = C-rescale` | `fix npt iso` | `MonteCarloBarostat` |
 | Saving coordinates | `nstxout-compressed` | `dump` | `DCDReporter` |
 
-In LAMMPS, the coefficients of the force field also go into the input script or data file. `fix npt` keeps both temperature and pressure, so do not combine it with `fix nvt` or `fix nve`.
+In LAMMPS, the coefficients of the force field also go into the input script or data file. `fix npt` keeps both temperature and pressure, so do not combine it with `fix nvt` or `fix nve`. A complete LAMMPS input for water and its output are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/lammps_water).
 
 ## 7. When it stops
 
