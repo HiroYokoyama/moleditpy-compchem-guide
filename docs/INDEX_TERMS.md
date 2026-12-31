@@ -29,6 +29,7 @@ Terms and the sections that explain them.
 - CCSD(T): [Electronic structure](ELECTRONIC_STRUCTURE.md#coupled-cluster-ccsdt)
 - Chemical accuracy: [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - Coarse-grained models: [A map of the field](MAP.md#2-how-to-get-the-energy)
+- Composite methods: [Comparing functionals](DFT_COMPARISON.md#5-choosing-by-purpose)
 - Computational hydrogen electrode: [Periodic systems](PERIODIC_SYSTEMS.md#catalysis-and-electrodes)
 - Conical intersections: [Electronic structure](ELECTRONIC_STRUCTURE.md#where-td-dft-fails)
 - Conformers: [Molecules](MOLECULE.md#2-conformers)
@@ -70,6 +71,7 @@ Terms and the sections that explain them.
 
 - GFN2-xTB: [Electronic structure](ELECTRONIC_STRUCTURE.md#6-semiempirical-methods)
 - GGA: [DFT](DFT.md#gga)
+- GMTKN55: [Comparing functionals](DFT_COMPARISON.md#1-what-a-benchmark-measures)
 - GTO: [Electronic structure](ELECTRONIC_STRUCTURE.md#sto-and-gto)
 
 ## H
@@ -160,6 +162,10 @@ Terms and the sections that explain them.
 ## V
 
 - Velocity Verlet: [Molecular dynamics](MOLECULAR_DYNAMICS.md#1-solving-the-equations-of-motion)
+
+## W
+
+- WTMAD-2: [Comparing functionals](DFT_COMPARISON.md#1-what-a-benchmark-measures)
 
 ## Z
 
