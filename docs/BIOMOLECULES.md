@@ -129,6 +129,10 @@ Figure 1. For the Cα atoms, (a) RMSD from the crystal structure in the 3 runs, 
 - The difference comes from the mobile C-terminus (residues 71–76). When the RMSD is large, first recompute it without the mobile parts
 - The mean fluctuation is 0.57 Å both in MD and from the B factors. The loop of residues 8–10 fluctuates 1.3 to 2.1 times as much in MD as in the crystal
 
+![Motion of ubiquitin during 50 ns](../img/ubiquitin_md.gif)
+
+Figure 2. One of the 3 runs, shown every 0.5 ns with the structures fitted on residues 1–70 (drawn with PyMOL). The color is the fluctuation of the Cα atoms after 5 ns. The gray line is the structure before the MD. The part that swings widely is the C-terminus, and the pale part at the upper right is the loop of residues 8–10.
+
 The inputs and tables of the results are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/gromacs_ubiquitin).
 
 ## 6. Docking

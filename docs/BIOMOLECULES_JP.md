@@ -129,6 +129,10 @@ $$
 - 差は、よく動く C 末端（残基 71〜76）から来る。RMSD が大きいときは、まず動く部分を除いて求め直す
 - ゆらぎの平均は、MD も B 因子からの値も 0.57 Å。残基 8〜10 のループは、MD では結晶の 1.3〜2.1 倍ゆらぐ
 
+![50 ns の間のユビキチンの動き](../img/ubiquitin_md.gif)
+
+図 2. 3 本のうち 1 本の計算を、残基 1〜70 で重ね合わせて 0.5 ns ごとに表示したもの（PyMOL で描画）。色は 5 ns 以降の Cα 原子のゆらぎ、灰色の線は MD を始める前の構造。大きく振れているのが C 末端、右上の色の薄い部分が残基 8〜10 のループ。
+
 入力と結果の表は [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/gromacs_ubiquitin) に置いてあります。
 
 ## 6. ドッキング
