@@ -86,6 +86,7 @@
 - 円錐交差：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#td-dft-が合わない場合)、[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#9-状態の交差)
 - エントロピー：[分子間力と溶媒](INTERMOLECULAR_JP.md#自由エネルギー)
 - *ω* の調整：[DFT](DFT_JP.md#分子ごとに-ω-を調整する)
+- 温度制御（サーモスタット、熱浴）：[分子動力学](MOLECULAR_DYNAMICS_JP.md#アンサンブル)、[MD の詳しい説明](MD_DETAILS_JP.md#温度制御nvt)
 
 ## か行
 
@@ -190,7 +191,6 @@
 
 - 内殻の相関：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#内殻電子)
 - 二重ハイブリッド：[DFT](DFT_JP.md#二重ハイブリッド)
-- 熱浴：[分子動力学](MOLECULAR_DYNAMICS_JP.md#アンサンブル)
 - 熱力学サイクル：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#酸性度と酸化還元電位)
 - 熱力学的積分：[MD の詳しい説明](MD_DETAILS_JP.md#熱力学的積分)
 - 粘度：[MD の詳しい説明](MD_DETAILS_JP.md#時間相関関数)
