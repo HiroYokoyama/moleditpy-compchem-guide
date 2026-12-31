@@ -62,11 +62,21 @@ python -m moleditpy_installer
 
 ## 5. プラグインを入れる
 
-1. [プラグインの一覧](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/)から、使いたいプラグインをダウンロードする
-2. 「Plugin > Plugin Manager...」を開き、ダウンロードしたファイル（`.py` または `.zip`）を画面にドロップする
-3. 表示された名前と作者を確かめて、画面を閉じる。閉じたときに読み込まれる
+最初に Plugin Installer を入れます。ほかのプラグインは、そのあと MoleditPy の中から入れられます。
 
-何種類も入れるときや、更新をまとめて行うときは、[Plugin Installer](https://github.com/HiroYokoyama/moleditpy-plugins/wiki/Plugin-Plugin-Installer-JP) が便利です。プラグインは MoleditPy と同じ権限で動くプログラムなので、信頼できる作者のものだけを入れてください。
+1. [Plugin Installer のページ](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Plugin%20Installer)で「Download」を押し、`plugin_installer.py` を保存する
+2. 「Plugin > Plugin Manager...」を開き、保存したファイルをその画面にドロップする
+3. 名前と作者を確かめて入れ、画面を閉じる。「Plugin」メニューに「Plugin Installer...」が加わる
+4. 「Plugin > Plugin Installer...」を開き、使いたいプラグインを検索して「Install」を押す
+5. 画面を閉じると、入れたプラグインが使えるようになる
+
+![Plugin Installer の画面](../img/moleditpy_plugin_installer.png)
+
+図 2. Plugin Installer。「result analyzer」で検索したところ。
+
+このページの例では、ORCA Input Generator Pro と ORCA Result Analyzer を入れます。更新があるときは、同じ画面の「Update All」でまとめて更新できます。
+
+どんなプラグインがあるかは、[プラグインの一覧](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/)でも見られます。プラグインは MoleditPy と同じ権限で動くプログラムなので、信頼できる作者のものだけを入れてください。
 
 ## 6. ORCA の入力を作る
 
@@ -74,11 +84,11 @@ python -m moleditpy_installer
 
 ![Export 3D のメニュー](../img/moleditpy_export.png)
 
-図 2. 「Export 3D」のメニュー。入力を作るプラグインを入れると、項目が増えます。
+図 3. 「Export 3D」のメニュー。入力を作るプラグインを入れると、項目が増えます。
 
 ![ORCA の入力を作る画面](../img/moleditpy_orca_input.png)
 
-図 3. 酢酸エチルの構造最適化と振動計算の入力。
+図 4. 酢酸エチルの構造最適化と振動計算の入力。
 
 1. 「Simple Input Line」に計算方法を書く。ここでは `! r2SCAN-3c TightOpt Freq`（構造最適化と振動計算）。「Builder...」で項目から選んでもよい
 2. 「Charge」と「Mult」で、電荷とスピン多重度を確かめる。酢酸エチルは 0 と 1
@@ -93,17 +103,17 @@ python -m moleditpy_installer
 
 ## 7. 結果を見る
 
-[ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer) を入れ、出力ファイル（`.out`）を MoleditPy の画面にドロップします。
+[ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer) を入れておき、出力ファイル（`.out`）を MoleditPy の画面にドロップします。
 
 ![酢酸エチルの出力を開いた画面](../img/moleditpy_analyzer.png)
 
-図 4. 最適化した構造と、ORCA Result Analyzer。
+図 5. 最適化した構造と、ORCA Result Analyzer。
 
 結果に含まれる項目のボタンが使えるようになります。まず「Status」が「Terminated normally」であることを確かめます。「Frequencies」を開くと、振動数の一覧と、原子の動きを見られます。安定構造なら、虚振動はありません。「Open Spectrum」で IR スペクトルを描けます。
 
 ![酢酸エチルの IR スペクトルの計算値](../img/ethyl_acetate_ir.png)
 
-図 5. r²SCAN-3c で計算した、酢酸エチルの IR スペクトル。1788 cm⁻¹ が C=O 伸縮、1251 cm⁻¹ と 1055 cm⁻¹ が C–O 伸縮です。
+図 6. r²SCAN-3c で計算した、酢酸エチルの IR スペクトル。1788 cm⁻¹ が C=O 伸縮、1251 cm⁻¹ と 1055 cm⁻¹ が C–O 伸縮です。
 
 このページの入力と出力は [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_ethyl_acetate) に置いてあります。ORCA がなくても、出力を開いて結果の見方を試せます。NMR の計算結果も入っています。
 
