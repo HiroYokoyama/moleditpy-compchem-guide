@@ -136,9 +136,33 @@ $$
 
 The calculated *σ* must not depend on the choice of origin. The GIAO method [5], with basis functions that depend on the magnetic field, ensures this. Some basis sets, such as pcSseg-*n* [6], are made for shielding constants.
 
+### Why pcSseg-*n* suits shielding constants
+
+The field that the induced electron current produces at the nucleus is weighted with the inverse cube of the distance. The shielding is therefore sensitive to the electrons very close to the nucleus, especially to the shape of the p orbitals. Ordinary basis sets, in contrast, are chosen to lower the energy. The p orbitals near the nucleus contribute little to it, so their description stays coarse.
+
+The pcS-*n* sets, on which pcSseg-*n* is based, change the pc-*n* sets for energies as follows [7].
+
+- One p function with a large exponent, concentrated near the nucleus, is added
+- The contraction of the p functions is loosened, so that their shape near the nucleus can change
+
+pcSseg-*n* recasts them in a form that is faster to compute (segmented contraction) [6]. For carbon:
+
+| Basis set | Purpose | s functions | Largest s exponent | p functions | Largest p exponent |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| def2-TZVP | Energy | 5 | 13,575 | 3 | 35 |
+| pcseg-2 | Energy | 4 | 7,320 | 3 | 34 |
+| pcSseg-2 | Shielding | 4 | 7,320 | 5 | 221 |
+| pcJ-2 | Spin–spin coupling | 7 | 2,455,340 | 5 | 220 |
+
+The numbers count the contracted sets, taken from the [Basis Set Exchange](https://www.basissetexchange.org/). A larger exponent describes the region closer to the nucleus.
+
+The basis set error of pcSseg-*n* is designed to fall steadily as *n* goes from 1 to 2 and 3. Once it is removed, the remaining deviation can be examined as an error of the functional or the solvent model.
+
+These sets are meant for shielding constants. Infrared frequencies and absorption wavelengths depend little on the electrons near the nucleus and are calculated with ordinary basis sets.
+
 ### Example
 
-The table compares ¹³C shifts with values measured in CDCl₃ [7] (ppm). The structures were optimized with PBE0-D3(BJ)/def2-TZVP, and the shieldings calculated with pcSseg-2 and CPCM (chloroform). Only the last column uses def2-SVP.
+The table compares ¹³C shifts with values measured in CDCl₃ [8] (ppm). The structures were optimized with PBE0-D3(BJ)/def2-TZVP, and the shieldings calculated with pcSseg-2 and CPCM (chloroform). Only the last column uses def2-SVP.
 
 | Carbon | Measured | HF | PBE | TPSS | B3LYP | PBE0 | PBE0/def2-SVP |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -156,11 +180,11 @@ The table compares ¹³C shifts with values measured in CDCl₃ [7] (ppm). The s
 
 - The larger the shift, the more the calculated value is too high. The error is roughly proportional to the shift
 - The values with def2-SVP are closest to experiment. The error of the small basis set cancels that of the functional, and a larger basis set moves the result away from experiment
-- Carbons bonded to chlorine are far off with every functional. Spin–orbit coupling of a heavy atom changes the shielding of its neighbor [8], and these calculations do not include it. The effect is larger still for bromine and iodine
+- Carbons bonded to chlorine are far off with every functional. Spin–orbit coupling of a heavy atom changes the shielding of its neighbor [9], and these calculations do not include it. The effect is larger still for bromine and iodine
 
 ### Correction with a straight line
 
-Systematic errors are removed by fitting a straight line between calculated and measured values of known compounds [9]. For PBE0, a fit to the 9 carbons without chlorine gives:
+Systematic errors are removed by fitting a straight line between calculated and measured values of known compounds [10]. For PBE0, a fit to the 9 carbons without chlorine gives:
 
 > *δ* = 0.914 (*σ*<sub>TMS</sub> − *σ*) − 0.04
 
@@ -180,9 +204,9 @@ The shifts of OH and NH hydrogens change greatly with hydrogen bonding, concentr
 
 ## 5. Spin–spin coupling
 
-The coupling constant *J* between nuclear spins is transmitted by the bonding electrons. Without relativity it is the sum of four terms, and between hydrogens the Fermi contact term is the largest. This term depends on the electron density at the nuclei, so the basis set has to describe the region close to them. The pcJ-*n* sets [10] are made for coupling constants.
+The coupling constant *J* between nuclear spins is transmitted by the bonding electrons. Without relativity it is the sum of four terms, and between hydrogens the Fermi contact term is the largest. This term depends on the electron density at the nuclei, so the basis set has to describe the region close to them. The pcJ-*n* sets [11] are made for coupling constants and contain additional s, p, d and f functions with large exponents.
 
-Across three bonds, ³*J*<sub>HH</sub> depends on the dihedral angle *φ* (the Karplus relation [11]).
+Across three bonds, ³*J*<sub>HH</sub> depends on the dihedral angle *φ* (the Karplus relation [12]).
 
 $$
 {}^{3}J(\varphi) = A\cos^2\varphi + B\cos\varphi + C
@@ -198,7 +222,7 @@ When the C–C bond rotates quickly, the average is seen. For staggered ethane i
 
 Ethyl acetate calculated with PBE0/pcJ-2 gives:
 
-| Hydrogen | *δ* calculated (ppm) | *δ* measured [7] (ppm) | *J* calculated (Hz) | *J* measured [7] (Hz) |
+| Hydrogen | *δ* calculated (ppm) | *δ* measured [8] (ppm) | *J* calculated (Hz) | *J* measured [8] (Hz) |
 | :--- | ---: | ---: | ---: | ---: |
 | CH₃CO | 1.97 | 2.05 | | |
 | OCH₂ | 4.03 | 4.12 | 7.7 | 7 |
@@ -212,7 +236,7 @@ Figure 4. ¹H NMR spectrum of ethyl acetate drawn from the calculated *δ* and *
 
 For molecules with unpaired electrons, two quantities determine the EPR spectrum.
 
-- The g tensor: the position of the line. Its deviation from the free-electron value 2.0023 comes mainly from spin–orbit coupling [12]
+- The g tensor: the position of the line. Its deviation from the free-electron value 2.0023 comes mainly from spin–orbit coupling [13]
 - The hyperfine coupling constant *a*: the splitting of the line, from the interaction between nuclear spin and unpaired electron
 
 The isotropic part of *a* is proportional to the spin density at the nucleus.
@@ -243,7 +267,7 @@ Calculated values for the methyl radical (MHz):
 - HF overestimates the spin polarization
 - def2-SVP describes the core coarsely and more than doubles the ¹³C value. Use basis sets with a fine description near the nucleus, such as EPR-II and EPR-III
 
-The measured ¹³C value is 38.3 G (107 MHz) [13]. Calculations at the planar structure give much less, because the out-of-plane vibration mixes 2s character into the orbital of the unpaired electron and raises *a*. In the calculations of ref. [13], the planar structure gives 27.0 G and vibration adds about 11 G. For g = 2.0023, 1 G corresponds to 2.80 MHz.
+The measured ¹³C value is 38.3 G (107 MHz) [14]. Calculations at the planar structure give much less, because the out-of-plane vibration mixes 2s character into the orbital of the unpaired electron and raises *a*. In the calculations of ref. [14], the planar structure gives 27.0 G and vibration adds about 11 G. For g = 2.0023, 1 G corresponds to 2.80 MHz.
 
 The g values were also calculated with B3LYP/EPR-III.
 
@@ -292,10 +316,11 @@ In ORCA, frequencies are requested with `Freq`, shieldings with `NMR`, and coupl
 4. D. Porezag, M. R. Pederson, *Phys. Rev. B* **1996**, *54*, 7830–7836. [doi:10.1103/PhysRevB.54.7830](https://doi.org/10.1103/PhysRevB.54.7830)
 5. K. Wolinski, J. F. Hinton, P. Pulay, *J. Am. Chem. Soc.* **1990**, *112*, 8251–8260. [doi:10.1021/ja00179a005](https://doi.org/10.1021/ja00179a005)
 6. F. Jensen, *J. Chem. Theory Comput.* **2015**, *11*, 132–138. [doi:10.1021/ct5009526](https://doi.org/10.1021/ct5009526)
-7. H. E. Gottlieb, V. Kotlyar, A. Nudelman, *J. Org. Chem.* **1997**, *62*, 7512–7515. [doi:10.1021/jo971176v](https://doi.org/10.1021/jo971176v)
-8. M. Kaupp, O. L. Malkina, V. G. Malkin, P. Pyykkö, *Chem. Eur. J.* **1998**, *4*, 118–126. [doi:10.1002/(SICI)1521-3765(199801)4:1&lt;118::AID-CHEM118&gt;3.0.CO;2-6](https://doi.org/10.1002/%28SICI%291521-3765%28199801%294%3A1%3C118%3A%3AAID-CHEM118%3E3.0.CO%3B2-6)
-9. M. W. Lodewyk, M. R. Siebert, D. J. Tantillo, *Chem. Rev.* **2012**, *112*, 1839–1862. [doi:10.1021/cr200106v](https://doi.org/10.1021/cr200106v)
-10. F. Jensen, *J. Chem. Theory Comput.* **2006**, *2*, 1360–1369. [doi:10.1021/ct600166u](https://doi.org/10.1021/ct600166u)
-11. M. Karplus, *J. Chem. Phys.* **1959**, *30*, 11–15. [doi:10.1063/1.1729860](https://doi.org/10.1063/1.1729860)
-12. F. Neese, *J. Chem. Phys.* **2001**, *115*, 11080–11096. [doi:10.1063/1.1419058](https://doi.org/10.1063/1.1419058)
-13. A. Y. Adam, A. Yachmenev, S. N. Yurchenko, P. Jensen, *J. Chem. Phys.* **2015**, *143*, 244306. [doi:10.1063/1.4938253](https://doi.org/10.1063/1.4938253)
+7. F. Jensen, *J. Chem. Theory Comput.* **2008**, *4*, 719–727. [doi:10.1021/ct800013z](https://doi.org/10.1021/ct800013z)
+8. H. E. Gottlieb, V. Kotlyar, A. Nudelman, *J. Org. Chem.* **1997**, *62*, 7512–7515. [doi:10.1021/jo971176v](https://doi.org/10.1021/jo971176v)
+9. M. Kaupp, O. L. Malkina, V. G. Malkin, P. Pyykkö, *Chem. Eur. J.* **1998**, *4*, 118–126. [doi:10.1002/(SICI)1521-3765(199801)4:1&lt;118::AID-CHEM118&gt;3.0.CO;2-6](https://doi.org/10.1002/%28SICI%291521-3765%28199801%294%3A1%3C118%3A%3AAID-CHEM118%3E3.0.CO%3B2-6)
+10. M. W. Lodewyk, M. R. Siebert, D. J. Tantillo, *Chem. Rev.* **2012**, *112*, 1839–1862. [doi:10.1021/cr200106v](https://doi.org/10.1021/cr200106v)
+11. F. Jensen, *J. Chem. Theory Comput.* **2006**, *2*, 1360–1369. [doi:10.1021/ct600166u](https://doi.org/10.1021/ct600166u)
+12. M. Karplus, *J. Chem. Phys.* **1959**, *30*, 11–15. [doi:10.1063/1.1729860](https://doi.org/10.1063/1.1729860)
+13. F. Neese, *J. Chem. Phys.* **2001**, *115*, 11080–11096. [doi:10.1063/1.1419058](https://doi.org/10.1063/1.1419058)
+14. A. Y. Adam, A. Yachmenev, S. N. Yurchenko, P. Jensen, *J. Chem. Phys.* **2015**, *143*, 244306. [doi:10.1063/1.4938253](https://doi.org/10.1063/1.4938253)

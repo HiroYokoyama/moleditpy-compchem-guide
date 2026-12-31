@@ -336,4 +336,5 @@ Terms and the sections that explain them.
 ## Z
 
 - 0-0 energy: [Excited states in detail](EXCITED_DETAILS.md#1-the-energies-of-absorption-and-emission)
+- pcSseg-*n*, pcJ-*n*: [Spectra in detail](SPECTRA_DETAILS.md#why-pcsseg-n-suits-shielding-constants)
 - Zero-point energy: [Molecules](MOLECULE.md#5-kinds-of-energy)
