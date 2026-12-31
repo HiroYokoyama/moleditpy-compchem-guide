@@ -26,6 +26,7 @@ Terms and the sections that explain them.
 - Bloch's theorem: [Periodic systems](PERIODIC_SYSTEMS.md#2-blochs-theorem-and-k-points)
 - Born effective charge: [Periodic systems: details](PERIODIC_DETAILS.md#polar-crystals)
 - Born–Oppenheimer approximation: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
+- Brillouin's theorem: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#1-operators-and-matrix-elements)
 - Brillouin zone: [Periodic systems: details](PERIODIC_DETAILS.md#reciprocal-lattice-and-brillouin-zone)
 - Broken symmetry: [DFT in detail](DFT_DETAILS.md#6-static-correlation-and-broken-symmetry)
 
@@ -39,6 +40,7 @@ Terms and the sections that explain them.
 - Chemical accuracy: [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - Coarse-grained models: [A map of the field](MAP.md#2-how-to-get-the-energy)
 - Composite methods: [Comparing functionals](DFT_COMPARISON.md#6-composite-methods)
+- Composite methods (wavefunction): [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#10-reaching-chemical-accuracy)
 - Computational hydrogen electrode: [Periodic systems](PERIODIC_SYSTEMS.md#catalysis-and-electrodes)
 - Complete basis set limit (CBS): [Wavefunction methods](WAVEFUNCTION.md#approaching-a-complete-basis)
 - Configuration interaction (CI): [Wavefunction methods](WAVEFUNCTION.md#2-configuration-interaction-and-fci)
@@ -47,10 +49,12 @@ Terms and the sections that explain them.
 - Conical intersections: [Electronic structure](ELECTRONIC_STRUCTURE.md#where-td-dft-fails)
 - Continuum model: [Intermolecular forces](INTERMOLECULAR.md#continuum-models)
 - Contracted GTO: [Electronic structure](ELECTRONIC_STRUCTURE.md#contracting-gtos)
+- Core correlation: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#core-electrons)
 - Correlation energy: [Electronic structure](ELECTRONIC_STRUCTURE.md#2-hartreefock)
 - Counterpoise method: [Intermolecular forces](INTERMOLECULAR.md#basis-set-superposition-error-bsse)
 - CREST: [ORCA, Gaussian and xTB](INPUT_MOLECULE.md#4-xtb-and-crest)
 - Curtin–Hammett principle: [Reactions in detail](REACTION_DETAILS.md#selectivity-and-errors)
+- Cusp: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#the-cusp)
 - Cutoff: [Periodic systems](PERIODIC_SYSTEMS.md#3-plane-waves-and-the-cutoff)
 
 ## D
@@ -58,6 +62,7 @@ Terms and the sections that explain them.
 - Defects: [Periodic systems](PERIODIC_SYSTEMS.md#8-defects-and-disorder)
 - Delocalization error: [DFT in detail](DFT_DETAILS.md#5-fractional-electrons-and-delocalization)
 - Density fitting (RI): [DFT in detail](DFT_DETAILS.md#density-fitting)
+- Density matrix: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#8-density-matrices-and-casscf)
 - Density of states: [Periodic systems: details](PERIODIC_DETAILS.md#density-of-states), [QE and VASP](INPUT_PERIODIC.md#7-density-of-states-and-phonons)
 - DFT+*U*: [Periodic systems](PERIODIC_SYSTEMS.md#dftu)
 - DFT: [DFT](DFT.md#4-the-kohnsham-method), [Electronic structure](ELECTRONIC_STRUCTURE.md#5-density-functional-theory-dft)
@@ -86,6 +91,7 @@ Terms and the sections that explain them.
 
 ## F
 
+- F12 methods: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#explicitly-correlated-methods)
 - FCI: [Wavefunction methods](WAVEFUNCTION.md#how-fci-is-built)
 - Fine-tuning: [Machine-learning potentials](ML_POTENTIALS.md#4-general-purpose-models)
 - Force field: [Molecular dynamics](MOLECULAR_DYNAMICS.md#2-classical-force-fields)
@@ -115,6 +121,7 @@ Terms and the sections that explain them.
 - Imaginary frequencies: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
 - Integration grid: [DFT in detail](DFT_DETAILS.md#integration-grids)
 - Intrinsic reaction coordinate: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
+- Intruder state: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#perturbation-theory-and-intruder-states)
 
 ## J
 
@@ -150,6 +157,7 @@ Terms and the sections that explain them.
 
 ## N
 
+- Natural orbitals: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#8-density-matrices-and-casscf)
 - Natural transition orbitals: [Excited states in detail](EXCITED_DETAILS.md#6-the-character-of-a-state)
 - NEB: [Reactions in detail](REACTION_DETAILS.md#2-finding-a-transition-state)
 - NEB method: [Periodic systems](PERIODIC_SYSTEMS.md#catalysis-and-electrodes)
@@ -167,6 +175,7 @@ Terms and the sections that explain them.
 
 ## P
 
+- Pair natural orbitals (PNO): [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#7-local-correlation)
 - Parameters of functionals: [DFT](DFT.md#how-the-parameters-are-set)
 - Particle mesh Ewald: [Molecular dynamics](MOLECULAR_DYNAMICS.md#3-periodic-boundaries-and-long-range-forces)
 - Partition function: [Reactions in detail](REACTION_DETAILS.md#3-from-vibrations-to-free-energy)
@@ -190,16 +199,20 @@ Terms and the sections that explain them.
 - Radial distribution function: [Molecular dynamics](MOLECULAR_DYNAMICS.md#6-what-can-be-obtained)
 - Range-separated functionals: [DFT](DFT.md#range-separated-functionals)
 - Relativistic effects: [Electronic structure](ELECTRONIC_STRUCTURE.md#9-relativistic-effects)
+- Roothaan–Hall equation: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#2-the-hartreefock-equations)
 - Rydberg state: [Excited states in detail](EXCITED_DETAILS.md#4-valence-rydberg-and-charge-transfer-states)
 
 ## S
 
 - Schrödinger equation: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
+- Second quantization: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#1-operators-and-matrix-elements)
 - Selectivity: [Reactions in detail](REACTION_DETAILS.md#selectivity-and-errors)
 - Self-interaction error: [DFT](DFT.md#hybrid-functionals), [Electronic structure](ELECTRONIC_STRUCTURE.md#well-known-errors)
 - Semiempirical methods: [Electronic structure](ELECTRONIC_STRUCTURE.md#6-semiempirical-methods)
 - Size consistency: [Wavefunction methods](WAVEFUNCTION.md#truncating-the-expansion)
+- Size extensivity: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#size-consistency-and-size-extensivity)
 - Slab model: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
+- Slater–Condon rules: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#1-operators-and-matrix-elements)
 - SMD: [Intermolecular forces](INTERMOLECULAR.md#continuum-models), [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - Smearing: [Periodic systems: details](PERIODIC_DETAILS.md#metals-and-smearing)
 - Spin contamination: [DFT in detail](DFT_DETAILS.md#spin-contamination)
