@@ -250,11 +250,11 @@ The g values were also calculated with B3LYP/EPR-III.
 | Radical | *g*₁ | *g*₂ | *g*₃ | Mean |
 | :--- | ---: | ---: | ---: | ---: |
 | Methyl | 2.0022 | 2.0029 | 2.0029 | 2.0027 |
-| *p*-Benzosemiquinone anion (water, CPCM) | 2.0021 | 2.0063 | 2.0123 | 2.0069 |
+| *p*-Benzosemiquinone anion (water, CPCM) | 2.0021 | 2.0055 | 2.0082 | 2.0053 |
 
 The semiquinone has larger g values because much of the spin density is on oxygen, whose spin–orbit coupling is stronger than that of carbon.
 
-Spectra drawn from the calculated *g* and *a* are shown below. Three equivalent hydrogens split the line of the methyl radical into 4 (1:3:3:1), and four split that of the semiquinone into 5 (1:4:6:4:1). The *a* of the semiquinone is the average over its 4 hydrogens (−5.49 MHz).
+Spectra drawn from the calculated *g* and *a* are shown below. Three equivalent hydrogens split the line of the methyl radical into 4 (1:3:3:1), and four split that of the semiquinone into 5 (1:4:6:4:1). The *a* of the semiquinone is the average over its 4 hydrogens (−6.41 MHz).
 
 ![Calculated EPR spectra of the methyl radical and the semiquinone](../img/epr_spectra.png)
 

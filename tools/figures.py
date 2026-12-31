@@ -1098,7 +1098,7 @@ def epr_spectra():
     """First-derivative X-band spectra from the calculated isotropic values, with a Lorentzian line of a chosen width."""
     planck, magneton = 6.62607015e-34, 9.2740100783e-24
     fig, axes = plt.subplots(1, 2, figsize=(8.4, 3.4))
-    cases = (("(a) Methyl radical", 2.00268, [65.2] * 3, 0.05, 5), ("(b) Semiquinone anion", 2.00690, [5.49] * 4, 0.015, 0.7))
+    cases = (("(a) Methyl radical", 2.00268, [65.2] * 3, 0.05, 5), ("(b) Semiquinone anion", 2.00527, [6.41] * 4, 0.015, 0.7))
     for ax, (title, g, couplings, width, span) in zip(axes, cases):
         center = planck * 9.5e9 / (g * magneton) * 1e3
         lines = np.array([0.0])
