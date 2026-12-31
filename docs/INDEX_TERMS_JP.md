@@ -84,6 +84,7 @@
 - TDA：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#2-線形応答と-td-dft)
 - TD-DFT：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#8-励起状態)
 - *T*₁ 診断：[波動関数法](WAVEFUNCTION_JP.md#使ってよいかを確かめるt-診断)
+- pcSseg-*n*、pcJ-*n*：[スペクトルの詳しい説明](SPECTRA_DETAILS_JP.md#pcsseg-n-が遮蔽定数に向く理由)
 - UMA：[機械学習ポテンシャルの使い方](INPUT_MLIP_JP.md#1-モデルを選ぶ)
 - VASP：[QE と VASP](INPUT_PERIODIC_JP.md#3-vasp)
 - VPT2：[スペクトルの詳しい説明](SPECTRA_DETAILS_JP.md#非調和性)
