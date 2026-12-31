@@ -44,6 +44,12 @@ Only the 0-0 energy is an exact counterpart of a measured line. For the first si
 
 The C=O bond grows from 1.197 to 1.283 Å and the molecule becomes pyramidal, so absorption and emission are far apart. The measured 0-0 line lies at 3.50 eV [1].
 
+![The n and π* orbitals of formaldehyde](../img/ch2o_orbitals.png)
+
+Figure 2. The n orbital (HOMO), which the electron leaves in this excitation, and the π\* orbital (LUMO), which it enters. PBE0/def2-TZVP, surfaces at ±0.06. Oxygen is red, carbon black and hydrogen white; the colors of the surfaces show the sign of the orbital.
+
+The n orbital lies in the plane of the molecule, and the π\* orbital above and below it. The π\* orbital has a node between C and O, so an electron in it weakens the C=O bond.
+
 ## 2. Linear response and TD-DFT
 
 The Runge–Gross theorem extends DFT to potentials that change with time [2]. For a weak field, the first-order change of the density is enough. The density responds infinitely strongly at the excitation energies *ω*, and this condition leads to the Casida equations [3]:
@@ -121,7 +127,7 @@ In TD-DFT with a GGA, the occupied and the empty orbital do not overlap, so all 
 
 ![Energy of a charge-transfer state against the distance](../img/charge_transfer.png)
 
-Figure 2. The lowest state in which an electron moves from tetrafluoroethylene to ethylene, in parallel planes at a distance *R* (TDA, def2-SVP). The dark line is the formula above, with *I*<sub>D</sub> and *A*<sub>A</sub> from CCSD energies of the separate molecules in the same basis set.
+Figure 3. The lowest state in which an electron moves from tetrafluoroethylene to ethylene, in parallel planes at a distance *R* (TDA, def2-SVP). The dark line is the formula above, with *I*<sub>D</sub> and *A*<sub>A</sub> from CCSD energies of the separate molecules in the same basis set.
 
 | Method | At 6 Å (eV) | At 12 Å (eV) | Difference (eV) |
 | :--- | ---: | ---: | ---: |
@@ -150,7 +156,7 @@ If the ground state is close to breaking its symmetry ([Static correlation and b
 
 ![Lowest triplet excitation of hydrogen against the distance](../img/triplet_h2.png)
 
-Figure 3. The lowest triplet excitation of H₂ with PBE and def2-QZVPP. The full equations (TD-DFT) have a real solution up to 1.6 Å, but not at 1.7 Å.
+Figure 4. The lowest triplet excitation of H₂ with PBE and def2-QZVPP. The full equations (TD-DFT) have a real solution up to 1.6 Å, but not at 1.7 Å.
 
 At 1.4 Å, the exact value is 3.45 eV, TDA gives 3.49 eV and the full equations 2.75 eV. Beyond about 2.2 Å, TDA also falls below 0, because the energy of the restricted ground state is too high there.
 
