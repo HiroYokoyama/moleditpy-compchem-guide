@@ -93,7 +93,7 @@ Choose pseudopotentials from a library with recommended cutoffs, such as SSSP [9
 
 | System | Standard | Watch out for |
 | :--- | :--- | :--- |
-| Protein in water | ff19SB with OPC [10] | Use TIP3P with ff14SB |
+| [Protein](BIOMOLECULES.md) in water | ff19SB with OPC [10] | Use TIP3P with ff14SB |
 | Organic molecules, drugs | GAFF2 or OpenFF | Determine the charges as the force field prescribes |
 | Nucleic acids, lipids | OL15 (DNA), OL3 (RNA) and Lipid21 of AMBER | Follow the [recommendations of AMBER](https://ambermd.org/AmberModels.php) for combinations |
 | Liquid water | TIP4P/2005 | Diffusion is too fast with TIP3P |

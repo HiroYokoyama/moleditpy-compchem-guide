@@ -15,6 +15,7 @@ Terms and the sections that explain them.
 - Adsorption: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
 - AIMD: [Molecular dynamics](MOLECULAR_DYNAMICS.md#8-aimd)
 - AIMNet2: [Machine-learning potentials](ML_POTENTIALS.md#4-general-purpose-models)
+- AlphaFold: [Biomolecules](BIOMOLECULES.md#2-obtaining-a-structure)
 - Anharmonicity: [Spectra in detail](SPECTRA_DETAILS.md#anharmonicity)
 - Atomic cluster expansion (ACE): [Machine-learning potentials in detail](ML_DETAILS.md#body-order)
 - Axilrod–Teller term: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#many-body-dispersion)
@@ -29,6 +30,7 @@ Terms and the sections that explain them.
 - Basis set: [Electronic structure](ELECTRONIC_STRUCTURE.md#3-the-lcao-approximation-and-basis-sets), [Molecules](MOLECULE.md#basis-set)
 - Basis set superposition error: [Intermolecular forces](INTERMOLECULAR.md#basis-set-superposition-error-bsse)
 - Bennett acceptance ratio (BAR): [MD in detail](MD_DETAILS.md#perturbation-and-bar)
+- B factor: [Biomolecules](BIOMOLECULES.md#reading-the-results)
 - Binding energy: [Intermolecular forces](INTERMOLECULAR.md#3-binding-energies)
 - Bloch's theorem: [Periodic systems](PERIODIC_SYSTEMS.md#2-blochs-theorem-and-k-points)
 - Block averaging: [MD in detail](MD_DETAILS.md#7-statistical-error)
@@ -51,6 +53,7 @@ Terms and the sections that explain them.
 - Charge-transfer state: [Excited states in detail](EXCITED_DETAILS.md#charge-transfer-at-long-distance)
 - Chemical accuracy: [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - Chemical shift: [Spectra in detail](SPECTRA_DETAILS.md#4-nmr-chemical-shifts)
+- Cluster model of enzymes: [Biomolecules](BIOMOLECULES.md#8-enzyme-reactions)
 - Coarse-grained models: [A map of the field](MAP.md#2-how-to-get-the-energy)
 - Combinations to avoid: [Recommended methods](RECOMMENDED_METHODS.md#7-combinations-to-avoid)
 - Combining rules: [MD in detail](MD_DETAILS.md#combining-rules)
@@ -90,8 +93,10 @@ Terms and the sections that explain them.
 - Dirac: [Electronic structure](ELECTRONIC_STRUCTURE.md#the-equation-is-known-but-cannot-be-solved)
 - Direct forces: [Machine-learning potentials in detail](ML_DETAILS.md#5-forces-and-energy-conservation)
 - Dispersion: [Intermolecular forces](INTERMOLECULAR.md#2-dispersion-corrections)
+- Dissociation constant: [Biomolecules](BIOMOLECULES.md#7-binding-strength)
 - DLPNO: [Electronic structure](ELECTRONIC_STRUCTURE.md#cost), [Wavefunction methods](WAVEFUNCTION.md#8-larger-molecules)
 - DMRG: [Wavefunction methods](WAVEFUNCTION.md#approaching-fci)
+- Docking: [Biomolecules](BIOMOLECULES.md#6-docking)
 - Double hybrids: [DFT](DFT.md#double-hybrids)
 - Δ-learning: [Machine-learning potentials](ML_POTENTIALS.md#7-δ-learning)
 
@@ -103,6 +108,7 @@ Terms and the sections that explain them.
 - Energy decomposition: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#5-energy-decomposition)
 - Ensembles: [Molecular dynamics](MOLECULAR_DYNAMICS.md#ensembles)
 - Entropy: [Intermolecular forces](INTERMOLECULAR.md#free-energy)
+- Enzyme reactions: [Biomolecules](BIOMOLECULES.md#8-enzyme-reactions)
 - EPR: [Spectra in detail](SPECTRA_DETAILS.md#6-epr)
 - Equation of state: [Periodic systems: details](PERIODIC_DETAILS.md#equation-of-state)
 - Equivariant models: [Machine-learning potentials](ML_POTENTIALS.md#2-symmetries-to-respect)
@@ -176,6 +182,7 @@ Terms and the sections that explain them.
 - LDA: [DFT](DFT.md#lda)
 - Learning curve: [Machine-learning potentials in detail](ML_DETAILS.md#learning-curves)
 - Lieb–Oxford bound: [DFT in detail](DFT_DETAILS.md#4-exact-conditions-and-the-form-of-a-gga)
+- Lipid membranes: [Biomolecules](BIOMOLECULES.md#9-nucleic-acids-membranes-and-disordered-proteins)
 - LO–TO splitting: [Periodic systems: details](PERIODIC_DETAILS.md#polar-crystals)
 
 ## M
@@ -186,6 +193,7 @@ Terms and the sections that explain them.
 - Message passing: [Machine-learning potentials](ML_POTENTIALS.md#2-symmetries-to-respect)
 - Meta-GGA: [DFT](DFT.md#meta-gga)
 - Metadynamics: [Molecular dynamics](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events)
+- MM/PBSA, MM/GBSA: [Biomolecules](BIOMOLECULES.md#7-binding-strength)
 - MoleditPy: [Using MoleditPy](INPUT_MOLEDITPY.md)
 - Monte Carlo: [Molecular dynamics](MOLECULAR_DYNAMICS.md#monte-carlo)
 - MP2: [Electronic structure](ELECTRONIC_STRUCTURE.md#perturbation-theory-mp2), [Wavefunction methods](WAVEFUNCTION.md#3-perturbation-theory-mp2)
@@ -200,6 +208,7 @@ Terms and the sections that explain them.
 - NEVPT2: [Wavefunction methods](WAVEFUNCTION.md#adding-dynamic-correlation)
 - NMR: [Spectra in detail](SPECTRA_DETAILS.md#4-nmr-chemical-shifts)
 - Normal modes: [Reactions in detail](REACTION_DETAILS.md#the-hessian-and-normal-modes)
+- Nucleic acids: [Biomolecules](BIOMOLECULES.md#9-nucleic-acids-membranes-and-disordered-proteins)
 
 ## O
 
@@ -229,11 +238,13 @@ Terms and the sections that explain them.
 - Polarizable force fields: [MD in detail](MD_DETAILS.md#water-and-polarization)
 - Polarization functions: [Electronic structure](ELECTRONIC_STRUCTURE.md#polarization-functions)
 - Potential energy surface: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
+- Protein: [Biomolecules](BIOMOLECULES.md#1-what-to-study)
+- Protonation states: [Biomolecules](BIOMOLECULES.md#protonation-states)
 - Pseudopotentials: [Periodic systems: details](PERIODIC_DETAILS.md#pseudopotentials-and-paw)
 
 ## Q
 
-- QM/MM: [Molecular dynamics](MOLECULAR_DYNAMICS.md#9-qmmm)
+- QM/MM: [Molecular dynamics](MOLECULAR_DYNAMICS.md#9-qmmm), [Biomolecules](BIOMOLECULES.md#8-enzyme-reactions)
 - Quantum ESPRESSO: [QE and VASP](INPUT_PERIODIC.md#2-quantum-espresso)
 - quasi-RRHO: [Molecules](MOLECULE.md#5-kinds-of-energy)
 
@@ -246,6 +257,7 @@ Terms and the sections that explain them.
 - Redox potential: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#acidity-and-redox-potentials)
 - Relativistic effects: [Electronic structure](ELECTRONIC_STRUCTURE.md#9-relativistic-effects)
 - Replica exchange: [MD in detail](MD_DETAILS.md#9-free-energy-along-a-coordinate)
+- RMSD, RMSF: [Biomolecules](BIOMOLECULES.md#reading-the-results)
 - Roothaan–Hall equation: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#2-the-hartreefock-equations)
 - Rydberg state: [Excited states in detail](EXCITED_DETAILS.md#4-valence-rydberg-and-charge-transfer-states)
 

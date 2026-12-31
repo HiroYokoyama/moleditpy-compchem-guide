@@ -238,6 +238,12 @@ The g values were also calculated with B3LYP/EPR-III.
 
 The semiquinone has larger g values because much of the spin density is on oxygen, whose spin–orbit coupling is stronger than that of carbon.
 
+Spectra drawn from the calculated *g* and *a* are shown below. Three equivalent hydrogens split the line of the methyl radical into 4 (1:3:3:1), and four split that of the semiquinone into 5 (1:4:6:4:1). The *a* of the semiquinone is the average over its 4 hydrogens (−5.49 MHz).
+
+![Calculated EPR spectra of the methyl radical and the semiquinone](../img/epr_spectra.png)
+
+Figure 5. EPR spectra at 9.5 GHz drawn from the calculated values (B3LYP/EPR-III). (a) Methyl radical. (b) *p*-Benzosemiquinone anion. The line widths are chosen for clarity and not calculated.
+
 ## 7. UV/Vis spectra
 
 TD-DFT and related methods give excitation energies and oscillator strengths. The errors of the methods and calculated absorption wavelengths of dyes are in [Excited States in Detail](EXCITED_DETAILS.md#11-differences-between-methods).

@@ -1094,6 +1094,36 @@ def dye_wavelengths():
     fig.savefig(OUT / "dye_wavelengths.png", dpi=130)
 
 
+def epr_spectra():
+    """First-derivative X-band spectra from the calculated isotropic values, with a Lorentzian line of a chosen width."""
+    planck, magneton = 6.62607015e-34, 9.2740100783e-24
+    fig, axes = plt.subplots(1, 2, figsize=(8.4, 3.4))
+    cases = (("(a) Methyl radical", 2.00268, [65.2] * 3, 0.05, 5), ("(b) Semiquinone anion", 2.00690, [5.49] * 4, 0.015, 0.7))
+    for ax, (title, g, couplings, width, span) in zip(axes, cases):
+        center = planck * 9.5e9 / (g * magneton) * 1e3
+        lines = np.array([0.0])
+        for a in couplings:
+            split = planck * a * 1e6 / (g * magneton) * 1e3
+            lines = np.concatenate([lines - split / 2, lines + split / 2])
+        x = np.linspace(-span, span, 6001)
+        u = (x[:, None] - lines[None, :]) / width
+        y = (-u / (1 + u**2) ** 2).sum(axis=1)
+        ax.plot(center + x, y / np.abs(y).max(), color=BLUE, lw=1.3)
+        ax.set_title(title, fontsize=10.5, color=INK)
+        ax.set_xlabel("Magnetic field (mT)")
+        ax.set_yticks([])
+        ax.ticklabel_format(useOffset=False)
+        ax.xaxis.set_major_locator(plt.MaxNLocator(5))
+        plain(ax)
+        ax.spines["left"].set_visible(False)
+    axes[0].set_ylabel("First derivative of the absorption")
+    fig.tight_layout()
+    fig.savefig(OUT / "epr_spectra.png", dpi=130)
+
+
+
+
+
 if __name__ == "__main__":
     scales()
     ladder()
@@ -1134,3 +1164,4 @@ if __name__ == "__main__":
     nmr_errors()
     karplus()
     dye_wavelengths()
+    epr_spectra()

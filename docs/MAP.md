@@ -32,7 +32,7 @@ A larger system does not only have more atoms. Each step adds a problem that cou
 | [Molecules](MOLECULE.md) | Structure, reactions, spectra | Bond rearrangement, conformers | DFT, CCSD(T) |
 | [Aggregates (complexes, clusters)](INTERMOLECULAR.md) | Binding strength, arrangement | Dispersion, many arrangements | DFT with dispersion correction, xTB |
 | [Solutions, liquids](INTERMOLECULAR.md) | Solubility, p*K*<sub>a</sub>, solvent structure | Thermal motion, statistical averages | Continuum models, MD |
-| [Polymers, biomolecules](MOLECULAR_DYNAMICS.md) | Folding, binding affinity | Long time scales | Classical MD, QM/MM |
+| [Polymers, biomolecules](BIOMOLECULES.md) | Folding, binding affinity | Long time scales | Classical MD, QM/MM |
 | [Crystals](PERIODIC_SYSTEMS.md) | Bands, lattice constants, elasticity | Periodicity, *k* points | Plane-wave DFT |
 | [Surfaces, interfaces](PERIODIC_SYSTEMS.md) | Adsorption, catalysis, electrodes | Periodicity together with disorder | DFT of slab models, MLIP |
 
