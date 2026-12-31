@@ -26,7 +26,7 @@ $$
 
 Its terms are the kinetic energy of the electrons, the attraction by the nuclei and the repulsion between electrons. With the repulsion between the nuclei added, the energy becomes a function of their positions. This is the potential energy surface, on which optimizations and MD take place.
 
-The 3rd term is the difficult one. It ties the motion of all electrons together, so with 2 or more electrons there is no solution in closed form. The methods below differ in how they treat it.
+The third term is the difficult one. It ties the motion of all electrons together, so with 2 or more electrons there is no solution in closed form. The methods below differ in how they treat it.
 
 ### The equation is known but cannot be solved
 
@@ -101,7 +101,7 @@ $$
 e^{-\alpha |\mathbf{r}-\mathbf{A}|^2}\, e^{-\beta |\mathbf{r}-\mathbf{B}|^2} = e^{-\frac{\alpha\beta}{\alpha+\beta}|\mathbf{A}-\mathbf{B}|^2}\, e^{-(\alpha+\beta)|\mathbf{r}-\mathbf{P}|^2}, \qquad \mathbf{P} = \frac{\alpha\mathbf{A}+\beta\mathbf{B}}{\alpha+\beta}
 $$
 
-*α* and *β* are the exponents of the two Gaussians. An integral over 4 atoms is thus reduced to a problem with 2 centers. In return, a GTO is flat at the nucleus and vanishes too quickly far away.
+*α* and *β* are the exponents of the two Gaussians. An integral over 4 atoms is thus reduced to a problem with 2 centers. In return, a GTO is flat at the nucleus and decays too quickly far away.
 
 ![Shapes of STO and GTO](../img/sto_gto.png)
 
@@ -146,7 +146,7 @@ Gaussian basis sets grow by these additions:
 | Polarization functions | Distortion toward bonds, correlation | The d in 6-31G(d) |
 | Diffuse functions | Electrons far from the nuclei | The aug in aug-cc-pVTZ |
 
-The correlation energy converges slowly with the basis set. In systematic series such as cc-pV*X*Z the error falls with the 3rd power of *X*, which allows extrapolation to the limit [8]:
+The correlation energy converges slowly with the basis set. In systematic series such as cc-pV*X*Z the error is inversely proportional to the third power of *X*, which allows extrapolation to the limit [8]:
 
 $$
 E_X^{\mathrm{corr}} = E_{\mathrm{CBS}}^{\mathrm{corr}} + A X^{-3}
@@ -216,7 +216,7 @@ Functionals are sorted into rungs by the information they use [14].
 | Hybrid | HF exchange | B3LYP [16], PBE0 |
 | Double hybrid | Empty orbitals (correlation of MP2 type) | B2PLYP |
 
-Higher rungs are more accurate on average, but not for every system. Unlike wavefunction methods, DFT has no systematic way toward the exact result. [DFT and Its Functionals](DFT.md) explains each step.
+Higher rungs are more accurate on average, but not for every system. Unlike wavefunction methods, DFT has no systematic way toward the exact result. [DFT and Its Functionals](DFT.md) explains each rung.
 
 ### Well-known errors
 
@@ -230,7 +230,7 @@ A review [17] explains the background. Range-separated functionals use more HF e
 
 ## 6. Semiempirical methods
 
-Most integrals are left out or replaced by simple formulas, with parameters fitted to experiments or accurate calculations. Only the valence electrons are treated, with a basis set that is minimal or close to it, which is 2 to 3 orders of magnitude faster than DFT. GFN2-xTB [18] was made for structures, vibrations and noncovalent interactions. Treat its reaction energies as estimates and confirm them with DFT.
+Most integrals are left out or replaced by simple formulas, with parameters fitted to experiments or accurate calculations. Only the valence electrons are treated, with a basis set that is minimal or close to it. This makes these methods 2 to 3 orders of magnitude faster than DFT. GFN2-xTB [18] was made for structures, vibrations and noncovalent interactions. Treat its reaction energies as estimates and confirm them with DFT.
 
 ## 7. Forces and excited states
 
@@ -240,7 +240,7 @@ $$
 \mathbf{F}_A = -\frac{\partial E}{\partial \mathbf{R}_A}
 $$
 
-HF and DFT give them analytically, in about the time needed for the energy. They include a correction for basis functions that move with the atoms, the Pulay forces.
+HF and DFT give them analytically, in about the time needed for the energy. These forces include a correction for basis functions that move with the atoms, the Pulay forces.
 
 Excited states are often calculated with TD-DFT, which solves for the response of the ground-state density to an oscillating field. It is practical for excitations of 1 electron; those of 2 electrons do not appear in the usual approximation.
 

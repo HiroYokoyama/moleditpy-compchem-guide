@@ -67,7 +67,7 @@ The goal of 1 kcal/mol is called chemical accuracy. At room temperature it corre
 | Absolute reaction rates | The error of the barrier enters exponentially | Ratios between similar reactions |
 | All unknown reaction paths | Only the paths that were tried are calculated | Automatic searches widen the range |
 | Melting point, solubility | A small difference between two phases decides | Predict an order; free-energy calculations |
-| Crystal form | Polymorphs often differ by less than 1 kcal/mol [8] | Narrow down the candidates |
+| Predicting the crystal form | Polymorphs often differ by less than 1 kcal/mol [8] | Narrow down the candidates |
 | Processes that take seconds | MD reaches ms at most | Coarse graining, enhanced sampling, kinetic models |
 | Strongly correlated electrons, as in some multinuclear metal complexes | One configuration is not enough | Multireference methods, together with experiment |
 
@@ -92,9 +92,9 @@ Every method rests on assumptions. Outside them a calculation can finish normall
 1. Is the calculation converged: optimization, SCF, frequencies, sampling?
 2. Does the conclusion stay the same with other settings: functional, basis set, *k* points, starting structure?
 3. Does the method reproduce experiments on similar systems?
-4. Which is larger, the accuracy you need or the error of the method?
+4. Is the error of the method smaller than the accuracy you need?
 
-The 4th question matters most. If two paths differ by 1 kcal/mol and the error is 3 kcal/mol, the calculation cannot tell which one is preferred.
+The fourth question matters most. If two paths differ by 1 kcal/mol and the error is 3 kcal/mol, the calculation cannot tell which one is preferred.
 
 In a paper, give the program and its version, the method, basis set, solvent model, temperature and standard state, and the coordinates, so that others can repeat the calculation.
 

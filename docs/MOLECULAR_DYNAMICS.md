@@ -66,13 +66,13 @@ Bonds are harmonic springs and cannot break. Charges are fixed, so polarization 
 | Water | TIP3P, TIP4P/2005, SPC/E |
 | Reactions | ReaxFF |
 
-Force fields and water models were developed together. Mixing families upsets the balance of the interactions.
+A force field and its water model are developed as a set. Mixing families upsets the balance of the interactions.
 
 ## 3. Periodic boundaries and long-range forces
 
 In a small box too many molecules are at the surface. If the box is repeated without end, and a molecule that leaves enters again on the opposite side, the liquid has no surface.
 
-- Make the box longer than twice the cutoff. Otherwise a molecule interacts with its own image
+- Make each edge of the box longer than twice the cutoff. Otherwise a molecule interacts with its own image
 - Van der Waals forces are cut at 10 to 12 Å, often with an average correction for the rest; follow what the force field prescribes
 - Electrostatic forces decay slowly and are not cut. Particle mesh Ewald (PME) [2] calculates the near part directly and the far part in reciprocal space
 
@@ -153,7 +153,7 @@ $$
 
 ## 7. Free energies and rare events
 
-A free energy is not an average over structures but depends on the whole distribution. Perturbation gives the difference between two states [8]:
+A free energy cannot be obtained as an average of values of single structures; it depends on the whole distribution. Perturbation gives the difference between two states [8]:
 
 $$
 \Delta G = -k_{\mathrm{B}}T \ln \left\langle e^{-(U_1-U_0)/k_{\mathrm{B}}T} \right\rangle_0

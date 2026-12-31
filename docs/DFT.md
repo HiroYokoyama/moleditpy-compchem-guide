@@ -43,7 +43,7 @@ There are two theorems:
 1. The density of the ground state belongs to one external potential only, that is, to one arrangement of the nuclei. The density therefore determines all properties, including the energy.
 2. The correct density gives the lowest energy.
 
-The 1st one can be understood without the proof. The cusps of the density show where the nuclei are, their steepness gives the atomic numbers, and the integral gives the number of electrons. This is all that is needed to write down the Hamiltonian.
+The first one can be understood without the proof. The cusps of the density show where the nuclei are, their steepness gives the atomic numbers, and the integral gives the number of electrons. This is all that is needed to write down the Hamiltonian.
 
 The theorems say that a functional exists that gives the energy from the density. They do not say what it looks like.
 
@@ -69,13 +69,13 @@ Kohn–Sham orbitals are a tool to build the density. Their shapes are useful in
 
 ## 5. Kinds of functionals
 
-Functionals form steps according to how much information they use. Perdew compared this to Jacob's ladder, which reaches from the earth to heaven [11]. At the bottom is the world of the Hartree approximation, at the top chemical accuracy.
+Functionals are sorted into rungs by the information they use. Perdew compared this to Jacob's ladder, which reaches from the earth to heaven [11]. At the bottom is the world of the Hartree approximation, at the top chemical accuracy.
 
 ![Jacob's ladder of functionals](../img/jacobs_ladder.png)
 
-Figure 1. Jacob's ladder of density functionals. Each step uses 1 more kind of information. Examples are on the right.
+Figure 1. Jacob's ladder of density functionals. Each rung adds one more kind of information. Examples are on the right.
 
-Higher steps are more accurate on average, and more expensive. They are not better for every system, and for some purposes a lower step is the best choice.
+Higher rungs are more accurate on average, and more expensive. They are not better for every system, and for some purposes a lower rung is the best choice.
 
 ### LDA
 
@@ -122,7 +122,7 @@ $$
 \frac{1}{r_{12}} = \frac{\operatorname{erfc}(\omega r_{12})}{r_{12}} + \frac{\operatorname{erf}(\omega r_{12})}{r_{12}}
 $$
 
-The 1st term is the short range and the 2nd the long range. CAM-B3LYP and *ω*B97X-D use more HF exchange at long range, which improves charge transfer. HSE, used for solids, does the opposite: it has HF exchange only at short range, which makes the calculation faster.
+The first term is the short range and the second the long range. CAM-B3LYP and *ω*B97X-D use more HF exchange at long range, which improves charge transfer. HSE, used for solids, does the opposite: it has HF exchange only at short range, which makes the calculation faster.
 
 ### Double hybrids
 
