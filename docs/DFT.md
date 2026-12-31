@@ -56,6 +56,8 @@ $$
 \left[ -\frac{1}{2}\nabla^2 + v_{\mathrm{ext}}(\mathbf{r}) + \int \frac{\rho(\mathbf{r}')}{|\mathbf{r}-\mathbf{r}'|}\,d\mathbf{r}' + v_{\mathrm{xc}}(\mathbf{r}) \right] \phi_i = \varepsilon_i \phi_i, \qquad \rho(\mathbf{r}) = \sum_i^{\mathrm{occ}} |\phi_i(\mathbf{r})|^2
 $$
 
+The sum runs over the occupied spin orbitals.
+
 This looks much like the HF equations, with the exchange term replaced by the exchange-correlation potential *v*<sub>xc</sub>:
 
 $$

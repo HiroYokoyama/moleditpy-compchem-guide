@@ -89,8 +89,10 @@ $$
 原子の軌道に似た形の関数は 2 種類あります。
 
 $$
-\chi^{\mathrm{STO}} \propto r^{n-1} e^{-\zeta r}, \qquad \chi^{\mathrm{GTO}} \propto x^l y^m z^k e^{-\alpha r^2}
+\chi^{\mathrm{STO}} \propto r^{n-1} e^{-\zeta r}\, Y_{lm}(\theta,\varphi), \qquad \chi^{\mathrm{GTO}} \propto x^i y^j z^k e^{-\alpha r^2}
 $$
+
+*n* は主量子数、*Y*<sub>*lm*</sub> は s、p、d などの角度の形です。GTO では、*x*、*y*、*z* のべきが角度の形を表します。指数 *ζ* と *α* が大きいほど、関数は原子核の近くに縮みます。
 
 スレーター型軌道（STO）は、1930 年にスレーターが原子の軌道の近似として示した形です [2]。水素原子の厳密解と同じ減り方をするので、原子核の位置で尖り、遠くではゆっくり消えます。形は良いのですが、分子では 4 つの原子にまたがる電子反発の積分が必要で、STO ではこの計算に手間がかかります。
 
@@ -100,7 +102,7 @@ $$
 e^{-\alpha |\mathbf{r}-\mathbf{A}|^2}\, e^{-\beta |\mathbf{r}-\mathbf{B}|^2} = e^{-\frac{\alpha\beta}{\alpha+\beta}|\mathbf{A}-\mathbf{B}|^2}\, e^{-(\alpha+\beta)|\mathbf{r}-\mathbf{P}|^2}, \qquad \mathbf{P} = \frac{\alpha\mathbf{A}+\beta\mathbf{B}}{\alpha+\beta}
 $$
 
-4 つの原子にまたがる積分も、2 つの中心の問題に減ります。その代わり、GTO は原子核の位置で平らになり、遠くで速く消えすぎます。
+*α* と *β* は、2 つのガウス関数の指数です。4 つの原子にまたがる積分も、2 つの中心の問題に減ります。その代わり、GTO は原子核の位置で平らになり、遠くで速く消えすぎます。
 
 ![STO と GTO の形](../img/sto_gto.png)
 
@@ -148,8 +150,10 @@ $$
 相関エネルギーは基底関数を大きくしてもゆっくりしか収束しません。cc-pV*X*Z のように系統的な組では、*X* の 3 乗に反比例することを使って極限値を外挿します [8]。
 
 $$
-E_X = E_{\mathrm{CBS}} + A X^{-3}
+E_X^{\mathrm{corr}} = E_{\mathrm{CBS}}^{\mathrm{corr}} + A X^{-3}
 $$
+
+HF のエネルギーはもっと速く収束するので、分けて扱います。
 
 基底関数が小さいと、2 つの分子が近づいたとき互いの関数を借りて、結合が強く見えすぎます。この基底関数重なり誤差（BSSE）は、[分子間力のページ](INTERMOLECULAR_JP.md)で扱います。
 

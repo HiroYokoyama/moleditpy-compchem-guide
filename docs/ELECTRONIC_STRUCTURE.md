@@ -89,8 +89,10 @@ Molecules are usually calculated with Gaussian functions, crystals with plane wa
 Two kinds of functions resemble the orbitals of atoms:
 
 $$
-\chi^{\mathrm{STO}} \propto r^{n-1} e^{-\zeta r}, \qquad \chi^{\mathrm{GTO}} \propto x^l y^m z^k e^{-\alpha r^2}
+\chi^{\mathrm{STO}} \propto r^{n-1} e^{-\zeta r}\, Y_{lm}(\theta,\varphi), \qquad \chi^{\mathrm{GTO}} \propto x^i y^j z^k e^{-\alpha r^2}
 $$
+
+*n* is the principal quantum number, and *Y*<sub>*lm*</sub> gives the angular shape: s, p, d and so on. In a GTO the powers of *x*, *y* and *z* do this. The larger the exponents *ζ* and *α*, the closer the function stays to the nucleus.
 
 Slater proposed the Slater-type orbital (STO) in 1930 as an approximation to the orbitals of atoms [2]. It decays like the exact solution of the hydrogen atom, with a cusp at the nucleus and a slow decay far away. The shape is good, but molecules need repulsion integrals that span 4 atoms, and these are laborious with STOs.
 
@@ -100,7 +102,7 @@ $$
 e^{-\alpha |\mathbf{r}-\mathbf{A}|^2}\, e^{-\beta |\mathbf{r}-\mathbf{B}|^2} = e^{-\frac{\alpha\beta}{\alpha+\beta}|\mathbf{A}-\mathbf{B}|^2}\, e^{-(\alpha+\beta)|\mathbf{r}-\mathbf{P}|^2}, \qquad \mathbf{P} = \frac{\alpha\mathbf{A}+\beta\mathbf{B}}{\alpha+\beta}
 $$
 
-An integral over 4 atoms is thus reduced to a problem with 2 centers. In return, a GTO is flat at the nucleus and vanishes too quickly far away.
+*α* and *β* are the exponents of the two Gaussians. An integral over 4 atoms is thus reduced to a problem with 2 centers. In return, a GTO is flat at the nucleus and vanishes too quickly far away.
 
 ![Shapes of STO and GTO](../img/sto_gto.png)
 
@@ -148,8 +150,10 @@ Gaussian basis sets grow by these additions:
 The correlation energy converges slowly with the basis set. In systematic series such as cc-pV*X*Z the error falls with the 3rd power of *X*, which allows extrapolation to the limit [8]:
 
 $$
-E_X = E_{\mathrm{CBS}} + A X^{-3}
+E_X^{\mathrm{corr}} = E_{\mathrm{CBS}}^{\mathrm{corr}} + A X^{-3}
 $$
+
+The HF energy converges faster and is treated separately.
 
 With a small basis set, two molecules that approach each other borrow functions, and their binding looks too strong. The page on [intermolecular forces](INTERMOLECULAR.md) treats this basis set superposition error (BSSE).
 
