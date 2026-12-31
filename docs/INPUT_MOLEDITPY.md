@@ -62,11 +62,21 @@ Press "3D Select" and click atoms of the 3D structure in order.
 
 ## 5. Installing plugins
 
-1. Download a plugin from the [list of plugins](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/)
-2. Open "Plugin > Plugin Manager..." and drop the downloaded file (`.py` or `.zip`) on the window
-3. Check the name and author shown, then close the window. The plugin is loaded when it closes
+Install the Plugin Installer first. All other plugins can then be installed from inside MoleditPy.
 
-The [Plugin Installer](https://github.com/HiroYokoyama/moleditpy-plugins/wiki/Plugin-Plugin-Installer) is convenient for installing several plugins and keeping them up to date. Plugins are programs that run with the same rights as MoleditPy, so install only those from authors you trust.
+1. Press "Download" on the [page of the Plugin Installer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Plugin%20Installer) and save `plugin_installer.py`
+2. Open "Plugin > Plugin Manager..." and drop the saved file on the window
+3. Check the name and author, install it and close the window. "Plugin Installer..." appears in the "Plugin" menu
+4. Open "Plugin > Plugin Installer...", search for a plugin and press "Install"
+5. Close the window. The new plugins are now ready to use
+
+![Window of the Plugin Installer](../img/moleditpy_plugin_installer.png)
+
+Figure 2. The Plugin Installer after a search for "result analyzer".
+
+The example on this page needs ORCA Input Generator Pro and ORCA Result Analyzer. "Update All" in the same window installs all updates.
+
+The [list of plugins](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) can also be browsed online. Plugins are programs that run with the same rights as MoleditPy, so install only those from authors you trust.
 
 ## 6. Writing an ORCA input
 
@@ -74,11 +84,11 @@ The [Plugin Installer](https://github.com/HiroYokoyama/moleditpy-plugins/wiki/Pl
 
 ![Menu of Export 3D](../img/moleditpy_export.png)
 
-Figure 2. The "Export 3D" menu. Each plugin that writes inputs adds an entry.
+Figure 3. The "Export 3D" menu. Each plugin that writes inputs adds an entry.
 
 ![Window for writing an ORCA input](../img/moleditpy_orca_input.png)
 
-Figure 3. Input for the optimization and frequencies of ethyl acetate.
+Figure 4. Input for the optimization and frequencies of ethyl acetate.
 
 1. Write the method in "Simple Input Line", here `! r2SCAN-3c TightOpt Freq` (optimization and frequencies). "Builder..." lets you choose it from lists
 2. Check the charge and the spin multiplicity in "Charge" and "Mult": 0 and 1 for ethyl acetate
@@ -97,13 +107,13 @@ Install [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/
 
 ![MoleditPy with the output of ethyl acetate](../img/moleditpy_analyzer.png)
 
-Figure 4. The optimized structure and ORCA Result Analyzer.
+Figure 5. The optimized structure and ORCA Result Analyzer.
 
 The buttons for the results found in the file become active. First check that "Status" says "Terminated normally". "Frequencies" lists the vibrations and shows the motion of the atoms; a stable structure has no imaginary frequency. "Open Spectrum" draws the IR spectrum.
 
 ![Calculated IR spectrum of ethyl acetate](../img/ethyl_acetate_ir.png)
 
-Figure 5. IR spectrum of ethyl acetate calculated with r²SCAN-3c. The band at 1788 cm⁻¹ is the C=O stretch; those at 1251 cm⁻¹ and 1055 cm⁻¹ are C–O stretches.
+Figure 6. IR spectrum of ethyl acetate calculated with r²SCAN-3c. The band at 1788 cm⁻¹ is the C=O stretch; those at 1251 cm⁻¹ and 1055 cm⁻¹ are C–O stretches.
 
 The inputs and outputs of this page are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_ethyl_acetate). The outputs can be opened without ORCA to try this step. An NMR calculation is included.
 
