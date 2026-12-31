@@ -4,7 +4,7 @@
 
 Terms and the sections that explain them.
 
-[A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [Z](#z)
+[A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Z](#z)
 
 ## A
 
@@ -31,12 +31,13 @@ Terms and the sections that explain them.
 - Coarse-grained models: [A map of the field](MAP.md#2-how-to-get-the-energy)
 - Composite methods: [Comparing functionals](DFT_COMPARISON.md#6-composite-methods)
 - Computational hydrogen electrode: [Periodic systems](PERIODIC_SYSTEMS.md#catalysis-and-electrodes)
-- Conical intersections: [Electronic structure](ELECTRONIC_STRUCTURE.md#where-td-dft-fails)
 - Conformers: [Molecules](MOLECULE.md#2-conformers)
+- Conical intersections: [Electronic structure](ELECTRONIC_STRUCTURE.md#where-td-dft-fails)
 - Continuum model: [Intermolecular forces](INTERMOLECULAR.md#continuum-models)
 - Contracted GTO: [Electronic structure](ELECTRONIC_STRUCTURE.md#contracting-gtos)
 - Correlation energy: [Electronic structure](ELECTRONIC_STRUCTURE.md#2-hartreefock)
 - Counterpoise method: [Intermolecular forces](INTERMOLECULAR.md#basis-set-superposition-error-bsse)
+- CREST: [ORCA, Gaussian and xTB](INPUT_MOLECULE.md#4-xtb-and-crest)
 - Cutoff: [Periodic systems](PERIODIC_SYSTEMS.md#3-plane-waves-and-the-cutoff)
 
 ## D
@@ -69,6 +70,7 @@ Terms and the sections that explain them.
 
 ## G
 
+- Gaussian (program): [ORCA, Gaussian and xTB](INPUT_MOLECULE.md#3-gaussian)
 - GFN2-xTB: [Electronic structure](ELECTRONIC_STRUCTURE.md#6-semiempirical-methods)
 - GGA: [DFT](DFT.md#gga)
 - GMTKN55: [Comparing functionals](DFT_COMPARISON.md#1-what-a-benchmark-measures)
@@ -114,6 +116,10 @@ Terms and the sections that explain them.
 
 - NEB method: [Periodic systems](PERIODIC_SYSTEMS.md#catalysis-and-electrodes)
 
+## O
+
+- ORCA: [ORCA, Gaussian and xTB](INPUT_MOLECULE.md#2-orca)
+
 ## P
 
 - Particle mesh Ewald: [Molecular dynamics](MOLECULAR_DYNAMICS.md#3-periodic-boundaries-and-long-range-forces)
@@ -127,6 +133,7 @@ Terms and the sections that explain them.
 ## Q
 
 - QM/MM: [Molecular dynamics](MOLECULAR_DYNAMICS.md#9-qmmm)
+- Quantum ESPRESSO: [VASP and QE](INPUT_PERIODIC.md#3-quantum-espresso)
 - quasi-RRHO: [Molecules](MOLECULE.md#5-kinds-of-energy)
 
 ## R
@@ -161,11 +168,16 @@ Terms and the sections that explain them.
 
 ## V
 
+- VASP: [VASP and QE](INPUT_PERIODIC.md#2-vasp)
 - Velocity Verlet: [Molecular dynamics](MOLECULAR_DYNAMICS.md#1-solving-the-equations-of-motion)
 
 ## W
 
 - WTMAD-2: [Comparing functionals](DFT_COMPARISON.md#1-what-a-benchmark-measures)
+
+## X
+
+- xTB: [ORCA, Gaussian and xTB](INPUT_MOLECULE.md#4-xtb-and-crest)
 
 ## Z
 

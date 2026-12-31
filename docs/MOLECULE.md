@@ -2,7 +2,7 @@
 
 [日本語](MOLECULE_JP.md) · [Home](../index.html)
 
-How to study the structure, reactions and properties of a single molecule with quantum chemistry: how to choose the method, and how much the errors matter.
+How to study the structure, reactions and properties of a single molecule with quantum chemistry: how to choose the method, and how much the errors matter. For the input files, see [Using ORCA, Gaussian and xTB](INPUT_MOLECULE.md).
 
 ![Electrostatic potential of benzene](../img/esp_benzene.png)
 

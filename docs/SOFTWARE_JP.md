@@ -46,6 +46,8 @@
 | [NWChem](https://nwchemgit.github.io/) | 公開 | 大規模な並列計算、平面波 DFT も |
 | [Dalton](https://daltonprogram.org/) | 公開 | 応答理論による分子の物性 |
 
+入力の書き方は [ORCA、Gaussian、xTB の使い方](INPUT_MOLECULE_JP.md)にあります。
+
 ## 3. 半経験的方法
 
 | プログラム | 利用条件 | 得意なこと |
@@ -66,6 +68,8 @@
 | [GPAW](https://gpaw.readthedocs.io/) | 公開 | PAW 法。Python と ASE から使う |
 | [SIESTA](https://siesta-project.org/siesta/) | 公開 | 局在した原子軌道の基底。大きい系向き |
 | [Phonopy](https://phonopy.github.io/phonopy/) | 公開 | ほかの DFT の力からフォノンを計算 |
+
+入力の書き方は [VASP と Quantum ESPRESSO の使い方](INPUT_PERIODIC_JP.md)にあります。
 
 ## 5. 分子動力学
 

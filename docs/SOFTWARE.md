@@ -46,6 +46,8 @@ The terms are a guide as of December 2026. Check the official site for use in a 
 | [NWChem](https://nwchemgit.github.io/) | Open source | Large parallel calculations, also plane-wave DFT |
 | [Dalton](https://daltonprogram.org/) | Open source | Molecular properties from response theory |
 
+For the input, see [Using ORCA, Gaussian and xTB](INPUT_MOLECULE.md).
+
 ## 3. Semiempirical methods
 
 | Program | Terms | Known for |
@@ -66,6 +68,8 @@ The terms are a guide as of December 2026. Check the official site for use in a 
 | [GPAW](https://gpaw.readthedocs.io/) | Open source | PAW; used from Python through ASE |
 | [SIESTA](https://siesta-project.org/siesta/) | Open source | Localized atomic orbitals; suits large systems |
 | [Phonopy](https://phonopy.github.io/phonopy/) | Open source | Phonons from the forces of other DFT programs |
+
+For the input, see [Using VASP and Quantum ESPRESSO](INPUT_PERIODIC.md).
 
 ## 5. Molecular dynamics
 
