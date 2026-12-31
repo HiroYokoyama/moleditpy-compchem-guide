@@ -911,6 +911,108 @@ def ml_learning_curve():
     fig.savefig(OUT / "ml_learning_curve.png", dpi=130)
 
 
+def md_columns(name):
+    return np.loadtxt(EXAMPLES / "gromacs_details" / name, comments=("#", "@"))
+
+
+def md_timestep():
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.8, 3.9))
+    d = md_columns("nve.txt")
+    for flexible, color, marker, name in ((0, BLUE, "o", "rigid"), (1, ORANGE, "s", "flexible")):
+        s = d[d[:, 0] == flexible]
+        a.loglog(s[:, 1], s[:, 2], marker=marker, color=color, lw=0, ms=6)
+        k = 2.0 if not flexible else 1.0
+        ref = s[s[:, 1] == k][0, 2] / k**2
+        x = np.array([0.22, 7.6]) if flexible else np.array([0.4, 7.6])
+        a.plot(x, ref * x**2, color=color, lw=1, ls="--", zorder=0)
+        a.text(*((0.42, 9) if flexible else (3.3, 1.2)), name, color=INK, fontsize=10)
+    a.set_ylim(0.15, 200)
+    a.set_xticks([0.25, 0.5, 1, 2, 4, 7], ["0.25", "0.5", "1", "2", "4", "7"])
+    a.minorticks_off()
+    a.set_yticks([1, 10, 100], ["1", "10", "100"])
+    a.set_xlabel("Time step (fs)")
+    a.set_ylabel("Fluctuation (kJ/mol)")
+    a.set_title("(a)", fontsize=11, color=INK)
+    e = md_columns("nve_energy.txt")
+    for i, (dt, color) in enumerate(((2, BLUE), (5, GREEN), (6, ORANGE), (7, INK)), 1):
+        b.plot(e[:, 0], e[:, i], color=color, lw=1.4)
+    for text, x, y in (("2 and 5 fs", 60, -0.09), ("6 fs", 155, 0.12), ("7 fs", 30, 0.75)):
+        b.text(x, y, text, color=INK, fontsize=10)
+    b.set_ylim(-0.15, 1)
+    b.set_xlim(0, 200)
+    b.set_xlabel("Time (ps)")
+    b.set_ylabel("Energy change (kJ/mol per molecule)")
+    b.set_title("(b)", fontsize=11, color=INK)
+    plain(a)
+    plain(b)
+    fig.tight_layout()
+    fig.savefig(OUT / "md_timestep.png", dpi=130)
+
+
+def md_transport():
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.8, 3.9))
+    d = md_columns("diffusion.txt")
+    x = 1 / d[:, 1]
+    w = 1 / d[:, 3]
+    k, c = np.polyfit(x, d[:, 2], 1, w=w)
+    a.errorbar(x, d[:, 2], yerr=d[:, 3], fmt="o", color=BLUE, capsize=3, ms=5)
+    line = np.array([0, 0.55])
+    a.plot(line, c + k * line, color=ORANGE, lw=1.4, zorder=0)
+    for n, xi, yi in zip(d[:, 0], x, d[:, 2]):
+        a.text(xi + 0.012, yi + 0.03, "%d" % n, color=INK, fontsize=9)
+    a.set_xlim(0, 0.55)
+    a.set_xlabel("1/L (1/nm)")
+    a.set_ylabel(r"$D$ (10$^{-9}$ m$^2$/s)")
+    a.set_title("(a)", fontsize=11, color=INK)
+    v = md_columns("viscosity.txt")
+    for i in range(1, v.shape[1]):
+        b.plot(v[:, 0], v[:, i], color="#9db9d8", lw=1)
+    b.plot(v[:, 0], v[:, 1:].mean(1), color=BLUE, lw=2.2)
+    b.set_xlim(0, 20)
+    b.set_ylim(0, 1.2)
+    b.set_xlabel("Upper limit of the integral (ps)")
+    b.set_ylabel("Viscosity (mPa s)")
+    b.set_title("(b)", fontsize=11, color=INK)
+    plain(a)
+    plain(b)
+    fig.tight_layout()
+    fig.savefig(OUT / "md_transport.png", dpi=130)
+
+
+def md_blocks():
+    d = md_columns("blocks.txt")
+    fig, axes = plt.subplots(1, 2, figsize=(7.8, 3.7))
+    for ax, column, title, unit in ((axes[0], 1, "(a) Density", "kg/m$^3$"), (axes[1], 3, "(b) Temperature", "K")):
+        ax.errorbar(d[:, 0], d[:, column], yerr=d[:, column + 1], fmt="o-", color=BLUE, capsize=3, ms=5, lw=1.2)
+        ax.set_xscale("log")
+        ax.set_xticks([1, 10, 100], ["1", "10", "100"])
+        ax.set_ylim(0, 1.25 * d[:, column].max())
+        ax.set_xlabel("Length of a block (ps)")
+        ax.set_ylabel("Estimated error (%s)" % unit)
+        ax.set_title(title, fontsize=11, color=INK)
+        plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "md_blocks.png", dpi=130)
+
+
+def md_methane():
+    d = md_columns("methane.txt")[2:]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.8, 3.9))
+    a.errorbar(d[:, 2], d[:, 5], yerr=d[:, 6], fmt="o-", color=BLUE, ms=5, lw=1.4, capsize=2)
+    a.fill_between(d[:, 2], d[:, 5], color=BLUE, alpha=0.12, lw=0)
+    a.set_ylabel(r"$\langle\partial U/\partial\lambda\rangle$ (kJ/mol)")
+    a.set_title("(a)", fontsize=11, color=INK)
+    b.plot(d[:, 2], d[:, 7] - d[0, 7], "o-", color=BLUE, ms=5, lw=1.4)
+    b.set_ylabel("Free energy (kJ/mol)")
+    b.set_title("(b)", fontsize=11, color=INK)
+    for ax in (a, b):
+        ax.axhline(0, color="#8d939c", lw=0.8, zorder=0)
+        ax.set_xlabel(r"$\lambda$ of the Lennard-Jones interaction")
+        plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "md_methane.png", dpi=130)
+
+
 if __name__ == "__main__":
     scales()
     ladder()
@@ -943,3 +1045,7 @@ if __name__ == "__main__":
     ml_water_dimer()
     ml_ethane()
     ml_learning_curve()
+    md_timestep()
+    md_transport()
+    md_blocks()
+    md_methane()

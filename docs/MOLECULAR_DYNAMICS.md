@@ -49,6 +49,8 @@ The step should be about 1/10 of the period of the fastest vibration. The O–H 
 
 A run of 1 µs with a step of 2 fs takes 500 million steps. This is why the time of MD is limited.
 
+Energy conservation and constraints are explained in [Molecular Dynamics in Detail](MD_DETAILS.md#1-integration-and-energy-conservation).
+
 ## 2. Classical force fields
 
 A force field writes the energy as a sum of simple terms, typically
@@ -68,6 +70,8 @@ Bonds are harmonic springs and cannot break. Charges are fixed, so polarization 
 
 A force field and its water model are developed as a set. Mixing families upsets the balance of the interactions.
 
+Combining rules and the origin of the parameters are in [Molecular Dynamics in Detail](MD_DETAILS.md#3-building-a-force-field).
+
 ## 3. Periodic boundaries and long-range forces
 
 In a small box too many molecules are at the surface. If the box is repeated without end, and a molecule that leaves enters again on the opposite side, the liquid has no surface.
@@ -79,6 +83,8 @@ In a small box too many molecules are at the surface. If the box is repeated wit
 ![Box of water](../img/water_box.png)
 
 Figure 1. A periodic box with 1 ibuprofen molecule in 784 water molecules (2385 atoms), a starting point for MD.
+
+The formulas of the Ewald sum, the cutoff correction and the pressure are in [Molecular Dynamics in Detail](MD_DETAILS.md#4-long-range-interactions-and-pressure).
 
 ## 4. Why averages are properties
 
@@ -99,6 +105,8 @@ Experiments measure this average ⟨*A*⟩. If the MD is long enough to pass thr
 | NPT | Particles, pressure, temperature | Conditions of experiments, finding the density |
 
 A thermostat keeps the temperature. The Nosé–Hoover method [3, 4] and stochastic velocity rescaling [5] give the correct distribution. The Berendsen thermostat makes fluctuations too small and is for equilibration only.
+
+How thermostats and barostats work is explained in [Molecular Dynamics in Detail](MD_DETAILS.md#5-thermostats-and-barostats).
 
 ### Monte Carlo
 
@@ -131,6 +139,8 @@ $$
 
 Half the error takes 4 times the length. Running 3 or more simulations from different starting structures reveals insufficient sampling.
 
+An example of block averaging is in [Molecular Dynamics in Detail](MD_DETAILS.md#7-statistical-error).
+
 ## 6. What can be obtained
 
 | Quantity | How |
@@ -157,6 +167,8 @@ $$
 D_\infty = D_{\mathrm{PBC}} + \frac{2.837\,k_{\mathrm{B}}T}{6\pi\eta L}
 $$
 
+Diffusion in boxes of different sizes and the viscosity are calculated in [Molecular Dynamics in Detail](MD_DETAILS.md#6-structure-and-transport).
+
 ## 7. Free energies and rare events
 
 A free energy cannot be obtained as an average of values of single structures; it depends on the whole distribution. Perturbation gives the difference between two states [8]:
@@ -177,6 +189,8 @@ Ordinary MD cannot wait for processes that cross a barrier. At room temperature,
 
 The first two need a coordinate that describes the change, the reaction coordinate. If it is chosen badly, the free energy is wrong too.
 
+The methods and an example, the hydration of methane, are explained in [Molecular Dynamics in Detail](MD_DETAILS.md#8-free-energy-differences).
+
 ## 8. AIMD
 
 AIMD takes the forces from DFT. Car and Parrinello showed how to move the orbitals along with the nuclei, as particles with a fictitious mass [11]. Born–Oppenheimer MD, which solves the SCF at every step, is also common today.
@@ -185,6 +199,8 @@ AIMD takes the forces from DFT. Car and Parrinello showed how to move the orbita
 - Weaknesses: limited to about tens of ps with hundreds of atoms; the errors of the functional remain
 
 In all these kinds of MD the nuclei move classically. Path integral MD includes the zero-point motion and tunneling of hydrogen.
+
+Path integral MD is explained in [Molecular Dynamics in Detail](MD_DETAILS.md#10-quantum-effects-of-the-nuclei).
 
 ## 9. QM/MM
 
