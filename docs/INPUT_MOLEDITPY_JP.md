@@ -58,7 +58,7 @@ python -m moleditpy_installer
 | 4 | 二面角 |
 
 - 「File > Save Project」：2D と 3D をまとめて保存する。あとで続きを編集できる
-- 「Export 3D」：構造を XYZ ファイルや MOL ファイル、画面を画像として書き出す
+- 画面の右下の「Export 3D」：構造を XYZ ファイルや MOL ファイル、画面を画像として書き出す
 
 ## 5. プラグインを入れる
 
@@ -70,11 +70,15 @@ python -m moleditpy_installer
 
 ## 6. ORCA の入力を作る
 
-[ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro) を入れると、「File > Export > ORCA Input...」が加わります。3D の構造を作ってから開きます。
+[ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro) を入れると、画面の右下の「Export 3D」に「ORCA Input...」が加わります。3D の構造を作ってから選びます。
+
+![Export 3D のメニュー](../img/moleditpy_export.png)
+
+図 2. 「Export 3D」のメニュー。入力を作るプラグインを入れると、項目が増えます。
 
 ![ORCA の入力を作る画面](../img/moleditpy_orca_input.png)
 
-図 2. 酢酸エチルの構造最適化と振動計算の入力。
+図 3. 酢酸エチルの構造最適化と振動計算の入力。
 
 1. 「Simple Input Line」に計算方法を書く。ここでは `! r2SCAN-3c TightOpt Freq`（構造最適化と振動計算）。「Builder...」で項目から選んでもよい
 2. 「Charge」と「Mult」で、電荷とスピン多重度を確かめる。酢酸エチルは 0 と 1
@@ -93,19 +97,19 @@ python -m moleditpy_installer
 
 ![酢酸エチルの出力を開いた画面](../img/moleditpy_analyzer.png)
 
-図 3. 最適化した構造と、ORCA Result Analyzer。
+図 4. 最適化した構造と、ORCA Result Analyzer。
 
 結果に含まれる項目のボタンが使えるようになります。まず「Status」が「Terminated normally」であることを確かめます。「Frequencies」を開くと、振動数の一覧と、原子の動きを見られます。安定構造なら、虚振動はありません。「Open Spectrum」で IR スペクトルを描けます。
 
 ![酢酸エチルの IR スペクトルの計算値](../img/ethyl_acetate_ir.png)
 
-図 4. r²SCAN-3c で計算した、酢酸エチルの IR スペクトル。1788 cm⁻¹ が C=O 伸縮、1251 cm⁻¹ と 1055 cm⁻¹ が C–O 伸縮です。
+図 5. r²SCAN-3c で計算した、酢酸エチルの IR スペクトル。1788 cm⁻¹ が C=O 伸縮、1251 cm⁻¹ と 1055 cm⁻¹ が C–O 伸縮です。
 
 このページの入力と出力は [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_ethyl_acetate) に置いてあります。ORCA がなくても、出力を開いて結果の見方を試せます。NMR の計算結果も入っています。
 
 ## 8. ほかの計算プログラム
 
-Gaussian、GAMESS、Quantum ESPRESSO、VASP でも、流れは同じです。「File > Export」から入力を作り、計算し、出力を MoleditPy の画面にドロップします。
+Gaussian、GAMESS、Quantum ESPRESSO、VASP でも、流れは同じです。右下の「Export 3D」から入力を作り、計算し、出力を MoleditPy の画面にドロップします。
 
 表 1. プログラムごとのプラグイン。
 

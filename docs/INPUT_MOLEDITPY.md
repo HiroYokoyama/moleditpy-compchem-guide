@@ -58,7 +58,7 @@ Press "3D Select" and click atoms of the 3D structure in order.
 | 4 | Dihedral angle |
 
 - "File > Save Project" saves 2D and 3D together, to continue editing later
-- "Export 3D" writes the structure as an XYZ or MOL file, or the view as an image
+- "Export 3D" at the bottom right writes the structure as an XYZ or MOL file, or the view as an image
 
 ## 5. Installing plugins
 
@@ -70,11 +70,15 @@ The [Plugin Installer](https://github.com/HiroYokoyama/moleditpy-plugins/wiki/Pl
 
 ## 6. Writing an ORCA input
 
-[ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro) adds "File > Export > ORCA Input...". Make the 3D structure first, then open it.
+[ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro) adds "ORCA Input..." to "Export 3D" at the bottom right of the window. Make the 3D structure first, then choose it.
+
+![Menu of Export 3D](../img/moleditpy_export.png)
+
+Figure 2. The "Export 3D" menu. Each plugin that writes inputs adds an entry.
 
 ![Window for writing an ORCA input](../img/moleditpy_orca_input.png)
 
-Figure 2. Input for the optimization and frequencies of ethyl acetate.
+Figure 3. Input for the optimization and frequencies of ethyl acetate.
 
 1. Write the method in "Simple Input Line", here `! r2SCAN-3c TightOpt Freq` (optimization and frequencies). "Builder..." lets you choose it from lists
 2. Check the charge and the spin multiplicity in "Charge" and "Mult": 0 and 1 for ethyl acetate
@@ -93,19 +97,19 @@ Install [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/
 
 ![MoleditPy with the output of ethyl acetate](../img/moleditpy_analyzer.png)
 
-Figure 3. The optimized structure and ORCA Result Analyzer.
+Figure 4. The optimized structure and ORCA Result Analyzer.
 
 The buttons for the results found in the file become active. First check that "Status" says "Terminated normally". "Frequencies" lists the vibrations and shows the motion of the atoms; a stable structure has no imaginary frequency. "Open Spectrum" draws the IR spectrum.
 
 ![Calculated IR spectrum of ethyl acetate](../img/ethyl_acetate_ir.png)
 
-Figure 4. IR spectrum of ethyl acetate calculated with r²SCAN-3c. The band at 1788 cm⁻¹ is the C=O stretch; those at 1251 cm⁻¹ and 1055 cm⁻¹ are C–O stretches.
+Figure 5. IR spectrum of ethyl acetate calculated with r²SCAN-3c. The band at 1788 cm⁻¹ is the C=O stretch; those at 1251 cm⁻¹ and 1055 cm⁻¹ are C–O stretches.
 
 The inputs and outputs of this page are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_ethyl_acetate). The outputs can be opened without ORCA to try this step. An NMR calculation is included.
 
 ## 8. Other programs
 
-The steps are the same for Gaussian, GAMESS, Quantum ESPRESSO and VASP: write the input from "File > Export", run it, and drop the output on the MoleditPy window.
+The steps are the same for Gaussian, GAMESS, Quantum ESPRESSO and VASP: write the input from "Export 3D", run it, and drop the output on the MoleditPy window.
 
 Table 1. Plugins for each program.
 
