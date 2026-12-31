@@ -15,6 +15,7 @@ Terms and the sections that explain them.
 - Adsorption: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
 - AIMD: [Molecular dynamics](MOLECULAR_DYNAMICS.md#8-aimd)
 - AIMNet2: [Machine-learning potentials](ML_POTENTIALS.md#4-general-purpose-models)
+- Anharmonicity: [Spectra in detail](SPECTRA_DETAILS.md#anharmonicity)
 - Atomic cluster expansion (ACE): [Machine-learning potentials in detail](ML_DETAILS.md#body-order)
 - Axilrod–Teller term: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#many-body-dispersion)
 
@@ -49,6 +50,7 @@ Terms and the sections that explain them.
 - Charge penetration: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#1-electrostatics)
 - Charge-transfer state: [Excited states in detail](EXCITED_DETAILS.md#charge-transfer-at-long-distance)
 - Chemical accuracy: [What it can tell you](SCOPE.md#3-how-well-results-agree)
+- Chemical shift: [Spectra in detail](SPECTRA_DETAILS.md#4-nmr-chemical-shifts)
 - Coarse-grained models: [A map of the field](MAP.md#2-how-to-get-the-energy)
 - Combining rules: [MD in detail](MD_DETAILS.md#combining-rules)
 - Committee of models: [Machine-learning potentials in detail](ML_DETAILS.md#committees)
@@ -100,6 +102,7 @@ Terms and the sections that explain them.
 - Energy decomposition: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#5-energy-decomposition)
 - Ensembles: [Molecular dynamics](MOLECULAR_DYNAMICS.md#ensembles)
 - Entropy: [Intermolecular forces](INTERMOLECULAR.md#free-energy)
+- EPR: [Spectra in detail](SPECTRA_DETAILS.md#6-epr)
 - Equation of state: [Periodic systems: details](PERIODIC_DETAILS.md#equation-of-state)
 - Equivariant models: [Machine-learning potentials](ML_POTENTIALS.md#2-symmetries-to-respect)
 - Ewald summation: [MD in detail](MD_DETAILS.md#ewald-summation)
@@ -124,23 +127,28 @@ Terms and the sections that explain them.
 - GFN-FF: [Electronic structure](ELECTRONIC_STRUCTURE.md#choosing-a-gfn-method)
 - GFN2-xTB: [Electronic structure](ELECTRONIC_STRUCTURE.md#choosing-a-gfn-method)
 - GGA: [DFT](DFT.md#gga)
+- GIAO: [Spectra in detail](SPECTRA_DETAILS.md#shielding-and-chemical-shift)
 - GMTKN55: [Comparing functionals](DFT_COMPARISON.md#1-what-a-benchmark-measures)
 - Green–Kubo relations: [MD in detail](MD_DETAILS.md#time-correlation-functions)
 - GROMACS: [GROMACS, LAMMPS and OpenMM](INPUT_MD.md#2-gromacs-input)
+- g tensor: [Spectra in detail](SPECTRA_DETAILS.md#6-epr)
 - GTO: [Electronic structure](ELECTRONIC_STRUCTURE.md#sto-and-gto)
 
 ## H
 
+- Harmonic frequency: [Spectra in detail](SPECTRA_DETAILS.md#frequencies)
 - Hartree–Fock: [Electronic structure](ELECTRONIC_STRUCTURE.md#2-hartreefock)
 - Hessian: [Reactions in detail](REACTION_DETAILS.md#the-hessian-and-normal-modes)
 - Hohenberg–Kohn theorems: [DFT](DFT.md#3-the-hohenbergkohn-theorems)
 - Hybrid functionals: [DFT](DFT.md#hybrid-functionals)
 - Hydrogen bond: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#hydrogen-bonds-and-stacking)
 - Hydrogen mass repartitioning: [MD in detail](MD_DETAILS.md#hydrogen-mass-repartitioning)
+- Hyperfine coupling: [Spectra in detail](SPECTRA_DETAILS.md#6-epr)
 
 ## I
 
 - Imaginary frequencies: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
+- Infrared spectrum: [Spectra in detail](SPECTRA_DETAILS.md#2-infrared-spectra)
 - Integration grid: [DFT in detail](DFT_DETAILS.md#integration-grids)
 - Intrinsic reaction coordinate: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
 - Intruder state: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#perturbation-theory-and-intruder-states)
@@ -152,6 +160,7 @@ Terms and the sections that explain them.
 
 ## K
 
+- Karplus relation: [Spectra in detail](SPECTRA_DETAILS.md#5-spinspin-coupling)
 - Kasha's rule: [Excited states in detail](EXCITED_DETAILS.md#8-after-absorption)
 - Kernel method: [Machine-learning potentials in detail](ML_DETAILS.md#3-from-the-description-to-the-energy)
 - Kinetic isotope effect: [Reactions in detail](REACTION_DETAILS.md#kinetic-isotope-effect)
@@ -187,6 +196,7 @@ Terms and the sections that explain them.
 - Natural transition orbitals: [Excited states in detail](EXCITED_DETAILS.md#6-the-character-of-a-state)
 - NEB method: [Periodic systems](PERIODIC_SYSTEMS.md#catalysis-and-electrodes), [Reactions in detail](REACTION_DETAILS.md#2-finding-a-transition-state)
 - NEVPT2: [Wavefunction methods](WAVEFUNCTION.md#adding-dynamic-correlation)
+- NMR: [Spectra in detail](SPECTRA_DETAILS.md#4-nmr-chemical-shifts)
 - Normal modes: [Reactions in detail](REACTION_DETAILS.md#the-hessian-and-normal-modes)
 
 ## O
@@ -227,6 +237,7 @@ Terms and the sections that explain them.
 ## R
 
 - Radial distribution function: [Molecular dynamics](MOLECULAR_DYNAMICS.md#6-what-can-be-obtained)
+- Raman spectrum: [Spectra in detail](SPECTRA_DETAILS.md#3-raman-spectra)
 - Range-separated functionals: [DFT](DFT.md#range-separated-functionals)
 - Redox potential: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#acidity-and-redox-potentials)
 - Relativistic effects: [Electronic structure](ELECTRONIC_STRUCTURE.md#9-relativistic-effects)
@@ -237,11 +248,13 @@ Terms and the sections that explain them.
 ## S
 
 - SAPT: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#5-energy-decomposition)
+- Scaling factor: [Spectra in detail](SPECTRA_DETAILS.md#scaling-factors)
 - Schrödinger equation: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
 - Second quantization: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#1-operators-and-matrix-elements)
 - Selectivity: [Reactions in detail](REACTION_DETAILS.md#selectivity-and-errors)
 - Self-interaction error: [DFT](DFT.md#hybrid-functionals), [Electronic structure](ELECTRONIC_STRUCTURE.md#well-known-errors)
 - Semiempirical methods: [Electronic structure](ELECTRONIC_STRUCTURE.md#6-semiempirical-methods)
+- Shielding constant: [Spectra in detail](SPECTRA_DETAILS.md#shielding-and-chemical-shift)
 - Size consistency: [Wavefunction methods](WAVEFUNCTION.md#truncating-the-expansion)
 - Size extensivity: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#size-consistency-and-size-extensivity)
 - Slab model: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
@@ -253,6 +266,7 @@ Terms and the sections that explain them.
 - Solvation free energy: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#9-solvation-free-energies)
 - Spin contamination: [DFT in detail](DFT_DETAILS.md#spin-contamination)
 - Spin–orbit coupling: [Electronic structure](ELECTRONIC_STRUCTURE.md#9-relativistic-effects)
+- Spin–spin coupling: [Spectra in detail](SPECTRA_DETAILS.md#5-spinspin-coupling)
 - Stacking: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#hydrogen-bonds-and-stacking)
 - Standard state: [Molecules](MOLECULE.md#5-kinds-of-energy)
 - Static correlation: [Electronic structure](ELECTRONIC_STRUCTURE.md#2-hartreefock)
@@ -291,6 +305,7 @@ Terms and the sections that explain them.
 - Vertical excitation energy: [Excited states in detail](EXCITED_DETAILS.md#1-the-energies-of-absorption-and-emission)
 - Virial: [MD in detail](MD_DETAILS.md#pressure)
 - Viscosity: [MD in detail](MD_DETAILS.md#time-correlation-functions)
+- VPT2: [Spectra in detail](SPECTRA_DETAILS.md#anharmonicity)
 
 ## W
 

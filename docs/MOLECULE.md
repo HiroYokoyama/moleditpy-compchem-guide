@@ -150,6 +150,8 @@ The formulas behind *G*, with an example, are in [Reactions in Detail](REACTION_
 | Redox potential, p*K*<sub>a</sub> | Free energy differences in solution | Large solvation errors; correct with experimental values of similar compounds |
 | Charges, nature of bonds | Wavefunction analysis | Values depend on how the density is divided |
 
+How to calculate and correct infrared, Raman, NMR and EPR spectra is explained in [Spectra in Detail](SPECTRA_DETAILS.md).
+
 Wavefunction analysis is explained on another site: [Reading a Wavefunction](https://hiroyokoyama.github.io/moleditpy_qtaim_analyzer/docs/WAVEFUNCTION_ANALYSIS.html).
 
 ## 7. When one molecule is not enough

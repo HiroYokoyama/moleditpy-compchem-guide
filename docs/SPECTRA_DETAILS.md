@@ -1,0 +1,279 @@
+# Spectra in Detail
+
+[日本語](SPECTRA_DETAILS_JP.md) · [Home](../index.html)
+
+This page explains how to calculate infrared, Raman, NMR and EPR spectra and compare them with experiment. The files of the calculated examples are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_spectra).
+
+## Contents
+
+- [1. What is calculated](#1-what-is-calculated)
+- [2. Infrared spectra](#2-infrared-spectra)
+- [3. Raman spectra](#3-raman-spectra)
+- [4. NMR chemical shifts](#4-nmr-chemical-shifts)
+- [5. Spin–spin coupling](#5-spinspin-coupling)
+- [6. EPR](#6-epr)
+- [7. UV/Vis spectra](#7-uvvis-spectra)
+- [8. Comparing with experiment](#8-comparing-with-experiment)
+- [References](#references)
+
+## 1. What is calculated
+
+Most spectra follow from the energy differentiated with respect to two quantities.
+
+| Spectrum | Derivative with respect to | Result |
+| :--- | :--- | :--- |
+| Vibrational frequencies | Atomic positions, atomic positions | Positions of the lines |
+| Infrared intensity | Electric field, atomic positions | Change of the dipole moment |
+| NMR chemical shift | Magnetic field, nuclear magnetic moment | Shielding constant |
+| NMR spin–spin coupling | Two nuclear magnetic moments | Coupling constant *J* |
+| EPR g tensor | Magnetic field, electron spin | g value |
+
+Raman intensities need the polarizability, a second derivative with respect to the field, differentiated once more with respect to the positions: a third derivative.
+
+All of these belong to the one structure given to the program. A measured value is an average over vibrations, conformers and solvent, and that difference remains.
+
+## 2. Infrared spectra
+
+### Frequencies
+
+The matrix of second derivatives of the energy (the Hessian), weighted with the atomic masses and diagonalized, gives the harmonic frequencies *ω*. Calculate the Hessian with the same method as the optimization. With another method, the forces are not zero at that structure and the frequencies lose their meaning.
+
+A harmonic frequency is not the same quantity as a measured fundamental *ν*. The real potential is not harmonic, and *ν* of an X–H stretch is about 4% lower than *ω*. The table shows formaldehyde: harmonic frequencies with def2-QZVPP and the measured values [1] (cm⁻¹).
+
+| Vibration | Measured | HF | PBE | B3LYP | PBE0 |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| CH₂ out of plane | 1167 | 1338 | 1151 | 1201 | 1205 |
+| CH₂ rock | 1249 | 1372 | 1223 | 1267 | 1267 |
+| CH₂ scissor | 1500 | 1651 | 1481 | 1532 | 1530 |
+| C=O stretch | 1746 | 1995 | 1763 | 1815 | 1850 |
+| CH symmetric stretch | 2783 | 3086 | 2790 | 2878 | 2900 |
+| CH antisymmetric stretch | 2843 | 3155 | 2836 | 2934 | 2961 |
+
+PBE comes close to experiment because two errors cancel: its harmonic frequencies are too low, and anharmonicity is neglected.
+
+### Scaling factors
+
+Most of the deviation is systematic, so it is corrected with a factor determined for each method and basis set [2]. A fit to the 9 vibrations of water and formaldehyde gives:
+
+| | HF | PBE | B3LYP | PBE0 |
+| :--- | ---: | ---: | ---: | ---: |
+| Mean absolute error, uncorrected (cm⁻¹) | 268 | 22 | 75 | 99 |
+| Scaling factor | 0.892 | 0.994 | 0.966 | 0.954 |
+| Mean absolute error, scaled (cm⁻¹) | 28 | 22 | 14 | 28 |
+
+These come from only 9 vibrations. For real work, use published factors fitted to many molecules. The factor for zero-point energies differs from the one for fundamentals.
+
+### Anharmonicity
+
+With the third and fourth derivatives, second-order vibrational perturbation theory (VPT2) gives the fundamentals without any factor [3].
+
+$$
+\nu_i = \omega_i + 2x_{ii} + \frac{1}{2}\sum_{j \neq i} x_{ij}
+$$
+
+The *x*<sub>*ij*</sub> are the anharmonic constants. Overtones and combination bands follow as well. The Hessian has to be calculated many times, so the method suits small molecules. It cannot be used as it is for soft torsions, or when levels of similar energy mix (Fermi resonance).
+
+### Intensities and line shapes
+
+The infrared intensity depends on the change of the dipole moment along the vibrational coordinate *Q*.
+
+$$
+A \propto \left| \frac{\partial \boldsymbol{\mu}}{\partial Q} \right|^2
+$$
+
+The unit is km/mol. C=O and C–O stretches are strong. The symmetric stretches of a molecule with a center of inversion do not appear.
+
+The calculation gives only positions and intensities. To resemble a measured spectrum, each line is given the shape of a Gaussian or Lorentzian of a chosen width. That width is not a calculated result.
+
+![Calculated infrared spectrum of ethyl acetate](../img/ethyl_acetate_ir.png)
+
+Figure 1. Infrared spectrum of ethyl acetate, calculated with r²SCAN-3c. The bars are the calculated lines, and the curve includes the width.
+
+### Isotopes
+
+The Hessian does not depend on the atomic masses. The frequencies of another isotope follow from the same Hessian with different masses. In a diatomic molecule *ω* is inversely proportional to the square root of the reduced mass, so replacing O–H by O–D multiplies the stretching frequency by 0.73. This helps to confirm an assignment.
+
+## 3. Raman spectra
+
+Raman intensities depend on the change of the polarizability. For randomly oriented molecules the Raman activity is [4]:
+
+$$
+S = 45\,\alpha'^2 + 7\,\gamma'^2
+$$
+
+Here *α*′ and *γ*′ are the derivatives of the mean polarizability and of its anisotropy with respect to *Q*. The measured intensity also depends on the wavelength of the laser and on the temperature.
+
+- In a molecule with a center of inversion, vibrations seen in the infrared are absent from the Raman spectrum, and vice versa (mutual exclusion)
+- C=C, C≡C and S–S stretches and symmetric ring stretches are strong in Raman
+- Polarizabilities need diffuse functions, so use a larger basis set than for frequencies alone
+- When the laser is close to an absorption band, certain vibrations are strongly enhanced (resonance Raman). The equation above does not apply then
+
+## 4. NMR chemical shifts
+
+### Shielding and chemical shift
+
+The electrons change the magnetic field at a nucleus by a factor of (1 − *σ*), where *σ* is the shielding constant. The chemical shift is the difference from a reference compound.
+
+$$
+\delta \approx \sigma_{\mathrm{ref}} - \sigma
+$$
+
+The calculated *σ* must not depend on the choice of origin. The GIAO method [5], with basis functions that depend on the magnetic field, ensures this. Some basis sets, such as pcSseg-*n* [6], are made for shielding constants.
+
+### Example
+
+The table compares ¹³C shifts with values measured in CDCl₃ [7] (ppm). The structures were optimized with PBE0-D3(BJ)/def2-TZVP, and the shieldings calculated with pcSseg-2 and CPCM (chloroform). Only the last column uses def2-SVP.
+
+| Carbon | Measured | HF | PBE | TPSS | B3LYP | PBE0 | PBE0/def2-SVP |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Acetonitrile CH₃ | 1.9 | 1.6 | 0.3 | 2.6 | 0.5 | 1.1 | −0.5 |
+| Ethanol CH₃ | 18.4 | 19.9 | 19.6 | 20.1 | 20.2 | 19.4 | 17.5 |
+| Acetone CH₃ | 30.9 | 31.3 | 33.9 | 33.3 | 33.7 | 33.8 | 30.0 |
+| Methanol CH₃ | 50.4 | 51.2 | 57.9 | 57.3 | 57.0 | 55.9 | 50.2 |
+| Ethanol CH₂ | 58.3 | 58.4 | 67.8 | 66.6 | 66.6 | 64.8 | 58.0 |
+| 1,4-Dioxane | 67.1 | 65.8 | 75.8 | 73.8 | 74.7 | 72.9 | 64.7 |
+| Acetonitrile CN | 116.4 | 135.8 | 127.3 | 125.6 | 129.4 | 131.3 | 116.0 |
+| Benzene | 128.4 | 139.2 | 137.6 | 133.8 | 139.4 | 139.4 | 127.4 |
+| Acetone CO | 207.1 | 222.3 | 223.4 | 219.9 | 226.1 | 225.1 | 206.7 |
+| **Dichloromethane** | 53.5 | 58.0 | 72.9 | 71.9 | 70.7 | 68.5 | 63.4 |
+| **Chloroform** | 77.4 | 84.3 | 111.1 | 108.5 | 107.2 | 103.6 | 99.7 |
+
+- The larger the shift, the more the calculated value is too high. The error is roughly proportional to the shift
+- The values with def2-SVP are closest to experiment. The error of the small basis set cancels that of the functional, and a larger basis set moves the result away from experiment
+- Carbons bonded to chlorine are far off with every functional. Spin–orbit coupling of a heavy atom changes the shielding of its neighbor [8], and these calculations do not include it. The effect is larger still for bromine and iodine
+
+### Correction with a straight line
+
+Systematic errors are removed by fitting a straight line between calculated and measured values of known compounds [9]. For PBE0, a fit to the 9 carbons without chlorine gives:
+
+> *δ* = 0.914 (*σ*<sub>TMS</sub> − *σ*) − 0.04
+
+The mean absolute error falls from 7.4 to 1.1 ppm.
+
+![Differences between calculated and measured chemical shifts](../img/nmr_errors.png)
+
+Figure 2. Errors of the ¹³C chemical shifts with PBE0/pcSseg-2. Circles are referenced to TMS, and squares are corrected with the straight line.
+
+The line has to be determined for each combination of method, basis set, optimization and solvent.
+
+### Averages
+
+NMR measures the average of conformers that interchange quickly. With the fraction *p*<sub>*i*</sub> of conformer *i*, the chemical shift is *δ* = Σ *p*<sub>*i*</sub>*δ*<sub>*i*</sub>. Nuclei that exchange places, such as the three hydrogens of a methyl group, are averaged too.
+
+The shifts of OH and NH hydrogens change greatly with hydrogen bonding, concentration and temperature. A calculation of one molecule cannot reproduce them.
+
+## 5. Spin–spin coupling
+
+The coupling constant *J* between nuclear spins is transmitted by the bonding electrons. Without relativity it is the sum of four terms, and between hydrogens the Fermi contact term is the largest. This term depends on the electron density at the nuclei, so the basis set has to describe the region close to them. The pcJ-*n* sets [10] are made for coupling constants.
+
+Across three bonds, ³*J*<sub>HH</sub> depends on the dihedral angle *φ* (the Karplus relation [11]).
+
+$$
+{}^{3}J(\varphi) = A\cos^2\varphi + B\cos\varphi + C
+$$
+
+![Coupling constant of ethane against the dihedral angle](../img/karplus.png)
+
+Figure 3. ³*J*<sub>HH</sub> of ethane (B3LYP/pcJ-2). The points are calculated, and the line is the equation with *A* = 16.5, *B* = −0.9 and *C* = 0.5 Hz.
+
+It is below 1 Hz near 90° and largest at 180°. *J* therefore reveals conformation and stereochemistry. Substituents change *A*, *B* and *C*.
+
+When the C–C bond rotates quickly, the average is seen. For staggered ethane it is (18.0 + 4.4 + 4.4) / 3 = 8.9 Hz.
+
+Ethyl acetate calculated with PBE0/pcJ-2 gives:
+
+| Hydrogen | *δ* calculated (ppm) | *δ* measured [7] (ppm) | *J* calculated (Hz) | *J* measured [7] (Hz) |
+| :--- | ---: | ---: | ---: | ---: |
+| CH₃CO | 1.97 | 2.05 | | |
+| OCH₂ | 4.03 | 4.12 | 7.7 | 7 |
+| CH₂CH₃ | 1.23 | 1.26 | 7.7 | 7 |
+
+![Calculated 1H NMR spectrum of ethyl acetate](../img/ethyl_acetate_nmr.png)
+
+Figure 4. ¹H NMR spectrum of ethyl acetate drawn from the calculated *δ* and *J* (400 MHz).
+
+## 6. EPR
+
+For molecules with unpaired electrons, two quantities determine the EPR spectrum.
+
+- The g tensor: the position of the line. Its deviation from the free-electron value 2.0023 comes mainly from spin–orbit coupling [12]
+- The hyperfine coupling constant *a*: the splitting of the line, from the interaction between nuclear spin and unpaired electron
+
+The isotropic part of *a* is proportional to the spin density at the nucleus.
+
+$$
+a_{\mathrm{iso}} = \frac{2\mu_0}{3}\, g_e \mu_B\, g_N \mu_N\, \frac{\rho^{\alpha-\beta}(\mathbf{R}_N)}{2S}
+$$
+
+Calculated values for the methyl radical (MHz):
+
+| Functional (EPR-III) | *a*(¹H) | *a*(¹³C) |
+| :--- | ---: | ---: |
+| HF | −122.1 | 162.8 |
+| PBE | −64.4 | 65.1 |
+| TPSS | −66.3 | 90.9 |
+| B3LYP | −65.2 | 81.2 |
+| PBE0 | −72.4 | 79.6 |
+
+| Basis set (B3LYP) | *a*(¹H) | *a*(¹³C) |
+| :--- | ---: | ---: |
+| def2-SVP | −60.7 | 207.6 |
+| def2-TZVP | −60.5 | 76.0 |
+| def2-QZVPP | −63.0 | 83.8 |
+| EPR-II | −66.7 | 85.3 |
+| EPR-III | −65.2 | 81.2 |
+
+- The unpaired electron occupies a carbon 2p orbital, whose density at the nucleus is zero. *a* arises from a small spin polarization of the inner electrons, so methods differ strongly
+- HF overestimates the spin polarization
+- def2-SVP describes the core coarsely and more than doubles the ¹³C value. Use basis sets with a fine description near the nucleus, such as EPR-II and EPR-III
+
+The measured ¹³C value is 38.3 G (107 MHz) [13]. Calculations at the planar structure give much less, because the out-of-plane vibration mixes 2s character into the orbital of the unpaired electron and raises *a*. In the calculations of ref. [13], the planar structure gives 27.0 G and vibration adds about 11 G. For g = 2.0023, 1 G corresponds to 2.80 MHz.
+
+The g values were also calculated with B3LYP/EPR-III.
+
+| Radical | *g*₁ | *g*₂ | *g*₃ | Mean |
+| :--- | ---: | ---: | ---: | ---: |
+| Methyl | 2.0022 | 2.0029 | 2.0029 | 2.0027 |
+| *p*-Benzosemiquinone anion (water, CPCM) | 2.0021 | 2.0063 | 2.0123 | 2.0069 |
+
+The semiquinone has larger g values because much of the spin density is on oxygen, whose spin–orbit coupling is stronger than that of carbon.
+
+## 7. UV/Vis spectra
+
+TD-DFT and related methods give excitation energies and oscillator strengths. The errors of the methods and calculated absorption wavelengths of dyes are in [Excited States in Detail](EXCITED_DETAILS.md#11-differences-between-methods).
+
+## 8. Comparing with experiment
+
+1. Search for conformers and keep all that contribute more than a few percent
+2. Optimize the structures and check that there are no imaginary frequencies
+3. Calculate the spectrum with a basis set suited to it
+4. Correct with a scaling factor or a straight line
+5. Average over the conformers
+6. Check the conditions of the measurement (solvent, temperature, solid or solution)
+
+If there are several candidate structures, calculate all of them with the same method and see which fits best. When the candidates differ by less than the error of the method, the calculation cannot decide.
+
+| Spectrum | Starting point |
+| :--- | :--- |
+| Infrared, Raman | B3LYP-D3(BJ) or r²SCAN-3c, scaling factor |
+| ¹H and ¹³C shifts | PBE0/pcSseg-2, GIAO, CPCM, corrected with a straight line |
+| Spin–spin coupling | PBE0/pcJ-2 |
+| EPR | B3LYP/EPR-III |
+
+In ORCA, frequencies are requested with `Freq`, shieldings with `NMR`, and couplings and EPR with `%eprnmr`. All inputs are in the example folder.
+
+## References
+
+1. T. Shimanouchi, *Tables of Molecular Vibrational Frequencies, Consolidated Volume I*, NSRDS-NBS 39, **1972**. [doi:10.6028/NBS.NSRDS.39](https://doi.org/10.6028/NBS.NSRDS.39)
+2. A. P. Scott, L. Radom, *J. Phys. Chem.* **1996**, *100*, 16502–16513. [doi:10.1021/jp960976r](https://doi.org/10.1021/jp960976r)
+3. V. Barone, *J. Chem. Phys.* **2005**, *122*, 014108. [doi:10.1063/1.1824881](https://doi.org/10.1063/1.1824881)
+4. D. Porezag, M. R. Pederson, *Phys. Rev. B* **1996**, *54*, 7830–7836. [doi:10.1103/PhysRevB.54.7830](https://doi.org/10.1103/PhysRevB.54.7830)
+5. K. Wolinski, J. F. Hinton, P. Pulay, *J. Am. Chem. Soc.* **1990**, *112*, 8251–8260. [doi:10.1021/ja00179a005](https://doi.org/10.1021/ja00179a005)
+6. F. Jensen, *J. Chem. Theory Comput.* **2015**, *11*, 132–138. [doi:10.1021/ct5009526](https://doi.org/10.1021/ct5009526)
+7. H. E. Gottlieb, V. Kotlyar, A. Nudelman, *J. Org. Chem.* **1997**, *62*, 7512–7515. [doi:10.1021/jo971176v](https://doi.org/10.1021/jo971176v)
+8. M. Kaupp, O. L. Malkina, V. G. Malkin, P. Pyykkö, *Chem. Eur. J.* **1998**, *4*, 118–126. [doi:10.1002/(SICI)1521-3765(199801)4:1&lt;118::AID-CHEM118&gt;3.0.CO;2-6](https://doi.org/10.1002/%28SICI%291521-3765%28199801%294%3A1%3C118%3A%3AAID-CHEM118%3E3.0.CO%3B2-6)
+9. M. W. Lodewyk, M. R. Siebert, D. J. Tantillo, *Chem. Rev.* **2012**, *112*, 1839–1862. [doi:10.1021/cr200106v](https://doi.org/10.1021/cr200106v)
+10. F. Jensen, *J. Chem. Theory Comput.* **2006**, *2*, 1360–1369. [doi:10.1021/ct600166u](https://doi.org/10.1021/ct600166u)
+11. M. Karplus, *J. Chem. Phys.* **1959**, *30*, 11–15. [doi:10.1063/1.1729860](https://doi.org/10.1063/1.1729860)
+12. F. Neese, *J. Chem. Phys.* **2001**, *115*, 11080–11096. [doi:10.1063/1.1419058](https://doi.org/10.1063/1.1419058)
+13. A. Y. Adam, A. Yachmenev, S. N. Yurchenko, P. Jensen, *J. Chem. Phys.* **2015**, *143*, 244306. [doi:10.1063/1.4938253](https://doi.org/10.1063/1.4938253)

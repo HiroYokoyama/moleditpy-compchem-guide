@@ -283,6 +283,10 @@ The measured absorption maxima [19] are compared with the first strong band from
 | Coumarin 1 | ethanol | 373 | 414 | 364 | 353 | 329 | 328 | 318 |
 | Mean absolute error (eV) | | | 0.54 | 0.31 | 0.26 | 0.16 | 0.19 | 0.20 |
 
+![Calculated and measured absorption wavelengths of dyes](../img/dye_wavelengths.png)
+
+Figure 6. The values of the table on a wavelength axis. The vertical bars are the measured absorption maxima.
+
 The more HF exchange, the shorter the wavelength. The best functional differs between molecules: *ω*B97X-D3 and M06-2X are close for stilbene and anthracene, B3LYP for coumarin 1. To choose a functional, first calculate molecules of similar structure whose spectra are known.
 
 The same error of 0.1 eV is 7 nm at 300 nm but 29 nm at 600 nm. Compare methods by energy, not by wavelength. The vertical excitation energy is also not exactly the absorption maximum ([Section 3](#3-the-shape-and-strength-of-a-band)).
