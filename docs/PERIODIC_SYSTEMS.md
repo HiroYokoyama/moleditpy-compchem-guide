@@ -14,7 +14,6 @@ What is added when DFT is extended from molecules to crystals, and how to choose
 - [6. What can be obtained](#6-what-can-be-obtained)
 - [7. Surfaces](#7-surfaces)
 - [8. Defects and disorder](#8-defects-and-disorder)
-- [9. Plugins for MoleditPy](#9-plugins-for-moleditpy)
 - [References](#references)
 
 ## 1. Differences from molecular DFT
@@ -46,7 +45,7 @@ In metals the occupation changes abruptly at the Fermi surface. Smearing, which 
 
 ![Crystal of GaAs](../img/gaas.png)
 
-Figure 1. A crystal of GaAs. The white, red, green and blue lines are the unit cell. Only the unit cell is calculated; the rest follows from the periodicity. Drawn with CIF Viewer in MoleditPy.
+Figure 1. A crystal of GaAs. The white, red, green and blue lines are the unit cell. Only the unit cell is calculated; the rest follows from the periodicity.
 
 ## 3. Plane waves and the cutoff
 
@@ -137,15 +136,6 @@ The NEB method finds transition states by optimizing a path between the initial 
 ## 8. Defects and disorder
 
 An impurity or vacancy is placed once in a large supercell. Charged defects need a correction for the electrostatic interaction between their images. Solid solutions and amorphous materials have no single structure, so many arrangements are studied. If there are very many, [machine-learning potentials](ML_POTENTIALS.md) help.
-
-## 9. Plugins for MoleditPy
-
-| Purpose | Plugins |
-| :--- | :--- |
-| Crystal structures | [CIF Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CIF%20Viewer), [Cell Editor](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Cell%20Editor) |
-| Surfaces | [Slab Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Slab%20Builder) |
-| Input files | [VASP Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=VASP%20Input%20Generator), [Quantum ESPRESSO Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Quantum%20ESPRESSO%20Input%20Generator), [CP2K Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CP2K%20Input%20Generator) |
-| Results | [VASP Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=VASP%20Result%20Analyzer), [Quantum ESPRESSO Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Quantum%20ESPRESSO%20Result%20Analyzer) |
 
 ## References
 

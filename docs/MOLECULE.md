@@ -6,7 +6,7 @@ How to study the structure, reactions and properties of a single molecule with q
 
 ![Electrostatic potential of benzene](../img/esp_benzene.png)
 
-Figure 1. An example of a calculated property: the electrostatic potential in color on a surface of the electron density of benzene. It is negative (red) above and below the ring and positive (blue) on the side of the hydrogens. Drawn with ESP Analyzer in MoleditPy.
+Figure 1. An example of a calculated property: the electrostatic potential in color on a surface of the electron density of benzene. It is negative (red) above and below the ring and positive (blue) on the side of the hydrogens.
 
 ## Contents
 
@@ -17,7 +17,6 @@ Figure 1. An example of a calculated property: the electrostatic potential in co
 - [5. Kinds of energy](#5-kinds-of-energy)
 - [6. Properties](#6-properties)
 - [7. When one molecule is not enough](#7-when-one-molecule-is-not-enough)
-- [8. Plugins for MoleditPy](#8-plugins-for-moleditpy)
 - [References](#references)
 
 ## 1. Steps of a study
@@ -59,8 +58,8 @@ If several conformers lie within 2 kcal/mol, compare the average weighted by the
 | GGA | PBE, BP86 | Fast; good for optimizations; tends to give barriers that are too low |
 | Meta-GGA | TPSS, r²SCAN | Nearly as fast as GGA and often more accurate |
 | Hybrid | B3LYP, PBE0, M06-2X | Standard for reaction energies and barriers of organic molecules |
-| Range-separated | ωB97X-D, CAM-B3LYP | Charge-transfer excitations, diffuse electrons |
-| Double hybrid | B2PLYP, ωB97M(2) | Among the most accurate in DFT; cost similar to MP2 |
+| Range-separated | *ω*B97X-D, CAM-B3LYP | Charge-transfer excitations, diffuse electrons |
+| Double hybrid | B2PLYP, *ω*B97M(2) | Among the most accurate in DFT; cost similar to MP2 |
 
 A dispersion correction (D3, D4 or VV10) is standard, also for small molecules. B3LYP/6-31G(d) without it can agree with experiment because errors happen to cancel, and is no longer recommended [2]. GMTKN55 [3] compares the functionals.
 
@@ -142,19 +141,6 @@ Wavefunction analysis is explained on another site: [Reading a Wavefunction](htt
 - There are too many conformers, or temperature matters: average over MD
 
 Section 6 of the [map](MAP.md) shows which method to turn to.
-
-## 8. Plugins for MoleditPy
-
-| Step | Plugins |
-| :--- | :--- |
-| Conformers | [Conformational Search](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Conformational%20Search), [xTB Optimizer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=xTB%20Optimizer) |
-| Input files | [ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro), [Gaussian Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Input%20Generator%20Pro), [GAMESS Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Input%20Generator%20Pro), [PySCF Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=PySCF%20Input%20Generator), [Psi4 Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Psi4%20Input%20Generator) |
-| Calculation inside MoleditPy | [PySCF Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=PySCF%20Calculator), [Tblite Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Tblite%20Calculator), [AIMNet2 Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=AIMNet2%20Calculator) |
-| Results: orbitals, vibrations, spectra | [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer), [Gaussian Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Result%20Analyzer), [GAMESS Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Result%20Analyzer), [Molden Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Molden%20Analyzer) |
-| Reaction energy diagrams | [Reaction Energy Diagram](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Reaction%20Energy%20Diagram) |
-| NMR prediction | [NMR Predictor (nmrshiftdb2)](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NMR%20Predictor%20%28nmrshiftdb2%29), [NMR Predictor (CASCADE)](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NMR%20Predictor%20%28CASCADE%29), [NMR 2D Predictor (nmrshiftdb2)](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NMR%202D%20Predictor%20%28nmrshiftdb2%29) |
-| Aromaticity | [NICS Placer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NICS%20Placer), [HOMA Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=HOMA%20Analyzer) |
-| Wavefunction analysis | [QTAIM Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=QTAIM%20Analyzer), [NCI Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NCI%20Analyzer), [IGMH Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=IGMH%20Analyzer), [ESP Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ESP%20Analyzer), [ELF Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ELF%20Analyzer), [Fukui Function Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Fukui%20Function%20Analyzer) |
 
 ## References
 

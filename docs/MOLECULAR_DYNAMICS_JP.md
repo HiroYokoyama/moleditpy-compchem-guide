@@ -15,7 +15,6 @@
 - [7. 自由エネルギーとまれな現象](#7-自由エネルギーとまれな現象)
 - [8. AIMD](#8-aimd)
 - [9. QM/MM](#9-qmmm)
-- [10. MoleditPy のプラグイン](#10-moleditpy-のプラグイン)
 - [参考文献](#参考文献)
 
 ## 1. 運動方程式を解く
@@ -79,7 +78,7 @@ $$
 
 ![水の箱](../img/water_box.png)
 
-図 1. イブプロフェン 1 分子を水 784 分子に入れた周期的な箱（2385 原子）。MD の出発点になります。MoleditPy の MD System Builder で作成し、Large System Viewer で描画。
+図 1. イブプロフェン 1 分子を水 784 分子に入れた周期的な箱（2385 原子）。MD の出発点になります。
 
 ## 4. なぜ平均が物性になるか
 
@@ -99,7 +98,7 @@ $$
 | NVT | 粒子数、体積、温度 | 密度が決まった系 |
 | NPT | 粒子数、圧力、温度 | 実験と同じ条件、密度を求める |
 
-温度を保つには熱浴を使います。Nosé–Hoover 法 [3, 4] と速度スケーリング法 [5] は正しい分布を与えます。Berendsen 法は、ゆらぎが小さくなりすぎるので平衡化だけに使います。
+温度を保つには熱浴を使います。Nosé–Hoover 法 [3, 4] と確率的な速度スケーリング法 [5] は正しい分布を与えます。Berendsen 法は、ゆらぎが小さくなりすぎるので平衡化だけに使います。
 
 ### モンテカルロ法
 
@@ -190,17 +189,6 @@ E = E_{\mathrm{QM}} + E_{\mathrm{MM}} + E_{\mathrm{QM/MM}}
 $$
 
 最後の項が両者の相互作用です。境界で共有結合を切る場合は、水素などでふさぎます。結果は QM 領域の大きさに依存するので、広げて確かめます。
-
-## 10. MoleditPy のプラグイン
-
-| 目的 | プラグイン |
-| :--- | :--- |
-| 力場 | [Force Field Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Force%20Field%20Builder) |
-| 系の作成 | [MD System Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20System%20Builder)、[Bilayer Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Bilayer%20Builder%20%28Packmol-GUI%20for%20MoleditPy%29) |
-| 入力の作成 | [GROMACS Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GROMACS%20Input%20Generator)、[LAMMPS Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=LAMMPS%20Input%20Generator)、[OpenMM Script Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OpenMM%20Script%20Generator) |
-| 表示 | [MD Trajectory Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20Trajectory%20Viewer)、[Large System Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Large%20System%20Viewer) |
-| 解析 | [Trajectory Analysis](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Trajectory%20Analysis)、[Membrane Analysis](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Membrane%20Analysis) |
-| AIMD | [CP2K Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CP2K%20Input%20Generator)、[VASP Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=VASP%20Input%20Generator) |
 
 ## 参考文献
 

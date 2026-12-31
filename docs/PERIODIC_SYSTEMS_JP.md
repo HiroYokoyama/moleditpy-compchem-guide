@@ -14,7 +14,6 @@
 - [6. 求められる量](#6-求められる量)
 - [7. 表面](#7-表面)
 - [8. 欠陥と乱れ](#8-欠陥と乱れ)
-- [9. MoleditPy のプラグイン](#9-moleditpy-のプラグイン)
 - [参考文献](#参考文献)
 
 ## 1. 分子の DFT との違い
@@ -46,7 +45,7 @@ $$
 
 ![GaAs の結晶](../img/gaas.png)
 
-図 1. GaAs の結晶。白と赤・緑・青の線が単位胞です。計算するのは単位胞だけで、残りは周期性から決まります。MoleditPy の CIF Viewer で描画。
+図 1. GaAs の結晶。白と赤・緑・青の線が単位胞です。計算するのは単位胞だけで、残りは周期性から決まります。
 
 ## 3. 平面波とカットオフ
 
@@ -137,15 +136,6 @@ $$
 ## 8. 欠陥と乱れ
 
 不純物や空孔は、大きなスーパーセルに 1 個だけ入れて計算します。帯電した欠陥では、写しどうしの静電相互作用を補正します。固溶体や非晶質には 1 つの構造がないので、多数の配置を調べます。数が多いときは、[機械学習ポテンシャル](ML_POTENTIALS_JP.md)が役立ちます。
-
-## 9. MoleditPy のプラグイン
-
-| 目的 | プラグイン |
-| :--- | :--- |
-| 結晶構造 | [CIF Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CIF%20Viewer)、[Cell Editor](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Cell%20Editor) |
-| 表面 | [Slab Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Slab%20Builder) |
-| 入力の作成 | [VASP Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=VASP%20Input%20Generator)、[Quantum ESPRESSO Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Quantum%20ESPRESSO%20Input%20Generator)、[CP2K Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CP2K%20Input%20Generator) |
-| 結果の表示 | [VASP Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=VASP%20Result%20Analyzer)、[Quantum ESPRESSO Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Quantum%20ESPRESSO%20Result%20Analyzer) |
 
 ## 参考文献
 

@@ -12,7 +12,6 @@ Which questions a calculation can answer, how accurate the answers are, and whic
 - [4. Questions that are hard to answer](#4-questions-that-are-hard-to-answer)
 - [5. What limits the range of a method](#5-what-limits-the-range-of-a-method)
 - [6. Before you trust a result](#6-before-you-trust-a-result)
-- [7. Plugins for MoleditPy](#7-plugins-for-moleditpy)
 - [References](#references)
 
 ## 1. What calculations are good at
@@ -98,16 +97,6 @@ Every method rests on assumptions. Outside them a calculation can finish normall
 The 4th question matters most. If two paths differ by 1 kcal/mol and the error is 3 kcal/mol, the calculation cannot tell which one is preferred.
 
 In a paper, give the program and its version, the method, basis set, solvent model, temperature and standard state, and the coordinates, so that others can repeat the calculation.
-
-## 7. Plugins for MoleditPy
-
-| Purpose | Plugins |
-| :--- | :--- |
-| Quantum chemistry input | [ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro), [Gaussian Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Input%20Generator%20Pro), [GAMESS Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Input%20Generator%20Pro), [Q-Chem Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Q-Chem%20Input%20Generator), [Psi4 Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Psi4%20Input%20Generator) |
-| Calculation inside MoleditPy | [PySCF Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=PySCF%20Calculator), [Tblite Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Tblite%20Calculator) |
-| Reaction energy diagrams | [Reaction Energy Diagram](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Reaction%20Energy%20Diagram) |
-| Preparing and analyzing MD | [MD System Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20System%20Builder), [Trajectory Analysis](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Trajectory%20Analysis) |
-| Crystals and surfaces | [CIF Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CIF%20Viewer), [Slab Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Slab%20Builder) |
 
 ## References
 

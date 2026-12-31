@@ -14,7 +14,6 @@ DFT などで計算したエネルギーと力を学習し、DFT に近い精度
 - [6. 限界](#6-限界)
 - [7. Δ 学習](#7-δ-学習)
 - [8. いつ使うか](#8-いつ使うか)
-- [9. MoleditPy のプラグイン](#9-moleditpy-のプラグイン)
 - [参考文献](#参考文献)
 
 ## 1. 何をしているか
@@ -80,7 +79,7 @@ $$
 
 ![パクリタキセル](../img/paclitaxel.png)
 
-図 1. パクリタキセル（C₄₇H₅₁NO₁₄、113 原子）。DFT の最適化には時間がかかりますが、有機分子の汎用モデルならすぐに終わる大きさです。MoleditPy で描画。
+図 1. パクリタキセル（C₄₇H₅₁NO₁₄、113 原子）。DFT の最適化には時間がかかりますが、有機分子の汎用モデルならすぐに終わる大きさです。
 
 ## 5. 使えるかを確かめる
 
@@ -141,14 +140,6 @@ $$
 | 珍しい元素や酸化数 | 学習データを確かめる。なければ DFT |
 
 全体像は総説 [8] にまとまっています。
-
-## 9. MoleditPy のプラグイン
-
-| 目的 | プラグイン |
-| :--- | :--- |
-| 有機分子 | [AIMNet2 Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=AIMNet2%20Calculator) |
-| 金属錯体を含む分子 | [OrbMol Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OrbMol%20Calculator) |
-| DFT での確認 | [PySCF Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=PySCF%20Calculator)、[ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro) |
 
 ## 参考文献
 

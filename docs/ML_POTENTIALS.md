@@ -14,7 +14,6 @@ These potentials learn energies and forces from DFT or similar calculations and 
 - [6. Limits](#6-limits)
 - [7. Δ-learning](#7-δ-learning)
 - [8. When to use them](#8-when-to-use-them)
-- [9. Plugins for MoleditPy](#9-plugins-for-moleditpy)
 - [References](#references)
 
 ## 1. What they do
@@ -80,7 +79,7 @@ If a model does not fit your purpose, it can be trained further on a small amoun
 
 ![Paclitaxel](../img/paclitaxel.png)
 
-Figure 1. Paclitaxel (C₄₇H₅₁NO₁₄, 113 atoms). Optimizing it with DFT takes long, but a general-purpose model for organic molecules does it quickly. Drawn in MoleditPy.
+Figure 1. Paclitaxel (C₄₇H₅₁NO₁₄, 113 atoms). Optimizing it with DFT takes long, but a general-purpose model for organic molecules does it quickly.
 
 ## 5. Checking a model
 
@@ -141,14 +140,6 @@ The difference is smoother than the energy itself, so less data is needed. This 
 | Unusual elements or oxidation states | Check the training data; if they are missing, use DFT |
 
 A review [8] gives the whole picture.
-
-## 9. Plugins for MoleditPy
-
-| Purpose | Plugins |
-| :--- | :--- |
-| Organic molecules | [AIMNet2 Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=AIMNet2%20Calculator) |
-| Molecules including metal complexes | [OrbMol Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OrbMol%20Calculator) |
-| Confirmation with DFT | [PySCF Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=PySCF%20Calculator), [ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro) |
 
 ## References
 

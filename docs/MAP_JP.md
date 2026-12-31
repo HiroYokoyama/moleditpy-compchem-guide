@@ -20,7 +20,6 @@ DFT、MD、AIMD、MLIP といった言葉は、同じ種類のものを並べた
 - [6. 問いから選ぶ](#6-問いから選ぶ)
 - [7. 誤差はどこから来るか](#7-誤差はどこから来るか)
 - [8. 原子より上のスケール](#8-原子より上のスケール)
-- [9. MoleditPy のプラグイン](#9-moleditpy-のプラグイン)
 - [参考文献](#参考文献)
 
 ## 1. 何を見るか
@@ -129,23 +128,6 @@ AIMD は電子を毎ステップ解くので、結合の組み替えを扱えま
 | 有限要素法、流体計算 | 応力、温度、流速の場 | 部品、反応器 |
 
 下のスケールの計算は、上のスケールに値を渡します。DFT の障壁は速度論モデルの速度定数に、MD の粘度や弾性率は連続体の計算に使えます。どの段でも、渡した値の誤差は上へ伝わります。
-
-## 9. MoleditPy のプラグイン
-
-[MoleditPy](https://hiroyokoyama.github.io/python_molecular_editor/) は、構造を作って計算の入力と結果を扱うエディタです。このページの内容に対応するプラグインを挙げます。
-
-| 用途 | プラグイン |
-| :--- | :--- |
-| 分子の量子化学計算 | [PySCF Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=PySCF%20Calculator)、[ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro)、[Gaussian Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Input%20Generator%20Pro)、[GAMESS Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Input%20Generator%20Pro) |
-| 半経験的方法 | [xTB Optimizer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=xTB%20Optimizer)、[Tblite Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Tblite%20Calculator)、[MOPAC Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MOPAC%20Input%20Generator) |
-| 機械学習ポテンシャル | [AIMNet2 Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=AIMNet2%20Calculator)、[OrbMol Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OrbMol%20Calculator) |
-| 古典 MD | [Force Field Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Force%20Field%20Builder)、[MD System Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20System%20Builder)、[GROMACS Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GROMACS%20Input%20Generator)、[LAMMPS Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=LAMMPS%20Input%20Generator)、[OpenMM Script Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OpenMM%20Script%20Generator) |
-| トラジェクトリの解析 | [MD Trajectory Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20Trajectory%20Viewer)、[Trajectory Analysis](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Trajectory%20Analysis) |
-| 脂質膜 | [Bilayer Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Bilayer%20Builder%20%28Packmol-GUI%20for%20MoleditPy%29)、[Membrane Analysis](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Membrane%20Analysis) |
-| 結晶・表面 | [CIF Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CIF%20Viewer)、[Cell Editor](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Cell%20Editor)、[Slab Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Slab%20Builder)、[VASP Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=VASP%20Input%20Generator)、[Quantum ESPRESSO Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Quantum%20ESPRESSO%20Input%20Generator)、[CP2K Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CP2K%20Input%20Generator) |
-| 計算の投入 | [Job Manager](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Job%20Manager)、[ORCA Batch Runner](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Batch%20Runner) |
-
-すべての一覧は [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) にあります。
 
 ## 参考文献
 

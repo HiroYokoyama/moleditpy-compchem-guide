@@ -15,7 +15,6 @@ Molecular dynamics follows the motion of the atoms and gives the properties of a
 - [7. Free energies and rare events](#7-free-energies-and-rare-events)
 - [8. AIMD](#8-aimd)
 - [9. QM/MM](#9-qmmm)
-- [10. Plugins for MoleditPy](#10-plugins-for-moleditpy)
 - [References](#references)
 
 ## 1. Solving the equations of motion
@@ -79,7 +78,7 @@ In a small box too many molecules are at the surface. If the box is repeated wit
 
 ![Box of water](../img/water_box.png)
 
-Figure 1. A periodic box with 1 ibuprofen molecule in 784 water molecules (2385 atoms), a starting point for MD. Built with MD System Builder and drawn with Large System Viewer in MoleditPy.
+Figure 1. A periodic box with 1 ibuprofen molecule in 784 water molecules (2385 atoms), a starting point for MD.
 
 ## 4. Why averages are properties
 
@@ -190,17 +189,6 @@ E = E_{\mathrm{QM}} + E_{\mathrm{MM}} + E_{\mathrm{QM/MM}}
 $$
 
 The last term is the interaction between them. Where the border cuts a covalent bond, it is capped, for example with hydrogen. The result depends on the size of the QM region, so enlarge it as a check.
-
-## 10. Plugins for MoleditPy
-
-| Purpose | Plugins |
-| :--- | :--- |
-| Force fields | [Force Field Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Force%20Field%20Builder) |
-| Building systems | [MD System Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20System%20Builder), [Bilayer Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Bilayer%20Builder%20%28Packmol-GUI%20for%20MoleditPy%29) |
-| Input files | [GROMACS Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GROMACS%20Input%20Generator), [LAMMPS Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=LAMMPS%20Input%20Generator), [OpenMM Script Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OpenMM%20Script%20Generator) |
-| Viewing | [MD Trajectory Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20Trajectory%20Viewer), [Large System Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Large%20System%20Viewer) |
-| Analysis | [Trajectory Analysis](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Trajectory%20Analysis), [Membrane Analysis](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Membrane%20Analysis) |
-| AIMD | [CP2K Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CP2K%20Input%20Generator), [VASP Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=VASP%20Input%20Generator) |
 
 ## References
 
