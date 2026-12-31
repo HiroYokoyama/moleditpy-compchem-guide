@@ -1,8 +1,67 @@
 # Computational Chemistry Guide
 
-Which calculation answers which question, from single atoms to biomolecules and crystals, in English and Japanese.
+**Read it online: [English](https://hiroyokoyama.github.io/moleditpy-compchem-guide/) ・ [日本語](https://hiroyokoyama.github.io/moleditpy-compchem-guide/index_JP.html)**
 
-The pages are `index.html` and `docs/`; files ending in `_JP` are the Japanese versions. `tools/figures.py` draws the figures. `tools/orca_calculations.py` writes the ORCA inputs behind the tables on basis sets and wavefunction methods and reads the outputs. `examples/` holds sample inputs and outputs.
+Which calculation answers which question, from single atoms to biomolecules and crystals. The guide explains the methods and their limits, and shows how to write the inputs and check the results.
+
+何を、どの手法で計算すればよいか。原子から生体分子、結晶まで、手法の考え方と限界、入力の書き方、結果の確かめ方を説明します。
+
+[![Methods by length and time scale](img/ladder.png)](https://hiroyokoyama.github.io/moleditpy-compchem-guide/)
+
+## Pages
+
+### Start here
+
+| English | 日本語 |
+| :--- | :--- |
+| [What Computational Chemistry Can Tell You](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/SCOPE.html) | [計算化学で何がわかるか](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/SCOPE_JP.html) |
+| [A Map of Computational Chemistry](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/MAP.html) | [計算化学の地図](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/MAP_JP.html) |
+| [Software for Computational Chemistry](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/SOFTWARE.html) | [計算化学のソフトウェア](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/SOFTWARE_JP.html) |
+| [Index](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INDEX_TERMS.html) | [索引](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INDEX_TERMS_JP.html) |
+
+### By scale
+
+| English | 日本語 |
+| :--- | :--- |
+| [Calculations on Molecules](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/MOLECULE.html) | [分子の計算](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/MOLECULE_JP.html) |
+| [DFT of Periodic Systems: Crystals and Surfaces](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/PERIODIC_SYSTEMS.html) | [周期系の DFT：結晶と表面](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/PERIODIC_SYSTEMS_JP.html) |
+| [Intermolecular Forces, Aggregates and Solutions](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INTERMOLECULAR.html) | [分子間力、集合体、溶液](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INTERMOLECULAR_JP.html) |
+| [Molecular Dynamics and Statistical Mechanics](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/MOLECULAR_DYNAMICS.html) | [分子動力学と統計力学](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/MOLECULAR_DYNAMICS_JP.html) |
+| [Machine-Learning Potentials (MLIP)](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/ML_POTENTIALS.html) | [機械学習ポテンシャル（MLIP）](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/ML_POTENTIALS_JP.html) |
+
+### Theory
+
+| English | 日本語 |
+| :--- | :--- |
+| [Theory of Electronic Structure](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/ELECTRONIC_STRUCTURE.html) | [電子状態の理論](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/ELECTRONIC_STRUCTURE_JP.html) |
+| [Comparing Wavefunction Methods](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/WAVEFUNCTION.html) | [波動関数法の比較](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/WAVEFUNCTION_JP.html) |
+| [How DFT Came About, and Its Functionals](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/DFT.html) | [DFT の成り立ちと汎関数](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/DFT_JP.html) |
+| [Comparing DFT Functionals](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/DFT_COMPARISON.html) | [DFT の汎関数を比べる](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/DFT_COMPARISON_JP.html) |
+
+### Using the programs
+
+| English | 日本語 |
+| :--- | :--- |
+| [Using ORCA, Gaussian and xTB](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_MOLECULE.html) | [ORCA、Gaussian、xTB の使い方](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_MOLECULE_JP.html) |
+| [Using VASP and Quantum ESPRESSO](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_PERIODIC.html) | [VASP と Quantum ESPRESSO の使い方](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_PERIODIC_JP.html) |
+| [Using GROMACS, LAMMPS and OpenMM](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_MD.html) | [GROMACS、LAMMPS、OpenMM の使い方](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_MD_JP.html) |
+| [Using Machine-Learning Potentials](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_MLIP.html) | [機械学習ポテンシャルの使い方](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_MLIP_JP.html) |
+
+## Repository
+
+| Path | Contents |
+| :--- | :--- |
+| `index.html`, `docs/` | The pages. Files ending in `_JP` are the Japanese versions |
+| [`examples/`](examples/) | Sample inputs and outputs |
+| `tools/figures.py` | Draws the plots |
+| `tools/orca_calculations.py` | Writes the ORCA inputs behind the tables on basis sets and wavefunction methods, and reads the outputs |
+
+Corrections and suggestions are welcome as [issues](https://github.com/HiroYokoyama/moleditpy-compchem-guide/issues).
+
+## Related
+
+- [MoleditPy](https://hiroyokoyama.github.io/python_molecular_editor/): the molecular editor used for the pictures of molecules
+- [PySCF Calculator tutorial](https://hiroyokoyama.github.io/moleditpy_pyscf-calculator/tutorial/index.html): run a first calculation inside MoleditPy
 
 ## License
 
