@@ -72,7 +72,7 @@ A dispersion correction (D3, D4 or VV10) is standard, also for small molecules. 
 | Triple zeta | def2-TZVP, cc-pVTZ | DFT energies |
 | Quadruple zeta and larger | def2-QZVPP, cc-pVQZ | Wavefunction methods, extrapolation to the basis set limit |
 
-Add diffuse functions for anions and weak interactions. Wavefunction methods depend on the basis set more than DFT does: CCSD(T) with a double-zeta basis set is not accurate.
+Double zeta, together with a dispersion correction, is the lower limit for structures; use triple zeta for them too if you can afford it [2]. Add diffuse functions for anions and weak interactions. Wavefunction methods depend on the basis set more than DFT does: CCSD(T) with a double-zeta basis set is not accurate.
 
 ### When one electron configuration is not enough
 
@@ -88,7 +88,7 @@ Frequencies show what kind of structure an optimization has found.
 | 1 | Transition state |
 | 2 or more | Neither; optimize again without symmetry |
 
-For a transition state, check that the imaginary mode moves along the reaction in question, and follow the intrinsic reaction coordinate (IRC) to see which reactants and products it connects. Small imaginary frequencies of about 10 to 50 cm⁻¹ can come from a coarse integration grid or loose convergence.
+For a transition state, check that the imaginary mode moves along the reaction in question, and follow the intrinsic reaction coordinate (IRC) to see which reactants and products it connects. Imaginary frequencies smaller than 50 to 100 cm⁻¹ can come from a coarse integration grid or loose convergence.
 
 The Eyring equation [4] gives the rate from the free energy of activation Δ*G*<sup>‡</sup>:
 

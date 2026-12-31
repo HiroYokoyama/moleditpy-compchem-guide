@@ -25,7 +25,7 @@ $$
 E = \sum_i E_i(\mathcal{N}_i), \qquad \mathbf{F}_A = -\frac{\partial E}{\partial \mathbf{R}_A}
 $$
 
-𝒩 is the set of atoms within a certain distance (about 5 to 6 Å) of atom *i*. As each atom sees only its neighborhood, the cost is proportional to the number of atoms, and a model trained on small systems can be used for large ones. If the forces are derivatives of the energy, MD conserves the energy.
+𝒩 is the set of atoms within a certain distance (about 5 to 6 Å) of atom *i*. In models with message passing, some information from farther away arrives through the neighbors. As each atom sees only its neighborhood, the cost is proportional to the number of atoms, and a model trained on small systems can be used for large ones. If the forces are derivatives of the energy, MD conserves the energy.
 
 ## 2. Symmetries to respect
 
@@ -95,10 +95,25 @@ The last check is easy and effective, because it tests structures that really oc
 
 ## 6. Limits
 
+### Systems the model has not seen
+
+The greatest weakness is predicting systems that are absent from the training data. DFT solves the same equations for an unusual molecule as for any other. A machine-learning potential interpolates between the examples it has learned, and without similar examples its prediction has no basis. A larger number of atoms alone matters little. These cases are at a disadvantage:
+
+- Elements, oxidation states, charges or spin states absent from the data
+- Types of bonds or functional groups absent from the data
+- Structures far from equilibrium: transition states, half-broken bonds, high temperature and pressure
+- Other surroundings: a model trained only on crystals, used for surfaces or defects
+
+The last two have been observed. Three general-purpose models trained mostly on structures near equilibrium (M3GNet, CHGNet, MACE-MP-0) systematically underestimated energies and forces for surfaces, defects, ion migration barriers, phonons and others [6]. Further training on a small amount of data reduced this error greatly.
+
+Before use, look up which elements and kinds of structures are in the training data. If nothing resembles your system, compare a few structures with DFT; if they disagree, train the model further or use DFT.
+
+### Other limits
+
 | Limit | Reason | Remedy |
 | :--- | :--- | :--- |
 | Sudden errors outside the training range | No physical formula, no guarantee for extrapolation | Monitor the uncertainty, add training data |
-| Distant electrostatic forces are missing | Only nearby atoms are seen | Models that predict charges and add an electrostatic term |
+| Distant electrostatic forces are missing | Only nearby atoms are seen | Models that predict charges and add an electrostatic term, such as AIMNet2 |
 | Charge and spin states are not distinguished | Only elements and coordinates are given | Models that take charge and spin as input |
 | Reactions may fail | No transition states in the training data | Add structures along reaction paths |
 | No orbitals or spectra | The electrons are not solved for | Run DFT on the structures obtained |
@@ -107,7 +122,7 @@ Wrong results also come out as smooth and plausible numbers. That a run has fini
 
 ## 7. Δ-learning
 
-Only the difference between a cheap and an expensive method is learned:
+Only the difference between a cheap and an expensive method is learned [7]:
 
 $$
 E \approx E_{\mathrm{low}} + \Delta E_{\mathrm{ML}}
@@ -125,7 +140,7 @@ The difference is smoother than the energy itself, so less data is needed. This 
 | MD of µs of a protein in water | A classical force field is faster |
 | Unusual elements or oxidation states | Check the training data; if they are missing, use DFT |
 
-A review [6] gives the whole picture.
+A review [8] gives the whole picture.
 
 ## 9. Plugins for MoleditPy
 
@@ -142,4 +157,6 @@ A review [6] gives the whole picture.
 3. A. P. Bartók, R. Kondor, G. Csányi, *Phys. Rev. B* **2013**, *87*, 184115. [doi:10.1103/PhysRevB.87.184115](https://doi.org/10.1103/PhysRevB.87.184115)
 4. D. M. Anstine, R. Zubatyuk, O. Isayev, *Chem. Sci.* **2025**, *16*, 10228–10244. [doi:10.1039/D4SC08572H](https://doi.org/10.1039/D4SC08572H)
 5. S. Batzner, A. Musaelian, L. Sun, M. Geiger, J. P. Mailoa, M. Kornbluth, N. Molinari, T. E. Smidt, B. Kozinsky, *Nat. Commun.* **2022**, *13*, 2453. [doi:10.1038/s41467-022-29939-5](https://doi.org/10.1038/s41467-022-29939-5)
-6. O. T. Unke, S. Chmiela, H. E. Sauceda, M. Gastegger, I. Poltavsky, K. T. Schütt, A. Tkatchenko, K.-R. Müller, *Chem. Rev.* **2021**, *121*, 10142–10186. [doi:10.1021/acs.chemrev.0c01111](https://doi.org/10.1021/acs.chemrev.0c01111)
+6. B. Deng, Y. Choi, P. Zhong, J. Riebesell, S. Anand, Z. Li, K. Jun, K. A. Persson, G. Ceder, *npj Comput. Mater.* **2025**, *11*, 9. [doi:10.1038/s41524-024-01500-6](https://doi.org/10.1038/s41524-024-01500-6)
+7. R. Ramakrishnan, P. O. Dral, M. Rupp, O. A. von Lilienfeld, *J. Chem. Theory Comput.* **2015**, *11*, 2087–2096. [doi:10.1021/acs.jctc.5b00099](https://doi.org/10.1021/acs.jctc.5b00099)
+8. O. T. Unke, S. Chmiela, H. E. Sauceda, M. Gastegger, I. Poltavsky, K. T. Schütt, A. Tkatchenko, K.-R. Müller, *Chem. Rev.* **2021**, *121*, 10142–10186. [doi:10.1021/acs.chemrev.0c01111](https://doi.org/10.1021/acs.chemrev.0c01111)

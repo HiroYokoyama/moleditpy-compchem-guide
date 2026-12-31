@@ -91,7 +91,7 @@ $$
 E_{\mathrm{DFT}+U} = E_{\mathrm{DFT}} + \frac{U_{\mathrm{eff}}}{2} \sum_\sigma \mathrm{Tr}\left[\mathbf{n}^\sigma - \mathbf{n}^\sigma \mathbf{n}^\sigma\right]
 $$
 
-***n*** is the matrix of the occupations of the d orbitals. The term disfavors fractional occupation. The result depends on *U*: take it from the literature or from linear response, and do not compare energies calculated with different values of *U*.
+***n*** is the matrix of the occupations of the d orbitals. *U*<sub>eff</sub> = *U* − *J*, where *J* is the exchange parameter. The term disfavors fractional occupation. The result depends on *U*: take it from the literature or from linear response, and do not compare energies calculated with different values of *U*.
 
 ## 6. What can be obtained
 
@@ -132,7 +132,7 @@ Adsorption is favorable if it is negative. Some papers define the opposite sign.
 
 ### Catalysis and electrodes
 
-The NEB method finds transition states by optimizing a path between the initial and final states. For electrode reactions, the computational hydrogen electrode is common: it replaces H⁺ plus an electron by half the free energy of a hydrogen molecule.
+The NEB method finds transition states by optimizing a path between the initial and final states. For electrode reactions, the computational hydrogen electrode is common: it replaces H⁺ plus an electron by half the free energy of a hydrogen molecule [7]. This holds at 0 V against the standard hydrogen electrode; at a potential *E*, −*eE* is added per electron.
 
 ## 8. Defects and disorder
 
@@ -155,3 +155,4 @@ An impurity or vacancy is placed once in a large supercell. Charged defects need
 4. J. P. Perdew, K. Burke, M. Ernzerhof, *Phys. Rev. Lett.* **1996**, *77*, 3865–3868. [doi:10.1103/PhysRevLett.77.3865](https://doi.org/10.1103/PhysRevLett.77.3865)
 5. J. Heyd, G. E. Scuseria, M. Ernzerhof, *J. Chem. Phys.* **2003**, *118*, 8207–8215. [doi:10.1063/1.1564060](https://doi.org/10.1063/1.1564060)
 6. S. L. Dudarev, G. A. Botton, S. Y. Savrasov, C. J. Humphreys, A. P. Sutton, *Phys. Rev. B* **1998**, *57*, 1505–1509. [doi:10.1103/PhysRevB.57.1505](https://doi.org/10.1103/PhysRevB.57.1505)
+7. J. K. Nørskov, J. Rossmeisl, A. Logadottir, L. Lindqvist, J. R. Kitchin, T. Bligaard, H. Jónsson, *J. Phys. Chem. B* **2004**, *108*, 17886–17892. [doi:10.1021/jp047349j](https://doi.org/10.1021/jp047349j)

@@ -54,11 +54,11 @@ The interaction energy subtracts A and B in the shapes they have in the complex.
 
 ### Basis set superposition error (BSSE)
 
-With a small basis set, a molecule in the complex borrows functions of its partner and becomes too stable. The counterpoise method [3] recalculates the single molecules with ghost atoms, which carry only basis functions, in place of the partner. For DFT with triple-zeta basis sets and larger, the error is small.
+With a small basis set, a molecule in the complex borrows functions of its partner and becomes too stable. The counterpoise method [3] recalculates the single molecules with ghost atoms, which carry only basis functions, in place of the partner. For DFT, the error becomes much smaller with triple-zeta basis sets and larger.
 
 ### Free energy
 
-When 2 molecules become one, translation and rotation are lost, and the entropy decreases. The penalty is often around 10 kcal/mol at 298 K, so molecules may not associate although Δ*E* is negative. Use Δ*G* to compare binding with experiment.
+When 2 molecules become one, translation and rotation are lost, and the entropy decreases. New low-frequency vibrations return part of it, but at 298 K and 1 atm a penalty remains of about 5 kcal/mol for small molecules and more than 10 kcal/mol for large ones, so molecules may not associate although Δ*E* is negative. Use Δ*G* to compare binding with experiment.
 
 ## 4. Searching arrangements
 

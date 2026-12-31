@@ -8,7 +8,7 @@ What wavefunction methods and DFT solve, and where they approximate. Equations a
 
 - [1. Starting point: the Schrödinger equation](#1-starting-point-the-schrödinger-equation)
 - [2. Hartree–Fock](#2-hartreefock)
-- [3. Basis sets](#3-basis-sets)
+- [3. The LCAO approximation and basis sets](#3-the-lcao-approximation-and-basis-sets)
 - [4. Methods for electron correlation](#4-methods-for-electron-correlation)
 - [5. Density functional theory (DFT)](#5-density-functional-theory-dft)
 - [6. Semiempirical methods](#6-semiempirical-methods)
@@ -27,7 +27,21 @@ $$
 
 Its terms are the kinetic energy of the electrons, the attraction by the nuclei and the repulsion between electrons. With the repulsion between the nuclei added, the energy becomes a function of their positions. This is the potential energy surface, on which optimizations and MD take place.
 
-The 3rd term is the difficult one. It ties the motion of all electrons together, so there is no exact solution. The methods below differ in how they treat it.
+The 3rd term is the difficult one. It ties the motion of all electrons together, so with 2 or more electrons there is no solution in closed form. The methods below differ in how they treat it.
+
+### The equation is known but cannot be solved
+
+In 1929 Dirac wrote, in essence, that the laws needed for the whole of chemistry were completely known, and that the only difficulty was that the equations are too complicated to solve [1]. He went on to ask for approximate methods that explain the main features without too much computation. Computational chemistry still works in this situation.
+
+A numerically exact method exists: full configuration interaction (FCI) mixes all ways of placing the electrons in the orbitals of a basis set. But their number explodes. With all electrons and the cc-pVDZ basis set (*z* component of the spin 0):
+
+| Molecule | Electrons | Orbitals | Configurations |
+| :--- | ---: | ---: | ---: |
+| Water | 10 | 24 | 2 × 10⁹ |
+| Ethylene | 16 | 48 | 1 × 10¹⁷ |
+| Benzene | 42 | 114 | 2 × 10⁴⁵ |
+
+Not even benzene can be treated with all configurations. The aim is not the most rigorous method, but one that suits the question: the accuracy it needs and the size of the system.
 
 ## 2. Hartree–Fock
 
@@ -50,15 +64,25 @@ Correlation is divided into two kinds:
 - Dynamic correlation: electrons avoid each other. It exists in every molecule and is also the origin of dispersion.
 - Static correlation: several electron configurations have similar energies. It appears when bonds break and in diradicals.
 
-## 3. Basis sets
+## 3. The LCAO approximation and basis sets
 
-Orbitals are written as sums of functions centered on the atoms. Finding the coefficients becomes a matrix eigenvalue problem:
+Each molecular orbital *φ*<sub>*i*</sub> is written as a linear combination of functions *χ*<sub>*μ*</sub> centered on the atoms. This is the LCAO approximation (linear combination of atomic orbitals). Finding the coefficients *C* becomes a matrix eigenvalue problem, the Roothaan–Hall equations:
 
 $$
 \phi_i = \sum_\mu C_{\mu i}\,\chi_\mu, \qquad \mathbf{F}\mathbf{C} = \mathbf{S}\mathbf{C}\boldsymbol{\varepsilon}
 $$
 
-Molecules are usually calculated with Gaussian functions, crystals with plane waves. Gaussian basis sets grow by these additions:
+***F*** is the Fock matrix and ***S*** the overlap of the functions. The simplest example has 2 equal atoms with 1 function each. They form a bonding (+) and an antibonding (−) orbital with the energies
+
+$$
+\varepsilon_{\pm} = \frac{\alpha \pm \beta}{1 \pm S}
+$$
+
+*α* is the energy of the original function, *β* the matrix element between the 2 functions and *S* their overlap. Because of the overlap, the antibonding orbital rises more than the bonding orbital falls. This is why He₂, where both are filled, has no covalent bond. Between different atoms, orbitals of similar energy mix most.
+
+The functions *χ* used today are not the orbitals of real atoms but functions that are easy to compute. The more of them there are, the more freely the orbitals can change shape, and the smaller the error of the LCAO approximation. The set of functions is the basis set.
+
+Molecules are usually calculated with Gaussian functions, crystals with plane waves. Plane waves are not centered on atoms, so they are not LCAO. Gaussian basis sets grow by these additions:
 
 | Addition | Purpose | Example |
 | :--- | :--- | :--- |
@@ -66,7 +90,7 @@ Molecules are usually calculated with Gaussian functions, crystals with plane wa
 | Polarization functions | Distortion toward bonds, correlation | The d in 6-31G(d) |
 | Diffuse functions | Electrons far from the nuclei | The aug in aug-cc-pVTZ |
 
-The correlation energy converges slowly with the basis set. In systematic series such as cc-pV*X*Z the error falls with the 3rd power of *X*, which allows extrapolation to the limit [1]:
+The correlation energy converges slowly with the basis set. In systematic series such as cc-pV*X*Z the error falls with the 3rd power of *X*, which allows extrapolation to the limit [2]:
 
 $$
 E_X = E_{\mathrm{CBS}} + A X^{-3}
@@ -78,7 +102,7 @@ With a small basis set, two molecules that approach each other borrow functions,
 
 ### Perturbation theory (MP2)
 
-Correlation is treated as a small correction [2]. For closed shells the MP2 energy is
+Correlation is treated as a small correction [3]. For closed shells the MP2 energy is
 
 $$
 E^{(2)} = \sum_{ij}^{\mathrm{occ}} \sum_{ab}^{\mathrm{vir}} \frac{\langle ij|ab\rangle \left( 2\langle ij|ab\rangle - \langle ij|ba\rangle \right)}{\varepsilon_i + \varepsilon_j - \varepsilon_a - \varepsilon_b}
@@ -94,7 +118,7 @@ $$
 |\Psi\rangle = e^{\hat{T}} |\Phi_{\mathrm{HF}}\rangle, \qquad \hat{T} = \hat{T}_1 + \hat{T}_2 + \cdots
 $$
 
-Thanks to the exponential, two distant molecules calculated together have the same energy as the sum of both calculated alone (size consistency). CCSD(T) solves for excitations of 1 and 2 electrons and adds those of 3 electrons by perturbation theory [3]. It is the usual reference for molecules that one configuration describes well.
+Thanks to the exponential, two distant molecules calculated together have the same energy as the sum of both calculated alone (size consistency). CCSD(T) solves for excitations of 1 and 2 electrons and adds those of 3 electrons by perturbation theory [4]. It is the usual reference for molecules that one configuration describes well.
 
 ### Cost
 
@@ -106,7 +130,7 @@ Thanks to the exponential, two distant molecules calculated together have the sa
 | CCSD(T) | *N*⁷ | 128 times |
 | Full configuration interaction (FCI) | Factorial | Small molecules only |
 
-Correlation between distant pairs of electrons is small. DLPNO methods [4] make use of this, and their cost grows almost linearly with *N* for large systems.
+Correlation between distant pairs of electrons is small. DLPNO methods [5] make use of this, and their cost grows almost linearly with *N* for large systems.
 
 ### Multireference methods
 
@@ -114,7 +138,7 @@ If static correlation is large, CASSCF considers all configurations within a set
 
 ## 5. Density functional theory (DFT)
 
-Hohenberg and Kohn showed that the electron density *ρ* alone determines the energy of the ground state [5]. However many electrons there are, the density is a function in 3 dimensions. Kohn and Sham replaced the system by electrons that do not interact but have the same density [6]:
+Hohenberg and Kohn showed that the electron density *ρ* alone determines the energy of the ground state [6]. However many electrons there are, the density is a function in 3 dimensions. Kohn and Sham replaced the system by electrons that do not interact but have the same density [7]:
 
 $$
 E[\rho] = T_{\mathrm{s}}[\rho] + \int v_{\mathrm{ext}}(\mathbf{r})\,\rho(\mathbf{r})\,d\mathbf{r} + \frac{1}{2}\iint \frac{\rho(\mathbf{r})\rho(\mathbf{r}')}{|\mathbf{r}-\mathbf{r}'|}\,d\mathbf{r}\,d\mathbf{r}' + E_{\mathrm{xc}}[\rho]
@@ -124,14 +148,14 @@ Everything unknown is put into the exchange-correlation term *E*<sub>xc</sub>. T
 
 ### Jacob's ladder
 
-Functionals are sorted into rungs by the information they use [7].
+Functionals are sorted into rungs by the information they use [8].
 
 | Rung | Added information | Examples |
 | :--- | :--- | :--- |
 | LDA | Density at the point | SVWN |
-| GGA | Gradient of the density | PBE [8], BP86 |
+| GGA | Gradient of the density | PBE [9], BP86 |
 | Meta-GGA | Kinetic energy density | TPSS, r²SCAN |
-| Hybrid | HF exchange | B3LYP [9], PBE0 |
+| Hybrid | HF exchange | B3LYP [10], PBE0 |
 | Double hybrid | Empty orbitals (correlation of MP2 type) | B2PLYP |
 
 Higher rungs are more accurate on average, but not for every system. Unlike wavefunction methods, DFT has no systematic way toward the exact result. [DFT and Its Functionals](DFT.md) explains each step.
@@ -144,11 +168,11 @@ Higher rungs are more accurate on average, but not for every system. Unlike wave
 | Missing dispersion | No correlation between distant places | Stacking and adsorption are too weak | D3, D4, VV10 |
 | Static correlation | One determinant as the starting point | Bond breaking, some metal complexes | Multireference methods |
 
-A review [10] explains the background. Range-separated functionals use more HF exchange the farther apart the electrons are, which reduces the errors of charge transfer.
+A review [11] explains the background. Range-separated functionals use more HF exchange the farther apart the electrons are, which reduces the errors of charge transfer.
 
 ## 6. Semiempirical methods
 
-Most integrals are left out or replaced by simple formulas, with parameters fitted to experiments or accurate calculations. Only the valence electrons are treated, with a minimal basis set, which is 2 to 3 orders of magnitude faster than DFT. GFN2-xTB [11] was made for structures, vibrations and noncovalent interactions. Treat its reaction energies as estimates and confirm them with DFT.
+Most integrals are left out or replaced by simple formulas, with parameters fitted to experiments or accurate calculations. Only the valence electrons are treated, with a basis set that is minimal or close to it, which is 2 to 3 orders of magnitude faster than DFT. GFN2-xTB [12] was made for structures, vibrations and noncovalent interactions. Treat its reaction energies as estimates and confirm them with DFT.
 
 ## 7. Forces and excited states
 
@@ -186,14 +210,15 @@ The page on [molecules](MOLECULE.md) describes the practical steps, and that on 
 
 ## References
 
-1. T. Helgaker, W. Klopper, H. Koch, J. Noga, *J. Chem. Phys.* **1997**, *106*, 9639–9646. [doi:10.1063/1.473863](https://doi.org/10.1063/1.473863)
-2. C. Møller, M. S. Plesset, *Phys. Rev.* **1934**, *46*, 618–622. [doi:10.1103/PhysRev.46.618](https://doi.org/10.1103/PhysRev.46.618)
-3. K. Raghavachari, G. W. Trucks, J. A. Pople, M. Head-Gordon, *Chem. Phys. Lett.* **1989**, *157*, 479–483. [doi:10.1016/S0009-2614(89)87395-6](https://doi.org/10.1016/S0009-2614%2889%2987395-6)
-4. C. Riplinger, B. Sandhoefer, A. Hansen, F. Neese, *J. Chem. Phys.* **2013**, *139*, 134101. [doi:10.1063/1.4821834](https://doi.org/10.1063/1.4821834)
-5. P. Hohenberg, W. Kohn, *Phys. Rev.* **1964**, *136*, B864–B871. [doi:10.1103/PhysRev.136.B864](https://doi.org/10.1103/PhysRev.136.B864)
-6. W. Kohn, L. J. Sham, *Phys. Rev.* **1965**, *140*, A1133–A1138. [doi:10.1103/PhysRev.140.A1133](https://doi.org/10.1103/PhysRev.140.A1133)
-7. J. P. Perdew, K. Schmidt, *AIP Conf. Proc.* **2001**, *577*, 1–20. [doi:10.1063/1.1390175](https://doi.org/10.1063/1.1390175)
-8. J. P. Perdew, K. Burke, M. Ernzerhof, *Phys. Rev. Lett.* **1996**, *77*, 3865–3868. [doi:10.1103/PhysRevLett.77.3865](https://doi.org/10.1103/PhysRevLett.77.3865)
-9. A. D. Becke, *J. Chem. Phys.* **1993**, *98*, 5648–5652. [doi:10.1063/1.464913](https://doi.org/10.1063/1.464913)
-10. A. J. Cohen, P. Mori-Sánchez, W. Yang, *Chem. Rev.* **2012**, *112*, 289–320. [doi:10.1021/cr200107z](https://doi.org/10.1021/cr200107z)
-11. C. Bannwarth, S. Ehlert, S. Grimme, *J. Chem. Theory Comput.* **2019**, *15*, 1652–1671. [doi:10.1021/acs.jctc.8b01176](https://doi.org/10.1021/acs.jctc.8b01176)
+1. P. A. M. Dirac, *Proc. R. Soc. Lond. A* **1929**, *123*, 714–733. [doi:10.1098/rspa.1929.0094](https://doi.org/10.1098/rspa.1929.0094)
+2. T. Helgaker, W. Klopper, H. Koch, J. Noga, *J. Chem. Phys.* **1997**, *106*, 9639–9646. [doi:10.1063/1.473863](https://doi.org/10.1063/1.473863)
+3. C. Møller, M. S. Plesset, *Phys. Rev.* **1934**, *46*, 618–622. [doi:10.1103/PhysRev.46.618](https://doi.org/10.1103/PhysRev.46.618)
+4. K. Raghavachari, G. W. Trucks, J. A. Pople, M. Head-Gordon, *Chem. Phys. Lett.* **1989**, *157*, 479–483. [doi:10.1016/S0009-2614(89)87395-6](https://doi.org/10.1016/S0009-2614%2889%2987395-6)
+5. C. Riplinger, B. Sandhoefer, A. Hansen, F. Neese, *J. Chem. Phys.* **2013**, *139*, 134101. [doi:10.1063/1.4821834](https://doi.org/10.1063/1.4821834)
+6. P. Hohenberg, W. Kohn, *Phys. Rev.* **1964**, *136*, B864–B871. [doi:10.1103/PhysRev.136.B864](https://doi.org/10.1103/PhysRev.136.B864)
+7. W. Kohn, L. J. Sham, *Phys. Rev.* **1965**, *140*, A1133–A1138. [doi:10.1103/PhysRev.140.A1133](https://doi.org/10.1103/PhysRev.140.A1133)
+8. J. P. Perdew, K. Schmidt, *AIP Conf. Proc.* **2001**, *577*, 1–20. [doi:10.1063/1.1390175](https://doi.org/10.1063/1.1390175)
+9. J. P. Perdew, K. Burke, M. Ernzerhof, *Phys. Rev. Lett.* **1996**, *77*, 3865–3868. [doi:10.1103/PhysRevLett.77.3865](https://doi.org/10.1103/PhysRevLett.77.3865)
+10. A. D. Becke, *J. Chem. Phys.* **1993**, *98*, 5648–5652. [doi:10.1063/1.464913](https://doi.org/10.1063/1.464913)
+11. A. J. Cohen, P. Mori-Sánchez, W. Yang, *Chem. Rev.* **2012**, *112*, 289–320. [doi:10.1021/cr200107z](https://doi.org/10.1021/cr200107z)
+12. C. Bannwarth, S. Ehlert, S. Grimme, *J. Chem. Theory Comput.* **2019**, *15*, 1652–1671. [doi:10.1021/acs.jctc.8b01176](https://doi.org/10.1021/acs.jctc.8b01176)

@@ -46,7 +46,7 @@ The step should be about 1/10 of the period of the fastest vibration. The O–H 
 | :--- | :--- |
 | Bonds to hydrogen vibrate freely | 0.5 to 1 fs |
 | Bonds to hydrogen have fixed lengths (SHAKE, LINCS) | 2 fs |
-| Coarse-grained models such as Martini | Around 20 fs |
+| Coarse-grained models such as Martini | 20 to 30 fs |
 
 A run of 1 µs with a step of 2 fs takes 500 million steps. This is why the time of MD is limited.
 
@@ -74,7 +74,7 @@ Force fields and water models were developed together. Mixing families upsets th
 In a small box too many molecules are at the surface. If the box is repeated without end, and a molecule that leaves enters again on the opposite side, the liquid has no surface.
 
 - Make the box longer than twice the cutoff. Otherwise a molecule interacts with its own image
-- Van der Waals forces are cut at 10 to 12 Å, and an average correction accounts for the rest
+- Van der Waals forces are cut at 10 to 12 Å, often with an average correction for the rest; follow what the force field prescribes
 - Electrostatic forces decay slowly and are not cut. Particle mesh Ewald (PME) [2] calculates the near part directly and the far part in reciprocal space
 
 ![Box of water](../img/water_box.png)

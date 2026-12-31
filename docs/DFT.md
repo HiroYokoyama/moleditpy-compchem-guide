@@ -33,7 +33,7 @@ The wavefunction of *N* electrons depends on 3*N* coordinates. Even for water wi
 | 1996 | PBE [8] | Becomes the standard for solids |
 | 1998 | Nobel Prize in Chemistry (Kohn, Pople) | |
 | 2010 | D3 dispersion correction [9] | Weak interactions become routine |
-| 2015 | SCAN [10] | A meta-GGA that satisfies all known exact constraints |
+| 2015 | SCAN [10] | Satisfies all 17 known exact constraints that a meta-GGA can satisfy |
 
 The failure of the Thomas–Fermi model showed how hard it is to get the kinetic energy directly from the density. Kohn and Sham solved this by returning to orbitals for this part alone.
 
@@ -102,12 +102,14 @@ $$
 E_{\mathrm{xc}} = a E_{\mathrm{x}}^{\mathrm{HF}} + (1-a) E_{\mathrm{x}}^{\mathrm{DFT}} + E_{\mathrm{c}}^{\mathrm{DFT}}
 $$
 
+PBE0 has this form. B3LYP uses 3 parameters, which also set the shares of GGA in exchange and correlation.
+
 | Functional | HF exchange | Notes |
 | :--- | ---: | :--- |
 | TPSSh | 10 % | Often used for transition metal complexes |
 | B3LYP | 20 % | Long record with organic molecules |
 | PBE0 [13] | 25 % | Share derived from theory |
-| M06-2X | 54 % | Thermochemistry and barriers of main group elements; not for transition metals |
+| M06-2X | 54 % | Thermochemistry and barriers of main group elements; less reliable for transition metals |
 
 More HF exchange reduces the self-interaction error but makes systems with static correlation worse. The spin states of transition metals are sensitive to its share: HF exchange tends to favor high spin, and GGA low spin.
 
