@@ -13,7 +13,6 @@ Common programs, sorted by the kind of calculation. The lists are not complete.
 - [5. Molecular dynamics](#5-molecular-dynamics)
 - [6. Machine-learning potentials](#6-machine-learning-potentials)
 - [7. Building, viewing, analyzing](#7-building-viewing-analyzing)
-- [8. Plugins for MoleditPy](#8-plugins-for-moleditpy)
 
 ## 1. How to choose
 
@@ -113,36 +112,4 @@ The code may be open source while the trained models have terms of their own. Al
 | [Open Babel](https://openbabel.org/) | Open source | Converting file formats |
 | [MDAnalysis](https://www.mdanalysis.org/) | Open source | Analysis of MD in Python |
 
-## 8. Plugins for MoleditPy
-
-These plugins write input for the programs above or show their results. Most of the programs themselves must be installed separately.
-
-| Program | Plugins |
-| :--- | :--- |
-| ORCA | [ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro), [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer), [ORCA Batch Runner](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Batch%20Runner) |
-| Gaussian | [Gaussian Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Input%20Generator%20Pro), [Gaussian Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Result%20Analyzer) |
-| GAMESS (US) | [GAMESS Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Input%20Generator%20Pro), [GAMESS Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Result%20Analyzer) |
-| Q-Chem | [Q-Chem Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Q-Chem%20Input%20Generator) |
-| TURBOMOLE | [TURBOMOLE Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=TURBOMOLE%20Input%20Generator) |
-| AMS (ADF) | [ADF Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ADF%20Input%20Generator) |
-| Molpro | [Molpro Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Molpro%20Input%20Generator) |
-| CFOUR | [CFOUR Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CFOUR%20Input%20Generator) |
-| OpenMolcas | [OpenMolcas Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OpenMolcas%20Input%20Generator) |
-| Psi4 | [Psi4 Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Psi4%20Input%20Generator) |
-| PySCF | [PySCF Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=PySCF%20Calculator), [PySCF Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=PySCF%20Input%20Generator) |
-| NWChem | [NWChem Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NWChem%20Input%20Generator) |
-| Dalton | [Dalton Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Dalton%20Input%20Generator) |
-| xtb | [xTB Optimizer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=xTB%20Optimizer), [Tblite Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Tblite%20Calculator) |
-| MOPAC | [MOPAC Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MOPAC%20Input%20Generator) |
-| VASP | [VASP Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=VASP%20Input%20Generator), [VASP Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=VASP%20Result%20Analyzer) |
-| Quantum ESPRESSO | [Quantum ESPRESSO Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Quantum%20ESPRESSO%20Input%20Generator), [Quantum ESPRESSO Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Quantum%20ESPRESSO%20Result%20Analyzer) |
-| CP2K | [CP2K Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CP2K%20Input%20Generator) |
-| GROMACS | [GROMACS Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GROMACS%20Input%20Generator) |
-| LAMMPS | [LAMMPS Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=LAMMPS%20Input%20Generator) |
-| OpenMM | [OpenMM Script Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OpenMM%20Script%20Generator) |
-| Packmol | [Bilayer Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Bilayer%20Builder%20%28Packmol-GUI%20for%20MoleditPy%29) |
-| AIMNet2 | [AIMNet2 Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=AIMNet2%20Calculator) |
-| Orb | [OrbMol Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OrbMol%20Calculator) |
-| VMD | [VMD-Tachyon Export](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=VMD-Tachyon%20Export) |
-| Multiwfn | [Multiwfn Console](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Multiwfn%20Console) |
-| Open Babel | [OpenBabel Conversion Tool](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OpenBabel%20Conversion%20Tool), [Open Babel Optimizer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Open%20Babel%20Optimizer) |
+MoleditPy writes input for many of these programs, and shows their results, through [plugins](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/).
