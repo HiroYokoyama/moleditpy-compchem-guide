@@ -447,6 +447,92 @@ def phonon():
     print("Phonons: optical at Gamma %.0f, TA at X %.0f cm-1" % (w[40, -1], w[86, 0]))
 
 
+GREEN = "#2a9d8f"
+
+
+def enhancement():
+    """Exchange enhancement factors for a density without spin polarization."""
+    s = np.linspace(0, 4, 400)
+    x = 2 * (6 * np.pi**2) ** (1 / 3) * s  # gradient variable of B88 for one spin
+    lda = 1.5 * (3 / (4 * np.pi)) ** (1 / 3)
+    b88 = 1 + 0.0042 * x**2 / (lda * (1 + 6 * 0.0042 * x * np.arcsinh(x)))
+    pbe = 1.804 - 0.804 / (1 + 0.2195149727645171 * s**2 / 0.804)
+    sol = 1.804 - 0.804 / (1 + 10 / 81 * s**2 / 0.804)
+    fig, ax = plt.subplots(figsize=(5.8, 3.9))
+    ax.axhline(1.804, color="#8d939c", lw=1, ls="--")
+    for y, c, name, dy in ((b88, ORANGE, "B88", 0), (pbe, BLUE, "PBE", 0), (sol, GREEN, "PBEsol", 0), (np.ones_like(s), INK, "LDA", 0)):
+        ax.plot(s, y, color=c, lw=2)
+        ax.text(4.06, y[-1] + dy, name, color=INK, fontsize=10, va="center")
+    ax.set_xlabel("Reduced gradient $s$")
+    ax.set_ylabel(r"$F_{\mathrm{x}}(s)$")
+    ax.set_xlim(0, 4)
+    ax.set_ylim(0.9, None)
+    plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "enhancement.png", dpi=130)
+    print("F_x at s = 4: B88 %.3f, PBE %.3f, PBEsol %.3f; B88 crosses 1.804 at s = %.2f" % (b88[-1], pbe[-1], sol[-1], s[np.argmax(b88 > 1.804)]))
+
+
+def fractional():
+    """Schematic energy against the number of electrons."""
+    level = [0.0, -1.0, -1.35]
+    fig, ax = plt.subplots(figsize=(5.8, 3.7))
+    for i in (0, 1):
+        d = np.linspace(0, 1, 60)
+        line = level[i] + (level[i + 1] - level[i]) * d
+        ax.plot(i + d, line - 0.4 * d * (1 - d), color=BLUE, lw=1.8)
+        ax.plot(i + d, line + 0.4 * d * (1 - d), color=ORANGE, lw=1.8)
+        ax.plot(i + d, line, color=INK, lw=2)
+    ax.plot([0, 1, 2], level, "o", color=INK, ms=7)
+    ax.text(0.33, -0.66, "GGA", color=INK, fontsize=11, ha="right")
+    ax.text(0.60, -0.40, "HF", color=INK, fontsize=11)
+    ax.annotate("exact", (1.62, -1.217), (1.75, -0.8), color=INK, fontsize=11, arrowprops={"arrowstyle": "-", "color": "#8d939c"})
+    ax.set_xticks([0, 1, 2], ["$N-1$", "$N$", "$N+1$"])
+    ax.set_yticks([])
+    ax.set_xlabel("Number of electrons")
+    ax.set_ylabel("Energy")
+    plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "fractional.png", dpi=130)
+
+
+def orca_energy(name):
+    text = (EXAMPLES / "orca_dft_errors" / "energies.txt").read_text()
+    return float(re.search("^" + re.escape(name) + r"\s+(\S+)", text, re.M)[1])
+
+
+def dissociation():
+    def curve(prefix, zero):
+        text = (EXAMPLES / "orca_dft_errors" / "energies.txt").read_text()
+        r = sorted(float(x) for x in re.findall("^" + prefix + r"_(\S+)", text, re.M))
+        e = [(orca_energy("%s_%s" % (prefix, x)) - zero) * 627.5095 for x in r]
+        fine = np.linspace(r[0], r[-1], 400)
+        return fine, CubicSpline(r, e)(fine)
+
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.8, 4))
+    for f, c, name, dy in (("HF", INK, "HF", 3), ("wB97X", GREEN, r"$\omega$B97X", 3), ("PBE0", ORANGE, "PBE0", 3), ("PBE", BLUE, "PBE", -7)):
+        r, e = curve("h2p_" + f, orca_energy("h_" + f))
+        a.plot(r, e, color=c, lw=1.9)
+        a.text(9.9, e[-1] + dy, name, color=INK, fontsize=10, ha="right")
+    for f, c in (("CCSD", INK), ("RKS", BLUE), ("UKS", ORANGE)):
+        zero = -0.999966595576 if f == "CCSD" else 2 * orca_energy("h_PBE")
+        r, e = curve("h2_" + f, zero)
+        b.plot(r, e, color=c, lw=1.9, ls="--" if f == "UKS" else "-")
+    b.text(5.9, 38, "PBE, restricted", color=INK, fontsize=10, ha="right")
+    b.text(5.9, 5, "PBE, unrestricted", color=INK, fontsize=10, ha="right")
+    b.text(5.9, -14, "exact (FCI)", color=INK, fontsize=10, ha="right")
+    for ax, title, xmax, y in ((a, "(a) H$_2^+$", 10, (-75, 40)), (b, "(b) H$_2$", 6, (-120, 70))):
+        ax.axhline(0, color="#8d939c", lw=0.8, zorder=0)
+        ax.set_title(title, fontsize=11, color=INK)
+        ax.set_xlabel("H\u2013H distance (\u00c5)")
+        ax.set_xlim(0.4, xmax)
+        ax.set_ylim(*y)
+        plain(ax)
+    a.set_ylabel("Energy (kcal/mol)")
+    fig.tight_layout()
+    fig.savefig(OUT / "dissociation.png", dpi=130)
+
+
 if __name__ == "__main__":
     scales()
     ladder()
@@ -462,3 +548,6 @@ if __name__ == "__main__":
     convergence()
     copper()
     phonon()
+    enhancement()
+    fractional()
+    dissociation()

@@ -47,6 +47,8 @@ The first one can be understood without the proof. The cusps of the density show
 
 The theorems say that a functional exists that gives the energy from the density. They do not say what it looks like.
 
+How the functional is defined through wavefunctions is explained in [DFT in Detail](DFT_DETAILS.md#1-from-the-density-back-to-a-wavefunction).
+
 ## 4. The Kohn–Sham method
 
 Consider electrons that do not interact but have the same density as the real system:
@@ -66,6 +68,8 @@ $$
 The orbitals give most of the kinetic energy exactly. The small rest, and all of exchange and correlation, go into *E*<sub>xc</sub>.
 
 Kohn–Sham orbitals are a tool to build the density. Their shapes are useful in chemistry, but differences of their energies are not excitation energies. With the exact functional, only the energy of the highest occupied orbital has a direct meaning: it is the ionization energy with the opposite sign.
+
+What *E*<sub>xc</sub> contains and [what orbital energies mean](DFT_DETAILS.md#7-what-orbital-energies-mean) are explained in [DFT in Detail](DFT_DETAILS.md#2-what-the-exchange-correlation-energy-contains).
 
 ## 5. Kinds of functionals
 
@@ -91,6 +95,8 @@ In molecules, where the density changes quickly, bonds come out too strong.
 
 The gradient of the density is added, which tells how quickly it changes. PBE was derived from physical conditions, while the B88 part of BLYP has one parameter fitted to noble gas atoms.
 
+The conditions that fix the form of PBE are in [DFT in Detail](DFT_DETAILS.md#4-exact-conditions-and-the-form-of-a-gga).
+
 ### Meta-GGA
 
 The kinetic energy density *τ* is added. It distinguishes regions of covalent bonds, metallic bonds and weak interactions. r²SCAN [12] removes the numerical instability of SCAN and works for molecules and solids.
@@ -114,6 +120,8 @@ PBE0 has this form. B3LYP uses 3 parameters, which also set the shares of GGA in
 
 More HF exchange reduces the self-interaction error but makes systems with static correlation worse. The spin states of transition metals are sensitive to its share: HF exchange tends to favor high spin, and GGA low spin.
 
+Where the 25% comes from, and [static correlation](DFT_DETAILS.md#6-static-correlation-and-broken-symmetry), are explained in [DFT in Detail](DFT_DETAILS.md#3-the-adiabatic-connection-and-hybrid-functionals).
+
 ### Range-separated functionals
 
 The functional changes with the distance between the electrons:
@@ -123,6 +131,8 @@ $$
 $$
 
 The first term is the short range and the second the long range. CAM-B3LYP and *ω*B97X-D use more HF exchange at long range, which improves charge transfer. HSE, used for solids, does the opposite: it has HF exchange only at short range, which makes the calculation faster.
+
+Calculated examples of the self-interaction error are in [DFT in Detail](DFT_DETAILS.md#5-fractional-electrons-and-delocalization).
 
 ### Double hybrids
 
@@ -143,6 +153,8 @@ Correlation of MP2 type is mixed in as well as HF exchange [14]. They are accura
 
 The same name can stand for different things in different programs. The energy of B3LYP depends on which of the VWN formulas is used for the local correlation. Check this before comparing values from two programs.
 
+The kinds of dispersion correction are compared in [DFT in Detail](DFT_DETAILS.md#8-dispersion).
+
 ## 7. How to choose
 
 1. Look for a paper that compares functionals on systems like yours. For general molecules, GMTKN55 [16] helps; [Comparing DFT Functionals](DFT_COMPARISON.md) shows some of its numbers
@@ -151,6 +163,8 @@ The same name can stand for different things in different programs. The energy o
 4. If it does not, check with CCSD(T) or experiment
 
 Changing the functional until the result agrees is fitting, not prediction. Choose it before you see the answer.
+
+Integration grids, density fitting and SCF convergence are covered in [DFT in Detail](DFT_DETAILS.md#9-numerical-settings).
 
 ## References
 
