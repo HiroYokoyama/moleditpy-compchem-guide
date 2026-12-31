@@ -106,6 +106,8 @@ The atoms do not interact, so the difference must be 0. This property is called 
 
 Most configurations have a weight of almost 0. Selected CI picks the important ones, FCIQMC samples them at random, and DMRG writes the wavefunction as a product of small matrices. They come close to FCI at a lower cost. The energy of benzene (cc-pVDZ, without the core) was estimated by comparing several such methods [3].
 
+The Slater–Condon rules are written out in [Wavefunction Methods in Detail](WAVEFUNCTION_DETAILS.md#1-operators-and-matrix-elements).
+
 ## 3. Perturbation theory: MP2
 
 The electrons' avoidance of each other is added to HF as a small correction. [MP2](ELECTRONIC_STRUCTURE.md#perturbation-theory-mp2) keeps only the second-order term.
@@ -118,6 +120,8 @@ It makes the stacking of aromatic rings too strong. The interaction energy of 2 
 Going to third or fourth order does not always bring the value closer to the exact one, and the series can even diverge [5]. For higher accuracy, move to coupled cluster rather than to higher orders.
 
 SCS-MP2 scales the electron pairs of equal and of opposite spin by different factors. At the cost of MP2, it reduces the errors of reaction energies [6]. Double-hybrid functionals also mix an MP2 term into DFT.
+
+An example of a series that diverges is in [Wavefunction Methods in Detail](WAVEFUNCTION_DETAILS.md#3-the-møllerplesset-series).
 
 ## 4. Coupled cluster
 
@@ -146,6 +150,8 @@ Table 4. Examples of the *T*₁ diagnostic (CCSD/cc-pVTZ).
 | C₂ | 0.038 |
 
 Above 0.02, doubt the result [10]. For compounds of 3d metals the guide value is 0.05 [11]. A smaller value does not guarantee safety, so check with another method too.
+
+The equations, the origin of (T) and further diagnostics are in [Wavefunction Methods in Detail](WAVEFUNCTION_DETAILS.md#4-the-coupled-cluster-equations).
 
 ## 5. Breaking a bond
 
@@ -180,6 +186,8 @@ Where a bond is nearly broken, several states lie close in energy, and even FCI 
 Chemistry needs energy differences. Errors that stay the same between the structures compared matter more than accuracy at one point.
 
 [Inputs and outputs](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/wavefunction) of the main calculations are on GitHub.
+
+A triple bond is treated in the same way in [Wavefunction Methods in Detail](WAVEFUNCTION_DETAILS.md#5-example-the-triple-bond-of-nitrogen).
 
 ## 6. Raising both method and basis set
 
@@ -226,6 +234,8 @@ Extrapolating the correlation energy of helium gives an error of 0.11 kcal/mol f
 
 For molecules, FCI and a large basis set cannot be used together. MP2 in a large basis set and a higher method in a small one are combined to estimate the top right of Figure 2 ([section 8](#8-larger-molecules)).
 
+The reason for the slow convergence, and F12 methods, are explained in [Wavefunction Methods in Detail](WAVEFUNCTION_DETAILS.md#6-the-limit-of-the-basis-set).
+
 ## 7. Multireference methods
 
 Where several configurations are equally important, the calculation starts from several. Examples are breaking bonds, diradicals, crossings of excited states and complexes with several open-shell metals.
@@ -261,6 +271,8 @@ Table 8. Ways to add dynamic correlation to CASSCF.
 | NEVPT2 [14] | Denominators rarely come close to 0, and no adjustment is needed |
 | MRCI [15] | Variational and accurate. Expensive, and not size consistent |
 
+How the orbitals are optimized, and intruder states, are explained in [Wavefunction Methods in Detail](WAVEFUNCTION_DETAILS.md#8-density-matrices-and-casscf).
+
 ## 8. Larger molecules
 
 Table 9. Ways to reduce the cost or the basis set problem.
@@ -275,6 +287,8 @@ Table 9. Ways to reduce the cost or the basis set problem.
 DLPNO-CCSD(T) offers the thresholds LoosePNO, NormalPNO and TightPNO. Use TightPNO for weak interactions and conformer energies [17]. For systems with a small band gap, (T1), which approximates the triple excitations less, is more accurate [18].
 
 A lower method in a large basis set and a higher one in a small basis set can also be combined. For example, take MP2 at the basis set limit and add the difference between CCSD(T) and MP2 in a small basis set.
+
+The thresholds of DLPNO are compared in [Wavefunction Methods in Detail](WAVEFUNCTION_DETAILS.md#7-local-correlation).
 
 ## 9. Choosing a method
 
@@ -291,6 +305,8 @@ Table 10. Methods by purpose.
 - Structures rarely need a wavefunction method. The usual way is to take the DFT structure and recalculate only the energy
 - Use at least a triple-zeta basis set. CCSD(T) with double zeta can be less accurate than DFT
 - Methods for excited states are listed in [Theory of Electronic Structure](ELECTRONIC_STRUCTURE.md#8-excited-states)
+
+A dissociation energy with an error below 1 kcal/mol is put together in [Wavefunction Methods in Detail](WAVEFUNCTION_DETAILS.md#10-reaching-chemical-accuracy).
 
 ## References
 

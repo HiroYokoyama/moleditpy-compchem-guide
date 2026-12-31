@@ -732,6 +732,56 @@ def entropy():
     fig.savefig(OUT / "quasi_rrho.png", dpi=130)
 
 
+def mp_series():
+    """Two-configuration model of H2 (STO-3G): orbital energies, E(HF), E2 and K in hartree."""
+    data = {"0.7414": (-0.577975, 0.669699, -1.116684, 0.4593, 0.1813), "3.0": (-0.180539, 0.018071, -0.656048, -0.6111, 0.2992)}
+    fig, axes = plt.subplots(1, 2, figsize=(7.8, 3.6))
+    for ax, (r, (e1, e2, hf, high, k)), title in zip(axes, data.items(), ("(a) 0.7414 \u00c5", "(b) 3.0 \u00c5")):
+        v = np.array([[hf - 2 * e1, k], [k, high - 2 * e2]])
+        energy, c = [2 * e1], [np.array([1.0, 0.0])]
+        for n in range(1, 9):
+            energy.append((v @ c[-1])[0])
+            rest = (v @ c[-1])[1] - sum(energy[m] * c[n - m][1] for m in range(1, n))
+            c.append(np.array([0.0, rest / (2 * e1 - 2 * e2)]))
+        exact = (hf + high) / 2 - np.hypot((high - hf) / 2, k)
+        order = np.arange(1, 9)
+        ax.plot(order, (np.cumsum(energy)[1:] - exact) * 627.5095, "o-", color=BLUE, lw=1.9, ms=6)
+        ax.axhline(0, color="#8d939c", lw=0.8, zorder=0)
+        ax.set_title(title, fontsize=11, color=INK)
+        ax.set_xticks(order, ["HF"] + ["MP%d" % n for n in order[1:]], fontsize=8.5)
+        plain(ax)
+    axes[0].set_ylabel("Error (kcal/mol)")
+    fig.tight_layout()
+    fig.savefig(OUT / "mp_series.png", dpi=130)
+
+
+def n2_dissociation():
+    rows = [q.split() for q in (EXAMPLES / "orca_wavefunction_details" / "n2.txt").read_text().splitlines() if q[0] != "#"]
+    atom = {m: 2 * float(e) for m, e in zip(("rhf", "uhf", "ccsd", "ccsdt", "nevpt2"), rows[0][1:6])}
+    data = np.array(rows[1:], float)
+    r, fine = data[:, 0], np.linspace(0.9, 3, 300)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.8, 4))
+    for i, (m, name, color, x, y) in enumerate((("rhf", "RHF", ORANGE, 1.42, 170), ("uhf", "UHF", GREEN, 1.72, 22), ("ccsd", None, None, 0, 0), ("ccsdt", "CCSD(T)", BLUE, 1.78, -150), ("nevpt2", "NEVPT2", INK, 2.4, -42))):
+        if name:
+            a.plot(fine, CubicSpline(r, (data[:, i + 1] - atom[m]) * 627.5095)(fine), color=color, lw=1.9)
+            a.text(x, y, name, color=INK, fontsize=10)
+    a.axhline(0, color="#8d939c", lw=0.8, zorder=0)
+    a.set_ylim(-230, 230)
+    a.set_ylabel("Energy (kcal/mol)")
+    for i, name, color, y in ((6, r"$\sigma$", INK, 1.33), (7, r"$\pi$", BLUE, 1.115), (9, r"$\pi^*$", ORANGE, 0.80), (11, r"$\sigma^*$", GREEN, 0.60)):
+        b.plot(fine, CubicSpline(r, data[:, i])(fine), color=color, lw=1.9)
+        b.text(2.52, y, name, color=INK, fontsize=11)
+    b.set_ylim(0, 2.05)
+    b.set_ylabel("Occupation number")
+    for ax, title in ((a, "(a)"), (b, "(b)")):
+        ax.set_title(title, fontsize=11, color=INK)
+        ax.set_xlabel("N\u2013N distance (\u00c5)")
+        ax.set_xlim(0.9, 3)
+        plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "n2_dissociation.png", dpi=130)
+
+
 if __name__ == "__main__":
     scales()
     ladder()
@@ -756,3 +806,5 @@ if __name__ == "__main__":
     surface()
     sn2_path()
     entropy()
+    mp_series()
+    n2_dissociation()
