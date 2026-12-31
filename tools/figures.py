@@ -47,5 +47,40 @@ def scales():
     fig.savefig(OUT / "scales.png", dpi=130)
 
 
+# name, length in m (log10), time in s (log10), color, label position; gray: beyond the scope of the guide
+LADDER = [
+    ("DFT (molecules)", (-10, -8.6), (-15, -12.2), "#1f5fa8", (-9.95, -14.5)),
+    ("DFT (periodic)", (-9.4, -8), (-13.6, -10.2), "#2a9d8f", (-9.35, -10.7)),
+    ("Molecular dynamics", (-8.9, -7), (-12.8, -5.5), "#c8641b", (-8.85, -6.1)),
+    ("Coarse-grained MD", (-7.9, -6), (-9, -2.6), "#8a4fbf", (-7.82, -3.2)),
+    ("Mesoscale models", (-7.2, -4), (-6, 1), "#8c8c8c", (-7.1, 0.4)),
+    ("Continuum models", (-5.3, 0), (-3, 5), "#8c8c8c", (-5.2, 4.4)),
+]
+OBJECTS = [(-10, "atom"), (-9, "molecule"), (-8.2, "protein"), (-7, "virus"), (-5, "cell"), (-4, "hair")]
+
+
+def ladder():
+    fig, ax = plt.subplots(figsize=(8.4, 5.6))
+    for name, x, y, color, at in LADDER:
+        ax.add_patch(FancyBboxPatch((x[0], y[0]), x[1] - x[0], y[1] - y[0], boxstyle="round,pad=0,rounding_size=0.22",
+                                    fc=color + "26", ec=color, lw=1.5))
+        ax.text(*at, name, color=color, fontsize=10, va="center", weight="bold")
+    for x, name in OBJECTS:
+        ax.text(x, 6.0, name, ha="center", fontsize=9, color="#444444")
+        ax.plot([x, x], [5.35, 5.75], color="#888888", lw=0.9)
+    ax.set_xlim(-10.3, -2.7)
+    ax.set_ylim(-15.6, 6.6)
+    ax.set_xticks([-10, -9, -8, -7, -6, -5, -4, -3], ["1 Å", "1 nm", "10 nm", "100 nm", "1 µm", "10 µm", "100 µm", "1 mm"])
+    ax.set_yticks([-15, -12, -9, -6, -3, 0, 3.556], ["fs", "ps", "ns", "µs", "ms", "s", "h"])
+    ax.set_xlabel("length")
+    ax.set_ylabel("time")
+    ax.grid(alpha=0.25)
+    ax.set_axisbelow(True)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(OUT / "ladder.png", dpi=130)
+
+
 if __name__ == "__main__":
     scales()
+    ladder()
