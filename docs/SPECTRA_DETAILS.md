@@ -278,11 +278,17 @@ The g values were also calculated with B3LYP/EPR-III.
 
 The semiquinone has larger g values because much of the spin density is on oxygen, whose spin–orbit coupling is stronger than that of carbon.
 
-Spectra drawn from the calculated *g* and *a* are shown below. Three equivalent hydrogens split the line of the methyl radical into 4 (1:3:3:1), and four split that of the semiquinone into 5 (1:4:6:4:1). The *a* of the semiquinone is the average over its 4 hydrogens (−6.41 MHz).
+Figures 5 and 6 show spectra drawn from the calculated *g* and *a*. Three equivalent hydrogens split the line of the methyl radical into 4 (1:3:3:1). The 4 hydrogens of the semiquinone have nearly the same *a* (−6.40 and −6.41 MHz), so 5 lines are seen (1:4:6:4:1).
 
-![Calculated EPR spectra of the methyl radical and the semiquinone](../img/epr_spectra.png)
+![Window with the EPR spectrum of the methyl radical](../img/epr_methyl.png)
 
-Figure 5. EPR spectra at 9.5 GHz drawn from the calculated values (B3LYP/EPR-III). (a) Methyl radical. (b) *p*-Benzosemiquinone anion. The line widths are chosen for clarity and not calculated.
+Figure 5. EPR spectrum of the methyl radical (B3LYP/EPR-III, 9.5 GHz), shown by opening the output in [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer). The red lines are the positions and relative intensities from the calculated values, and the blue curve gives them a width.
+
+![EPR spectrum of the semiquinone](../img/epr_semiquinone.png)
+
+Figure 6. EPR spectrum of the *p*-benzosemiquinone anion, calculated and drawn as in Figure 5.
+
+The line width, the line shape and the microwave frequency are chosen, not calculated.
 
 ## 7. UV/Vis spectra
 
