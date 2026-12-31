@@ -91,7 +91,7 @@ $$
 E_{\mathrm{DFT}+U} = E_{\mathrm{DFT}} + \frac{U_{\mathrm{eff}}}{2} \sum_\sigma \mathrm{Tr}\left[\mathbf{n}^\sigma - \mathbf{n}^\sigma \mathbf{n}^\sigma\right]
 $$
 
-***n*** は d 軌道の占有数の行列です。この項は、半端な占有を不利にします。*U* の値で結果が変わるので、論文の値を使うか線形応答で求め、*U* の違う計算のエネルギーは比べません。
+***n*** は d 軌道の占有数の行列です。*U*<sub>eff</sub> = *U* − *J* で、*J* は交換の大きさです。この項は、半端な占有を不利にします。*U* の値で結果が変わるので、論文の値を使うか線形応答で求め、*U* の違う計算のエネルギーは比べません。
 
 ## 6. 求められる量
 
@@ -132,7 +132,7 @@ $$
 
 ### 触媒反応と電極
 
-反応の遷移状態は、始状態と終状態を結ぶ経路を最適化する NEB 法で探します。電極反応では、H⁺ と電子の組を水素分子の半分の自由エネルギーで置き換える計算水素電極がよく使われます。
+反応の遷移状態は、始状態と終状態を結ぶ経路を最適化する NEB 法で探します。電極反応では、H⁺ と電子の組を水素分子の半分の自由エネルギーで置き換える計算水素電極 [7] がよく使われます。これは標準水素電極に対して 0 V のときの値で、電位 *E* では電子 1 個につき −*eE* を加えます。
 
 ## 8. 欠陥と乱れ
 
@@ -155,3 +155,4 @@ $$
 4. J. P. Perdew, K. Burke, M. Ernzerhof, *Phys. Rev. Lett.* **1996**, *77*, 3865–3868. [doi:10.1103/PhysRevLett.77.3865](https://doi.org/10.1103/PhysRevLett.77.3865)
 5. J. Heyd, G. E. Scuseria, M. Ernzerhof, *J. Chem. Phys.* **2003**, *118*, 8207–8215. [doi:10.1063/1.1564060](https://doi.org/10.1063/1.1564060)
 6. S. L. Dudarev, G. A. Botton, S. Y. Savrasov, C. J. Humphreys, A. P. Sutton, *Phys. Rev. B* **1998**, *57*, 1505–1509. [doi:10.1103/PhysRevB.57.1505](https://doi.org/10.1103/PhysRevB.57.1505)
+7. J. K. Nørskov, J. Rossmeisl, A. Logadottir, L. Lindqvist, J. R. Kitchin, T. Bligaard, H. Jónsson, *J. Phys. Chem. B* **2004**, *108*, 17886–17892. [doi:10.1021/jp047349j](https://doi.org/10.1021/jp047349j)

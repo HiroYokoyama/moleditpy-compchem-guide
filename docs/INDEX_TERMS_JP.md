@@ -1,0 +1,123 @@
+# 索引
+
+[English](INDEX_TERMS.md) ・ [トップ](../index_JP.md)
+
+用語と、それを説明している節です。
+
+[A–Z](#az) · [あ行](#あ行) · [か行](#か行) · [さ行](#さ行) · [た行](#た行) · [な行](#な行) · [は行](#は行) · [ま行](#ま行) · [や行](#や行) · [ら行](#ら行)
+
+## A–Z
+
+- AIMD：[分子動力学](MOLECULAR_DYNAMICS_JP.md#8-aimd)
+- AIMNet2：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#4-汎用モデル)
+- B3LYP：[DFT](DFT_JP.md#ハイブリッド)
+- CASSCF：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#多参照法)
+- CCSD(T)：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#結合クラスター法ccsdt)
+- DFT：[DFT](DFT_JP.md#4-コーンシャム法)、[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#5-密度汎関数理論dft)
+- DFT+*U*：[周期系](PERIODIC_SYSTEMS_JP.md#dftu)
+- diffuse 関数：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#3-lcao-近似と基底関数)
+- DLPNO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#計算量)
+- GFN2-xTB：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#6-半経験的方法)
+- GGA：[DFT](DFT_JP.md#gga)
+- *k* 点：[周期系](PERIODIC_SYSTEMS_JP.md#2-ブロッホの定理と-k-点)
+- LCAO 近似：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#3-lcao-近似と基底関数)
+- LDA：[DFT](DFT_JP.md#lda)
+- MBAR：[分子動力学](MOLECULAR_DYNAMICS_JP.md#7-自由エネルギーとまれな現象)
+- meta-GGA：[DFT](DFT_JP.md#meta-gga)
+- MP2：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#摂動論mp2)
+- NEB 法：[周期系](PERIODIC_SYSTEMS_JP.md#触媒反応と電極)
+- PAW 法：[周期系](PERIODIC_SYSTEMS_JP.md#3-平面波とカットオフ)
+- QM/MM：[分子動力学](MOLECULAR_DYNAMICS_JP.md#9-qmmm)
+- quasi-RRHO：[分子](MOLECULE_JP.md#5-エネルギーの種類)
+- SMD：[分子間力と溶媒](INTERMOLECULAR_JP.md#連続体モデル)、[何がわかるか](SCOPE_JP.md#3-どれくらい合うか)
+- TD-DFT：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#7-力と励起状態)
+
+## あ行
+
+- アンサンブル：[分子動力学](MOLECULAR_DYNAMICS_JP.md#アンサンブル)
+- エントロピー：[分子間力と溶媒](INTERMOLECULAR_JP.md#自由エネルギー)
+
+## か行
+
+- カウンターポイズ法：[分子間力と溶媒](INTERMOLECULAR_JP.md#基底関数重なり誤差bsse)
+- 化学的精度：[何がわかるか](SCOPE_JP.md#3-どれくらい合うか)
+- 拡散係数：[分子動力学](MOLECULAR_DYNAMICS_JP.md#6-何が求まるか)
+- カットオフ：[周期系](PERIODIC_SYSTEMS_JP.md#3-平面波とカットオフ)
+- 完全配置間相互作用：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#方程式はわかっているが解けない)
+- 学習していない系：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#学習していない系)
+- 基底関数：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#3-lcao-近似と基底関数)、[分子](MOLECULE_JP.md#基底関数)
+- 基底関数重なり誤差：[分子間力と溶媒](INTERMOLECULAR_JP.md#基底関数重なり誤差bsse)
+- 吸着：[周期系](PERIODIC_SYSTEMS_JP.md#7-表面)
+- 虚振動：[分子](MOLECULE_JP.md#4-停留点と反応)
+- 計算水素電極：[周期系](PERIODIC_SYSTEMS_JP.md#触媒反応と電極)
+- 欠陥：[周期系](PERIODIC_SYSTEMS_JP.md#8-欠陥と乱れ)
+- 結合エネルギー：[分子間力と溶媒](INTERMOLECULAR_JP.md#3-結合エネルギー)
+- 格子定数：[周期系](PERIODIC_SYSTEMS_JP.md#3-平面波とカットオフ)、[何がわかるか](SCOPE_JP.md#3-どれくらい合うか)
+- 固有反応座標：[分子](MOLECULE_JP.md#4-停留点と反応)
+- コーン・シャム法：[DFT](DFT_JP.md#4-コーンシャム法)
+
+## さ行
+
+- 周期境界：[分子動力学](MOLECULAR_DYNAMICS_JP.md#3-周期境界と長距離力)
+- シュレーディンガー方程式：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#1-出発点シュレーディンガー方程式)
+- 時間刻み：[分子動力学](MOLECULAR_DYNAMICS_JP.md#時間刻み)
+- 自己相互作用の誤差：[DFT](DFT_JP.md#ハイブリッド)、[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#よく知られた誤差)
+- 自由エネルギー：[分子動力学](MOLECULAR_DYNAMICS_JP.md#7-自由エネルギーとまれな現象)、[分子](MOLECULE_JP.md#5-エネルギーの種類)
+- スラブ模型：[周期系](PERIODIC_SYSTEMS_JP.md#7-表面)
+- 静的相関：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#2-ハートリーフォック法)
+- 遷移状態：[分子](MOLECULE_JP.md#4-停留点と反応)
+- ゼロ点エネルギー：[分子](MOLECULE_JP.md#5-エネルギーの種類)
+- 相関エネルギー：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#2-ハートリーフォック法)
+- 速度 Verlet 法：[分子動力学](MOLECULAR_DYNAMICS_JP.md#1-運動方程式を解く)
+- 粗視化：[計算化学の地図](MAP_JP.md#2-エネルギーをどう求めるか)
+
+## た行
+
+- 多参照法：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#多参照法)
+- 長距離補正：[DFT](DFT_JP.md#長距離補正)
+- ディラック：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#方程式はわかっているが解けない)
+- Δ 学習：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#7-δ-学習)
+- 統計誤差：[分子動力学](MOLECULAR_DYNAMICS_JP.md#統計誤差)
+- 同変モデル：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#2-守るべき対称性)
+
+## な行
+
+- 二重ハイブリッド：[DFT](DFT_JP.md#二重ハイブリッド)
+- 熱浴：[分子動力学](MOLECULAR_DYNAMICS_JP.md#アンサンブル)
+- 能動学習：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#能動学習)
+
+## は行
+
+- 配座：[分子](MOLECULE_JP.md#2-配座)
+- ハイブリッド：[DFT](DFT_JP.md#ハイブリッド)
+- 半経験的方法：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#6-半経験的方法)
+- ハートリー・フォック法：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#2-ハートリーフォック法)
+- バンドギャップ：[周期系](PERIODIC_SYSTEMS_JP.md#バンドギャップが小さく出る理由)
+- 標準状態：[分子](MOLECULE_JP.md#5-エネルギーの種類)
+- 表面：[周期系](PERIODIC_SYSTEMS_JP.md#7-表面)
+- ファインチューニング：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#4-汎用モデル)
+- フォノン：[周期系](PERIODIC_SYSTEMS_JP.md#6-求められる量)
+- ブロッホの定理：[周期系](PERIODIC_SYSTEMS_JP.md#2-ブロッホの定理と-k-点)
+- 分極関数：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#3-lcao-近似と基底関数)
+- 分散力：[分子間力と溶媒](INTERMOLECULAR_JP.md#2-分散力の補正)
+- 平面波：[周期系](PERIODIC_SYSTEMS_JP.md#3-平面波とカットオフ)
+- ホーエンベルグ・コーンの定理：[DFT](DFT_JP.md#3-ホーエンベルグコーンの定理)
+- ボルン・オッペンハイマー近似：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#1-出発点シュレーディンガー方程式)
+- ポテンシャルエネルギー面：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#1-出発点シュレーディンガー方程式)
+
+## ま行
+
+- メタダイナミクス：[分子動力学](MOLECULAR_DYNAMICS_JP.md#7-自由エネルギーとまれな現象)
+- メッセージパッシング：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#2-守るべき対称性)
+- モンテカルロ法：[分子動力学](MOLECULAR_DYNAMICS_JP.md#モンテカルロ法)
+
+## や行
+
+- ヤコブのはしご：[DFT](DFT_JP.md#5-汎関数の種類)、[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#ヤコブのはしご)
+
+## ら行
+
+- 力場：[分子動力学](MOLECULAR_DYNAMICS_JP.md#2-古典力場)
+- 粒子メッシュ Ewald 法：[分子動力学](MOLECULAR_DYNAMICS_JP.md#3-周期境界と長距離力)
+- 励起状態：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#7-力と励起状態)
+- 連続体モデル：[分子間力と溶媒](INTERMOLECULAR_JP.md#連続体モデル)

@@ -1,0 +1,159 @@
+# Index
+
+[日本語](INDEX_TERMS_JP.md) · [Home](../index.md)
+
+Terms and the sections that explain them.
+
+[A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [Z](#z)
+
+## A
+
+- Active learning: [Machine-learning potentials](ML_POTENTIALS.md#active-learning)
+- Adsorption: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
+- AIMD: [Molecular dynamics](MOLECULAR_DYNAMICS.md#8-aimd)
+- AIMNet2: [Machine-learning potentials](ML_POTENTIALS.md#4-general-purpose-models)
+
+## B
+
+- B3LYP: [DFT](DFT.md#hybrid-functionals)
+- Band gap: [Periodic systems](PERIODIC_SYSTEMS.md#why-band-gaps-are-too-small)
+- Basis set: [Electronic structure](ELECTRONIC_STRUCTURE.md#3-the-lcao-approximation-and-basis-sets), [Molecules](MOLECULE.md#basis-set)
+- Basis set superposition error: [Intermolecular forces](INTERMOLECULAR.md#basis-set-superposition-error-bsse)
+- Binding energy: [Intermolecular forces](INTERMOLECULAR.md#3-binding-energies)
+- Bloch's theorem: [Periodic systems](PERIODIC_SYSTEMS.md#2-blochs-theorem-and-k-points)
+- Born–Oppenheimer approximation: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
+
+## C
+
+- CASSCF: [Electronic structure](ELECTRONIC_STRUCTURE.md#multireference-methods)
+- CCSD(T): [Electronic structure](ELECTRONIC_STRUCTURE.md#coupled-cluster-ccsdt)
+- Chemical accuracy: [What it can tell you](SCOPE.md#3-how-well-results-agree)
+- Coarse-grained models: [A map of the field](MAP.md#2-how-to-get-the-energy)
+- Computational hydrogen electrode: [Periodic systems](PERIODIC_SYSTEMS.md#catalysis-and-electrodes)
+- Conformers: [Molecules](MOLECULE.md#2-conformers)
+- Continuum model: [Intermolecular forces](INTERMOLECULAR.md#continuum-models)
+- Correlation energy: [Electronic structure](ELECTRONIC_STRUCTURE.md#2-hartreefock)
+- Counterpoise method: [Intermolecular forces](INTERMOLECULAR.md#basis-set-superposition-error-bsse)
+- Cutoff: [Periodic systems](PERIODIC_SYSTEMS.md#3-plane-waves-and-the-cutoff)
+
+## D
+
+- Δ-learning: [Machine-learning potentials](ML_POTENTIALS.md#7-δ-learning)
+- Defects: [Periodic systems](PERIODIC_SYSTEMS.md#8-defects-and-disorder)
+- DFT: [DFT](DFT.md#4-the-kohnsham-method), [Electronic structure](ELECTRONIC_STRUCTURE.md#5-density-functional-theory-dft)
+- DFT+*U*: [Periodic systems](PERIODIC_SYSTEMS.md#dftu)
+- Diffuse functions: [Electronic structure](ELECTRONIC_STRUCTURE.md#3-the-lcao-approximation-and-basis-sets)
+- Diffusion coefficient: [Molecular dynamics](MOLECULAR_DYNAMICS.md#6-what-can-be-obtained)
+- Dirac: [Electronic structure](ELECTRONIC_STRUCTURE.md#the-equation-is-known-but-cannot-be-solved)
+- Dispersion: [Intermolecular forces](INTERMOLECULAR.md#2-dispersion-corrections)
+- DLPNO: [Electronic structure](ELECTRONIC_STRUCTURE.md#cost)
+- Double hybrids: [DFT](DFT.md#double-hybrids)
+
+## E
+
+- Ensembles: [Molecular dynamics](MOLECULAR_DYNAMICS.md#ensembles)
+- Entropy: [Intermolecular forces](INTERMOLECULAR.md#free-energy)
+- Equivariant models: [Machine-learning potentials](ML_POTENTIALS.md#2-symmetries-to-respect)
+- Excited states: [Electronic structure](ELECTRONIC_STRUCTURE.md#7-forces-and-excited-states)
+
+## F
+
+- Fine-tuning: [Machine-learning potentials](ML_POTENTIALS.md#4-general-purpose-models)
+- Force field: [Molecular dynamics](MOLECULAR_DYNAMICS.md#2-classical-force-fields)
+- Free energy: [Molecular dynamics](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events), [Molecules](MOLECULE.md#5-kinds-of-energy)
+- Full configuration interaction: [Electronic structure](ELECTRONIC_STRUCTURE.md#the-equation-is-known-but-cannot-be-solved)
+
+## G
+
+- GFN2-xTB: [Electronic structure](ELECTRONIC_STRUCTURE.md#6-semiempirical-methods)
+- GGA: [DFT](DFT.md#gga)
+
+## H
+
+- Hartree–Fock: [Electronic structure](ELECTRONIC_STRUCTURE.md#2-hartreefock)
+- Hohenberg–Kohn theorems: [DFT](DFT.md#3-the-hohenbergkohn-theorems)
+- Hybrid functionals: [DFT](DFT.md#hybrid-functionals)
+
+## I
+
+- Imaginary frequencies: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
+- Intrinsic reaction coordinate: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
+
+## J
+
+- Jacob's ladder: [DFT](DFT.md#5-kinds-of-functionals), [Electronic structure](ELECTRONIC_STRUCTURE.md#jacobs-ladder)
+
+## K
+
+- *k* points: [Periodic systems](PERIODIC_SYSTEMS.md#2-blochs-theorem-and-k-points)
+- Kohn–Sham method: [DFT](DFT.md#4-the-kohnsham-method)
+
+## L
+
+- Lattice constant: [Periodic systems](PERIODIC_SYSTEMS.md#3-plane-waves-and-the-cutoff), [What it can tell you](SCOPE.md#3-how-well-results-agree)
+- LCAO approximation: [Electronic structure](ELECTRONIC_STRUCTURE.md#3-the-lcao-approximation-and-basis-sets)
+- LDA: [DFT](DFT.md#lda)
+
+## M
+
+- MBAR: [Molecular dynamics](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events)
+- Message passing: [Machine-learning potentials](ML_POTENTIALS.md#2-symmetries-to-respect)
+- Meta-GGA: [DFT](DFT.md#meta-gga)
+- Metadynamics: [Molecular dynamics](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events)
+- Monte Carlo: [Molecular dynamics](MOLECULAR_DYNAMICS.md#monte-carlo)
+- MP2: [Electronic structure](ELECTRONIC_STRUCTURE.md#perturbation-theory-mp2)
+- Multireference methods: [Electronic structure](ELECTRONIC_STRUCTURE.md#multireference-methods)
+
+## N
+
+- NEB method: [Periodic systems](PERIODIC_SYSTEMS.md#catalysis-and-electrodes)
+
+## P
+
+- Particle mesh Ewald: [Molecular dynamics](MOLECULAR_DYNAMICS.md#3-periodic-boundaries-and-long-range-forces)
+- PAW: [Periodic systems](PERIODIC_SYSTEMS.md#3-plane-waves-and-the-cutoff)
+- Periodic boundaries: [Molecular dynamics](MOLECULAR_DYNAMICS.md#3-periodic-boundaries-and-long-range-forces)
+- Phonons: [Periodic systems](PERIODIC_SYSTEMS.md#6-what-can-be-obtained)
+- Plane waves: [Periodic systems](PERIODIC_SYSTEMS.md#3-plane-waves-and-the-cutoff)
+- Polarization functions: [Electronic structure](ELECTRONIC_STRUCTURE.md#3-the-lcao-approximation-and-basis-sets)
+- Potential energy surface: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
+
+## Q
+
+- QM/MM: [Molecular dynamics](MOLECULAR_DYNAMICS.md#9-qmmm)
+- quasi-RRHO: [Molecules](MOLECULE.md#5-kinds-of-energy)
+
+## R
+
+- Range-separated functionals: [DFT](DFT.md#range-separated-functionals)
+
+## S
+
+- Schrödinger equation: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
+- Self-interaction error: [DFT](DFT.md#hybrid-functionals), [Electronic structure](ELECTRONIC_STRUCTURE.md#well-known-errors)
+- Semiempirical methods: [Electronic structure](ELECTRONIC_STRUCTURE.md#6-semiempirical-methods)
+- Slab model: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
+- SMD: [Intermolecular forces](INTERMOLECULAR.md#continuum-models), [What it can tell you](SCOPE.md#3-how-well-results-agree)
+- Standard state: [Molecules](MOLECULE.md#5-kinds-of-energy)
+- Static correlation: [Electronic structure](ELECTRONIC_STRUCTURE.md#2-hartreefock)
+- Statistical error: [Molecular dynamics](MOLECULAR_DYNAMICS.md#statistical-error)
+- Surfaces: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
+
+## T
+
+- TD-DFT: [Electronic structure](ELECTRONIC_STRUCTURE.md#7-forces-and-excited-states)
+- Thermostat: [Molecular dynamics](MOLECULAR_DYNAMICS.md#ensembles)
+- Time step: [Molecular dynamics](MOLECULAR_DYNAMICS.md#time-step)
+- Transition state: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
+
+## U
+
+- Unseen systems: [Machine-learning potentials](ML_POTENTIALS.md#systems-the-model-has-not-seen)
+
+## V
+
+- Velocity Verlet: [Molecular dynamics](MOLECULAR_DYNAMICS.md#1-solving-the-equations-of-motion)
+
+## Z
+
+- Zero-point energy: [Molecules](MOLECULE.md#5-kinds-of-energy)

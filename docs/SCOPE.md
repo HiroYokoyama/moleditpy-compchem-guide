@@ -45,17 +45,17 @@ Rough errors of standard methods used properly. They vary a lot between systems,
 | Quantity | Method | Typical error |
 | :--- | :--- | :--- |
 | Bond length | DFT | 0.01 to 0.02 Å |
-| Lattice constant | GGA (PBE) | About 1 % too long |
-| Vibrational frequency | DFT, after scaling | 10 to 40 cm⁻¹ |
-| Reaction energy, barrier | Hybrid DFT | 2 to 5 kcal/mol |
+| Lattice constant | GGA (PBE) | About 1 % too long [1] |
+| Vibrational frequency | DFT, after scaling | 30 to 40 cm⁻¹ [2] |
+| Reaction energy, barrier | Hybrid DFT | 2 to 5 kcal/mol [3] |
 | Reaction energy | CCSD(T), basis set limit | About 1 kcal/mol |
-| ¹H chemical shift | DFT, after linear regression | 0.1 to 0.2 ppm |
-| ¹³C chemical shift | DFT, after linear regression | 2 to 3 ppm |
-| Excitation energy | TD-DFT | 0.2 to 0.4 eV |
+| ¹H chemical shift | DFT, after linear regression | 0.1 to 0.2 ppm [4] |
+| ¹³C chemical shift | DFT, after linear regression | 1 to 3 ppm [4] |
+| Excitation energy | TD-DFT, suitable hybrid | Around 0.3 eV [5] |
 | Band gap | GGA | Too small, by up to about half |
-| Solvation free energy, neutral molecules | SMD [1] | Around 1 kcal/mol |
-| Solvation free energy, ions | SMD [1] | About 4 kcal/mol |
-| Difference in binding affinity, similar ligands | Free-energy calculations | Around 1 kcal/mol |
+| Solvation free energy, neutral molecules | SMD [6] | Around 1 kcal/mol |
+| Solvation free energy, ions | SMD [6] | About 4 kcal/mol |
+| Difference in binding affinity, similar ligands | Free-energy calculations | Around 1 kcal/mol [7] |
 
 The goal of 1 kcal/mol is called chemical accuracy. At room temperature it corresponds to a factor of 5.4 in an equilibrium constant or rate. CCSD(T) reaches it for molecules that one electron configuration describes well.
 
@@ -68,7 +68,7 @@ The goal of 1 kcal/mol is called chemical accuracy. At room temperature it corre
 | Absolute reaction rates | The error of the barrier enters exponentially | Ratios between similar reactions |
 | All unknown reaction paths | Only the paths that were tried are calculated | Automatic searches widen the range |
 | Melting point, solubility | A small difference between two phases decides | Predict an order; free-energy calculations |
-| Crystal form | Polymorphs often differ by less than 1 kcal/mol | Narrow down the candidates |
+| Crystal form | Polymorphs often differ by less than 1 kcal/mol [8] | Narrow down the candidates |
 | Processes that take seconds | MD reaches ms at most | Coarse graining, enhanced sampling, kinetic models |
 | Strongly correlated electrons, as in some multinuclear metal complexes | One configuration is not enough | Multireference methods, together with experiment |
 
@@ -85,7 +85,7 @@ Every method rests on assumptions. Outside them a calculation can finish normall
 | CCSD(T) | One electron configuration dominates | Bond breaking, diradicals |
 | Transition state theory | The barrier is crossed once, without return | Reactions without a barrier, solvent that lags behind |
 | Classical force fields | The bonds stay the same | Reactions, proton transfer |
-| Machine-learning potentials | Structures resemble the training data | New elements, bond breaking, high temperature and pressure |
+| Machine-learning potentials | Structures resemble the training data | Elements or bonds absent from the data, bond breaking, high temperature and pressure |
 | Continuum solvent | The solvent is an averaged dielectric | Strong hydrogen bonds, ion pairs |
 
 ## 6. Before you trust a result
@@ -111,4 +111,11 @@ In a paper, give the program and its version, the method, basis set, solvent mod
 
 ## References
 
-1. A. V. Marenich, C. J. Cramer, D. G. Truhlar, *J. Phys. Chem. B* **2009**, *113*, 6378–6396. [doi:10.1021/jp810292n](https://doi.org/10.1021/jp810292n)
+1. F. Tran, J. Stelzl, P. Blaha, *J. Chem. Phys.* **2016**, *144*, 204120. [doi:10.1063/1.4948636](https://doi.org/10.1063/1.4948636)
+2. A. P. Scott, L. Radom, *J. Phys. Chem.* **1996**, *100*, 16502–16513. [doi:10.1021/jp960976r](https://doi.org/10.1021/jp960976r)
+3. A. D. Kaplan, C. Shahi, P. Bhetwal, R. K. Sah, J. P. Perdew, *J. Chem. Theory Comput.* **2023**, *19*, 532–543. [doi:10.1021/acs.jctc.2c00953](https://doi.org/10.1021/acs.jctc.2c00953)
+4. R. D. Cohen, J. S. Wood, Y.-H. Lam, A. V. Buevich, E. C. Sherer, M. Reibarkh, R. T. Williamson, G. E. Martin, *Molecules* **2023**, *28*, 2449. [doi:10.3390/molecules28062449](https://doi.org/10.3390/molecules28062449)
+5. J. Liang, X. Feng, D. Hait, M. Head-Gordon, *J. Chem. Theory Comput.* **2022**, *18*, 3460–3473. [doi:10.1021/acs.jctc.2c00160](https://doi.org/10.1021/acs.jctc.2c00160)
+6. A. V. Marenich, C. J. Cramer, D. G. Truhlar, *J. Phys. Chem. B* **2009**, *113*, 6378–6396. [doi:10.1021/jp810292n](https://doi.org/10.1021/jp810292n)
+7. G. A. Ross, C. Lu, G. Scarabelli, S. K. Albanese, E. Houang, R. Abel, E. D. Harder, L. Wang, *Commun. Chem.* **2023**, *6*, 222. [doi:10.1038/s42004-023-01019-9](https://doi.org/10.1038/s42004-023-01019-9)
+8. J. Nyman, G. M. Day, *CrystEngComm* **2015**, *17*, 5154–5165. [doi:10.1039/C5CE00045A](https://doi.org/10.1039/C5CE00045A)
