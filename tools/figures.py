@@ -841,6 +841,76 @@ def permittivity():
     fig.savefig(OUT / "permittivity.png", dpi=130)
 
 
+def mlip_table(kind):
+    """Rows of energies.txt: distance, then the energies by method in kcal/mol."""
+    text = (EXAMPLES / "mlip_details" / "energies.txt").read_text()
+    rows = [line.split() for line in text.splitlines() if line.startswith(kind + " ")]
+    return {float(r[1]): {k: float(v) for k, v in zip(r[2::2], r[3::2])} for r in rows}
+
+
+def ml_curves(ax, table, styles, reference=None):
+    x = np.array(sorted(table))
+    fine = np.linspace(x[0], x[-1], 400)
+    for method, color, ls in styles:
+        y = np.array([table[d][method] - (table[reference][method] if reference else 0) for d in x])
+        ax.plot(fine, CubicSpline(x, y)(fine) if method == "dft" or reference else np.interp(fine, x, y), color=color, lw=1.8, ls=ls)
+        ax.plot(x, y, "o", color=color, ms=3.5)
+
+
+def ml_water_dimer():
+    t = mlip_table("dimer")
+    fig, ax = plt.subplots(figsize=(6, 3.9))
+    ml_curves(ax, t, (("dft", INK, "-"), ("polar", GREEN, "-"), ("small", ORANGE, "-"), ("medium", BLUE, "-")))
+    gap = next(iter(sorted(t))) - t[min(t)]["nearest"]
+    for rc, c in ((4.5, ORANGE), (5.0, BLUE)):
+        ax.axvline(rc + gap, color=c, lw=1, ls=":")
+    ax.axhline(0, color="#8d939c", lw=0.8, zorder=0)
+    ax.set_xlim(3.5, 8)
+    ax.set_ylim(-3.2, 0.25)
+    for y, c, s in ((-2.9, INK, "DFT"), (-2.6, GREEN, "MACE-POLAR-1-M"), (-2.3, BLUE, "MACE-OFF23 medium"), (-2.0, ORANGE, "MACE-OFF23 small")):
+        ax.plot([5.75, 6.0], [y, y], color=c, lw=2)
+        ax.text(6.08, y, s, color=INK, fontsize=9.5, va="center")
+    ax.set_xlabel("O\u00b7\u00b7\u00b7O distance (\u00c5)")
+    ax.set_ylabel("Interaction energy (kcal/mol)")
+    plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "ml_water_dimer.png", dpi=130)
+
+
+def ml_ethane():
+    t = mlip_table("ethane")
+    fig, ax = plt.subplots(figsize=(6, 3.9))
+    ml_curves(ax, t, (("dft", INK, "-"), ("small", ORANGE, "-"), ("medium", BLUE, "-"), ("large", GREEN, "-")), 1.52)
+    for y, c, s in ((104, ORANGE, "MACE-OFF23 small"), (95, BLUE, "MACE-OFF23 medium"), (86, GREEN, "MACE-OFF23 large"), (77, INK, "DFT")):
+        ax.plot([1.36, 1.41], [y, y], color=c, lw=2)
+        ax.text(1.425, y, s, color=INK, fontsize=9.5, va="center")
+    ax.set_xlim(1.28, 2.22)
+    ax.set_xlabel("C\u2013C distance (\u00c5)")
+    ax.set_ylabel("Energy (kcal/mol)")
+    plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "ml_ethane.png", dpi=130)
+
+
+def ml_learning_curve():
+    text = (EXAMPLES / "mlip_details" / "learn.out").read_text()
+    fig, ax = plt.subplots(figsize=(6, 3.9))
+    for tag, c, s in (("E", ORANGE, "Energies"), ("EF", BLUE, "Energies and forces"), ("EF_sym", GREEN, "Energies and forces,\nequal H exchanged")):
+        p = [(int(n), float(e)) for n, e in re.findall(r"curve %s (\d+) energy (\S+)" % tag, text)]
+        ax.loglog(*zip(*p), "o-", color=c, lw=1.8, ms=4.5)
+        ax.text(p[-1][0] * 1.08, p[-1][1], s, color=INK, fontsize=9.5, va="center")
+    ax.set_xlim(9, 1500)
+    ax.set_ylim(0.07, 13)
+    ax.set_xticks([10, 25, 50, 100, 200, 400], ["10", "25", "50", "100", "200", "400"])
+    ax.minorticks_off()
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: "%g" % v))
+    ax.set_xlabel("Number of training structures")
+    ax.set_ylabel("Error of the energy (kcal/mol)")
+    plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "ml_learning_curve.png", dpi=130)
+
+
 if __name__ == "__main__":
     scales()
     ladder()
@@ -870,3 +940,6 @@ if __name__ == "__main__":
     methane_dimer()
     counterpoise()
     permittivity()
+    ml_water_dimer()
+    ml_ethane()
+    ml_learning_curve()

@@ -14,6 +14,7 @@ Terms and the sections that explain them.
 - Adsorption: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
 - AIMD: [Molecular dynamics](MOLECULAR_DYNAMICS.md#8-aimd)
 - AIMNet2: [Machine-learning potentials](ML_POTENTIALS.md#4-general-purpose-models)
+- Atomic cluster expansion (ACE): [Machine-learning potentials in detail](ML_DETAILS.md#body-order)
 - Axilrod–Teller term: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#many-body-dispersion)
 
 ## B
@@ -37,11 +38,14 @@ Terms and the sections that explain them.
 - Casida equations: [Excited states in detail](EXCITED_DETAILS.md#2-linear-response-and-td-dft)
 - CASPT2: [Wavefunction methods](WAVEFUNCTION.md#adding-dynamic-correlation)
 - CASSCF: [Electronic structure](ELECTRONIC_STRUCTURE.md#multireference-methods), [Wavefunction methods](WAVEFUNCTION.md#casscf)
+- Catastrophic forgetting: [Machine-learning potentials in detail](ML_DETAILS.md#10-fine-tuning-and-forgetting)
 - CCSD(T): [Electronic structure](ELECTRONIC_STRUCTURE.md#coupled-cluster-ccsdt), [Wavefunction methods](WAVEFUNCTION.md#4-coupled-cluster)
+- Charge equilibration: [Machine-learning potentials in detail](ML_DETAILS.md#adding-electrostatics)
 - Charge penetration: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#1-electrostatics)
 - Charge-transfer state: [Excited states in detail](EXCITED_DETAILS.md#charge-transfer-at-long-distance)
 - Chemical accuracy: [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - Coarse-grained models: [A map of the field](MAP.md#2-how-to-get-the-energy)
+- Committee of models: [Machine-learning potentials in detail](ML_DETAILS.md#committees)
 - Composite methods: [Comparing functionals](DFT_COMPARISON.md#6-composite-methods)
 - Composite methods (wavefunction): [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#10-reaching-chemical-accuracy)
 - Computational hydrogen electrode: [Periodic systems](PERIODIC_SYSTEMS.md#catalysis-and-electrodes)
@@ -74,6 +78,7 @@ Terms and the sections that explain them.
 - Diffusion coefficient: [Molecular dynamics](MOLECULAR_DYNAMICS.md#6-what-can-be-obtained)
 - DIIS: [DFT in detail](DFT_DETAILS.md#scf-convergence)
 - Dirac: [Electronic structure](ELECTRONIC_STRUCTURE.md#the-equation-is-known-but-cannot-be-solved)
+- Direct forces: [Machine-learning potentials in detail](ML_DETAILS.md#5-forces-and-energy-conservation)
 - Dispersion: [Intermolecular forces](INTERMOLECULAR.md#2-dispersion-corrections)
 - DLPNO: [Electronic structure](ELECTRONIC_STRUCTURE.md#cost), [Wavefunction methods](WAVEFUNCTION.md#8-larger-molecules)
 - DMRG: [Wavefunction methods](WAVEFUNCTION.md#approaching-fci)
@@ -137,6 +142,7 @@ Terms and the sections that explain them.
 ## K
 
 - Kasha's rule: [Excited states in detail](EXCITED_DETAILS.md#8-after-absorption)
+- Kernel method: [Machine-learning potentials in detail](ML_DETAILS.md#3-from-the-description-to-the-energy)
 - Kinetic isotope effect: [Reactions in detail](REACTION_DETAILS.md#kinetic-isotope-effect)
 - *k* points: [Periodic systems](PERIODIC_SYSTEMS.md#2-blochs-theorem-and-k-points)
 - Kohn–Sham method: [DFT](DFT.md#4-the-kohnsham-method)
@@ -147,6 +153,7 @@ Terms and the sections that explain them.
 - Lattice constant: [Periodic systems: details](PERIODIC_DETAILS.md#equation-of-state), [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - LCAO approximation: [Electronic structure](ELECTRONIC_STRUCTURE.md#3-the-lcao-approximation-and-basis-sets)
 - LDA: [DFT](DFT.md#lda)
+- Learning curve: [Machine-learning potentials in detail](ML_DETAILS.md#learning-curves)
 - Lieb–Oxford bound: [DFT in detail](DFT_DETAILS.md#4-exact-conditions-and-the-form-of-a-gga)
 - LO–TO splitting: [Periodic systems: details](PERIODIC_DETAILS.md#polar-crystals)
 
@@ -226,6 +233,7 @@ Terms and the sections that explain them.
 - Slater–Condon rules: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#1-operators-and-matrix-elements)
 - SMD: [Intermolecular forces](INTERMOLECULAR.md#continuum-models), [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - Smearing: [Periodic systems: details](PERIODIC_DETAILS.md#metals-and-smearing)
+- SOAP: [Machine-learning potentials in detail](ML_DETAILS.md#soap)
 - Solvation free energy: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#9-solvation-free-energies)
 - Spin contamination: [DFT in detail](DFT_DETAILS.md#spin-contamination)
 - Spin–orbit coupling: [Electronic structure](ELECTRONIC_STRUCTURE.md#9-relativistic-effects)
@@ -235,12 +243,14 @@ Terms and the sections that explain them.
 - Statistical error: [Molecular dynamics](MOLECULAR_DYNAMICS.md#statistical-error)
 - STO: [Electronic structure](ELECTRONIC_STRUCTURE.md#sto-and-gto)
 - Surfaces: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
+- Symmetry functions: [Machine-learning potentials in detail](ML_DETAILS.md#symmetry-functions)
 - Symmetry number: [Reactions in detail](REACTION_DETAILS.md#3-from-vibrations-to-free-energy)
 
 ## T
 
 - TDA: [Excited states in detail](EXCITED_DETAILS.md#2-linear-response-and-td-dft)
 - TD-DFT: [Electronic structure](ELECTRONIC_STRUCTURE.md#8-excited-states)
+- Tensor product: [Machine-learning potentials in detail](ML_DETAILS.md#equivariant-features)
 - Thermodynamic cycle: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#acidity-and-redox-potentials)
 - Thermostat: [Molecular dynamics](MOLECULAR_DYNAMICS.md#ensembles)
 - Time step: [Molecular dynamics](MOLECULAR_DYNAMICS.md#time-step)

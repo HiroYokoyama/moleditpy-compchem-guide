@@ -26,6 +26,8 @@ $$
 
 𝒩 is the set of atoms within a certain distance (about 5 to 6 Å) of atom *i*. In models with message passing, some information from farther away arrives through the neighbors. As each atom sees only its neighborhood, the cost is proportional to the number of atoms, and a model trained on small systems can be used for large ones. If the forces are derivatives of the energy, MD conserves the energy.
 
+The role of the cutoff is explained in [Machine-Learning Potentials in Detail](ML_DETAILS.md#1-atomic-energies-and-the-cutoff).
+
 ## 2. Symmetries to respect
 
 | Operation | Energy | Forces |
@@ -44,6 +46,8 @@ A neural network fed with plain coordinates does not respect them. The way in wh
 
 Equivariant models tend to be accurate with little data, but each step is slower.
 
+Descriptors and [equivariant features](ML_DETAILS.md#4-message-passing-and-equivariance) are explained with formulas in [Machine-Learning Potentials in Detail](ML_DETAILS.md#2-describing-the-surroundings).
+
 ## 3. Training
 
 The errors of energies and forces are reduced together, with weights:
@@ -56,6 +60,8 @@ One structure of *N* atoms gives 1 energy but 3*N* force components. Forces carr
 
 A model cannot be more accurate than its reference data. Trained on PBE, it also learns the errors of PBE. Use the same settings for all reference calculations.
 
+Calculated learning curves are in [Machine-Learning Potentials in Detail](ML_DETAILS.md#7-training).
+
 ### Active learning
 
 The structures that will be needed cannot all be prepared in advance. Repeat these steps:
@@ -64,6 +70,8 @@ The structures that will be needed cannot all be prepared in advance. Repeat the
 2. Run MD with the model under the conditions of interest
 3. Pick uncertain structures, for example where several models disagree
 4. Calculate them with DFT, add them to the data and train again
+
+An example of the disagreement between models is in [Machine-Learning Potentials in Detail](ML_DETAILS.md#8-uncertainty-and-active-learning).
 
 ## 4. General-purpose models
 
@@ -83,6 +91,8 @@ If a model does not fit your purpose, it can be trained further on a small amoun
 
 Figure 1. Paclitaxel (C₄₇H₅₁NO₁₄, 113 atoms). Optimizing it with DFT takes long, but a general-purpose model for organic molecules does it quickly.
 
+Fine-tuning and its risks are covered in [Machine-Learning Potentials in Detail](ML_DETAILS.md#10-fine-tuning-and-forgetting).
+
 ## 5. Checking a model
 
 The mean error on test data is not enough. If the test data resemble the training data, the error looks small.
@@ -93,6 +103,8 @@ The mean error on test data is not enough. If the test data resemble the trainin
 - Take some structures from the MD and recalculate them with DFT
 
 The last check is easy and effective, because it tests structures that really occur in your calculation.
+
+What each test shows is listed in [Machine-Learning Potentials in Detail](ML_DETAILS.md#9-what-the-error-does-not-show).
 
 ## 6. Limits
 
@@ -120,6 +132,8 @@ Before use, look up which elements and kinds of structures are in the training d
 | No orbitals or spectra | The electrons are not solved for | Run DFT on the structures obtained |
 
 Wrong results also come out as smooth and plausible numbers. That a run has finished is no proof that it is right.
+
+An example of the missing long range is in [Machine-Learning Potentials in Detail](ML_DETAILS.md#6-long-range-charge-and-spin).
 
 ## 7. Δ-learning
 
