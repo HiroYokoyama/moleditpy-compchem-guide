@@ -381,28 +381,35 @@ def convergence():
     print("Convergence: Si 30 Ry %.1f, difference %.2f; N=10 %.2f; Cu N=16 %.2f meV" % (total[3], diff[3], si[6], cu[-1]))
 
 
-def dos():
+def copper():
     folder = EXAMPLES / "qe_dos"
-    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.7))
-    for ax, name, title in zip(axes, ("si", "cu"), ("silicon", "copper")):
-        lines = (folder / (name + ".dos")).read_text().splitlines()
-        e, d, n = np.array([row.split() for row in lines[1:]], float).T
-        zero = float(re.search(r"EFermi =\s*(\S+)", lines[0])[1])
-        if name == "si":  # top of the occupied bands: the last energy below the gap with states
-            zero = e[(n < 7.999) & (d > 1e-3)].max()
-        x = e - zero
-        ax.plot(x, d, color=BLUE, lw=1.4)
-        ax.fill_between(x, d, where=x <= 0.001, color=BLUE, alpha=0.25, lw=0)
-        ax.axvline(0, color="#8d939c", lw=1, ls="--", zorder=0)
-        ax.set_xlim(-13 if name == "si" else -10, 6)
-        ax.set_ylim(0, None)
-        ax.set_title(title, fontsize=11, color=INK)
-        ax.set_xlabel("Energy (eV)")
+    lines = (folder / "cu.dos").read_text().splitlines()
+    fermi = float(re.search(r"EFermi =\s*(\S+)", lines[0])[1])
+    e, d, _ = np.array([row.split() for row in lines[1:]], float).T
+    e -= fermi
+    bands_ = [np.array([row.split() for row in block.split("\n")], float) for block in (folder / "cu.bands.gnu").read_text().strip().split("\n\n")]
+    x = bands_[0][:, 0]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(6.8, 4.4), sharey=True, gridspec_kw={"width_ratios": [2.6, 1]})
+    for band in bands_:
+        a.plot(x, band[:, 1] - fermi, color=BLUE, lw=1.7)
+    ticks = [x[0], x[40], x[86], x[102], x[-1]]
+    for t in ticks[1:-1]:
+        a.axvline(t, color="#b5b9c0", lw=0.8, zorder=0)
+    a.set_xticks(ticks, ["L", "\u0393", "X", "U, K", "\u0393"])
+    a.set_xlim(x[0], x[-1])
+    a.set_ylim(-10, 6)
+    a.set_ylabel("Energy (eV)")
+    b.plot(d, e, color=BLUE, lw=1.3)
+    b.fill_betweenx(e, d, where=e <= 0, color=BLUE, alpha=0.25, lw=0)
+    b.text(4.4, -4.6, "3d", color=INK, fontsize=11)
+    b.set_xticks([])
+    b.set_xlim(0, None)
+    b.set_xlabel("DOS")
+    for ax in (a, b):
+        ax.axhline(0, color="#8d939c", lw=1, ls="--", zorder=0)
         plain(ax)
-    axes[1].text(-6.0, 2.9, "3d", color=INK, fontsize=11)
-    axes[0].set_ylabel("States per eV and unit cell")
     fig.tight_layout()
-    fig.savefig(OUT / "dos.png", dpi=130)
+    fig.savefig(OUT / "cu_bands_dos.png", dpi=130)
 
 
 def phonon():
@@ -453,5 +460,5 @@ if __name__ == "__main__":
     rdf()
     chain()
     convergence()
-    dos()
+    copper()
     phonon()

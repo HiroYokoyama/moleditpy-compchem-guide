@@ -201,16 +201,16 @@ For the second one, QE uses `calculation = 'bands'` and `K_POINTS crystal_b` or 
 
 ```text
 &DOS
-  prefix = 'si'
+  prefix = 'cu'
   outdir = './tmp'
-  fildos = 'si.dos'
+  fildos = 'cu.dos'
   DeltaE = 0.05
 /
 ```
 
 ### Phonons with Quantum ESPRESSO
 
-After an SCF calculation with a strict limit such as `conv_thr = 1.0d-12`, run three programs. The meaning of each step is explained in [Phonons](PERIODIC_SYSTEMS.md#7-phonons).
+After an SCF calculation with a strict limit such as `conv_thr = 1.0d-12`, run three programs. The meaning of each step is explained in [Phonons](PERIODIC_DETAILS.md#7-phonons).
 
 `ph.in`, linear response on a grid of *q* points. The first line is a title.
 
@@ -266,7 +266,7 @@ matdyn.x < matdyn.in > matdyn.out
 
 `IBRION = 6` uses finite displacements and `IBRION = 8` linear response. Both give the frequencies at Γ of the cell in `POSCAR`; to obtain the force constants for other *q* points, use a supercell. `LEPSILON = .TRUE.` gives the Born effective charges and the permittivity. For the dispersion, [phonopy](https://phonopy.github.io/phonopy/) is the usual tool; it also works with QE.
 
-The files for the density of states and the phonons of silicon, and the convergence tests, are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples).
+The files for the density of states of copper, the phonons of silicon and the convergence tests are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples).
 
 ## 8. Before comparing values
 

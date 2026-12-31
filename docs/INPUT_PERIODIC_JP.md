@@ -201,16 +201,16 @@ mpirun -np 16 vasp_std > vasp.out
 
 ```text
 &DOS
-  prefix = 'si'
+  prefix = 'cu'
   outdir = './tmp'
-  fildos = 'si.dos'
+  fildos = 'cu.dos'
   DeltaE = 0.05
 /
 ```
 
 ### Quantum ESPRESSO でのフォノン
 
-`conv_thr = 1.0d-12` のような厳しい条件で SCF を計算してから、3 つのプログラムを順に実行します。それぞれの意味は[フォノンの説明](PERIODIC_SYSTEMS_JP.md#7-フォノン)にあります。
+`conv_thr = 1.0d-12` のような厳しい条件で SCF を計算してから、3 つのプログラムを順に実行します。それぞれの意味は[フォノンの説明](PERIODIC_DETAILS_JP.md#7-フォノン)にあります。
 
 `ph.in`：格子状の *q* 点での線形応答。1 行目は題名です。
 
@@ -266,7 +266,7 @@ matdyn.x < matdyn.in > matdyn.out
 
 `IBRION = 6` は有限変位法、`IBRION = 8` は線形応答です。どちらも `POSCAR` の単位胞の Γ 点での振動数を求めます。ほかの *q* 点に必要な力の定数を得るには、スーパーセルを使います。`LEPSILON = .TRUE.` でボルン有効電荷と誘電率が求まります。分散を求めるときは、[phonopy](https://phonopy.github.io/phonopy/) がよく使われます。phonopy は QE でも使えます。
 
-ケイ素の状態密度とフォノン、収束の確認に使ったファイルは [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples) に置いてあります。
+銅の状態密度、ケイ素のフォノン、収束の確認に使ったファイルは [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples) に置いてあります。
 
 ## 8. 値を比べるときの注意
 
