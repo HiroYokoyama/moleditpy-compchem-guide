@@ -57,6 +57,7 @@
 - LO–TO 分裂：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#極性のある結晶)
 - MACE：[機械学習ポテンシャルの使い方](INPUT_MLIP_JP.md#1-モデルを選ぶ)
 - MBAR：[分子動力学](MOLECULAR_DYNAMICS_JP.md#7-自由エネルギーとまれな現象)
+- mBJ ポテンシャル：[目的別のおすすめ手法](RECOMMENDED_METHODS_JP.md#5-結晶と表面)
 - meta-GGA：[DFT](DFT_JP.md#meta-gga)
 - MoleditPy：[MoleditPy の使い方](INPUT_MOLEDITPY_JP.md)
 - MP2：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#摂動論mp2)、[波動関数法](WAVEFUNCTION_JP.md#3-摂動論mp2)
@@ -66,6 +67,7 @@
 - OpenMM：[GROMACS、LAMMPS、OpenMM](INPUT_MD_JP.md#6-設定の対応)
 - ORCA：[ORCA、Gaussian、xTB](INPUT_MOLECULE_JP.md#2-orca)
 - PAW 法：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#擬ポテンシャルと-paw)
+- PBEsol：[目的別のおすすめ手法](RECOMMENDED_METHODS_JP.md#5-結晶と表面)
 - p*K*<sub>a</sub>：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#酸性度と酸化還元電位)
 - PM7：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#2-つの系統)
 - QM/MM：[分子動力学](MOLECULAR_DYNAMICS_JP.md#9-qmmm)
@@ -93,6 +95,7 @@
 - エネルギー分割：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#5-エネルギー分割)
 - 円錐交差：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#td-dft-が合わない場合)、[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#9-状態の交差)
 - エントロピー：[分子間力と溶媒](INTERMOLECULAR_JP.md#自由エネルギー)
+- おすすめの手法：[目的別のおすすめ手法](RECOMMENDED_METHODS_JP.md#目的別のおすすめ手法)
 - *ω* の調整：[DFT](DFT_JP.md#分子ごとに-ω-を調整する)
 - 温度制御（サーモスタット、熱浴）：[分子動力学](MOLECULAR_DYNAMICS_JP.md#アンサンブル)、[MD の詳しい説明](MD_DETAILS_JP.md#温度制御nvt)
 
@@ -137,6 +140,7 @@
 
 - サイズ示量性：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#サイズ無矛盾性とサイズ示量性)
 - サイズ無矛盾性：[波動関数法](WAVEFUNCTION_JP.md#途中で打ち切ると)
+- 避けたい組み合わせ：[目的別のおすすめ手法](RECOMMENDED_METHODS_JP.md#7-避けたい組み合わせ)
 - 酸化還元電位：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#酸性度と酸化還元電位)
 - 三重項不安定性：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#三重項不安定性)
 - 仕事関数：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#仕事関数)

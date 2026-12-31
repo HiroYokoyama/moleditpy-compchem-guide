@@ -16,6 +16,7 @@ Which calculation answers which question, from single atoms to biomolecules and 
 | :--- | :--- |
 | [What Computational Chemistry Can Tell You](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/SCOPE.html) | [計算化学で何がわかるか](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/SCOPE_JP.html) |
 | [A Map of Computational Chemistry](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/MAP.html) | [計算化学の地図](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/MAP_JP.html) |
+| [Recommended Methods by Purpose](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/RECOMMENDED_METHODS.html) | [目的別のおすすめ手法](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/RECOMMENDED_METHODS_JP.html) |
 | [Software for Computational Chemistry](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/SOFTWARE.html) | [計算化学のソフトウェア](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/SOFTWARE_JP.html) |
 | [Index](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INDEX_TERMS.html) | [索引](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INDEX_TERMS_JP.html) |
 
