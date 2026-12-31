@@ -106,7 +106,7 @@ xtb water.xyz --ohess tight --alpb water --chrg 0 --uhf 0 -P 8 > water.out
 - `--uhf`: number of unpaired electrons, not the multiplicity. 0 for a singlet, 1 for a doublet, 2 for a triplet
 - `-P`: number of cores
 
-The default method is GFN2-xTB. The optimized structure is written to `xtbopt.xyz`.
+The default method is GFN2-xTB. `--gfn 1` selects GFN1-xTB and `--gfnff` selects GFN-FF; for the differences, see [Choosing a GFN method](ELECTRONIC_STRUCTURE.md#choosing-a-gfn-method). The optimized structure is written to `xtbopt.xyz`.
 
 CREST does the conformer search.
 
