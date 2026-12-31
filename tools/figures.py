@@ -11,6 +11,7 @@ import numpy as np
 from matplotlib.patches import FancyBboxPatch
 from scipy.interpolate import CubicSpline
 
+plt.rcParams["figure.max_open_warning"] = 0
 OUT = Path(__file__).resolve().parent.parent / "img"
 
 # name, atoms (log10), simulated time in s (log10), color; typical ranges, not limits
@@ -621,6 +622,116 @@ def triplet_h2():
     fig.savefig(OUT / "triplet_h2.png", dpi=130)
 
 
+def surface():
+    """Potential energy surface of collinear H + H2, its saddle point and the mass-weighted path of steepest descent."""
+    from scipy.interpolate import RectBivariateSpline
+    from scipy.optimize import brentq
+
+    rows = np.loadtxt(EXAMPLES / "orca_h3" / "energies.txt")
+    r = np.unique(rows[:, 0])
+    zero = -1.173869740224 - 0.4999832978
+    e = np.zeros((len(r), len(r)))
+    for a, b, v in rows:
+        i, j = np.searchsorted(r, [a - 1e-6, b - 1e-6])
+        e[i, j] = e[j, i] = (v - zero) * 627.5095
+    f = RectBivariateSpline(r, r, e, kx=3, ky=3, s=0)
+    top = brentq(lambda x: f(x, x, dx=1)[0, 0], 0.8, 1.1)
+    # equal masses on a line: the inverse mass matrix of the two distances is proportional to [[2, -1], [-1, 2]]
+    metric = np.array([[2.0, -1.0], [-1.0, 2.0]])
+    path = [np.array([top, top]) + s * np.array([1, -1]) / np.sqrt(2) for s in (0, 0.01)]
+    for _ in range(4000):
+        g = metric @ np.array([f(*path[-1], dx=1)[0, 0], f(*path[-1], dy=1)[0, 0]])
+        path.append(path[-1] - 0.002 * g / np.linalg.norm(g))
+        if path[-1][0] > 2.6:
+            break
+    path = np.array(path)
+    print("H3: saddle at %.3f A, barrier %.1f kcal/mol, end of path at %.3f A, %.1f kcal/mol" % (top, f(top, top)[0, 0], path[-1][1], f(*path[-1])[0, 0]))
+    x = np.linspace(0.6, 2.6, 201)
+    z = f(x, x).T
+    fig, ax = plt.subplots(figsize=(5.6, 4.8))
+    levels = [0, 2, 4, 6, 8, 10, 15, 20, 30, 40, 60, 80]
+    ax.contourf(x, x, z, levels=[-5] + levels[1:] + [400], colors=plt.cm.Blues(np.linspace(0.02, 0.62, len(levels))))
+    box = dict(fc="white", ec="none", alpha=0.75, pad=1.5)
+    lines = ax.contour(x, x, z, levels=levels[1:], colors="#6b7a90", linewidths=0.7)
+    ax.clabel(lines, levels=[4, 8, 20, 40, 80], fontsize=8, fmt="%d")
+    for p in (path, path[:, ::-1]):
+        ax.plot(p[:, 0], p[:, 1], color=ORANGE, lw=2.4)
+    ax.plot(top, top, "o", color=INK, ms=8, mec="white", mew=1.5)
+    ax.annotate("transition state", (top, top), (1.22, 1.3), color=INK, fontsize=10, arrowprops=dict(arrowstyle="-", color=INK, lw=0.8, shrinkB=5))
+    ax.text(2.55, 0.83, "H$_a$ + H$_b$H$_c$", color=INK, fontsize=10, ha="right", bbox=box)
+    ax.text(0.83, 2.46, "H$_a$H$_b$ + H$_c$", color=INK, fontsize=10, bbox=box)
+    ax.set_xlabel("H$_a$\u2013H$_b$ distance (\u00c5)")
+    ax.set_ylabel("H$_b$\u2013H$_c$ distance (\u00c5)")
+    ax.set_xlim(0.6, 2.6)
+    ax.set_ylim(0.6, 2.6)
+    ax.set_aspect("equal")
+    fig.tight_layout()
+    fig.savefig(OUT / "surface_h3.png", dpi=130)
+
+
+def sn2_path():
+    """Energy along the IRC of Cl- + CH3Cl. One half was calculated; the path is symmetric."""
+    mass = {"H": 1.00783, "C": 12.0, "Cl": 34.96885}
+    lines = (EXAMPLES / "orca_sn2" / "sn2_irc_trj.xyz").read_text().splitlines()
+    n = int(lines[0]) + 2
+    frames = [lines[i : i + n] for i in range(0, len(lines) - n + 1, n)]
+    energy = lambda name: float(re.findall(r"FINAL SINGLE POINT ENERGY\s+(\S+)", (EXAMPLES / "orca_sn2" / (name + ".out")).read_text())[-1])
+    zero = energy("cl") + energy("ch3cl")
+    top, well = [(energy(k) - zero) * 627.5095 for k in ("sn2_ts", "sn2_complex")]
+    e = np.array([top] + [(float(re.search(r"-\d+\.\d+", f[1])[0]) - zero) * 627.5095 for f in frames])
+    w = np.sqrt([mass[row.split()[0]] for row in frames[0][2:]])[:, None]
+    ts = (EXAMPLES / "orca_sn2" / "sn2_ts.xyz").read_text().splitlines()
+    xyz = [w * np.array([row.split()[1:4] for row in f[2:]], float) for f in [ts[:n]] + frames]
+    s = np.concatenate([[0], np.cumsum([np.linalg.norm(b - a) for a, b in zip(xyz, xyz[1:])])])
+    s, e = np.concatenate([-s[:0:-1], s]), np.concatenate([e[:0:-1], e])
+    print("SN2: transition state %.1f, end of the IRC %.1f, complex %.1f kcal/mol" % (top, e[-1], well))
+    fine = np.linspace(s[0], s[-1], 400)
+    fig, ax = plt.subplots(figsize=(5.8, 3.8))
+    ax.plot(fine, CubicSpline(s, e)(fine), color=BLUE, lw=1.8)
+    ax.plot(s, e, "o", color=BLUE, ms=4)
+    ax.axhline(0, color="#8d939c", lw=1, ls="--", zorder=0)
+    ax.text(0, top + 0.8, "transition state", ha="center", color=INK, fontsize=10)
+    ax.text(s[0], 0.5, "Cl$^-$ + CH$_3$Cl", color=INK, fontsize=10)
+    ax.text(s[-1], 0.5, "ClCH$_3$ + Cl$^-$", ha="right", color=INK, fontsize=10)
+    ax.text(s[0], well - 1.3, "complex", color=INK, fontsize=10)
+    ax.text(s[-1], well - 1.3, "complex", ha="right", color=INK, fontsize=10)
+    ax.set_xlabel("Path length (amu$^{1/2}$ \u00c5)")
+    ax.set_ylabel("Energy (kcal/mol)")
+    ax.set_ylim(-13, 8)
+    plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "sn2_path.png", dpi=130)
+
+
+def entropy():
+    """Entropy of one vibration at 298.15 K: harmonic, and interpolated to a free rotor (quasi-RRHO)."""
+    h, k, c, t, gas = 6.62607015e-34, 1.380649e-23, 2.99792458e10, 298.15, 1.98720425864e-3
+    w = np.geomspace(5, 500, 300)
+    x = h * c * w / (k * t)
+    vib = gas * t * (x / np.expm1(x) - np.log1p(-np.exp(-x)))
+    mu = h / (8 * np.pi**2 * c * w)
+    mu = mu * 1e-44 / (mu + 1e-44)
+    rot = gas * t * (0.5 + 0.5 * np.log(8 * np.pi**3 * mu * k * t / h**2))
+    share = 1 / (1 + (100 / w) ** 4)
+    fig, ax = plt.subplots(figsize=(5.8, 3.8))
+    ax.plot(w, vib, color=BLUE, lw=1.9)
+    ax.plot(w, rot, color="#8d939c", lw=1.4, ls="--")
+    ax.plot(w, share * vib + (1 - share) * rot, color=ORANGE, lw=1.9)
+    ax.set_xscale("log")
+    ax.set_xticks([5, 10, 20, 50, 100, 200, 500], ["5", "10", "20", "50", "100", "200", "500"])
+    ax.minorticks_off()
+    ax.text(13, 2.4, "harmonic", color=INK, fontsize=10)
+    ax.text(5.4, 1.36, "quasi-RRHO", color=INK, fontsize=10)
+    ax.text(480, 0.72, "free rotor", color=INK, fontsize=10, ha="right")
+    ax.set_xlabel("Wavenumber (cm$^{-1}$)")
+    ax.set_ylabel("$TS$ of the vibration (kcal/mol)")
+    ax.set_xlim(5, 500)
+    ax.set_ylim(0, 3)
+    plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "quasi_rrho.png", dpi=130)
+
+
 if __name__ == "__main__":
     scales()
     ladder()
@@ -642,3 +753,6 @@ if __name__ == "__main__":
     franck_condon()
     charge_transfer()
     triplet_h2()
+    surface()
+    sn2_path()
+    entropy()

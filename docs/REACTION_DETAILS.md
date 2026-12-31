@@ -1,0 +1,209 @@
+# Reactions and Transition States in Detail
+
+[日本語](REACTION_DETAILS_JP.md) · [Home](../index.html)
+
+This page explains the reactions of [Calculations on Molecules](MOLECULE.md) more deeply: how the energy surface leads to a transition state, how vibrations become free energies, and how free energies become rates.
+
+## Contents
+
+- [1. The potential energy surface](#1-the-potential-energy-surface)
+- [2. Finding a transition state](#2-finding-a-transition-state)
+- [3. From vibrations to free energy](#3-from-vibrations-to-free-energy)
+- [4. From free energy to the rate](#4-from-free-energy-to-the-rate)
+- [5. Tunneling and isotope effects](#5-tunneling-and-isotope-effects)
+- [References](#references)
+
+## 1. The potential energy surface
+
+In the Born–Oppenheimer approximation, the electronic energy is a function of the positions of the nuclei. This function is the potential energy surface. Minima are stable structures, and a reaction runs from one minimum to another over the lowest pass between them.
+
+![Potential energy surface of three hydrogen atoms on a line](../img/surface_h3.png)
+
+Figure 1. Energy of H<sub>a</sub> + H<sub>b</sub>H<sub>c</sub> → H<sub>a</sub>H<sub>b</sub> + H<sub>c</sub> with the atoms on a line (CCSD(T)/def2-QZVPP, in kcal/mol above the separated H₂ and H). The orange line is the path of steepest descent from the transition state.
+
+The transition state is the highest point of the path, but the lowest point across it. Here both distances are 0.930 Å, and the barrier is 9.8 kcal/mol.
+
+### The Hessian and normal modes
+
+At a stationary point the first derivatives are 0. The second derivatives, the Hessian, decide its kind. Each element is divided by the masses *m* of the 2 atoms involved:
+
+$$
+\tilde{H}_{ij} = \frac{1}{\sqrt{m_i m_j}}\,\frac{\partial^2 E}{\partial x_i\,\partial x_j}, \qquad \tilde{\mathbf{H}}\,\mathbf{q}_k = \lambda_k\,\mathbf{q}_k, \qquad \tilde{\nu}_k = \frac{\sqrt{\lambda_k}}{2\pi c}
+$$
+
+The eigenvectors ***q***<sub>*k*</sub> are the normal modes. A molecule of *N* atoms has 3*N* − 6 of them (3*N* − 5 if it is linear); the rest are translation and rotation. If *λ* is negative, the wavenumber is imaginary: the energy falls along this mode. A transition state has exactly 1 such mode, and programs print it as a negative number.
+
+This analysis holds only at a stationary point of the same method. Elsewhere the slope mixes with the curvature.
+
+## 2. Finding a transition state
+
+An optimization to a minimum only has to go down. A transition state must be a maximum in 1 direction and a minimum in all others, so the search needs a good start and a good Hessian [1].
+
+| Method | What it does | Suited to |
+| :--- | :--- | :--- |
+| Scan | Fixes 1 distance or angle at several values and optimizes the rest | Reactions along 1 clear coordinate; gives a guess |
+| Eigenvector following [2] | Goes up along 1 mode of the Hessian and down along all others | The final optimization, from a structure near the transition state |
+| NEB [3] | Connects reactant and product by a chain of structures and optimizes the chain | Reactions with known ends and an unknown path |
+| NEB-TS [4] | Starts eigenvector following from the highest structure of a loosely converged NEB | The same, up to the exact transition state |
+
+- A scan can miss the transition state if another coordinate changes at the same time. A sudden drop of the energy is a sign of this
+- In a NEB, the atoms must have the same order in the reactant and the product
+- Calculate the Hessian at the start. The mode to follow must have the largest displacements at the bonds that form and break
+
+### The reaction path
+
+The intrinsic reaction coordinate (IRC) is the path of steepest descent from the transition state in mass-weighted coordinates [5]:
+
+$$
+\frac{d\mathbf{x}}{ds} = -\frac{\mathbf{g}}{|\mathbf{g}|}, \qquad x_i = \sqrt{m_i}\,r_i
+$$
+
+***g*** is the gradient in these coordinates. The IRC shows which minima the transition state connects. It is not a trajectory: real molecules have kinetic energy and do not follow it exactly.
+
+![Energy along the reaction path of chloride and chloromethane](../img/sn2_path.png)
+
+Figure 2. The IRC of Cl⁻ + CH₃Cl → ClCH₃ + Cl⁻ in the gas phase (*ω*B97X-D3 [6]/def2-TZVPD). One half was calculated; the other is its mirror image. The dashed line is the energy of the separated reactants.
+
+In the gas phase, this S<sub>N</sub>2 reaction first forms a complex, 10.4 kcal/mol below the reactants. The transition state lies 15.1 kcal/mol above the complex, but only 4.7 kcal/mol above the separated reactants. A solvent such as water stabilizes the small chloride ion most, so the well almost disappears and the barrier becomes much higher.
+
+## 3. From vibrations to free energy
+
+Statistical mechanics gives the free energy from the partition function *q* of 1 molecule, which counts the states that can be reached at the temperature *T*:
+
+$$
+G = E + E_{\mathrm{ZPE}} - RT\,\ln\frac{q_{\mathrm{trans}}\,q_{\mathrm{rot}}\,q_{\mathrm{vib}}\,q_{\mathrm{el}}}{N_{\mathrm{A}}}, \qquad E_{\mathrm{ZPE}} = \frac{1}{2}\sum_k hc\,\tilde{\nu}_k
+$$
+
+The parts come from an ideal gas, a rigid rotor and harmonic oscillators (RRHO):
+
+$$
+q_{\mathrm{trans}} = \left(\frac{2\pi m k_{\mathrm{B}}T}{h^2}\right)^{3/2}V_{\mathrm{m}}, \qquad q_{\mathrm{rot}} = \frac{\sqrt{\pi}}{\sigma}\left(\frac{8\pi^2 k_{\mathrm{B}}T}{h^2}\right)^{3/2}\sqrt{I_A I_B I_C}, \qquad q_{\mathrm{vib}} = \prod_k\frac{1}{1-e^{-hc\tilde{\nu}_k/k_{\mathrm{B}}T}}
+$$
+
+*V*<sub>m</sub> is the molar volume of the standard state, *I* the moments of inertia and *σ* the symmetry number. *q*<sub>el</sub> is the number of electronic states of the lowest energy, for example 2 for a doublet.
+
+- The mode with the imaginary frequency of a transition state is left out
+- *σ* counts the rotations that exchange equal atoms: 3 for CH₃Cl, 12 for CH₄. A wrong value changes *G* by *RT* ln of the factor, which is 0.41 kcal/mol for a factor of 2
+
+| Relative to Cl⁻ + CH₃Cl (298.15 K, kcal/mol) | Δ*E* | Δ*H* | −*T*Δ*S* | Δ*G* (1 atm) | Δ*G* (1 mol/L) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Complex | −10.4 | −10.3 | +6.0 | −4.3 | −6.2 |
+| Transition state | +4.7 | +3.9 | +7.3 | +11.1 | +9.2 |
+
+When 2 molecules become 1, translation and rotation of a free molecule are lost. This costs 6 to 7 kcal/mol here, and often 10 kcal/mol or more for larger molecules at 1 atm. The transition state was counted with *σ* = 3, because the entering and the leaving chlorine are different atoms.
+
+### Low frequencies
+
+![Entropy of one vibration against its wavenumber](../img/quasi_rrho.png)
+
+Figure 3. The contribution *TS* of 1 vibration at 298.15 K. The quasi-RRHO curve changes from a free rotor to the harmonic oscillator around 100 cm⁻¹.
+
+The entropy of a harmonic oscillator grows without limit as the frequency goes to 0. At 20 cm⁻¹, *TS* is 1.98 kcal/mol, and halving the frequency adds 0.41. Such modes are twists and motions of whole fragments, which are not harmonic, and their frequencies carry large relative errors.
+
+Grimme's quasi-RRHO treatment mixes the entropy of the oscillator with that of a free rotor [7]:
+
+$$
+S = w\,S_{\mathrm{vib}} + (1-w)\,S_{\mathrm{rot}}, \qquad w = \frac{1}{1+(\tilde{\nu}_0/\tilde{\nu})^4}, \qquad \tilde{\nu}_0 = 100\ \mathrm{cm^{-1}}
+$$
+
+A simpler way raises all frequencies below 100 cm⁻¹ to 100 cm⁻¹ [8]. In the complex above, with modes at 67, 69 and 107 cm⁻¹, the harmonic formula gives Δ*G* = −4.8 instead of −4.3 kcal/mol. Use the same treatment for all structures of a study.
+
+### Standard state
+
+*V*<sub>m</sub> is 24.5 L/mol for an ideal gas at 1 atm and 298.15 K, and 1 L/mol at 1 mol/L. The change adds the same amount to *G* of every species:
+
+$$
+\Delta G^{1\,\mathrm{atm}\to 1\,\mathrm{M}} = RT\,\ln 24.5 = 1.89\ \mathrm{kcal/mol}
+$$
+
+For A + B → C, Δ*G* therefore falls by 1.89 kcal/mol. For A → B nothing changes. A solvent that takes part as a reactant has its own concentration: 55 mol/L for water, which is another *RT* ln 55 = 2.4 kcal/mol.
+
+## 4. From free energy to the rate
+
+Transition state theory assumes that the transition state is in equilibrium with the reactants, and that every molecule crossing it goes on to the product [9]:
+
+$$
+k = \kappa\,\frac{k_{\mathrm{B}}T}{h}\,(c^\circ)^{1-n}\,e^{-\Delta G^\ddagger/RT}
+$$
+
+*n* is the number of reacting molecules, *c*° the standard concentration and *κ* the correction of section 5. For *n* = 2, Δ*G*<sup>‡</sup> must refer to 1 mol/L to give *k* in L/(mol s). The S<sub>N</sub>2 reaction above, counted from the separated reactants of a dilute gas, gives 1 × 10⁶ L/(mol s).
+
+- Δ*G*<sup>‡</sup> starts from the most stable state before the transition state. If a complex or another resting state lies lower than the reactants at the concentrations of the experiment, count from there
+- Molecules can turn back after the pass. Variational theory moves the dividing surface along the path to the point where Δ*G* is highest, which matters when the barrier is low or absent [10]
+- Diffusion limits reactions in solution to about 10⁹ to 10¹⁰ L/(mol s)
+
+### Selectivity and errors
+
+If two products A and B come from the same reactant, only the difference of the two barriers counts:
+
+$$
+\frac{[\mathrm{A}]}{[\mathrm{B}]} = \exp\left(\frac{\Delta G^\ddagger_{\mathrm{B}}-\Delta G^\ddagger_{\mathrm{A}}}{RT}\right)
+$$
+
+| Difference (kcal/mol) | Ratio (298 K) | Enantiomeric excess (298 K) | Ratio (373 K) |
+| ---: | ---: | ---: | ---: |
+| 0.5 | 2.3 | 40% | 2.0 |
+| 1 | 5.4 | 69% | 3.9 |
+| 2 | 29 | 93% | 15 |
+| 3 | 158 | 99% | 57 |
+
+The same table shows what an error in 1 barrier does to a rate: 2 kcal/mol is a factor of 29. Predicting a high selectivity needs differences to about 0.5 kcal/mol. This is possible only because most of the error is common to both transition states.
+
+The Curtin–Hammett principle extends this to reactants with several conformers [11]. If the conformers interconvert much faster than they react, the ratio of the products depends only on the energies of the transition states, not on the populations of the conformers. The main product can come from a rare conformer. Search the conformers of the transition states as carefully as those of the reactants.
+
+### Catalytic cycles
+
+In a cycle, no single step sets the rate. In the energetic span model [12], the turnover frequency depends on 1 intermediate and 1 transition state:
+
+$$
+\mathrm{TOF} \approx \frac{k_{\mathrm{B}}T}{h}\,e^{-\delta E/RT}
+$$
+
+*δE* is the free energy of the transition state minus that of the intermediate, for the pair that makes it largest. If the transition state comes before the intermediate, the free energy of the whole reaction is added. The two need not belong to the same step.
+
+## 5. Tunneling and isotope effects
+
+Light nuclei can pass through a barrier. The simplest correction uses only the imaginary frequency [13]:
+
+$$
+\kappa = 1 + \frac{1}{24}\left(\frac{hc\,|\tilde{\nu}^\ddagger|}{k_{\mathrm{B}}T}\right)^2
+$$
+
+For HCN → HNC with 1124i cm⁻¹ it is 2.2 at 298.15 K and 1.4 at 500 K. The formula is meant for small corrections. When *κ* is well above 2, the shape of the whole barrier matters, and methods that tunnel along the path are needed.
+
+### Kinetic isotope effect
+
+The electronic energy, and so the Hessian, does not depend on the masses. The effect of deuterium follows from the same calculation with other masses. What remains is a product of ratios of partition functions, as Bigeleisen and Mayer showed for equilibria [14]. An example is CH₄ + OH → CH₃ + H₂O against CD₄ + OH (*ω*B97X-D3/def2-TZVPD, 298.15 K):
+
+| Factor in *k*<sub>H</sub>/*k*<sub>D</sub> | Value |
+| :--- | ---: |
+| Masses and moments of inertia | 2.15 |
+| Zero-point energy | 4.91 |
+| Thermally excited vibrations | 0.74 |
+| Product | 7.8 |
+| Tunneling (Wigner), 2.40 / 1.79 | 1.35 |
+| With tunneling | 10.5 |
+
+The rate expressions of Gierczak et al. [15] give 7.3 at this temperature. The zero-point energy is the largest part: a C–H bond has more of it than a C–D bond, and the bond that breaks has lost most of it at the transition state.
+
+- A large value (about 3 to 7 or more at room temperature) shows that a bond to hydrogen breaks in the step that decides the rate
+- A small effect between 0.8 and 1.4 comes from hydrogens near the reaction center (secondary effect)
+- The barrier largely cancels in the ratio, so an isotope effect tests the structure of the transition state better than a rate does
+
+## References
+
+1. H. B. Schlegel, *WIREs Comput. Mol. Sci.* **2011**, *1*, 790–809. [doi:10.1002/wcms.34](https://doi.org/10.1002/wcms.34)
+2. A. Banerjee, N. Adams, J. Simons, R. Shepard, *J. Phys. Chem.* **1985**, *89*, 52–57. [doi:10.1021/j100247a015](https://doi.org/10.1021/j100247a015)
+3. G. Henkelman, B. P. Uberuaga, H. Jónsson, *J. Chem. Phys.* **2000**, *113*, 9901–9904. [doi:10.1063/1.1329672](https://doi.org/10.1063/1.1329672)
+4. V. Ásgeirsson, B. O. Birgisson, R. Bjornsson, U. Becker, F. Neese, C. Riplinger, H. Jónsson, *J. Chem. Theory Comput.* **2021**, *17*, 4929–4945. [doi:10.1021/acs.jctc.1c00462](https://doi.org/10.1021/acs.jctc.1c00462)
+5. K. Fukui, *Acc. Chem. Res.* **1981**, *14*, 363–368. [doi:10.1021/ar00072a001](https://doi.org/10.1021/ar00072a001)
+6. Y.-S. Lin, G.-D. Li, S.-P. Mao, J.-D. Chai, *J. Chem. Theory Comput.* **2013**, *9*, 263–272. [doi:10.1021/ct300715s](https://doi.org/10.1021/ct300715s)
+7. S. Grimme, *Chem. Eur. J.* **2012**, *18*, 9955–9964. [doi:10.1002/chem.201200497](https://doi.org/10.1002/chem.201200497)
+8. R. F. Ribeiro, A. V. Marenich, C. J. Cramer, D. G. Truhlar, *J. Phys. Chem. B* **2011**, *115*, 14556–14562. [doi:10.1021/jp205508z](https://doi.org/10.1021/jp205508z)
+9. H. Eyring, *J. Chem. Phys.* **1935**, *3*, 107–115. [doi:10.1063/1.1749604](https://doi.org/10.1063/1.1749604)
+10. D. G. Truhlar, B. C. Garrett, *Annu. Rev. Phys. Chem.* **1984**, *35*, 159–189. [doi:10.1146/annurev.pc.35.100184.001111](https://doi.org/10.1146/annurev.pc.35.100184.001111)
+11. J. I. Seeman, *Chem. Rev.* **1983**, *83*, 83–134. [doi:10.1021/cr00054a001](https://doi.org/10.1021/cr00054a001)
+12. S. Kozuch, S. Shaik, *Acc. Chem. Res.* **2011**, *44*, 101–110. [doi:10.1021/ar1000956](https://doi.org/10.1021/ar1000956)
+13. E. Wigner, *Z. Phys. Chem. B* **1932**, *19*, 203–216. [doi:10.1515/zpch-1932-1920](https://doi.org/10.1515/zpch-1932-1920)
+14. J. Bigeleisen, M. Goeppert Mayer, *J. Chem. Phys.* **1947**, *15*, 261–267. [doi:10.1063/1.1746492](https://doi.org/10.1063/1.1746492)
+15. T. Gierczak, R. K. Talukdar, S. C. Herndon, G. L. Vaghjiani, A. R. Ravishankara, *J. Phys. Chem. A* **1997**, *101*, 3125–3134. [doi:10.1021/jp963892r](https://doi.org/10.1021/jp963892r)

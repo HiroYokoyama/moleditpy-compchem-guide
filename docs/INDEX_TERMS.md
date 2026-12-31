@@ -50,6 +50,7 @@ Terms and the sections that explain them.
 - Correlation energy: [Electronic structure](ELECTRONIC_STRUCTURE.md#2-hartreefock)
 - Counterpoise method: [Intermolecular forces](INTERMOLECULAR.md#basis-set-superposition-error-bsse)
 - CREST: [ORCA, Gaussian and xTB](INPUT_MOLECULE.md#4-xtb-and-crest)
+- Curtin–Hammett principle: [Reactions in detail](REACTION_DETAILS.md#selectivity-and-errors)
 - Cutoff: [Periodic systems](PERIODIC_SYSTEMS.md#3-plane-waves-and-the-cutoff)
 
 ## D
@@ -75,6 +76,7 @@ Terms and the sections that explain them.
 
 - Effective core potential: [Electronic structure](ELECTRONIC_STRUCTURE.md#how-to-include-them)
 - El-Sayed's rule: [Excited states in detail](EXCITED_DETAILS.md#spinorbit-coupling)
+- Energetic span: [Reactions in detail](REACTION_DETAILS.md#catalytic-cycles)
 - Ensembles: [Molecular dynamics](MOLECULAR_DYNAMICS.md#ensembles)
 - Entropy: [Intermolecular forces](INTERMOLECULAR.md#free-energy)
 - Equation of state: [Periodic systems: details](PERIODIC_DETAILS.md#equation-of-state)
@@ -104,6 +106,7 @@ Terms and the sections that explain them.
 ## H
 
 - Hartree–Fock: [Electronic structure](ELECTRONIC_STRUCTURE.md#2-hartreefock)
+- Hessian: [Reactions in detail](REACTION_DETAILS.md#the-hessian-and-normal-modes)
 - Hohenberg–Kohn theorems: [DFT](DFT.md#3-the-hohenbergkohn-theorems)
 - Hybrid functionals: [DFT](DFT.md#hybrid-functionals)
 
@@ -121,6 +124,7 @@ Terms and the sections that explain them.
 ## K
 
 - Kasha's rule: [Excited states in detail](EXCITED_DETAILS.md#8-after-absorption)
+- Kinetic isotope effect: [Reactions in detail](REACTION_DETAILS.md#kinetic-isotope-effect)
 - *k* points: [Periodic systems](PERIODIC_SYSTEMS.md#2-blochs-theorem-and-k-points)
 - Kohn–Sham method: [DFT](DFT.md#4-the-kohnsham-method)
 
@@ -147,8 +151,10 @@ Terms and the sections that explain them.
 ## N
 
 - Natural transition orbitals: [Excited states in detail](EXCITED_DETAILS.md#6-the-character-of-a-state)
+- NEB: [Reactions in detail](REACTION_DETAILS.md#2-finding-a-transition-state)
 - NEB method: [Periodic systems](PERIODIC_SYSTEMS.md#catalysis-and-electrodes)
 - NEVPT2: [Wavefunction methods](WAVEFUNCTION.md#adding-dynamic-correlation)
+- Normal modes: [Reactions in detail](REACTION_DETAILS.md#the-hessian-and-normal-modes)
 
 ## O
 
@@ -160,6 +166,7 @@ Terms and the sections that explain them.
 ## P
 
 - Particle mesh Ewald: [Molecular dynamics](MOLECULAR_DYNAMICS.md#3-periodic-boundaries-and-long-range-forces)
+- Partition function: [Reactions in detail](REACTION_DETAILS.md#3-from-vibrations-to-free-energy)
 - PAW: [Periodic systems: details](PERIODIC_DETAILS.md#pseudopotentials-and-paw)
 - Periodic boundaries: [Molecular dynamics](MOLECULAR_DYNAMICS.md#3-periodic-boundaries-and-long-range-forces)
 - Phonons: [Periodic systems: details](PERIODIC_DETAILS.md#7-phonons), [QE and VASP](INPUT_PERIODIC.md#7-density-of-states-and-phonons)
@@ -185,6 +192,7 @@ Terms and the sections that explain them.
 ## S
 
 - Schrödinger equation: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
+- Selectivity: [Reactions in detail](REACTION_DETAILS.md#selectivity-and-errors)
 - Self-interaction error: [DFT](DFT.md#hybrid-functionals), [Electronic structure](ELECTRONIC_STRUCTURE.md#well-known-errors)
 - Semiempirical methods: [Electronic structure](ELECTRONIC_STRUCTURE.md#6-semiempirical-methods)
 - Size consistency: [Wavefunction methods](WAVEFUNCTION.md#truncating-the-expansion)
@@ -198,6 +206,7 @@ Terms and the sections that explain them.
 - Statistical error: [Molecular dynamics](MOLECULAR_DYNAMICS.md#statistical-error)
 - STO: [Electronic structure](ELECTRONIC_STRUCTURE.md#sto-and-gto)
 - Surfaces: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
+- Symmetry number: [Reactions in detail](REACTION_DETAILS.md#3-from-vibrations-to-free-energy)
 
 ## T
 
@@ -207,7 +216,9 @@ Terms and the sections that explain them.
 - Time step: [Molecular dynamics](MOLECULAR_DYNAMICS.md#time-step)
 - Transition state: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
 - *T*₁ diagnostic: [Wavefunction methods](WAVEFUNCTION.md#is-it-safe-to-use-the-t-diagnostic)
+- Transition state theory: [Reactions in detail](REACTION_DETAILS.md#4-from-free-energy-to-the-rate)
 - Triplet instability: [Excited states in detail](EXCITED_DETAILS.md#triplet-instability)
+- Tunneling: [Reactions in detail](REACTION_DETAILS.md#5-tunneling-and-isotope-effects)
 
 ## U
 
