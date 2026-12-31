@@ -2,7 +2,7 @@
 
 [日本語](PERIODIC_SYSTEMS_JP.md) · [Home](../index.html)
 
-What is added when DFT is extended from molecules to crystals, and how to choose the settings. For DFT itself, see [How DFT Came About, and Its Functionals](DFT.md). For the input files, see [Using VASP and Quantum ESPRESSO](INPUT_PERIODIC.md).
+What is added when DFT is extended from molecules to crystals, and how to choose the settings. For DFT itself, see [How DFT Came About, and Its Functionals](DFT.md). For the input files, see [Using Quantum ESPRESSO and VASP](INPUT_PERIODIC.md).
 
 ## Contents
 

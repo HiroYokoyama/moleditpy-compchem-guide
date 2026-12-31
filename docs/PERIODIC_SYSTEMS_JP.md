@@ -2,7 +2,7 @@
 
 [English](PERIODIC_SYSTEMS.md) ・ [トップ](../index_JP.html)
 
-分子の DFT を結晶に拡張するときに必要になる考え方と、設定の決め方を説明します。DFT そのものは [DFT の成り立ちと汎関数](DFT_JP.md)を、プログラムの入力の書き方は [VASP と Quantum ESPRESSO の使い方](INPUT_PERIODIC_JP.md)を見てください。
+分子の DFT を結晶に拡張するときに必要になる考え方と、設定の決め方を説明します。DFT そのものは [DFT の成り立ちと汎関数](DFT_JP.md)を、プログラムの入力の書き方は [Quantum ESPRESSO と VASP の使い方](INPUT_PERIODIC_JP.md)を見てください。
 
 ## 目次
 
