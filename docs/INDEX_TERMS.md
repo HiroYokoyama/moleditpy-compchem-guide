@@ -22,10 +22,13 @@ Terms and the sections that explain them.
 - B3LYP: [DFT](DFT.md#hybrid-functionals)
 - Band gap: [Periodic systems](PERIODIC_SYSTEMS.md#why-band-gaps-are-too-small)
 - Band structure: [Periodic systems: details](PERIODIC_DETAILS.md#how-bands-form)
+- Barostat: [MD in detail](MD_DETAILS.md#barostats)
 - Basis set: [Electronic structure](ELECTRONIC_STRUCTURE.md#3-the-lcao-approximation-and-basis-sets), [Molecules](MOLECULE.md#basis-set)
 - Basis set superposition error: [Intermolecular forces](INTERMOLECULAR.md#basis-set-superposition-error-bsse)
+- Bennett acceptance ratio (BAR): [MD in detail](MD_DETAILS.md#perturbation-and-bar)
 - Binding energy: [Intermolecular forces](INTERMOLECULAR.md#3-binding-energies)
 - Bloch's theorem: [Periodic systems](PERIODIC_SYSTEMS.md#2-blochs-theorem-and-k-points)
+- Block averaging: [MD in detail](MD_DETAILS.md#7-statistical-error)
 - Born effective charge: [Periodic systems: details](PERIODIC_DETAILS.md#polar-crystals)
 - Born model: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#born-and-onsager)
 - Born–Oppenheimer approximation: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
@@ -45,6 +48,7 @@ Terms and the sections that explain them.
 - Charge-transfer state: [Excited states in detail](EXCITED_DETAILS.md#charge-transfer-at-long-distance)
 - Chemical accuracy: [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - Coarse-grained models: [A map of the field](MAP.md#2-how-to-get-the-energy)
+- Combining rules: [MD in detail](MD_DETAILS.md#combining-rules)
 - Committee of models: [Machine-learning potentials in detail](ML_DETAILS.md#committees)
 - Composite methods: [Comparing functionals](DFT_COMPARISON.md#6-composite-methods)
 - Composite methods (wavefunction): [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#10-reaching-chemical-accuracy)
@@ -54,6 +58,7 @@ Terms and the sections that explain them.
 - Conformers: [Molecules](MOLECULE.md#2-conformers)
 - Conical intersection: [Excited states in detail](EXCITED_DETAILS.md#9-crossings-of-states)
 - Conical intersections: [Electronic structure](ELECTRONIC_STRUCTURE.md#where-td-dft-fails)
+- Constraints (SHAKE, LINCS): [MD in detail](MD_DETAILS.md#2-constraints)
 - Continuum model: [Intermolecular forces](INTERMOLECULAR.md#continuum-models)
 - Contracted GTO: [Electronic structure](ELECTRONIC_STRUCTURE.md#contracting-gtos)
 - Core correlation: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#core-electrons)
@@ -95,6 +100,7 @@ Terms and the sections that explain them.
 - Entropy: [Intermolecular forces](INTERMOLECULAR.md#free-energy)
 - Equation of state: [Periodic systems: details](PERIODIC_DETAILS.md#equation-of-state)
 - Equivariant models: [Machine-learning potentials](ML_POTENTIALS.md#2-symmetries-to-respect)
+- Ewald summation: [MD in detail](MD_DETAILS.md#ewald-summation)
 - Exchange-correlation hole: [DFT in detail](DFT_DETAILS.md#the-exchange-correlation-hole)
 - Excited states: [Electronic structure](ELECTRONIC_STRUCTURE.md#8-excited-states)
 
@@ -116,6 +122,7 @@ Terms and the sections that explain them.
 - GFN2-xTB: [Electronic structure](ELECTRONIC_STRUCTURE.md#choosing-a-gfn-method)
 - GGA: [DFT](DFT.md#gga)
 - GMTKN55: [Comparing functionals](DFT_COMPARISON.md#1-what-a-benchmark-measures)
+- Green–Kubo relations: [MD in detail](MD_DETAILS.md#time-correlation-functions)
 - GROMACS: [GROMACS, LAMMPS and OpenMM](INPUT_MD.md#2-gromacs-input)
 - GTO: [Electronic structure](ELECTRONIC_STRUCTURE.md#sto-and-gto)
 
@@ -126,6 +133,7 @@ Terms and the sections that explain them.
 - Hohenberg–Kohn theorems: [DFT](DFT.md#3-the-hohenbergkohn-theorems)
 - Hybrid functionals: [DFT](DFT.md#hybrid-functionals)
 - Hydrogen bond: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#hydrogen-bonds-and-stacking)
+- Hydrogen mass repartitioning: [MD in detail](MD_DETAILS.md#hydrogen-mass-repartitioning)
 
 ## I
 
@@ -193,6 +201,7 @@ Terms and the sections that explain them.
 - Parameters of functionals: [DFT](DFT.md#how-the-parameters-are-set)
 - Particle mesh Ewald: [Molecular dynamics](MOLECULAR_DYNAMICS.md#3-periodic-boundaries-and-long-range-forces)
 - Partition function: [Reactions in detail](REACTION_DETAILS.md#3-from-vibrations-to-free-energy)
+- Path integral MD: [MD in detail](MD_DETAILS.md#10-quantum-effects-of-the-nuclei)
 - PAW: [Periodic systems: details](PERIODIC_DETAILS.md#pseudopotentials-and-paw)
 - Periodic boundaries: [Molecular dynamics](MOLECULAR_DYNAMICS.md#3-periodic-boundaries-and-long-range-forces)
 - Phonons: [Periodic systems: details](PERIODIC_DETAILS.md#7-phonons), [QE and VASP](INPUT_PERIODIC.md#7-density-of-states-and-phonons)
@@ -200,6 +209,7 @@ Terms and the sections that explain them.
 - Plane waves: [Periodic systems](PERIODIC_SYSTEMS.md#3-plane-waves-and-the-cutoff)
 - PM7: [Electronic structure](ELECTRONIC_STRUCTURE.md#two-families)
 - Polarizability: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#2-induction)
+- Polarizable force fields: [MD in detail](MD_DETAILS.md#water-and-polarization)
 - Polarization functions: [Electronic structure](ELECTRONIC_STRUCTURE.md#polarization-functions)
 - Potential energy surface: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
 - Pseudopotentials: [Periodic systems: details](PERIODIC_DETAILS.md#pseudopotentials-and-paw)
@@ -216,6 +226,7 @@ Terms and the sections that explain them.
 - Range-separated functionals: [DFT](DFT.md#range-separated-functionals)
 - Redox potential: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#acidity-and-redox-potentials)
 - Relativistic effects: [Electronic structure](ELECTRONIC_STRUCTURE.md#9-relativistic-effects)
+- Replica exchange: [MD in detail](MD_DETAILS.md#9-free-energy-along-a-coordinate)
 - Roothaan–Hall equation: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#2-the-hartreefock-equations)
 - Rydberg state: [Excited states in detail](EXCITED_DETAILS.md#4-valence-rydberg-and-charge-transfer-states)
 
@@ -234,6 +245,7 @@ Terms and the sections that explain them.
 - SMD: [Intermolecular forces](INTERMOLECULAR.md#continuum-models), [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - Smearing: [Periodic systems: details](PERIODIC_DETAILS.md#metals-and-smearing)
 - SOAP: [Machine-learning potentials in detail](ML_DETAILS.md#soap)
+- Soft core: [MD in detail](MD_DETAILS.md#soft-core)
 - Solvation free energy: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#9-solvation-free-energies)
 - Spin contamination: [DFT in detail](DFT_DETAILS.md#spin-contamination)
 - Spin–orbit coupling: [Electronic structure](ELECTRONIC_STRUCTURE.md#9-relativistic-effects)
@@ -242,6 +254,7 @@ Terms and the sections that explain them.
 - Static correlation: [Electronic structure](ELECTRONIC_STRUCTURE.md#2-hartreefock)
 - Statistical error: [Molecular dynamics](MOLECULAR_DYNAMICS.md#statistical-error)
 - STO: [Electronic structure](ELECTRONIC_STRUCTURE.md#sto-and-gto)
+- Structure factor: [MD in detail](MD_DETAILS.md#structure)
 - Surfaces: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
 - Symmetry functions: [Machine-learning potentials in detail](ML_DETAILS.md#symmetry-functions)
 - Symmetry number: [Reactions in detail](REACTION_DETAILS.md#3-from-vibrations-to-free-energy)
@@ -252,6 +265,7 @@ Terms and the sections that explain them.
 - TD-DFT: [Electronic structure](ELECTRONIC_STRUCTURE.md#8-excited-states)
 - Tensor product: [Machine-learning potentials in detail](ML_DETAILS.md#equivariant-features)
 - Thermodynamic cycle: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#acidity-and-redox-potentials)
+- Thermodynamic integration: [MD in detail](MD_DETAILS.md#thermodynamic-integration)
 - Thermostat: [Molecular dynamics](MOLECULAR_DYNAMICS.md#ensembles)
 - Time step: [Molecular dynamics](MOLECULAR_DYNAMICS.md#time-step)
 - Transition state: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
@@ -263,6 +277,7 @@ Terms and the sections that explain them.
 ## U
 
 - UMA: [Using machine-learning potentials](INPUT_MLIP.md#1-choosing-a-model)
+- Umbrella sampling: [MD in detail](MD_DETAILS.md#9-free-energy-along-a-coordinate)
 - Unseen systems: [Machine-learning potentials](ML_POTENTIALS.md#systems-the-model-has-not-seen)
 
 ## V
@@ -270,6 +285,8 @@ Terms and the sections that explain them.
 - VASP: [QE and VASP](INPUT_PERIODIC.md#3-vasp)
 - Velocity Verlet: [Molecular dynamics](MOLECULAR_DYNAMICS.md#1-solving-the-equations-of-motion)
 - Vertical excitation energy: [Excited states in detail](EXCITED_DETAILS.md#1-the-energies-of-absorption-and-emission)
+- Virial: [MD in detail](MD_DETAILS.md#pressure)
+- Viscosity: [MD in detail](MD_DETAILS.md#time-correlation-functions)
 
 ## W
 

@@ -13,6 +13,7 @@
 - AIMNet2：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#4-汎用モデル)
 - Axilrod–Teller の項：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#多体の分散力)
 - B3LYP：[DFT](DFT_JP.md#ハイブリッド)
+- BAR：[MD の詳しい説明](MD_DETAILS_JP.md#摂動法と-bar)
 - Born の式：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#born-と-onsager-のモデル)
 - Casida 方程式：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#2-線形応答と-td-dft)
 - CASPT2：[波動関数法](WAVEFUNCTION_JP.md#動的相関を加える)
@@ -29,6 +30,7 @@
 - DMRG：[波動関数法](WAVEFUNCTION_JP.md#fci-に近づける方法)
 - El-Sayed 則：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#スピン軌道相互作用)
 - energetic span モデル：[反応の詳しい説明](REACTION_DETAILS_JP.md#触媒サイクル)
+- Ewald 法：[MD の詳しい説明](MD_DETAILS_JP.md#ewald-法)
 - F12 法：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#電子間距離を直接使う方法)
 - FCI：[波動関数法](WAVEFUNCTION_JP.md#fci-の組み立て方)
 - Gaussian（プログラム）：[ORCA、Gaussian、xTB](INPUT_MOLECULE_JP.md#3-gaussian)
@@ -36,6 +38,7 @@
 - GFN2-xTB：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#gfn-法の使い分け)
 - GGA：[DFT](DFT_JP.md#gga)
 - GMTKN55：[汎関数の比較](DFT_COMPARISON_JP.md#1-ベンチマークの見方)
+- Green–Kubo の式：[MD の詳しい説明](MD_DETAILS_JP.md#時間相関関数)
 - GROMACS：[GROMACS、LAMMPS、OpenMM](INPUT_MD_JP.md#2-gromacs-の入力)
 - GTO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#sto-と-gto)
 - Janak の定理：[DFT の詳しい説明](DFT_DETAILS_JP.md#7-軌道エネルギーの意味)
@@ -75,7 +78,9 @@
 
 ## あ行
 
+- 圧力浴：[MD の詳しい説明](MD_DETAILS_JP.md#圧力浴)
 - アンサンブル：[分子動力学](MOLECULAR_DYNAMICS_JP.md#アンサンブル)
+- アンブレラサンプリング：[MD の詳しい説明](MD_DETAILS_JP.md#9-座標に沿った自由エネルギー)
 - 一般化 Born モデル：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#分子の形の空洞)
 - エネルギー分割：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#5-エネルギー分割)
 - 円錐交差：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#td-dft-が合わない場合)、[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#9-状態の交差)
@@ -103,13 +108,17 @@
 - 軌道エネルギー：[DFT の詳しい説明](DFT_DETAILS_JP.md#7-軌道エネルギーの意味)
 - 吸着：[周期系](PERIODIC_SYSTEMS_JP.md#7-表面)
 - 虚振動：[分子](MOLECULE_JP.md#4-停留点と反応)
+- 組み合わせ則：[MD の詳しい説明](MD_DETAILS_JP.md#組み合わせ則)
 - 計算水素電極：[周期系](PERIODIC_SYSTEMS_JP.md#触媒反応と電極)
+- 経路積分 MD：[MD の詳しい説明](MD_DETAILS_JP.md#10-原子核の量子効果)
 - 欠陥：[周期系](PERIODIC_SYSTEMS_JP.md#8-欠陥と乱れ)
 - 結合エネルギー：[分子間力と溶媒](INTERMOLECULAR_JP.md#3-結合エネルギー)
 - 原子クラスター展開（ACE）：[機械学習ポテンシャルの詳しい説明](ML_DETAILS_JP.md#多体項の次数)
 - 交換相関ホール：[DFT の詳しい説明](DFT_DETAILS_JP.md#交換相関ホール)
 - 高精度の組み合わせ法（HEAT、W4）：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#10-化学的精度に届くまで)
 - 格子定数：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#状態方程式)、[何がわかるか](SCOPE_JP.md#3-どれくらい合うか)
+- 拘束（SHAKE、LINCS）：[MD の詳しい説明](MD_DETAILS_JP.md#2-結合長の拘束)
+- 構造因子：[MD の詳しい説明](MD_DETAILS_JP.md#構造)
 - コーン・シャム法：[DFT](DFT_JP.md#4-コーンシャム法)
 - 固有反応座標：[分子](MOLECULE_JP.md#4-停留点と反応)
 
@@ -132,6 +141,7 @@
 - 振動子強度：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#3-吸収帯の形と強さ)
 - 侵入状態：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#摂動論と侵入状態)
 - 水素結合：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#水素結合とスタッキング)
+- 水素の質量の再配分：[MD の詳しい説明](MD_DETAILS_JP.md#水素の質量の再配分)
 - 垂直励起エネルギー：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#1-吸収と発光のエネルギー)
 - スタッキング：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#水素結合とスタッキング)
 - スピン軌道相互作用：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#9-相対論効果)
@@ -150,6 +160,7 @@
 - 速度 Verlet 法：[分子動力学](MOLECULAR_DYNAMICS_JP.md#1-運動方程式を解く)
 - 速度論的同位体効果：[反応の詳しい説明](REACTION_DETAILS_JP.md#速度論的同位体効果)
 - 粗視化：[計算化学の地図](MAP_JP.md#2-エネルギーをどう求めるか)
+- ソフトコア：[MD の詳しい説明](MD_DETAILS_JP.md#ソフトコア)
 
 ## た行
 
@@ -181,6 +192,8 @@
 - 二重ハイブリッド：[DFT](DFT_JP.md#二重ハイブリッド)
 - 熱浴：[分子動力学](MOLECULAR_DYNAMICS_JP.md#アンサンブル)
 - 熱力学サイクル：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#酸性度と酸化還元電位)
+- 熱力学的積分：[MD の詳しい説明](MD_DETAILS_JP.md#熱力学的積分)
+- 粘度：[MD の詳しい説明](MD_DETAILS_JP.md#時間相関関数)
 - 能動学習：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#能動学習)
 
 ## は行
@@ -197,6 +210,7 @@
 - 標準状態：[分子](MOLECULE_JP.md#5-エネルギーの種類)
 - 表面：[周期系](PERIODIC_SYSTEMS_JP.md#7-表面)
 - 非局在化誤差：[DFT の詳しい説明](DFT_DETAILS_JP.md#5-整数でない電子数と非局在化)
+- ビリアル：[MD の詳しい説明](MD_DETAILS_JP.md#圧力)
 - ファインチューニング：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#4-汎用モデル)
 - フォノン：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#7-フォノン)、[QE と VASP](INPUT_PERIODIC_JP.md#7-状態密度とフォノン)
 - 複合法（composite 法）：[汎関数の比較](DFT_COMPARISON_JP.md#6-複合法composite-法)
@@ -204,8 +218,10 @@
 - フランク・コンドンの原理：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#振動構造)
 - ブリルアンゾーン：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#逆格子とブリルアンゾーン)
 - ブリルアンの定理：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#1-演算子と行列要素)
+- ブロック平均：[MD の詳しい説明](MD_DETAILS_JP.md#7-統計誤差)
 - ブロッホの定理：[周期系](PERIODIC_SYSTEMS_JP.md#2-ブロッホの定理と-k-点)
 - 分極関数：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#分極関数)
+- 分極力場：[MD の詳しい説明](MD_DETAILS_JP.md#水と分極)
 - 分極率：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#2-誘起)
 - 分散力：[分子間力と溶媒](INTERMOLECULAR_JP.md#2-分散力の補正)
 - 分配関数：[反応の詳しい説明](REACTION_DETAILS_JP.md#3-振動から自由エネルギーへ)
@@ -236,5 +252,6 @@
 - リュードベリ状態：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#4-原子価状態リュードベリ状態電荷移動状態)
 - 粒子メッシュ Ewald 法：[分子動力学](MOLECULAR_DYNAMICS_JP.md#3-周期境界と長距離力)
 - 励起状態：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#8-励起状態)
+- レプリカ交換：[MD の詳しい説明](MD_DETAILS_JP.md#9-座標に沿った自由エネルギー)
 - 連続体モデル：[分子間力と溶媒](INTERMOLECULAR_JP.md#連続体モデル)
 - ローターン・ホール方程式：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#2-ハートリーフォック方程式)
