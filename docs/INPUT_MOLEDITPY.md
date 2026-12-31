@@ -2,7 +2,7 @@
 
 [日本語](INPUT_MOLEDITPY_JP.md) ・ [Top](../index.html)
 
-[MoleditPy](https://hiroyokoyama.github.io/python_molecular_editor/) is free software for drawing molecules, building their 3D structures and preparing calculations. Plugins add the functions that write input files and show results. This page takes ethyl acetate from the drawing to a calculation with ORCA and its results.
+[MoleditPy](https://hiroyokoyama.github.io/python_molecular_editor/) is free software for drawing molecules, building their 3D structures and preparing calculations. Plugins add the functions that write input files and show results. This page takes ethyl acetate from the drawing to a calculation with ORCA and its results. The same steps work for Gaussian, GAMESS, Quantum ESPRESSO and VASP.
 
 ## Contents
 
@@ -13,7 +13,8 @@
 - [5. Installing plugins](#5-installing-plugins)
 - [6. Writing an ORCA input](#6-writing-an-orca-input)
 - [7. Looking at the results](#7-looking-at-the-results)
-- [8. Other plugins](#8-other-plugins)
+- [8. Other programs](#8-other-programs)
+- [9. More plugins](#9-more-plugins)
 - [Further reading](#further-reading)
 
 ## 1. Installation
@@ -102,20 +103,47 @@ Figure 4. IR spectrum of ethyl acetate calculated with r²SCAN-3c. The band at 1
 
 The inputs and outputs of this page are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_ethyl_acetate). The outputs can be opened without ORCA to try this step. An NMR calculation is included.
 
-## 8. Other plugins
+## 8. Other programs
 
-Table 1. Tasks and plugins.
+The steps are the same for Gaussian, GAMESS, Quantum ESPRESSO and VASP: write the input from "File > Export", run it, and drop the output on the MoleditPy window.
+
+Table 1. Plugins for each program.
+
+| Program | Writing the input | Viewing the results | File to open |
+| :--- | :--- | :--- | :--- |
+| ORCA | [ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro) | [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer) | `.out` |
+| Gaussian | [Gaussian Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Input%20Generator%20Pro) | [Gaussian Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Result%20Analyzer) | `.log`, `.fchk` |
+| GAMESS | [GAMESS Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Input%20Generator%20Pro) | [GAMESS Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Result%20Analyzer) | `.log` |
+| Quantum ESPRESSO | [Quantum ESPRESSO Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Quantum%20ESPRESSO%20Input%20Generator) | [Quantum ESPRESSO Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Quantum%20ESPRESSO%20Result%20Analyzer) | `.out` |
+| VASP | [VASP Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=VASP%20Input%20Generator) | [VASP Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=VASP%20Result%20Analyzer) | `vasprun.xml` |
+
+For crystals and surfaces, first build the periodic structure with [Cell Editor](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Cell%20Editor) or [Slab Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Slab%20Builder). For VASP, the pseudopotential file `POTCAR` is not included and must be added.
+
+How to write the settings and check the results is explained on the page of each program:
+
+- [Using ORCA, Gaussian and xTB](INPUT_MOLECULE.md)
+- [Using Quantum ESPRESSO and VASP](INPUT_PERIODIC.md)
+- [Using GROMACS, LAMMPS and OpenMM](INPUT_MD.md)
+- [Using Machine-Learning Potentials](INPUT_MLIP.md)
+
+There are also input generators for [ADF](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ADF%20Input%20Generator), [CFOUR](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CFOUR%20Input%20Generator), [CP2K](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CP2K%20Input%20Generator), [Dalton](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Dalton%20Input%20Generator), [MOPAC](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MOPAC%20Input%20Generator), [Molpro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Molpro%20Input%20Generator), [NWChem](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NWChem%20Input%20Generator), [OpenMolcas](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OpenMolcas%20Input%20Generator), [Psi4](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Psi4%20Input%20Generator), [Q-Chem](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Q-Chem%20Input%20Generator) and [TURBOMOLE](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=TURBOMOLE%20Input%20Generator).
+
+## 9. More plugins
+
+There are more than 120 plugins. Table 2 shows some of them; search the [list of plugins](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) for the rest.
+
+Table 2. Tasks and plugins.
 
 | Task | Plugin |
 | :--- | :--- |
 | Quantum chemistry inside MoleditPy | [PySCF Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=PySCF%20Calculator) |
-| Optimization with a semiempirical method | [xTB Optimizer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=xTB%20Optimizer) |
+| Semiempirical methods and machine-learning potentials | [xTB Optimizer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=xTB%20Optimizer), [AIMNet2 Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=AIMNet2%20Calculator) |
 | Search for conformers | [Conformational Search](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Conformational%20Search) |
 | Send jobs to a computer and fetch the results | [Job Manager](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Job%20Manager) |
-| Gaussian | See [Using ORCA, Gaussian and xTB](INPUT_MOLECULE.md) |
-| Crystals and surfaces | See [Using Quantum ESPRESSO and VASP](INPUT_PERIODIC.md) |
-| Molecular dynamics | See [Using GROMACS, LAMMPS and OpenMM](INPUT_MD.md) |
-| Machine-learning potentials | See [Using Machine-Learning Potentials](INPUT_MLIP.md) |
+| View orbitals and densities | [Cube File Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Cube%20File%20Viewer), [Molden Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Molden%20Analyzer) |
+| Study bonds and interactions between molecules | [QTAIM Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=QTAIM%20Analyzer), [NCI Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NCI%20Analyzer), [IGMH Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=IGMH%20Analyzer) |
+| Build MD systems and view trajectories | [MD System Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20System%20Builder), [MD Trajectory Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20Trajectory%20Viewer) |
+| Make figures for presentations | [Advanced Rendering](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Advanced%20Rendering), [Blender Export](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Blender%20Export) |
 
 Without a program such as ORCA, the [PySCF Calculator tutorial](https://hiroyokoyama.github.io/moleditpy_pyscf-calculator/tutorial/index.html) takes you through a complete calculation.
 

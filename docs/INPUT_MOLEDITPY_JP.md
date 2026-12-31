@@ -2,7 +2,7 @@
 
 [English](INPUT_MOLEDITPY.md) ・ [トップ](../index_JP.html)
 
-[MoleditPy](https://hiroyokoyama.github.io/python_molecular_editor/) は、分子を描いて立体構造を作り、計算の準備をする無料のソフトウェアです。計算プログラムの入力を作る機能や、結果を見る機能は、プラグインで加えます。このページでは、酢酸エチルを例に、分子を描くところから、ORCA で計算して結果を見るところまでを説明します。
+[MoleditPy](https://hiroyokoyama.github.io/python_molecular_editor/) は、分子を描いて立体構造を作り、計算の準備をする無料のソフトウェアです。計算プログラムの入力を作る機能や、結果を見る機能は、プラグインで加えます。このページでは、酢酸エチルを例に、分子を描くところから、ORCA で計算して結果を見るところまでを説明します。Gaussian、GAMESS、Quantum ESPRESSO、VASP でも、同じ流れで使えます。
 
 ## 目次
 
@@ -13,7 +13,8 @@
 - [5. プラグインを入れる](#5-プラグインを入れる)
 - [6. ORCA の入力を作る](#6-orca-の入力を作る)
 - [7. 結果を見る](#7-結果を見る)
-- [8. ほかのプラグイン](#8-ほかのプラグイン)
+- [8. ほかの計算プログラム](#8-ほかの計算プログラム)
+- [9. そのほかのプラグイン](#9-そのほかのプラグイン)
 - [さらに詳しく](#さらに詳しく)
 
 ## 1. インストール
@@ -102,20 +103,47 @@ python -m moleditpy_installer
 
 このページの入力と出力は [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_ethyl_acetate) に置いてあります。ORCA がなくても、出力を開いて結果の見方を試せます。NMR の計算結果も入っています。
 
-## 8. ほかのプラグイン
+## 8. ほかの計算プログラム
 
-表 1. 目的とプラグイン。
+Gaussian、GAMESS、Quantum ESPRESSO、VASP でも、流れは同じです。「File > Export」から入力を作り、計算し、出力を MoleditPy の画面にドロップします。
+
+表 1. プログラムごとのプラグイン。
+
+| プログラム | 入力を作る | 結果を見る | 開くファイル |
+| :--- | :--- | :--- | :--- |
+| ORCA | [ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro) | [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer) | `.out` |
+| Gaussian | [Gaussian Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Input%20Generator%20Pro) | [Gaussian Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Result%20Analyzer) | `.log`、`.fchk` |
+| GAMESS | [GAMESS Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Input%20Generator%20Pro) | [GAMESS Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Result%20Analyzer) | `.log` |
+| Quantum ESPRESSO | [Quantum ESPRESSO Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Quantum%20ESPRESSO%20Input%20Generator) | [Quantum ESPRESSO Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Quantum%20ESPRESSO%20Result%20Analyzer) | `.out` |
+| VASP | [VASP Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=VASP%20Input%20Generator) | [VASP Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=VASP%20Result%20Analyzer) | `vasprun.xml` |
+
+結晶や表面の計算では、先に [Cell Editor](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Cell%20Editor) や [Slab Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Slab%20Builder) で周期構造を作ります。VASP では、擬ポテンシャルの `POTCAR` を自分で用意します。
+
+計算方法の書き方と結果の確かめ方は、それぞれのページで説明しています。
+
+- [ORCA、Gaussian、xTB の使い方](INPUT_MOLECULE_JP.md)
+- [Quantum ESPRESSO と VASP の使い方](INPUT_PERIODIC_JP.md)
+- [GROMACS、LAMMPS、OpenMM の使い方](INPUT_MD_JP.md)
+- [機械学習ポテンシャルの使い方](INPUT_MLIP_JP.md)
+
+入力を作るプラグインは、ほかに [ADF](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ADF%20Input%20Generator)、[CFOUR](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CFOUR%20Input%20Generator)、[CP2K](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CP2K%20Input%20Generator)、[Dalton](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Dalton%20Input%20Generator)、[MOPAC](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MOPAC%20Input%20Generator)、[Molpro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Molpro%20Input%20Generator)、[NWChem](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NWChem%20Input%20Generator)、[OpenMolcas](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OpenMolcas%20Input%20Generator)、[Psi4](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Psi4%20Input%20Generator)、[Q-Chem](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Q-Chem%20Input%20Generator)、[TURBOMOLE](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=TURBOMOLE%20Input%20Generator) 用もあります。
+
+## 9. そのほかのプラグイン
+
+プラグインは 120 種類以上あります。表 2 はその一部で、全体は[プラグインの一覧](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/)から探せます。
+
+表 2. 目的とプラグイン。
 
 | すること | プラグイン |
 | :--- | :--- |
 | MoleditPy の中で量子化学計算をする | [PySCF Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=PySCF%20Calculator) |
-| 半経験的方法で最適化する | [xTB Optimizer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=xTB%20Optimizer) |
+| 半経験的方法や機械学習ポテンシャルで計算する | [xTB Optimizer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=xTB%20Optimizer)、[AIMNet2 Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=AIMNet2%20Calculator) |
 | 配座を探す | [Conformational Search](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Conformational%20Search) |
 | 計算機に投入して、結果を受け取る | [Job Manager](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Job%20Manager) |
-| Gaussian を使う | [ORCA、Gaussian、xTB の使い方](INPUT_MOLECULE_JP.md#8-moleditpy-で使う) |
-| 結晶や表面を計算する | [Quantum ESPRESSO と VASP の使い方](INPUT_PERIODIC_JP.md#9-moleditpy-で使う) |
-| 分子動力学を行う | [GROMACS、LAMMPS、OpenMM の使い方](INPUT_MD_JP.md#8-moleditpy-で使う) |
-| 機械学習ポテンシャルを使う | [機械学習ポテンシャルの使い方](INPUT_MLIP_JP.md#8-moleditpy-で使う) |
+| 軌道や電子密度を見る | [Cube File Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Cube%20File%20Viewer)、[Molden Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Molden%20Analyzer) |
+| 結合や分子間の相互作用を調べる | [QTAIM Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=QTAIM%20Analyzer)、[NCI Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NCI%20Analyzer)、[IGMH Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=IGMH%20Analyzer) |
+| MD の系を作る、トラジェクトリを見る | [MD System Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20System%20Builder)、[MD Trajectory Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20Trajectory%20Viewer) |
+| 発表用の図を作る | [Advanced Rendering](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Advanced%20Rendering)、[Blender Export](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Blender%20Export) |
 
 ORCA などの計算プログラムがないときは、[PySCF Calculator のチュートリアル](https://hiroyokoyama.github.io/moleditpy_pyscf-calculator/tutorial/index.html)で、計算を最初から最後まで試せます。
 
