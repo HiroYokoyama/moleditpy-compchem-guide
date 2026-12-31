@@ -44,6 +44,10 @@ Instead of infinitely many electrons, one unit cell is solved for many values of
 
 In metals the occupation changes abruptly at the Fermi surface. Smearing, which blurs the occupation slightly, helps convergence.
 
+![Crystal of GaAs](../img/gaas.png)
+
+Figure 1. A crystal of GaAs. The white, red, green and blue lines are the unit cell. Only the unit cell is calculated; the rest follows from the periodicity. Drawn with CIF Viewer in MoleditPy.
+
 ## 3. Plane waves and the cutoff
 
 A periodic function is a Fourier series. Only plane waves with a kinetic energy up to a limit are used:

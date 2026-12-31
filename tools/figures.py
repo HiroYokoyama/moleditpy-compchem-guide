@@ -81,6 +81,35 @@ def ladder():
     fig.savefig(OUT / "ladder.png", dpi=130)
 
 
+RUNGS = [
+    ("LDA", r"density $\rho$", "SVWN", "#9bb8dc"),
+    ("GGA", r"+ gradient $\nabla\rho$", "PBE, BLYP", "#6f9bd1"),
+    ("meta-GGA", r"+ kinetic energy density $\tau$", "TPSS, r²SCAN", "#4a80c4"),
+    ("Hybrid", "+ HF exchange (occupied orbitals)", "B3LYP, PBE0, ωB97X-D", "#2c64ad"),
+    ("Double hybrid", "+ MP2-type correlation (virtual orbitals)", "B2PLYP", "#184a8c"),
+]
+
+
+def jacob():
+    fig, ax = plt.subplots(figsize=(8.4, 4.9))
+    for x in (0, 10):
+        ax.plot([x, x], [-0.45, 5.0], color="#8a6d4b", lw=7, solid_capstyle="round", zorder=1)
+    for k, (name, adds, examples, color) in enumerate(RUNGS):
+        ax.add_patch(FancyBboxPatch((0, k - 0.32), 10, 0.64, boxstyle="round,pad=0,rounding_size=0.1", fc=color, ec="none", zorder=2))
+        dark = k == 0
+        ax.text(0.3, k, f"{k + 1}  {name}", color="#15253c" if dark else "white", fontsize=12, weight="bold", va="center", zorder=3)
+        ax.text(3.6, k, adds, color="#15253c" if dark else "white", fontsize=10, va="center", zorder=3)
+        ax.text(10.3, k, examples, color="#333333", fontsize=10.5, va="center")
+    ax.text(5, 5.1, "chemical accuracy", ha="center", fontsize=11, color="#555555")
+    ax.text(5, -0.95, "Hartree (no exchange, no correlation)", ha="center", fontsize=11, color="#555555")
+    ax.set_xlim(-0.3, 14)
+    ax.set_ylim(-1.25, 5.4)
+    ax.axis("off")
+    fig.tight_layout()
+    fig.savefig(OUT / "jacobs_ladder.png", dpi=130)
+
+
 if __name__ == "__main__":
     scales()
     ladder()
+    jacob()

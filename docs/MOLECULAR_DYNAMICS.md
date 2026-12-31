@@ -77,6 +77,10 @@ In a small box too many molecules are at the surface. If the box is repeated wit
 - Van der Waals forces are cut at 10 to 12 Å, and an average correction accounts for the rest
 - Electrostatic forces decay slowly and are not cut. Particle mesh Ewald (PME) [2] calculates the near part directly and the far part in reciprocal space
 
+![Box of water](../img/water_box.png)
+
+Figure 1. A periodic box with 1 ibuprofen molecule in 784 water molecules (2385 atoms), a starting point for MD. Built with MD System Builder and drawn with Large System Viewer in MoleditPy.
+
 ## 4. Why averages are properties
 
 In equilibrium at a temperature *T*, the probability of a structure ***R*** follows the Boltzmann distribution:
