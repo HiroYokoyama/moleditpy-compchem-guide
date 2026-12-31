@@ -255,14 +255,14 @@ Absorption, emission and photochemistry need states above the ground state. TD-D
 | EOM-CCSD [19] | *N*⁶ | Accurate excitations of 1 electron in small molecules |
 | CASPT2, NEVPT2 | Grows steeply with the active space | Excitations of 2 electrons, broken bonds, crossings of states |
 
-With a suitable active space, CASPT2 and NEVPT2 come within about 0.1 eV of reference values for small and medium-sized molecules [20].
+For 284 excited states of 35 organic molecules, the mean absolute error was 0.11 eV with CASPT2 (with the IPEA shift) and 0.13 eV with NEVPT2 [20]. Both need a suitable active space.
 
 ### Where TD-DFT fails
 
 | Case | What happens | Remedy |
 | :--- | :--- | :--- |
 | Charge transfer between distant groups | GGA gives energies much too low [21] | Range-separated functional |
-| Rydberg states | Energies too low; the state is missing without diffuse functions | Range-separated functional with diffuse functions |
+| Rydberg states | Energies too low with GGA; the state is missing without diffuse functions | Range-separated functional with diffuse functions |
 | Excitations of 2 electrons | Absent in the usual approximation | Multireference methods |
 | Ground and excited state close in energy, as at a conical intersection | The surfaces have the wrong shape near the crossing [22] | Multireference methods |
 
@@ -288,7 +288,7 @@ Electrons near a heavy nucleus move at a considerable fraction of the speed of l
 The consequences are of two kinds:
 
 - Scalar effects: s and p orbitals contract, while d and f orbitals, which are then better shielded, expand. This changes bond lengths and energies. The color of gold comes from the resulting small gap between 5d and 6s [23], and without relativity mercury would melt 105 K higher in a simulation [24].
-- Spin–orbit coupling: the spin of an electron interacts with its orbital motion. Levels split, by 0.94 eV (22 kcal/mol) in the ground state of the iodine atom, and transitions between singlet and triplet states become allowed, as in phosphorescence.
+- Spin–orbit coupling: the spin of an electron interacts with its orbital motion. Levels split, by 0.94 eV (22 kcal/mol) in the ground state of the iodine atom, and transitions between singlet and triplet states become weakly allowed, as in phosphorescence.
 
 ### How to include them
 
@@ -298,7 +298,7 @@ The consequences are of two kinds:
 | ZORA [26], DKH [27], X2C | Keep all electrons, with a relativistic Hamiltonian | Need basis sets made for the Hamiltonian |
 | Spin–orbit coupling | Added as a perturbation or solved together with the orbitals | Needed for phosphorescence, heavy open-shell atoms and NMR next to heavy atoms |
 
-- Up to krypton, relativity can usually be left out for structures and reaction energies. NMR next to bromine and spectra of core electrons are exceptions.
+- Up to krypton, relativity can usually be left out for structures and reaction energies. Spectra of core electrons and the NMR of atoms bound to bromine, or in accurate work to chlorine, are exceptions.
 - From rubidium on, the def2 basis sets are used with an ECP. Not every program adds it by itself, so check the number of electrons in the output.
 - Do not combine an ECP with ZORA, DKH or X2C on the same atom, because the effect would be counted twice.
 
