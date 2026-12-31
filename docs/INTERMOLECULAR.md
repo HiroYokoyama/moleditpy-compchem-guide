@@ -39,7 +39,7 @@ $$
 E_{\mathrm{disp}} = -\sum_{A<B} \sum_{n=6,8} s_n \frac{C_n^{AB}}{R_{AB}^n + f(R_0^{AB})^n}
 $$
 
-The coefficients *C*<sub>*n*</sub> depend on the elements and their coordination numbers, and *f* prevents the sum from diverging at short distance (Becke–Johnson form). It takes almost no time.
+The coefficients *C*<sub>*n*</sub> depend on the elements and their coordination numbers, and *f* prevents the sum from diverging at short distance (Becke–Johnson form). The correction takes almost no time.
 
 ## 3. Binding energies
 
@@ -53,11 +53,11 @@ The interaction energy subtracts A and B in the shapes they have in the complex.
 
 ### Basis set superposition error (BSSE)
 
-With a small basis set, a molecule in the complex borrows functions of its partner and becomes too stable. The counterpoise method [3] recalculates the single molecules with ghost atoms, which carry only basis functions, in place of the partner. For DFT, the error becomes much smaller with triple-zeta basis sets and larger.
+With a small basis set, a molecule in the complex borrows functions of its partner and becomes too stable. The counterpoise method [3] recalculates the single molecules with ghost atoms, which carry only basis functions, in place of the partner. For DFT, the error becomes much smaller with triple-zeta or larger basis sets.
 
 ### Free energy
 
-When 2 molecules become one, translation and rotation are lost, and the entropy decreases. New low-frequency vibrations return part of it, but at 298 K and 1 atm a penalty remains of about 5 kcal/mol for small molecules and more than 10 kcal/mol for large ones, so molecules may not associate although Δ*E* is negative. Use Δ*G* to compare binding with experiment.
+When 2 molecules become one, some freedom of translation and rotation is lost, and the entropy decreases. New low-frequency vibrations return part of it, but at 298 K and 1 atm a penalty remains of about 5 kcal/mol for small molecules and more than 10 kcal/mol for large ones, so molecules may not associate although Δ*E* is negative. Use Δ*G* to compare binding with experiment.
 
 ## 4. Searching arrangements
 
@@ -89,7 +89,7 @@ Besides the electrostatic term, there are terms for making the cavity and for di
 | Case | Method |
 | :--- | :--- |
 | The solvent takes part in the reaction, as in proton transfer | A few solvent molecules together with a continuum model |
-| Solvation of ions | Include the 1st solvation shell; mind the average over arrangements |
+| Solvation of ions | Include the first solvation shell; mind the average over arrangements |
 | Solvent structure, diffusion | MD with periodic boundary conditions |
 | Free energies in solution | MD with free-energy calculations |
 
