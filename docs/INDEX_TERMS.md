@@ -22,7 +22,7 @@ Terms and the sections that explain them.
 - B3LYP: [DFT](DFT.md#hybrid-functionals)
 - Band gap: [Periodic systems](PERIODIC_SYSTEMS.md#why-band-gaps-are-too-small)
 - Band structure: [Periodic systems: details](PERIODIC_DETAILS.md#how-bands-form)
-- Barostat: [MD in detail](MD_DETAILS.md#barostats)
+- Barostat: [MD in detail](MD_DETAILS.md#barostats-npt)
 - Basis set: [Electronic structure](ELECTRONIC_STRUCTURE.md#3-the-lcao-approximation-and-basis-sets), [Molecules](MOLECULE.md#basis-set)
 - Basis set superposition error: [Intermolecular forces](INTERMOLECULAR.md#basis-set-superposition-error-bsse)
 - Bennett acceptance ratio (BAR): [MD in detail](MD_DETAILS.md#perturbation-and-bar)
