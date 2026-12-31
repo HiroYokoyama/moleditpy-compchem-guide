@@ -44,7 +44,7 @@ Terms and the sections that explain them.
 - Defects: [Periodic systems](PERIODIC_SYSTEMS.md#8-defects-and-disorder)
 - DFT: [DFT](DFT.md#4-the-kohnsham-method), [Electronic structure](ELECTRONIC_STRUCTURE.md#5-density-functional-theory-dft)
 - DFT+*U*: [Periodic systems](PERIODIC_SYSTEMS.md#dftu)
-- Diffuse functions: [Electronic structure](ELECTRONIC_STRUCTURE.md#making-the-basis-set-larger)
+- Diffuse functions: [Electronic structure](ELECTRONIC_STRUCTURE.md#diffuse-functions)
 - Diffusion coefficient: [Molecular dynamics](MOLECULAR_DYNAMICS.md#6-what-can-be-obtained)
 - Dirac: [Electronic structure](ELECTRONIC_STRUCTURE.md#the-equation-is-known-but-cannot-be-solved)
 - Dispersion: [Intermolecular forces](INTERMOLECULAR.md#2-dispersion-corrections)
@@ -119,7 +119,7 @@ Terms and the sections that explain them.
 - Periodic boundaries: [Molecular dynamics](MOLECULAR_DYNAMICS.md#3-periodic-boundaries-and-long-range-forces)
 - Phonons: [Periodic systems](PERIODIC_SYSTEMS.md#6-what-can-be-obtained)
 - Plane waves: [Periodic systems](PERIODIC_SYSTEMS.md#3-plane-waves-and-the-cutoff)
-- Polarization functions: [Electronic structure](ELECTRONIC_STRUCTURE.md#making-the-basis-set-larger)
+- Polarization functions: [Electronic structure](ELECTRONIC_STRUCTURE.md#polarization-functions)
 - Potential energy surface: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
 
 ## Q

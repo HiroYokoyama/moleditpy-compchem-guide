@@ -146,15 +146,81 @@ Gaussian basis sets grow by these additions:
 | :--- | :--- | :--- |
 | Split valence | Adjusts the extent of the orbitals | Double zeta, triple zeta |
 | Polarization functions | Distortion toward bonds, correlation | The d in 6-31G(d) |
-| Diffuse functions | Electrons far from the nuclei | The aug in aug-cc-pVTZ |
+| Diffuse functions | Electrons far from the nuclei: anions, weak interactions | The aug in aug-cc-pVTZ |
 
-The correlation energy converges slowly with the basis set. In systematic series such as cc-pV*X*Z the error is inversely proportional to the third power of *X*, which allows extrapolation to the limit [8]:
+The number of functions grows quickly. For water:
+
+| *X* | cc-pV*X*Z | aug-cc-pV*X*Z |
+| :--- | ---: | ---: |
+| D | 24 | 41 |
+| T | 58 | 92 |
+| Q | 115 | 172 |
+
+#### Split valence
+
+The valence orbitals of an atom shrink when it carries a positive charge and swell when it carries a negative one. A single function has a fixed size and cannot follow. With a compact and a loose function for each valence orbital, the calculation finds the right size from their ratio. Double zeta has 2 functions per valence orbital, triple zeta 3. The core changes little on bonding, so one function is often enough there.
+
+#### Polarization functions
+
+These have a higher angular momentum than the occupied orbitals: p on hydrogen, d on carbon. They have two roles.
+
+- Shape: an s orbital mixed with some p shifts to one side, and a p orbital mixed with some d bends. Electrons can then move into the bond. Angles, strained rings and sulfur or phosphorus with many bonds need them most.
+- Correlation: two electrons avoid each other by staying on different sides of the nucleus. Describing this takes functions of higher angular momentum, which is why cc-pVTZ also has f functions on carbon.
+
+6-31G(d) has d functions on the heavy atoms only, and 6-31G(d,p) adds p on hydrogen. The latter matters for hydrogen bonds and for hydrogen atoms that are transferred.
+
+#### Diffuse functions
+
+These have small exponents and reach far from the nucleus. The need for them depends on the charge and the property:
+
+| Case | Diffuse functions |
+| :--- | :--- |
+| Anions, electron affinities, acidities | Needed: the extra electron is weakly bound and far out |
+| Hydrogen bonds, dispersion, polarizabilities | Recommended |
+| Rydberg states | Needed |
+| Cations | Rarely needed: the electrons are pulled in |
+| Structures of neutral molecules | Rarely needed |
+
+The hydride ion H⁻ shows this clearly. The table gives the electron affinity of hydrogen, calculated for this page with full configuration interaction:
+
+| *X* | cc-pV*X*Z / eV | aug-cc-pV*X*Z / eV |
+| :--- | ---: | ---: |
+| D | −0.80 | 0.67 |
+| T | −0.10 | 0.73 |
+| Q | 0.18 | 0.74 |
+| 5 | 0.42 | 0.75 |
+
+The exact value is 0.755 eV. Without diffuse functions the sign is wrong up to triple zeta: the extra electron appears to be unbound. Even quintuple zeta does not make up for them. The aug- sets were made for this purpose [8].
+
+In the names, diffuse functions appear as + in 6-31+G(d), as aug- in aug-cc-pVTZ and as D at the end of def2-TZVPD. In large molecules they overlap strongly with each other, which can hinder the convergence of the SCF. Smaller additions such as ma-def2-TZVP help there.
+
+#### Convergence of the correlation energy
+
+The exact wavefunction has a cusp where two electrons meet. Products of orbitals are smooth there and imitate it only with many functions of high angular momentum, so the correlation energy converges slowly. The HF energy has no such difficulty. For the helium atom, also calculated for this page:
+
+| *X* | Error of HF / kcal/mol | Missing correlation / kcal/mol | Correlation recovered |
+| :--- | ---: | ---: | ---: |
+| D | 4.08 | 6.03 | 77.1 % |
+| T | 0.32 | 1.86 | 92.9 % |
+| Q | 0.09 | 0.72 | 97.3 % |
+| 5 | 0.02 | 0.32 | 98.8 % |
+
+In systematic series such as cc-pV*X*Z the error of the correlation energy is inversely proportional to the third power of *X*, which allows extrapolation to the limit [9]:
 
 $$
 E_X^{\mathrm{corr}} = E_{\mathrm{CBS}}^{\mathrm{corr}} + A X^{-3}
 $$
 
-The HF energy converges faster and is treated separately.
+For helium, extrapolation from T and Q leaves an error of only 0.11 kcal/mol, less than quintuple zeta. The HF energy is treated separately. F12 methods take another way: they put the distance between the electrons into the wavefunction and need much smaller basis sets [10].
+
+What follows from this depends on the method:
+
+- DFT converges about as fast as HF, so triple zeta is usually enough
+- MP2 and CCSD(T) need at least triple zeta, with extrapolation or F12
+- Double hybrids contain MP2 correlation and lie in between
+- The usual sets are made for the valence electrons, and the core is left uncorrelated (frozen core). To correlate it, use sets such as cc-pCV*X*Z
+
+#### Basis set superposition error
 
 With a small basis set, two molecules that approach each other borrow functions, and their binding looks too strong. The page on [intermolecular forces](INTERMOLECULAR.md) treats this basis set superposition error (BSSE).
 
@@ -162,7 +228,7 @@ With a small basis set, two molecules that approach each other borrow functions,
 
 ### Perturbation theory (MP2)
 
-Correlation is treated as a small correction [9]. For closed shells the MP2 energy is
+Correlation is treated as a small correction [11]. For closed shells the MP2 energy is
 
 $$
 E^{(2)} = \sum_{ij}^{\mathrm{occ}} \sum_{ab}^{\mathrm{vir}} \frac{\langle ij|ab\rangle \left( 2\langle ij|ab\rangle - \langle ij|ba\rangle \right)}{\varepsilon_i + \varepsilon_j - \varepsilon_a - \varepsilon_b}
@@ -178,7 +244,7 @@ $$
 |\Psi\rangle = e^{\hat{T}} |\Phi_{\mathrm{HF}}\rangle, \qquad \hat{T} = \hat{T}_1 + \hat{T}_2 + \cdots
 $$
 
-Thanks to the exponential, two distant molecules calculated together have the same energy as the sum of both calculated alone (size consistency). CCSD(T) solves for excitations of 1 and 2 electrons and adds those of 3 electrons by perturbation theory [10]. It is the usual reference for molecules that one configuration describes well.
+Thanks to the exponential, two distant molecules calculated together have the same energy as the sum of both calculated alone (size consistency). CCSD(T) solves for excitations of 1 and 2 electrons and adds those of 3 electrons by perturbation theory [12]. It is the usual reference for molecules that one configuration describes well.
 
 ### Cost
 
@@ -190,7 +256,7 @@ Thanks to the exponential, two distant molecules calculated together have the sa
 | CCSD(T) | *N*⁷ | 128 times |
 | Full configuration interaction (FCI) | Factorial | Small molecules only |
 
-Correlation between distant pairs of electrons is small. DLPNO methods [11] make use of this, and their cost grows almost linearly with *N* for large systems.
+Correlation between distant pairs of electrons is small. DLPNO methods [13] make use of this, and their cost grows almost linearly with *N* for large systems.
 
 ### Multireference methods
 
@@ -198,7 +264,7 @@ If static correlation is large, CASSCF considers all configurations within a set
 
 ## 5. Density functional theory (DFT)
 
-Hohenberg and Kohn showed that the electron density *ρ* alone determines the energy of the ground state [12]. However many electrons there are, the density is a function in 3 dimensions. Kohn and Sham replaced the system by electrons that do not interact but have the same density [13]:
+Hohenberg and Kohn showed that the electron density *ρ* alone determines the energy of the ground state [14]. However many electrons there are, the density is a function in 3 dimensions. Kohn and Sham replaced the system by electrons that do not interact but have the same density [15]:
 
 $$
 E[\rho] = T_{\mathrm{s}}[\rho] + \int v_{\mathrm{ext}}(\mathbf{r})\,\rho(\mathbf{r})\,d\mathbf{r} + \frac{1}{2}\iint \frac{\rho(\mathbf{r})\rho(\mathbf{r}')}{|\mathbf{r}-\mathbf{r}'|}\,d\mathbf{r}\,d\mathbf{r}' + E_{\mathrm{xc}}[\rho]
@@ -208,14 +274,14 @@ Everything unknown is put into the exchange-correlation term *E*<sub>xc</sub>. T
 
 ### Jacob's ladder
 
-Functionals are sorted into rungs by the information they use [14].
+Functionals are sorted into rungs by the information they use [16].
 
 | Rung | Added information | Examples |
 | :--- | :--- | :--- |
 | LDA | Density at the point | SVWN |
-| GGA | Gradient of the density | PBE [15], BP86 |
+| GGA | Gradient of the density | PBE [17], BP86 |
 | Meta-GGA | Kinetic energy density | TPSS, r²SCAN |
-| Hybrid | HF exchange | B3LYP [16], PBE0 |
+| Hybrid | HF exchange | B3LYP [18], PBE0 |
 | Double hybrid | Empty orbitals (correlation of MP2 type) | B2PLYP |
 
 Higher rungs are more accurate on average, but not for every system. Unlike wavefunction methods, DFT has no systematic way toward the exact result. [DFT and Its Functionals](DFT.md) explains each rung.
@@ -228,11 +294,11 @@ Higher rungs are more accurate on average, but not for every system. Unlike wave
 | Missing dispersion | No correlation between distant places | Stacking and adsorption are too weak | D3, D4, VV10 |
 | Static correlation | One determinant as the starting point | Bond breaking, some metal complexes | Multireference methods |
 
-A review [17] explains the background. Range-separated functionals use more HF exchange the farther apart the electrons are, which reduces the errors of charge transfer.
+A review [19] explains the background. Range-separated functionals use more HF exchange the farther apart the electrons are, which reduces the errors of charge transfer.
 
 ## 6. Semiempirical methods
 
-Most integrals are left out or replaced by simple formulas, with parameters fitted to experiments or accurate calculations. Only the valence electrons are treated, with a basis set that is minimal or close to it. This makes these methods 2 to 3 orders of magnitude faster than DFT. GFN2-xTB [18] was made for structures, vibrations and noncovalent interactions. Treat its reaction energies as estimates and confirm them with DFT.
+Most integrals are left out or replaced by simple formulas, with parameters fitted to experiments or accurate calculations. Only the valence electrons are treated, with a basis set that is minimal or close to it. This makes these methods 2 to 3 orders of magnitude faster than DFT. GFN2-xTB [20] was made for structures, vibrations and noncovalent interactions. Treat its reaction energies as estimates and confirm them with DFT.
 
 ## 7. Forces
 
@@ -252,19 +318,19 @@ Absorption, emission and photochemistry need states above the ground state. TD-D
 | :--- | :--- | :--- |
 | TD-DFT | Close to DFT per state | Absorption spectra of large molecules |
 | CC2, ADC(2) | *N*⁵ | Checking TD-DFT on medium-sized molecules |
-| EOM-CCSD [19] | *N*⁶ | Accurate excitations of 1 electron in small molecules |
+| EOM-CCSD [21] | *N*⁶ | Accurate excitations of 1 electron in small molecules |
 | CASPT2, NEVPT2 | Grows steeply with the active space | Excitations of 2 electrons, broken bonds, crossings of states |
 
-For 284 excited states of 35 organic molecules, the mean absolute error was 0.11 eV with CASPT2 (with the IPEA shift) and 0.13 eV with NEVPT2 [20]. Both need a suitable active space.
+For 284 excited states of 35 organic molecules, the mean absolute error was 0.11 eV with CASPT2 (with the IPEA shift) and 0.13 eV with NEVPT2 [22]. Both need a suitable active space.
 
 ### Where TD-DFT fails
 
 | Case | What happens | Remedy |
 | :--- | :--- | :--- |
-| Charge transfer between distant groups | GGA gives energies much too low [21] | Range-separated functional |
+| Charge transfer between distant groups | GGA gives energies much too low [23] | Range-separated functional |
 | Rydberg states | Energies too low with GGA; the state is missing without diffuse functions | Range-separated functional with diffuse functions |
 | Excitations of 2 electrons | Absent in the usual approximation | Multireference methods |
-| Ground and excited state close in energy, as at a conical intersection | The surfaces have the wrong shape near the crossing [22] | Multireference methods |
+| Ground and excited state close in energy, as at a conical intersection | The surfaces have the wrong shape near the crossing [24] | Multireference methods |
 
 ### Comparing with experiment
 
@@ -287,15 +353,15 @@ Electrons near a heavy nucleus move at a considerable fraction of the speed of l
 
 The consequences are of two kinds:
 
-- Scalar effects: s and p orbitals contract, while d and f orbitals, which are then better shielded, expand. This changes bond lengths and energies. The color of gold comes from the resulting small gap between 5d and 6s [23], and without relativity mercury would melt 105 K higher in a simulation [24].
+- Scalar effects: s and p orbitals contract, while d and f orbitals, which are then better shielded, expand. This changes bond lengths and energies. The color of gold comes from the resulting small gap between 5d and 6s [25], and without relativity mercury would melt 105 K higher in a simulation [26].
 - Spin–orbit coupling: the spin of an electron interacts with its orbital motion. Levels split, by 0.94 eV (22 kcal/mol) in the ground state of the iodine atom, and transitions between singlet and triplet states become weakly allowed, as in phosphorescence.
 
 ### How to include them
 
 | Method | What it does | Watch out for |
 | :--- | :--- | :--- |
-| Effective core potential (ECP) [25] | Replaces the core by a potential that contains the scalar effects | Not for properties at the nucleus, such as the NMR shielding of that atom |
-| ZORA [26], DKH [27], X2C | Keep all electrons, with a relativistic Hamiltonian | Need basis sets made for the Hamiltonian |
+| Effective core potential (ECP) [27] | Replaces the core by a potential that contains the scalar effects | Not for properties at the nucleus, such as the NMR shielding of that atom |
+| ZORA [28], DKH [29], X2C | Keep all electrons, with a relativistic Hamiltonian | Need basis sets made for the Hamiltonian |
 | Spin–orbit coupling | Added as a perturbation or solved together with the orbitals | Needed for phosphorescence, heavy open-shell atoms and NMR next to heavy atoms |
 
 - Up to krypton, relativity can usually be left out for structures and reaction energies. Spectra of core electrons and the NMR of atoms bound to bromine, or in accurate work to chlorine, are exceptions.
@@ -325,23 +391,25 @@ The page on [molecules](MOLECULE.md) describes the practical steps, and that on 
 5. W. J. Hehre, R. Ditchfield, J. A. Pople, *J. Chem. Phys.* **1972**, *56*, 2257–2261. [doi:10.1063/1.1677527](https://doi.org/10.1063/1.1677527)
 6. T. H. Dunning Jr., *J. Chem. Phys.* **1989**, *90*, 1007–1023. [doi:10.1063/1.456153](https://doi.org/10.1063/1.456153)
 7. F. Weigend, R. Ahlrichs, *Phys. Chem. Chem. Phys.* **2005**, *7*, 3297–3305. [doi:10.1039/B508541A](https://doi.org/10.1039/B508541A)
-8. T. Helgaker, W. Klopper, H. Koch, J. Noga, *J. Chem. Phys.* **1997**, *106*, 9639–9646. [doi:10.1063/1.473863](https://doi.org/10.1063/1.473863)
-9. C. Møller, M. S. Plesset, *Phys. Rev.* **1934**, *46*, 618–622. [doi:10.1103/PhysRev.46.618](https://doi.org/10.1103/PhysRev.46.618)
-10. K. Raghavachari, G. W. Trucks, J. A. Pople, M. Head-Gordon, *Chem. Phys. Lett.* **1989**, *157*, 479–483. [doi:10.1016/S0009-2614(89)87395-6](https://doi.org/10.1016/S0009-2614%2889%2987395-6)
-11. C. Riplinger, B. Sandhoefer, A. Hansen, F. Neese, *J. Chem. Phys.* **2013**, *139*, 134101. [doi:10.1063/1.4821834](https://doi.org/10.1063/1.4821834)
-12. P. Hohenberg, W. Kohn, *Phys. Rev.* **1964**, *136*, B864–B871. [doi:10.1103/PhysRev.136.B864](https://doi.org/10.1103/PhysRev.136.B864)
-13. W. Kohn, L. J. Sham, *Phys. Rev.* **1965**, *140*, A1133–A1138. [doi:10.1103/PhysRev.140.A1133](https://doi.org/10.1103/PhysRev.140.A1133)
-14. J. P. Perdew, K. Schmidt, *AIP Conf. Proc.* **2001**, *577*, 1–20. [doi:10.1063/1.1390175](https://doi.org/10.1063/1.1390175)
-15. J. P. Perdew, K. Burke, M. Ernzerhof, *Phys. Rev. Lett.* **1996**, *77*, 3865–3868. [doi:10.1103/PhysRevLett.77.3865](https://doi.org/10.1103/PhysRevLett.77.3865)
-16. A. D. Becke, *J. Chem. Phys.* **1993**, *98*, 5648–5652. [doi:10.1063/1.464913](https://doi.org/10.1063/1.464913)
-17. A. J. Cohen, P. Mori-Sánchez, W. Yang, *Chem. Rev.* **2012**, *112*, 289–320. [doi:10.1021/cr200107z](https://doi.org/10.1021/cr200107z)
-18. C. Bannwarth, S. Ehlert, S. Grimme, *J. Chem. Theory Comput.* **2019**, *15*, 1652–1671. [doi:10.1021/acs.jctc.8b01176](https://doi.org/10.1021/acs.jctc.8b01176)
-19. J. F. Stanton, R. J. Bartlett, *J. Chem. Phys.* **1993**, *98*, 7029–7039. [doi:10.1063/1.464746](https://doi.org/10.1063/1.464746)
-20. R. Sarkar, P.-F. Loos, M. Boggio-Pasqua, D. Jacquemin, *J. Chem. Theory Comput.* **2022**, *18*, 2418–2436. [doi:10.1021/acs.jctc.1c01197](https://doi.org/10.1021/acs.jctc.1c01197)
-21. A. Dreuw, M. Head-Gordon, *Chem. Rev.* **2005**, *105*, 4009–4037. [doi:10.1021/cr0505627](https://doi.org/10.1021/cr0505627)
-22. B. G. Levine, C. Ko, J. Quenneville, T. J. Martínez, *Mol. Phys.* **2006**, *104*, 1039–1051. [doi:10.1080/00268970500417762](https://doi.org/10.1080/00268970500417762)
-23. P. Pyykkö, *Annu. Rev. Phys. Chem.* **2012**, *63*, 45–64. [doi:10.1146/annurev-physchem-032511-143755](https://doi.org/10.1146/annurev-physchem-032511-143755)
-24. F. Calvo, E. Pahl, M. Wormit, P. Schwerdtfeger, *Angew. Chem. Int. Ed.* **2013**, *52*, 7583–7585. [doi:10.1002/anie.201302742](https://doi.org/10.1002/anie.201302742)
-25. M. Dolg, X. Cao, *Chem. Rev.* **2012**, *112*, 403–480. [doi:10.1021/cr2001383](https://doi.org/10.1021/cr2001383)
-26. E. van Lenthe, E. J. Baerends, J. G. Snijders, *J. Chem. Phys.* **1993**, *99*, 4597–4610. [doi:10.1063/1.466059](https://doi.org/10.1063/1.466059)
-27. M. Reiher, *WIREs Comput. Mol. Sci.* **2012**, *2*, 139–149. [doi:10.1002/wcms.67](https://doi.org/10.1002/wcms.67)
+8. R. A. Kendall, T. H. Dunning Jr., R. J. Harrison, *J. Chem. Phys.* **1992**, *96*, 6796–6806. [doi:10.1063/1.462569](https://doi.org/10.1063/1.462569)
+9. T. Helgaker, W. Klopper, H. Koch, J. Noga, *J. Chem. Phys.* **1997**, *106*, 9639–9646. [doi:10.1063/1.473863](https://doi.org/10.1063/1.473863)
+10. L. Kong, F. A. Bischoff, E. F. Valeev, *Chem. Rev.* **2012**, *112*, 75–107. [doi:10.1021/cr200204r](https://doi.org/10.1021/cr200204r)
+11. C. Møller, M. S. Plesset, *Phys. Rev.* **1934**, *46*, 618–622. [doi:10.1103/PhysRev.46.618](https://doi.org/10.1103/PhysRev.46.618)
+12. K. Raghavachari, G. W. Trucks, J. A. Pople, M. Head-Gordon, *Chem. Phys. Lett.* **1989**, *157*, 479–483. [doi:10.1016/S0009-2614(89)87395-6](https://doi.org/10.1016/S0009-2614%2889%2987395-6)
+13. C. Riplinger, B. Sandhoefer, A. Hansen, F. Neese, *J. Chem. Phys.* **2013**, *139*, 134101. [doi:10.1063/1.4821834](https://doi.org/10.1063/1.4821834)
+14. P. Hohenberg, W. Kohn, *Phys. Rev.* **1964**, *136*, B864–B871. [doi:10.1103/PhysRev.136.B864](https://doi.org/10.1103/PhysRev.136.B864)
+15. W. Kohn, L. J. Sham, *Phys. Rev.* **1965**, *140*, A1133–A1138. [doi:10.1103/PhysRev.140.A1133](https://doi.org/10.1103/PhysRev.140.A1133)
+16. J. P. Perdew, K. Schmidt, *AIP Conf. Proc.* **2001**, *577*, 1–20. [doi:10.1063/1.1390175](https://doi.org/10.1063/1.1390175)
+17. J. P. Perdew, K. Burke, M. Ernzerhof, *Phys. Rev. Lett.* **1996**, *77*, 3865–3868. [doi:10.1103/PhysRevLett.77.3865](https://doi.org/10.1103/PhysRevLett.77.3865)
+18. A. D. Becke, *J. Chem. Phys.* **1993**, *98*, 5648–5652. [doi:10.1063/1.464913](https://doi.org/10.1063/1.464913)
+19. A. J. Cohen, P. Mori-Sánchez, W. Yang, *Chem. Rev.* **2012**, *112*, 289–320. [doi:10.1021/cr200107z](https://doi.org/10.1021/cr200107z)
+20. C. Bannwarth, S. Ehlert, S. Grimme, *J. Chem. Theory Comput.* **2019**, *15*, 1652–1671. [doi:10.1021/acs.jctc.8b01176](https://doi.org/10.1021/acs.jctc.8b01176)
+21. J. F. Stanton, R. J. Bartlett, *J. Chem. Phys.* **1993**, *98*, 7029–7039. [doi:10.1063/1.464746](https://doi.org/10.1063/1.464746)
+22. R. Sarkar, P.-F. Loos, M. Boggio-Pasqua, D. Jacquemin, *J. Chem. Theory Comput.* **2022**, *18*, 2418–2436. [doi:10.1021/acs.jctc.1c01197](https://doi.org/10.1021/acs.jctc.1c01197)
+23. A. Dreuw, M. Head-Gordon, *Chem. Rev.* **2005**, *105*, 4009–4037. [doi:10.1021/cr0505627](https://doi.org/10.1021/cr0505627)
+24. B. G. Levine, C. Ko, J. Quenneville, T. J. Martínez, *Mol. Phys.* **2006**, *104*, 1039–1051. [doi:10.1080/00268970500417762](https://doi.org/10.1080/00268970500417762)
+25. P. Pyykkö, *Annu. Rev. Phys. Chem.* **2012**, *63*, 45–64. [doi:10.1146/annurev-physchem-032511-143755](https://doi.org/10.1146/annurev-physchem-032511-143755)
+26. F. Calvo, E. Pahl, M. Wormit, P. Schwerdtfeger, *Angew. Chem. Int. Ed.* **2013**, *52*, 7583–7585. [doi:10.1002/anie.201302742](https://doi.org/10.1002/anie.201302742)
+27. M. Dolg, X. Cao, *Chem. Rev.* **2012**, *112*, 403–480. [doi:10.1021/cr2001383](https://doi.org/10.1021/cr2001383)
+28. E. van Lenthe, E. J. Baerends, J. G. Snijders, *J. Chem. Phys.* **1993**, *99*, 4597–4610. [doi:10.1063/1.466059](https://doi.org/10.1063/1.466059)
+29. M. Reiher, *WIREs Comput. Mol. Sci.* **2012**, *2*, 139–149. [doi:10.1002/wcms.67](https://doi.org/10.1002/wcms.67)
