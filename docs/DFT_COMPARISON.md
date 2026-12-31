@@ -11,7 +11,8 @@ How far common functionals differ in accuracy, how to read benchmark numbers, an
 - [3. What the numbers show](#3-what-the-numbers-show)
 - [4. Metal complexes](#4-metal-complexes)
 - [5. Choosing by purpose](#5-choosing-by-purpose)
-- [6. Comparing on your own system](#6-comparing-on-your-own-system)
+- [6. Composite methods](#6-composite-methods)
+- [7. Comparing on your own system](#7-comparing-on-your-own-system)
 - [References](#references)
 
 ## 1. What a benchmark measures
@@ -58,18 +59,37 @@ Bursch and coworkers give detailed recommendations by task, including basis sets
 
 | Purpose | What decides the error | Starting point |
 | :--- | :--- | :--- |
-| Structures, vibrations | Little: errors mostly cancel | meta-GGA or a composite method |
+| Structures, vibrations | Little: errors mostly cancel | meta-GGA or a [composite method](#6-composite-methods) |
 | Conformers | Dispersion; differences are often below 1 kcal/mol | r²SCAN with D4, triple zeta, fine grid |
 | Reaction energies | Self-interaction error, basis set | Hybrid or range-separated hybrid |
 | Barriers | Self-interaction error | Range-separated hybrid; avoid GGA |
 | Noncovalent interactions | Dispersion, BSSE | Range-separated hybrid with dispersion |
 | Reactions of metal complexes | Share of HF exchange, static correlation | r²SCAN or PBE0, and compare the two |
 
-Composite methods bundle a functional, a basis set made for it, and corrections. r²SCAN-3c [4] combines r²SCAN with the small triple-zeta basis set mTZVPP, the dispersion correction D4 and the BSSE correction gCP. gCP is a simple correction that estimates the BSSE from the structure alone. Since the corrections are already included, do not add D4 or a counterpoise correction on top.
-
 The cheap and the expensive functional can share the work: optimize the structure with the first and calculate the energy at that structure with the second. All species of a reaction must be treated the same way.
 
-## 6. Comparing on your own system
+## 6. Composite methods
+
+A small basis set is fast, but it causes errors such as BSSE. A composite method accepts the small basis set and corrects these errors with simple formulas. The functional, the basis set and the corrections are fitted to each other and used as one package. The "3c" in the names stands for three corrections, after the first method of the series, HF-3c.
+
+Table 2. What the common composite methods contain.
+
+| Method | Functional | Basis set | Corrections |
+| :--- | :--- | :--- | :--- |
+| r²SCAN-3c [4] | r²SCAN (meta-GGA) | mTZVPP, small triple zeta | Dispersion (D4), BSSE (gCP) |
+| PBEh-3c [5] | PBE with much HF exchange (hybrid) | def2-mSVP, double zeta | Dispersion (D3), BSSE (gCP) |
+| B97-3c [6] | B97 (GGA), refitted | mTZVP, small triple zeta | Dispersion (D3), bond lengths |
+
+gCP estimates the BSSE from the positions of the atoms alone, without the extra calculations of the counterpoise method. It also corrects the BSSE between parts of one molecule. B97-3c has no gCP, since the refitted functional absorbs most of the basis set error.
+
+- Good for: structures, vibrations, conformers and noncovalent interactions of molecules with up to several hundred atoms
+- Not good for: barriers with r²SCAN-3c and B97-3c. They contain no HF exchange, so the self-interaction error remains
+- In the input, give only the name of the method. Another basis set breaks the fit, and adding D4 or a counterpoise correction corrects the same error twice
+- Do not mix energies: a value from r²SCAN-3c cannot be subtracted from one of r²SCAN with another basis set
+
+The same word is used for methods such as G4 [7], which combine several wavefunction calculations to approach CCSD(T) with a large basis set. They aim at high accuracy for small molecules, not at speed.
+
+## 7. Comparing on your own system
 
 1. Choose a few small reactions that resemble yours and have reliable reference values, from experiment or CCSD(T)
 2. Use the same structures and the same basis set for all functionals, so that only the functional changes
@@ -85,3 +105,6 @@ If two functionals differ by 3 kcal/mol for your reaction, the result is uncerta
 2. S. Ehlert, U. Huniar, J. Ning, J. W. Furness, J. Sun, A. D. Kaplan, J. P. Perdew, J. G. Brandenburg, *J. Chem. Phys.* **2021**, *154*, 061101. [doi:10.1063/5.0041008](https://doi.org/10.1063/5.0041008)
 3. M. Bursch, J.-M. Mewes, A. Hansen, S. Grimme, *Angew. Chem. Int. Ed.* **2022**, *61*, e202205735. [doi:10.1002/anie.202205735](https://doi.org/10.1002/anie.202205735)
 4. S. Grimme, A. Hansen, S. Ehlert, J.-M. Mewes, *J. Chem. Phys.* **2021**, *154*, 064103. [doi:10.1063/5.0040021](https://doi.org/10.1063/5.0040021)
+5. S. Grimme, J. G. Brandenburg, C. Bannwarth, A. Hansen, *J. Chem. Phys.* **2015**, *143*, 054107. [doi:10.1063/1.4927476](https://doi.org/10.1063/1.4927476)
+6. J. G. Brandenburg, C. Bannwarth, A. Hansen, S. Grimme, *J. Chem. Phys.* **2018**, *148*, 064104. [doi:10.1063/1.5012601](https://doi.org/10.1063/1.5012601)
+7. L. A. Curtiss, P. C. Redfern, K. Raghavachari, *J. Chem. Phys.* **2007**, *126*, 084108. [doi:10.1063/1.2436888](https://doi.org/10.1063/1.2436888)

@@ -105,7 +105,7 @@
 - 表面：[周期系](PERIODIC_SYSTEMS_JP.md#7-表面)
 - ファインチューニング：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#4-汎用モデル)
 - フォノン：[周期系](PERIODIC_SYSTEMS_JP.md#6-求められる量)
-- 複合法：[汎関数の比較](DFT_COMPARISON_JP.md#5-目的に合わせた選び方)
+- 複合法（composite 法）：[汎関数の比較](DFT_COMPARISON_JP.md#6-複合法composite-法)
 - ブロッホの定理：[周期系](PERIODIC_SYSTEMS_JP.md#2-ブロッホの定理と-k-点)
 - 分極関数：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#分極関数)
 - 分散力：[分子間力と溶媒](INTERMOLECULAR_JP.md#2-分散力の補正)
