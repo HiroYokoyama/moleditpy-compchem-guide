@@ -1,6 +1,6 @@
 # 計算化学の地図
 
-[English](MAP.md) ・ [トップ](../index_JP.md)
+[English](MAP.md) ・ [トップ](../index_JP.html)
 
 DFT、MD、AIMD、MLIP といった言葉は、同じ種類のものを並べた一覧ではありません。DFT と MLIP はエネルギーを求める方法、MD は原子を動かす方法、AIMD はその組み合わせです。このページでは、計算を 3 つの選択に分けて整理します。
 

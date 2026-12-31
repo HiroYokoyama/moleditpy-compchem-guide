@@ -1,6 +1,6 @@
 # Software for Computational Chemistry
 
-[日本語](SOFTWARE_JP.md) · [Home](../index.md)
+[日本語](SOFTWARE_JP.md) · [Home](../index.html)
 
 Common programs, sorted by the kind of calculation. The lists are not complete.
 

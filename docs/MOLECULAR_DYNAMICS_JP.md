@@ -1,6 +1,6 @@
 # 分子動力学と統計力学
 
-[English](MOLECULAR_DYNAMICS.md) ・ [トップ](../index_JP.md)
+[English](MOLECULAR_DYNAMICS.md) ・ [トップ](../index_JP.html)
 
 原子の動きを追って、温度のある状態の性質を求める方法です。古典 MD、AIMD、MLIP-MD に共通する理論と、設定の考え方を説明します。
 

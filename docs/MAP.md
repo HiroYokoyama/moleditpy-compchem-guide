@@ -1,6 +1,6 @@
 # A Map of Computational Chemistry
 
-[日本語](MAP_JP.md) · [Home](../index.md)
+[日本語](MAP_JP.md) · [Home](../index.html)
 
 DFT, MD, AIMD and MLIP are not items of one list. DFT and MLIP give the energy, MD moves the atoms, and AIMD is a combination of both. This page divides a calculation into three choices:
 

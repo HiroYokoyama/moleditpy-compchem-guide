@@ -1,6 +1,6 @@
 # 索引
 
-[English](INDEX_TERMS.md) ・ [トップ](../index_JP.md)
+[English](INDEX_TERMS.md) ・ [トップ](../index_JP.html)
 
 用語と、それを説明している節です。
 
@@ -15,10 +15,11 @@
 - CCSD(T)：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#結合クラスター法ccsdt)
 - DFT：[DFT](DFT_JP.md#4-コーンシャム法)、[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#5-密度汎関数理論dft)
 - DFT+*U*：[周期系](PERIODIC_SYSTEMS_JP.md#dftu)
-- diffuse 関数：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#3-lcao-近似と基底関数)
+- diffuse 関数：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#基底関数を大きくする)
 - DLPNO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#計算量)
 - GFN2-xTB：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#6-半経験的方法)
 - GGA：[DFT](DFT_JP.md#gga)
+- GTO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#sto-と-gto)
 - *k* 点：[周期系](PERIODIC_SYSTEMS_JP.md#2-ブロッホの定理と-k-点)
 - LCAO 近似：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#3-lcao-近似と基底関数)
 - LDA：[DFT](DFT_JP.md#lda)
@@ -30,6 +31,7 @@
 - QM/MM：[分子動力学](MOLECULAR_DYNAMICS_JP.md#9-qmmm)
 - quasi-RRHO：[分子](MOLECULE_JP.md#5-エネルギーの種類)
 - SMD：[分子間力と溶媒](INTERMOLECULAR_JP.md#連続体モデル)、[何がわかるか](SCOPE_JP.md#3-どれくらい合うか)
+- STO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#sto-と-gto)
 - TD-DFT：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#7-力と励起状態)
 
 ## あ行
@@ -74,6 +76,7 @@
 ## た行
 
 - 多参照法：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#多参照法)
+- 短縮 GTO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#gto-を束ねる)
 - 長距離補正：[DFT](DFT_JP.md#長距離補正)
 - ディラック：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#方程式はわかっているが解けない)
 - Δ 学習：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#7-δ-学習)
@@ -98,7 +101,7 @@
 - ファインチューニング：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#4-汎用モデル)
 - フォノン：[周期系](PERIODIC_SYSTEMS_JP.md#6-求められる量)
 - ブロッホの定理：[周期系](PERIODIC_SYSTEMS_JP.md#2-ブロッホの定理と-k-点)
-- 分極関数：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#3-lcao-近似と基底関数)
+- 分極関数：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#基底関数を大きくする)
 - 分散力：[分子間力と溶媒](INTERMOLECULAR_JP.md#2-分散力の補正)
 - 平面波：[周期系](PERIODIC_SYSTEMS_JP.md#3-平面波とカットオフ)
 - ホーエンベルグ・コーンの定理：[DFT](DFT_JP.md#3-ホーエンベルグコーンの定理)

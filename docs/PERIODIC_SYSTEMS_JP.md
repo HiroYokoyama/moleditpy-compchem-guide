@@ -1,6 +1,6 @@
 # 周期系の DFT：結晶と表面
 
-[English](PERIODIC_SYSTEMS.md) ・ [トップ](../index_JP.md)
+[English](PERIODIC_SYSTEMS.md) ・ [トップ](../index_JP.html)
 
 分子の DFT を結晶に広げるときに加わる考え方と、設定の決め方を説明します。DFT そのものは [DFT の成り立ち](DFT_JP.md)を見てください。
 

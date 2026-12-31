@@ -1,6 +1,6 @@
 # 機械学習ポテンシャル（MLIP）
 
-[English](ML_POTENTIALS.md) ・ [トップ](../index_JP.md)
+[English](ML_POTENTIALS.md) ・ [トップ](../index_JP.html)
 
 DFT などで計算したエネルギーと力を学習し、DFT に近い精度を力場に近い速さで得る方法です。仕組みと、使ってよい範囲の確かめ方を説明します。
 

@@ -5,6 +5,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib.patches import FancyBboxPatch
 
 OUT = Path(__file__).resolve().parent.parent / "img"
@@ -109,7 +110,31 @@ def jacob():
     fig.savefig(OUT / "jacobs_ladder.png", dpi=130)
 
 
+def sto_gto():
+    r = np.linspace(-4, 4, 1601)
+    sto = np.exp(-abs(r)) / np.sqrt(np.pi)
+
+    def gauss(a):
+        return (2 * a / np.pi) ** 0.75 * np.exp(-a * r**2)
+
+    one = gauss(8 / (9 * np.pi))  # best single Gaussian for the energy of H
+    three = 0.444635 * gauss(0.109818) + 0.535328 * gauss(0.405771) + 0.154329 * gauss(2.22766)
+    fig, ax = plt.subplots(figsize=(6.4, 3.9))
+    ax.plot(r, sto, color="#15253c", lw=2.2, label="STO")
+    ax.plot(r, three, color="#c8641b", lw=1.8, ls="--", label="STO-3G (3 GTO)")
+    ax.plot(r, one, color="#4b86c6", lw=1.8, label="1 GTO")
+    ax.set_xlabel(r"$x$ (bohr)")
+    ax.set_ylabel(r"$\chi$")
+    ax.set_xlim(-4, 4)
+    ax.set_ylim(0, 0.6)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(frameon=False)
+    fig.tight_layout()
+    fig.savefig(OUT / "sto_gto.png", dpi=130)
+
+
 if __name__ == "__main__":
     scales()
     ladder()
     jacob()
+    sto_gto()

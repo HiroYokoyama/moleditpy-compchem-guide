@@ -1,6 +1,6 @@
 # DFT of Periodic Systems: Crystals and Surfaces
 
-[日本語](PERIODIC_SYSTEMS_JP.md) · [Home](../index.md)
+[日本語](PERIODIC_SYSTEMS_JP.md) · [Home](../index.html)
 
 What is added when DFT is extended from molecules to crystals, and how to choose the settings. For DFT itself, see [How DFT Came About](DFT.md).
 

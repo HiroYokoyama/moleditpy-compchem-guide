@@ -1,6 +1,6 @@
 # 分子の計算
 
-[English](MOLECULE.md) ・ [トップ](../index_JP.md)
+[English](MOLECULE.md) ・ [トップ](../index_JP.html)
 
 1 つの分子の構造、反応、性質を量子化学計算で調べるときの進め方です。手法の選び方と、結果の誤差がどれくらい効くかをまとめます。
 
