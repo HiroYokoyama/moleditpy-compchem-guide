@@ -160,8 +160,6 @@ Wavefunction analysis is explained on another site: [Reading a Wavefunction](htt
 
 Section 6 of the [map](MAP.md) shows which method to turn to.
 
-To try a calculation right away, see the [PySCF Calculator tutorials](https://hiroyokoyama.github.io/moleditpy_pyscf-calculator/tutorial/index.html). They run calculations on molecules from start to finish inside MoleditPy, with PySCF.
-
 ## References
 
 1. P. Pracht, F. Bohle, S. Grimme, *Phys. Chem. Chem. Phys.* **2020**, *22*, 7169–7192. [doi:10.1039/C9CP06869D](https://doi.org/10.1039/C9CP06869D)

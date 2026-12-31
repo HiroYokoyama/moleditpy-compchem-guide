@@ -119,5 +119,3 @@ MD では、プログラムとは別に力場を選びます。同じ力場を�
 | [RDKit](https://www.rdkit.org/) | 公開 | SMILES の処理、配座の生成 |
 | [Open Babel](https://openbabel.org/) | 公開 | ファイル形式の変換 |
 | [MDAnalysis](https://www.mdanalysis.org/) | 公開 | Python での MD の解析 |
-
-MoleditPy では、これらのプログラムの多くについて、入力の作成や結果の表示に[プラグイン](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/)を使えます。

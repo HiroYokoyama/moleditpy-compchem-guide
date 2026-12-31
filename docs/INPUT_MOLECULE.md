@@ -176,8 +176,6 @@ Calculate all molecules of a reaction with the same program and the same setting
 
 How to use MoleditPy and install plugins is explained in [Using MoleditPy](INPUT_MOLEDITPY.md).
 
-With the plugins, input like the examples above is easy to prepare on screen, and the results can be checked at once as plots and 3D views.
-
 Table 4. Plugins for these programs.
 
 | Task | Plugin |
@@ -186,8 +184,6 @@ Table 4. Plugins for these programs.
 | View the results | [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer), [Gaussian Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Result%20Analyzer) |
 | Optimize with xTB | [xTB Optimizer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=xTB%20Optimizer) |
 | Send jobs to a computer | [Job Manager](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Job%20Manager) |
-
-To try a calculation right away, see the [PySCF Calculator tutorials](https://hiroyokoyama.github.io/moleditpy_pyscf-calculator/tutorial/index.html). They run calculations on molecules from start to finish inside MoleditPy, with PySCF.
 
 ## Further information
 

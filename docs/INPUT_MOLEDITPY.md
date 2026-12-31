@@ -2,7 +2,7 @@
 
 [日本語](INPUT_MOLEDITPY_JP.md) ・ [Top](../index.html)
 
-[MoleditPy](https://hiroyokoyama.github.io/python_molecular_editor/) is free software for drawing molecules, building their 3D structures and preparing calculations. Plugins add the functions that write input files and show results. This page takes ethyl acetate from the drawing to a calculation with ORCA and its results. The same steps work for Gaussian, GAMESS, Quantum ESPRESSO and VASP.
+[MoleditPy](https://hiroyokoyama.github.io/python_molecular_editor/) is software for drawing molecules, building their 3D structures and preparing calculations. Plugins add the functions that write input files and show results. This page takes ethyl acetate from the drawing to a calculation with ORCA and its results. The same steps work for Gaussian, GAMESS, Quantum ESPRESSO and VASP.
 
 ## Contents
 
@@ -115,7 +115,7 @@ The buttons for the results found in the file become active. First check that "S
 
 Figure 6. IR spectrum of ethyl acetate calculated with r²SCAN-3c. The band at 1788 cm⁻¹ is the C=O stretch; those at 1251 cm⁻¹ and 1055 cm⁻¹ are C–O stretches.
 
-The inputs and outputs of this page are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_ethyl_acetate). The outputs can be opened without ORCA to try this step. An NMR calculation is included.
+The inputs and outputs of this page are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_ethyl_acetate). The outputs can be opened without ORCA. An NMR calculation is included.
 
 ## 8. Other programs
 
@@ -144,7 +144,7 @@ There are also input generators for [ADF](https://hiroyokoyama.github.io/moledit
 
 ## 9. More plugins
 
-There are more than 120 plugins. Table 2 shows some of them; search the [list of plugins](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) for the rest.
+Table 2 gives examples for each task. All plugins are in the [list of plugins](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/).
 
 Table 2. Tasks and plugins.
 
@@ -159,10 +159,9 @@ Table 2. Tasks and plugins.
 | Build MD systems and view trajectories | [MD System Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20System%20Builder), [MD Trajectory Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20Trajectory%20Viewer) |
 | Make figures for presentations | [Advanced Rendering](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Advanced%20Rendering), [Blender Export](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Blender%20Export) |
 
-Without a program such as ORCA, the [PySCF Calculator tutorial](https://hiroyokoyama.github.io/moleditpy_pyscf-calculator/tutorial/index.html) takes you through a complete calculation.
-
 ## Further reading
 
 - [Your First Molecule](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Your-First-Molecule)
 - [User Manual](https://github.com/HiroYokoyama/python_molecular_editor/wiki/User-Manual)
 - [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins)
+- [PySCF Calculator tutorial](https://hiroyokoyama.github.io/moleditpy_pyscf-calculator/tutorial/index.html)

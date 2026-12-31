@@ -119,5 +119,3 @@ For how to run them, see [Using Machine-Learning Potentials](INPUT_MLIP.md).
 | [RDKit](https://www.rdkit.org/) | Open source | Handling SMILES, generating conformers |
 | [Open Babel](https://openbabel.org/) | Open source | Converting file formats |
 | [MDAnalysis](https://www.mdanalysis.org/) | Open source | Analysis of MD in Python |
-
-MoleditPy writes input for many of these programs, and shows their results, through [plugins](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/).
