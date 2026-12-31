@@ -12,8 +12,10 @@ What wavefunction methods and DFT solve, and where they approximate. Equations a
 - [4. Methods for electron correlation](#4-methods-for-electron-correlation)
 - [5. Density functional theory (DFT)](#5-density-functional-theory-dft)
 - [6. Semiempirical methods](#6-semiempirical-methods)
-- [7. Forces and excited states](#7-forces-and-excited-states)
-- [8. Choosing a method](#8-choosing-a-method)
+- [7. Forces](#7-forces)
+- [8. Excited states](#8-excited-states)
+- [9. Relativistic effects](#9-relativistic-effects)
+- [10. Choosing a method](#10-choosing-a-method)
 - [References](#references)
 
 ## 1. Starting point: the Schrödinger equation
@@ -232,7 +234,7 @@ A review [17] explains the background. Range-separated functionals use more HF e
 
 Most integrals are left out or replaced by simple formulas, with parameters fitted to experiments or accurate calculations. Only the valence electrons are treated, with a basis set that is minimal or close to it. This makes these methods 2 to 3 orders of magnitude faster than DFT. GFN2-xTB [18] was made for structures, vibrations and noncovalent interactions. Treat its reaction energies as estimates and confirm them with DFT.
 
-## 7. Forces and excited states
+## 7. Forces
 
 Optimization and MD need the forces, the derivatives of the energy:
 
@@ -242,9 +244,65 @@ $$
 
 HF and DFT give them analytically, in about the time needed for the energy. These forces include a correction for basis functions that move with the atoms, the Pulay forces.
 
-Excited states are often calculated with TD-DFT, which solves for the response of the ground-state density to an oscillating field. It is practical for excitations of 1 electron; those of 2 electrons do not appear in the usual approximation.
+## 8. Excited states
 
-## 8. Choosing a method
+Absorption, emission and photochemistry need states above the ground state. TD-DFT, which solves for the response of the ground-state density to an oscillating field, is the usual starting point.
+
+| Method | Cost | Suited to |
+| :--- | :--- | :--- |
+| TD-DFT | Close to DFT per state | Absorption spectra of large molecules |
+| CC2, ADC(2) | *N*⁵ | Checking TD-DFT on medium-sized molecules |
+| EOM-CCSD [19] | *N*⁶ | Accurate excitations of 1 electron in small molecules |
+| CASPT2, NEVPT2 | Grows steeply with the active space | Excitations of 2 electrons, broken bonds, crossings of states |
+
+With a suitable active space, CASPT2 and NEVPT2 come within about 0.1 eV of reference values for small and medium-sized molecules [20].
+
+### Where TD-DFT fails
+
+| Case | What happens | Remedy |
+| :--- | :--- | :--- |
+| Charge transfer between distant groups | GGA gives energies much too low [21] | Range-separated functional |
+| Rydberg states | Energies too low; the state is missing without diffuse functions | Range-separated functional with diffuse functions |
+| Excitations of 2 electrons | Absent in the usual approximation | Multireference methods |
+| Ground and excited state close in energy, as at a conical intersection | The surfaces have the wrong shape near the crossing [22] | Multireference methods |
+
+### Comparing with experiment
+
+- Absorption: the excitation energy at the ground-state structure is compared with the maximum of the band. This is an approximation, because vibrations shift the maximum.
+- Fluorescence: optimize the excited state first, and take the energy difference at that structure.
+- Solvent: during absorption only the electrons of the solvent adjust, during emission from a relaxed state its molecules have also turned. Continuum models treat the two cases differently.
+
+Check the character of a state by its orbitals or its difference density before you compare it. The order of states can change with the functional.
+
+## 9. Relativistic effects
+
+Electrons near a heavy nucleus move at a considerable fraction of the speed of light. In a hydrogen-like atom the speed of a 1s electron is about *Z*/137 of it, where *Z* is the atomic number. The faster electron is effectively heavier, and its orbital shrinks.
+
+| Element | *Z* | Speed of 1s / speed of light | Contraction of 1s |
+| :--- | ---: | ---: | ---: |
+| C | 6 | 0.04 | 0.1 % |
+| Br | 35 | 0.26 | 3 % |
+| I | 53 | 0.39 | 8 % |
+| Au | 79 | 0.58 | 18 % |
+
+The consequences are of two kinds:
+
+- Scalar effects: s and p orbitals contract, while d and f orbitals, which are then better shielded, expand. This changes bond lengths and energies. The color of gold comes from the resulting small gap between 5d and 6s [23], and without relativity mercury would melt 105 K higher in a simulation [24].
+- Spin–orbit coupling: the spin of an electron interacts with its orbital motion. Levels split, by 0.94 eV (22 kcal/mol) in the ground state of the iodine atom, and transitions between singlet and triplet states become allowed, as in phosphorescence.
+
+### How to include them
+
+| Method | What it does | Watch out for |
+| :--- | :--- | :--- |
+| Effective core potential (ECP) [25] | Replaces the core by a potential that contains the scalar effects | Not for properties at the nucleus, such as the NMR shielding of that atom |
+| ZORA [26], DKH [27], X2C | Keep all electrons, with a relativistic Hamiltonian | Need basis sets made for the Hamiltonian |
+| Spin–orbit coupling | Added as a perturbation or solved together with the orbitals | Needed for phosphorescence, heavy open-shell atoms and NMR next to heavy atoms |
+
+- Up to krypton, relativity can usually be left out for structures and reaction energies. NMR next to bromine and spectra of core electrons are exceptions.
+- From rubidium on, the def2 basis sets are used with an ECP. Not every program adds it by itself, so check the number of electrons in the output.
+- Do not combine an ECP with ZORA, DKH or X2C on the same atom, because the effect would be counted twice.
+
+## 10. Choosing a method
 
 | Situation | Method |
 | :--- | :--- |
@@ -253,6 +311,8 @@ Excited states are often calculated with TD-DFT, which solves for the response o
 | Structures with hundreds of atoms | GGA or meta-GGA, or GFN2-xTB |
 | Spin states of transition metal complexes | Compare several functionals; multireference methods if needed |
 | Charge-transfer excitations | TD-DFT with a range-separated functional |
+| Photochemistry with crossings of states | CASSCF with CASPT2 or NEVPT2 |
+| Elements from rubidium on | ECP, or an all-electron relativistic method |
 
 The page on [molecules](MOLECULE.md) describes the practical steps, and that on [periodic systems](PERIODIC_SYSTEMS.md) the application to crystals.
 
@@ -276,3 +336,12 @@ The page on [molecules](MOLECULE.md) describes the practical steps, and that on 
 16. A. D. Becke, *J. Chem. Phys.* **1993**, *98*, 5648–5652. [doi:10.1063/1.464913](https://doi.org/10.1063/1.464913)
 17. A. J. Cohen, P. Mori-Sánchez, W. Yang, *Chem. Rev.* **2012**, *112*, 289–320. [doi:10.1021/cr200107z](https://doi.org/10.1021/cr200107z)
 18. C. Bannwarth, S. Ehlert, S. Grimme, *J. Chem. Theory Comput.* **2019**, *15*, 1652–1671. [doi:10.1021/acs.jctc.8b01176](https://doi.org/10.1021/acs.jctc.8b01176)
+19. J. F. Stanton, R. J. Bartlett, *J. Chem. Phys.* **1993**, *98*, 7029–7039. [doi:10.1063/1.464746](https://doi.org/10.1063/1.464746)
+20. R. Sarkar, P.-F. Loos, M. Boggio-Pasqua, D. Jacquemin, *J. Chem. Theory Comput.* **2022**, *18*, 2418–2436. [doi:10.1021/acs.jctc.1c01197](https://doi.org/10.1021/acs.jctc.1c01197)
+21. A. Dreuw, M. Head-Gordon, *Chem. Rev.* **2005**, *105*, 4009–4037. [doi:10.1021/cr0505627](https://doi.org/10.1021/cr0505627)
+22. B. G. Levine, C. Ko, J. Quenneville, T. J. Martínez, *Mol. Phys.* **2006**, *104*, 1039–1051. [doi:10.1080/00268970500417762](https://doi.org/10.1080/00268970500417762)
+23. P. Pyykkö, *Annu. Rev. Phys. Chem.* **2012**, *63*, 45–64. [doi:10.1146/annurev-physchem-032511-143755](https://doi.org/10.1146/annurev-physchem-032511-143755)
+24. F. Calvo, E. Pahl, M. Wormit, P. Schwerdtfeger, *Angew. Chem. Int. Ed.* **2013**, *52*, 7583–7585. [doi:10.1002/anie.201302742](https://doi.org/10.1002/anie.201302742)
+25. M. Dolg, X. Cao, *Chem. Rev.* **2012**, *112*, 403–480. [doi:10.1021/cr2001383](https://doi.org/10.1021/cr2001383)
+26. E. van Lenthe, E. J. Baerends, J. G. Snijders, *J. Chem. Phys.* **1993**, *99*, 4597–4610. [doi:10.1063/1.466059](https://doi.org/10.1063/1.466059)
+27. M. Reiher, *WIREs Comput. Mol. Sci.* **2012**, *2*, 139–149. [doi:10.1002/wcms.67](https://doi.org/10.1002/wcms.67)

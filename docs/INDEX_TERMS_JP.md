@@ -32,11 +32,12 @@
 - quasi-RRHO：[分子](MOLECULE_JP.md#5-エネルギーの種類)
 - SMD：[分子間力と溶媒](INTERMOLECULAR_JP.md#連続体モデル)、[何がわかるか](SCOPE_JP.md#3-どれくらい合うか)
 - STO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#sto-と-gto)
-- TD-DFT：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#7-力と励起状態)
+- TD-DFT：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#8-励起状態)
 
 ## あ行
 
 - アンサンブル：[分子動力学](MOLECULAR_DYNAMICS_JP.md#アンサンブル)
+- 円錐交差：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#td-dft-が合わない場合)
 - エントロピー：[分子間力と溶媒](INTERMOLECULAR_JP.md#自由エネルギー)
 
 ## か行
@@ -65,11 +66,13 @@
 - 時間刻み：[分子動力学](MOLECULAR_DYNAMICS_JP.md#時間刻み)
 - 自己相互作用の誤差：[DFT](DFT_JP.md#ハイブリッド)、[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#よく知られた誤差)
 - 自由エネルギー：[分子動力学](MOLECULAR_DYNAMICS_JP.md#7-自由エネルギーとまれな現象)、[分子](MOLECULE_JP.md#5-エネルギーの種類)
+- スピン軌道相互作用：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#9-相対論効果)
 - スラブ模型：[周期系](PERIODIC_SYSTEMS_JP.md#7-表面)
 - 静的相関：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#2-ハートリーフォック法)
 - 遷移状態：[分子](MOLECULE_JP.md#4-停留点と反応)
 - ゼロ点エネルギー：[分子](MOLECULE_JP.md#5-エネルギーの種類)
 - 相関エネルギー：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#2-ハートリーフォック法)
+- 相対論効果：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#9-相対論効果)
 - 速度 Verlet 法：[分子動力学](MOLECULAR_DYNAMICS_JP.md#1-運動方程式を解く)
 - 粗視化：[計算化学の地図](MAP_JP.md#2-エネルギーをどう求めるか)
 
@@ -117,10 +120,11 @@
 ## や行
 
 - ヤコブのはしご：[DFT](DFT_JP.md#5-汎関数の種類)、[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#ヤコブのはしご)
+- 有効内殻ポテンシャル：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#入れ方)
 
 ## ら行
 
 - 力場：[分子動力学](MOLECULAR_DYNAMICS_JP.md#2-古典力場)
 - 粒子メッシュ Ewald 法：[分子動力学](MOLECULAR_DYNAMICS_JP.md#3-周期境界と長距離力)
-- 励起状態：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#7-力と励起状態)
+- 励起状態：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#8-励起状態)
 - 連続体モデル：[分子間力と溶媒](INTERMOLECULAR_JP.md#連続体モデル)
