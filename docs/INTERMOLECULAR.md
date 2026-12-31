@@ -2,7 +2,7 @@
 
 [日本語](INTERMOLECULAR_JP.md) · [Home](../index.html)
 
-The forces between molecules, and how to calculate them and the effect of a solvent. The standard methods for binding energies and solvation are in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md#2-molecules-structures-and-energies).
+The forces between molecules, and how to calculate them and the effect of a solvent. The standard methods for interaction energies and solvation are in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md#2-molecules-structures-and-energies).
 
 ![HIV-1 protease with an inhibitor](../img/hiv_protease.png)
 
@@ -12,7 +12,7 @@ Figure 1. An example of an aggregate. HIV-1 protease is an enzyme made of 2 chai
 
 - [1. Components of the interaction](#1-components-of-the-interaction)
 - [2. Dispersion corrections](#2-dispersion-corrections)
-- [3. Binding energies](#3-binding-energies)
+- [3. Interaction energies and binding energies](#3-interaction-energies-and-binding-energies)
 - [4. Searching arrangements](#4-searching-arrangements)
 - [5. Effects of the solvent](#5-effects-of-the-solvent)
 - [6. Seeing the interactions](#6-seeing-the-interactions)
@@ -45,7 +45,7 @@ The coefficients *C*<sub>*n*</sub> depend on the elements and their coordination
 
 The origin of the coefficients and many-body effects are explained in [Intermolecular Forces and Solvents in Detail](INTERMOLECULAR_DETAILS.md#3-dispersion).
 
-## 3. Binding energies
+## 3. Interaction energies and binding energies
 
 The binding energy of two molecules A and B is the difference between the complex and the molecules, each optimized alone:
 

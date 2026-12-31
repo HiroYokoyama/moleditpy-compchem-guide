@@ -36,7 +36,7 @@
 | [配座](MOLECULE_JP.md#2-配座) | CREST [4] で探し、r²SCAN-3c で最適化して並べ直す | CREST と GFN2-xTB だけ | *ω*B97M-V/def2-QZVPP//r²SCAN-3c |
 | 反応エネルギー | *ω*B97M-V/def2-QZVPP//r²SCAN-3c | r²SCAN-3c | DLPNO-CCSD(T)/CBS |
 | [反応障壁](REACTION_DETAILS_JP.md) | *ω*B97M-V または *ω*B97X-V/def2-QZVPP | PBEh-3c（遷移状態の候補を作るまで） | DLPNO-CCSD(T)/CBS |
-| [分子間の結合エネルギー](INTERMOLECULAR_JP.md#3-結合エネルギー) | r²SCAN-3c | GFN2-xTB | *ω*B97M-V/def2-QZVPP、DLPNO-CCSD(T)/CBS |
+| [分子間の相互作用エネルギー](INTERMOLECULAR_JP.md#3-相互作用エネルギーと会合エネルギー) | r²SCAN-3c | GFN2-xTB | *ω*B97M-V/def2-QZVPP、DLPNO-CCSD(T)/CBS |
 | 溶液中の自由エネルギー | 上のエネルギーに、振動の補正（quasi-RRHO）と SMD [5] を加える | r²SCAN-3c と SMD | 溶媒分子を数個加える、AIMD |
 | p*K*<sub>a</sub>、酸化還元電位 | 溶液中の自由エネルギー。似た化合物の実測値を基準にする | | 溶媒分子を数個加える |
 | 結合の切断、ビラジカル | [CASSCF と NEVPT2](WAVEFUNCTION_JP.md#7-多参照法) | 非制限の DFT で目安をつける | 活性空間を広げる |
