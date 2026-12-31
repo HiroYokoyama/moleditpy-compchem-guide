@@ -93,7 +93,7 @@
 
 | 対象 | 標準 | 注意する点 |
 | :--- | :--- | :--- |
-| タンパク質と水 | ff19SB と OPC [10] | ff14SB には TIP3P を使う |
+| [タンパク質](BIOMOLECULES_JP.md)と水 | ff19SB と OPC [10] | ff14SB には TIP3P を使う |
 | 有機分子、薬の分子 | GAFF2 または OpenFF | 電荷は、力場が指定する方法で決める |
 | 核酸、脂質 | AMBER の OL15（DNA）、OL3（RNA）、Lipid21 | 組み合わせは [AMBER の推奨](https://ambermd.org/AmberModels.php)に従う |
 | 液体の水 | TIP4P/2005 | TIP3P は拡散が速すぎる |

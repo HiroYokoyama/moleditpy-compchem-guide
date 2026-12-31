@@ -210,7 +210,7 @@ $$
 E = E_{\mathrm{QM}} + E_{\mathrm{MM}} + E_{\mathrm{QM/MM}}
 $$
 
-The last term is the interaction between them. Where the border cuts a covalent bond, it is capped, for example with hydrogen. The result depends on the size of the QM region, so enlarge it as a check.
+The last term is the interaction between them. Where the border cuts a covalent bond, it is capped, for example with hydrogen. The result depends on the size of the QM region, so enlarge it as a check. The steps are in [Calculations of Biomolecules](BIOMOLECULES.md#8-enzyme-reactions).
 
 ## References
 

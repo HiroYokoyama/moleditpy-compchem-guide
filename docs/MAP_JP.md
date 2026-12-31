@@ -32,7 +32,7 @@ DFT、MD、AIMD、MLIP といった言葉は、同列に並ぶものではあり
 | [分子](MOLECULE_JP.md) | 構造、反応、スペクトル | 結合の組み替え、配座 | DFT、CCSD(T) |
 | [集合体（錯体、クラスター）](INTERMOLECULAR_JP.md) | 会合の強さ、並び方 | 分散力、多数の配置 | 分散力補正 DFT、xTB |
 | [溶液・液体](INTERMOLECULAR_JP.md) | 溶解度、p*K*<sub>a</sub>、溶媒の構造 | 熱運動、統計平均 | 連続体モデル、MD |
-| [高分子・生体分子](MOLECULAR_DYNAMICS_JP.md) | 折りたたみ、結合親和性 | 長い時間スケール | 古典 MD、QM/MM |
+| [高分子・生体分子](BIOMOLECULES_JP.md) | 折りたたみ、結合親和性 | 長い時間スケール | 古典 MD、QM/MM |
 | [結晶](PERIODIC_SYSTEMS_JP.md) | バンド、格子定数、弾性 | 周期性、*k* 点 | 平面波 DFT |
 | [表面・界面](PERIODIC_SYSTEMS_JP.md) | 吸着、触媒、電極 | 周期性と乱れの共存 | スラブモデルの DFT、MLIP |
 
