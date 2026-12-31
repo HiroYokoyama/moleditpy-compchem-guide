@@ -4,6 +4,8 @@
 
 ケイ素の結晶の構造最適化を例に、2 つのプログラムの入力と、結果の見方を並べて説明します。Quantum ESPRESSO（QE）7 と VASP 6 の書き方です。*k* 点やカットオフの意味は[周期系の DFT](PERIODIC_SYSTEMS_JP.md)を見てください。
 
+基本の操作だけを扱います。入力の作成と結果の解析は、[MoleditPy のプラグイン](#9-moleditpy-で使う)を使うと画面上でできます。細かい設定は、末尾の[リンク](#さらに詳しく)から探せます。
+
 ## 目次
 
 - [1. 違い](#1-違い)
@@ -15,7 +17,7 @@
 - [7. 状態密度とフォノン](#7-状態密度とフォノン)
 - [8. 値を比べるときの注意](#8-値を比べるときの注意)
 - [9. MoleditPy で使う](#9-moleditpy-で使う)
-- [公式の説明書](#公式の説明書)
+- [さらに詳しく](#さらに詳しく)
 
 ## 1. 違い
 
@@ -286,9 +288,11 @@ matdyn.x < matdyn.in > matdyn.out
 | 結果を見る | [Quantum ESPRESSO Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Quantum%20ESPRESSO%20Result%20Analyzer)、[VASP Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=VASP%20Result%20Analyzer) |
 | 計算機に投入する | [Job Manager](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Job%20Manager) |
 
-## 公式の説明書
+## さらに詳しく
 
-詳しい設定と最新の書き方は、公式の説明書で確かめてください。
+設定の意味と最新の書き方は、公式の説明書で確かめてください。
 
 - [pw.x の入力の説明](https://www.quantum-espresso.org/Doc/INPUT_PW.html)
+- [ph.x の入力の説明](https://www.quantum-espresso.org/Doc/INPUT_PH.html)
+- [Quantum ESPRESSO Tutorials](https://pranabdas.github.io/espresso/)：バンド、状態密度、フォノンなどの例を、入力から順に説明した非公式のサイト
 - [VASP Wiki](https://www.vasp.at/wiki/)

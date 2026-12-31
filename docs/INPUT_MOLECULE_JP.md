@@ -4,6 +4,8 @@
 
 水分子の構造最適化と振動計算を例に、3 つのプログラムの入力と、結果の見方を並べて説明します。ORCA 6、Gaussian 16、xtb 6.7 の書き方です。方法の選び方は[分子の計算](MOLECULE_JP.md)を見てください。
 
+基本の操作だけを扱います。入力の作成と結果の解析は、[MoleditPy のプラグイン](#8-moleditpy-で使う)を使うと画面上でできます。細かい設定は、末尾の[リンク](#さらに詳しく)から探せます。
+
 ## 目次
 
 - [1. 使い分け](#1-使い分け)
@@ -14,7 +16,7 @@
 - [6. 結果の確認](#6-結果の確認)
 - [7. 値を比べるときの注意](#7-値を比べるときの注意)
 - [8. MoleditPy で使う](#8-moleditpy-で使う)
-- [公式の説明書](#公式の説明書)
+- [さらに詳しく](#さらに詳しく)
 
 ## 1. 使い分け
 
@@ -183,11 +185,13 @@ ORCA と xTB の[出力のサンプル](https://github.com/HiroYokoyama/moleditp
 
 すぐに試したいときは、[PySCF Calculator のチュートリアル](https://hiroyokoyama.github.io/moleditpy_pyscf-calculator/tutorial/index.html)があります。MoleditPy の中で PySCF を使い、分子の計算を最初から最後まで行えます。
 
-## 公式の説明書
+## さらに詳しく
 
-詳しい設定と最新の書き方は、公式の説明書で確かめてください。
+設定の意味と最新の書き方は、公式の説明書で確かめてください。
 
-- [ORCA 6 manual](https://www.faccts.de/docs/orca/6.0/manual/)
+- [ORCA manual](https://www.faccts.de/docs/orca/6.1/manual/)
+- [ORCA tutorials](https://www.faccts.de/docs/orca/6.1/tutorials/)：反応、分光、励起状態などの例を、入力から順に説明した公式のチュートリアル
+- [ORCA Input Library](https://sites.google.com/site/orcainputlibrary/)：目的ごとの入力例と、設定の選び方。ORCA 6 には更新されていないので、キーワードは説明書でも確かめる
 - [Gaussian 16 keywords](https://gaussian.com/keywords/)
 - [xtb documentation](https://xtb-docs.readthedocs.io/)
 - [CREST documentation](https://crest-lab.github.io/crest-docs/)

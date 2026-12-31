@@ -4,6 +4,8 @@
 
 This page shows the input for two programs side by side, and how to read the results. The example is the optimization of crystalline silicon. The syntax is that of Quantum ESPRESSO (QE) 7 and VASP 6. For the meaning of *k* points and cutoffs, see [DFT of Periodic Systems](PERIODIC_SYSTEMS.md).
 
+Only the basic steps are covered. The [MoleditPy plugins](#9-in-moleditpy) let you prepare the input and analyze the results on screen, and the [links](#further-information) at the end lead to the details of each program.
+
 ## Contents
 
 - [1. Differences](#1-differences)
@@ -15,7 +17,7 @@ This page shows the input for two programs side by side, and how to read the res
 - [7. Density of states and phonons](#7-density-of-states-and-phonons)
 - [8. Before comparing values](#8-before-comparing-values)
 - [9. In MoleditPy](#9-in-moleditpy)
-- [Official manuals](#official-manuals)
+- [Further information](#further-information)
 
 ## 1. Differences
 
@@ -286,9 +288,11 @@ Table 4. Plugins for these programs.
 | View the results | [Quantum ESPRESSO Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Quantum%20ESPRESSO%20Result%20Analyzer), [VASP Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=VASP%20Result%20Analyzer) |
 | Send jobs to a computer | [Job Manager](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Job%20Manager) |
 
-## Official manuals
+## Further information
 
-For details and the current syntax, see the official manuals.
+For the meaning of the settings and the current syntax, see the official manuals.
 
 - [Input description of pw.x](https://www.quantum-espresso.org/Doc/INPUT_PW.html)
+- [Input description of ph.x](https://www.quantum-espresso.org/Doc/INPUT_PH.html)
+- [Quantum ESPRESSO Tutorials](https://pranabdas.github.io/espresso/): an unofficial site with step-by-step examples of bands, density of states, phonons and more
 - [VASP Wiki](https://www.vasp.at/wiki/)
