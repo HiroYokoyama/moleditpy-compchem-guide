@@ -171,6 +171,7 @@
 - 第二量子化：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#1-演算子と行列要素)
 - 多参照法：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#多参照法)
 - 多重極展開：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#1-静電相互作用)
+- ダブルハイブリッド：[DFT](DFT_JP.md#ダブルハイブリッド)
 - 断熱接続：[DFT の詳しい説明](DFT_DETAILS_JP.md#3-断熱接続とハイブリッド汎関数)
 - 短縮 GTO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#gto-を束ねる)
 - 力の直接予測：[機械学習ポテンシャルの詳しい説明](ML_DETAILS_JP.md#5-力とエネルギー保存)
@@ -190,7 +191,6 @@
 ## な行
 
 - 内殻の相関：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#内殻電子)
-- 二重ハイブリッド：[DFT](DFT_JP.md#二重ハイブリッド)
 - 熱力学サイクル：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#酸性度と酸化還元電位)
 - 熱力学的積分：[MD の詳しい説明](MD_DETAILS_JP.md#熱力学的積分)
 - 粘度：[MD の詳しい説明](MD_DETAILS_JP.md#時間相関関数)
