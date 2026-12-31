@@ -18,6 +18,8 @@
 
 ## 1. 違い
 
+表 1. 2 つのプログラムの違い。
+
 | | VASP | Quantum ESPRESSO |
 | :--- | :--- | :--- |
 | 利用条件 | 有償 | 公開 |
@@ -139,7 +141,7 @@ mpirun -np 16 pw.x -in si.in > si.out
 
 ## 4. 設定の対応
 
-表 1. 同じことをするための書き方。
+表 2. 同じことをするための書き方。
 
 | 設定 | VASP | Quantum ESPRESSO |
 | :--- | :--- | :--- |
@@ -159,7 +161,7 @@ mpirun -np 16 pw.x -in si.in > si.out
 
 ## 5. 結果の確認
 
-表 2. 出力の中で探すもの。
+表 3. 出力の中で探すもの。
 
 | 確かめること | VASP | Quantum ESPRESSO |
 | :--- | :--- | :--- |
@@ -173,7 +175,7 @@ mpirun -np 16 pw.x -in si.in > si.out
 - 最適化の回数が、上限（`NSW`、`nstep`）に達していないか
 - カットオフと *k* 点が[収束](PERIODIC_SYSTEMS_JP.md#4-収束の確認)しているか
 
-格子を動かすと、平面波の組が初めの格子のまま残り、応力に誤差が出ます。カットオフを高めにし、VASP では `CONTCAR` からもう一度最適化します。最後に、構造を固定してエネルギーを計算し直します。
+格子を動かすと、平面波の組が初めの格子のまま残り、[応力に誤差が出ます](PERIODIC_SYSTEMS_JP.md#3-平面波とカットオフ)。カットオフを高めにし、VASP では `CONTCAR` からもう一度最適化します。最後に、構造を固定してエネルギーを計算し直します。
 
 ## 6. バンド構造
 
@@ -182,7 +184,7 @@ mpirun -np 16 pw.x -in si.in > si.out
 1. 普通の *k* 点の格子で、電子密度を収束させる
 2. 密度を固定し、対称性の高い点を結ぶ線の上でバンドを計算する
 
-2 回目の設定は、VASP では `ICHARG = 11` とline mode の `KPOINTS`、QE では `calculation = 'bands'` と `K_POINTS crystal_b` です。QE では、続けて `bands.x` でデータを整理します。経路は、使っている単位胞に合ったものを選びます。
+2 回目の設定は、VASP では `ICHARG = 11` と、線に沿って点を取る形式（line mode）の `KPOINTS`、QE では `calculation = 'bands'` と `K_POINTS crystal_b` か `tpiba_b` です。QE では、続けて `bands.x` でデータを整理します。経路は、使っている単位胞に合ったものを選びます。
 
 ## 7. 値を比べるときの注意
 
@@ -193,7 +195,7 @@ mpirun -np 16 pw.x -in si.in > si.out
 
 ## 8. MoleditPy で使う
 
-表 3. 使えるプラグイン。
+表 4. 使えるプラグイン。
 
 | すること | プラグイン |
 | :--- | :--- |

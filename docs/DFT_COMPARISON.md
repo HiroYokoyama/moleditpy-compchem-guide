@@ -57,6 +57,8 @@ Much HF exchange does harm. M06-2X, strong in Table 1, is a poor choice for meta
 
 Bursch and coworkers give detailed recommendations by task, including basis sets [3]. The reasoning behind them:
 
+Table 2. What decides the error for each purpose.
+
 | Purpose | What decides the error | Starting point |
 | :--- | :--- | :--- |
 | Structures, vibrations | Little: errors mostly cancel | meta-GGA or a [composite method](#6-composite-methods) |
@@ -72,7 +74,7 @@ The cheap and the expensive functional can share the work: optimize the structur
 
 A small basis set is fast, but it causes errors such as BSSE. A composite method accepts the small basis set and corrects these errors with simple formulas. The functional, the basis set and the corrections are fitted to each other and used as one package. The "3c" in the names stands for three corrections, after the first method of the series, HF-3c.
 
-Table 2. What the common composite methods contain.
+Table 3. What the common composite methods contain.
 
 | Method | Functional | Basis set | Corrections |
 | :--- | :--- | :--- | :--- |

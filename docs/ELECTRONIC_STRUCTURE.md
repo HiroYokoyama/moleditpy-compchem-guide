@@ -288,7 +288,7 @@ Functionals are sorted into rungs by the information they use [16].
 | Hybrid | HF exchange | B3LYP [18], PBE0 |
 | Double hybrid | Empty orbitals (correlation of MP2 type) | B2PLYP |
 
-Higher rungs are more accurate on average, but not for every system. Unlike wavefunction methods, DFT has no systematic way toward the exact result. [DFT and Its Functionals](DFT.md) explains each rung.
+Higher rungs are more accurate on average, but not for every system. Unlike wavefunction methods, DFT has no systematic way toward the exact result. [How DFT Came About, and Its Functionals](DFT.md) explains each rung.
 
 ### Well-known errors
 

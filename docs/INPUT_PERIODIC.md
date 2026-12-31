@@ -2,7 +2,7 @@
 
 [日本語](INPUT_PERIODIC_JP.md) · [Home](../index.html)
 
-This page shows the input for two programs side by side, and how to read the results. The example is the optimization of crystalline silicon. The syntax is that of VASP 6 and Quantum ESPRESSO (QE) 7. For the meaning of *k*-points and cutoffs, see [DFT for periodic systems](PERIODIC_SYSTEMS.md).
+This page shows the input for two programs side by side, and how to read the results. The example is the optimization of crystalline silicon. The syntax is that of VASP 6 and Quantum ESPRESSO (QE) 7. For the meaning of *k* points and cutoffs, see [DFT of Periodic Systems](PERIODIC_SYSTEMS.md).
 
 ## Contents
 
@@ -17,6 +17,8 @@ This page shows the input for two programs side by side, and how to read the res
 - [Official manuals](#official-manuals)
 
 ## 1. Differences
+
+Table 1. Differences between the programs.
 
 | | VASP | Quantum ESPRESSO |
 | :--- | :--- | :--- |
@@ -85,7 +87,7 @@ The optimized structure is in `CONTCAR`. To continue, copy `CONTCAR` to `POSCAR`
 
 ## 3. Quantum ESPRESSO
 
-The structure, the *k*-points and the settings go into one file, `si.in`. The pseudopotentials go into the folder given as `pseudo_dir`.
+The structure, the *k* points and the settings go into one file, `si.in`. The pseudopotentials go into the folder given as `pseudo_dir`.
 
 ```text
 &CONTROL
@@ -139,7 +141,7 @@ The input and output files, including the bands of section 6, are on [GitHub](ht
 
 ## 4. Matching settings
 
-Table 1. How to ask for the same thing.
+Table 2. How to ask for the same thing.
 
 | Setting | VASP | Quantum ESPRESSO |
 | :--- | :--- | :--- |
@@ -159,7 +161,7 @@ The result of a spin-polarized calculation depends on the starting magnetic mome
 
 ## 5. Checking the results
 
-Table 2. What to look for in the output.
+Table 3. What to look for in the output.
 
 | Question | VASP | Quantum ESPRESSO |
 | :--- | :--- | :--- |
@@ -171,9 +173,9 @@ Table 2. What to look for in the output.
 
 - Did the electronic state converge at every step? In VASP, a step that stopped at `NELM` iterations did not
 - Did the optimization stop at the maximum number of steps (`NSW`, `nstep`)?
-- Are the cutoff and the *k*-points [converged](PERIODIC_SYSTEMS.md#4-checking-convergence)?
+- Are the cutoff and the *k* points [converged](PERIODIC_SYSTEMS.md#4-checking-convergence)?
 
-When the cell moves, the set of plane waves stays that of the first cell, which causes an error in the stress. Use a higher cutoff, and in VASP optimize once more from `CONTCAR`. At the end, calculate the energy again with the structure fixed.
+When the cell moves, the set of plane waves stays that of the first cell, which causes an [error in the stress](PERIODIC_SYSTEMS.md#3-plane-waves-and-the-cutoff). Use a higher cutoff, and in VASP optimize once more from `CONTCAR`. At the end, calculate the energy again with the structure fixed.
 
 ## 6. Band structure
 
@@ -182,7 +184,7 @@ Both programs need 2 calculations.
 1. Converge the density with a normal *k*-point mesh
 2. Fix the density and calculate the bands along lines between points of high symmetry
 
-For the second one, VASP uses `ICHARG = 11` and a `KPOINTS` file in line mode, and QE uses `calculation = 'bands'` and `K_POINTS crystal_b`. In QE, `bands.x` then sorts the data. Choose a path that fits the unit cell you use.
+For the second one, VASP uses `ICHARG = 11` and a `KPOINTS` file in line mode, and QE uses `calculation = 'bands'` and `K_POINTS crystal_b` or `tpiba_b`. In QE, `bands.x` then sorts the data. Choose a path that fits the unit cell you use.
 
 ## 7. Before comparing values
 
@@ -193,7 +195,7 @@ For the second one, VASP uses `ICHARG = 11` and a `KPOINTS` file in line mode, a
 
 ## 8. In MoleditPy
 
-Table 3. Plugins for these programs.
+Table 4. Plugins for these programs.
 
 | Task | Plugin |
 | :--- | :--- |

@@ -73,8 +73,8 @@ Models trained on a wide range of elements and structures are available and can 
 
 | Systems | Examples | Watch out for |
 | :--- | :--- | :--- |
-| Organic molecules | AIMNet2 [4], ANI | Limited set of elements |
-| Wide range of molecules, metal complexes | Models trained on OMol25 | Charge and spin must be given |
+| Organic molecules | AIMNet2 [4], MACE-OFF23, ANI | Limited set of elements |
+| Wide range of molecules, metal complexes | Models trained on OMol25, such as UMA and OrbMol | Charge and spin must be given |
 | Inorganic crystals | MACE-MP, CHGNet | The reference is mostly PBE (+*U*) |
 
 If a model does not fit your purpose, it can be trained further on a small amount of DFT data (fine-tuning).

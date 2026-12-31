@@ -87,6 +87,8 @@ For the input, see [Using VASP and Quantum ESPRESSO](INPUT_PERIODIC.md).
 
 In MD the force field is a separate choice from the program. Some force fields can be used in several programs.
 
+For the input, see [Using GROMACS, LAMMPS and OpenMM](INPUT_MD.md).
+
 ## 6. Machine-learning potentials
 
 | Program | Terms | Known for |
@@ -100,6 +102,8 @@ In MD the force field is a separate choice from the program. Some force fields c
 | [DeePMD-kit](https://github.com/deepmodeling/deepmd-kit) | Open source | Training on your own system, large-scale MD |
 
 The code may be open source while the trained models have terms of their own. Also check what the training data cover ([systems the model has not seen](ML_POTENTIALS.md#systems-the-model-has-not-seen)).
+
+For how to run them, see [Using Machine-Learning Potentials](INPUT_MLIP.md).
 
 ## 7. Building, viewing, analyzing
 

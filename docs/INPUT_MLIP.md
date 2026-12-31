@@ -23,9 +23,9 @@ Table 1. Examples of pretrained models.
 
 | Model | Suited to | Trained on | Charge and spin |
 | :--- | :--- | :--- | :--- |
-| MACE-OFF23 [1] | Neutral organic molecules (H, C, N, O, F, P, S, Cl, Br, I) | ωB97M-D3(BJ)/def2-TZVPPD | Cannot be set |
-| AIMNet2 | Organic molecules and ions | ωB97M-D3 or B97-3c, depending on the model | Charge is set. For open-shell systems, use the model `aimnet2-nse` |
-| UMA (`omol`) | A wide range of molecules, metal complexes | ωB97M-V/def2-TZVPD | Both are set |
+| MACE-OFF23 [1] | Neutral organic molecules (H, C, N, O, F, P, S, Cl, Br, I) | *ω*B97M-D3(BJ)/def2-TZVPPD | Cannot be set |
+| AIMNet2 | Organic molecules and ions | *ω*B97M-D3 or B97-3c, depending on the model | Charge is set. For open-shell systems, use the model `aimnet2-nse` |
+| UMA (`omol`) | A wide range of molecules, metal complexes | *ω*B97M-V/def2-TZVPD | Both are set |
 | MACE-MP-0 | Inorganic crystals | PBE (+*U*) | Cannot be set |
 
 A supported element does not mean that the training data contain structures like yours. The terms of use differ too: MACE-OFF, for example, is not for commercial use.
@@ -86,7 +86,7 @@ md.run(20000)
 write("snapshots.xyz", read("md.traj", "20::20"))
 ```
 
-- The time step is 0.5 fs. Bonds to hydrogen are not fixed, so it [cannot be longer](MOLECULAR_DYNAMICS.md#time-step)
+- The time step is 0.5 fs. Bonds to hydrogen are not fixed, so it [cannot be longer than about 1 fs](MOLECULAR_DYNAMICS.md#time-step)
 - `friction` sets how strongly the temperature is kept. If it is too large, the molecules move too slowly
 
 For crystals and liquids, check that `atoms` has its box and periodic boundaries (`cell`, `pbc`) set.
@@ -161,7 +161,7 @@ Table 4. Plugins for these models.
 | :--- | :--- |
 | Calculate with AIMNet2 | [AIMNet2 Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=AIMNet2%20Calculator) |
 | Calculate with a model trained on OMol25 | [OrbMol Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OrbMol%20Calculator) |
-| Analyse MD trajectories | [Trajectory Analysis](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Trajectory%20Analysis) |
+| Analyze MD trajectories | [Trajectory Analysis](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Trajectory%20Analysis) |
 
 ## Official manuals
 

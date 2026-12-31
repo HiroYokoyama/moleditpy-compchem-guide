@@ -19,6 +19,8 @@ The input files and steps of an MD simulation in GROMACS, with water as the exam
 
 ## 1. Differences
 
+Table 1. Differences between the programs.
+
 | | GROMACS | LAMMPS | OpenMM |
 | :--- | :--- | :--- | :--- |
 | Good at | Biomolecules, solutions, liquids | Materials, polymers, special force fields | Adding your own forces and procedures |
@@ -28,6 +30,8 @@ The input files and steps of an MD simulation in GROMACS, with water as the exam
 ## 2. GROMACS input
 
 There are 3 kinds of file.
+
+Table 2. Input files of GROMACS.
 
 | File | Contents |
 | :--- | :--- |
@@ -131,7 +135,7 @@ gmx msd -f md.xtc -s md.tpr -sel "name OW" -beginfit 100 -endfit 1000 -o msd.xvg
 
 In `gmx energy`, choose what to look at, such as `Density`, `Temperature` and `Potential`.
 
-Table 1. Results for 884 water molecules at 298 K and 1 bar over 2 ns.
+Table 3. Results for 884 water molecules at 298 K and 1 bar over 2 ns.
 
 | Quantity | Calculation | Experiment |
 | :--- | ---: | ---: |
@@ -167,7 +171,7 @@ For proteins, `gmx pdb2gmx` makes the `.top` file from the structure. Fill in mi
 
 ## 6. Matching settings
 
-Table 2. How to write the same thing. LAMMPS with `units real`.
+Table 4. How to write the same thing. LAMMPS with `units real`.
 
 | Setting | GROMACS | LAMMPS | OpenMM |
 | :--- | :--- | :--- | :--- |
@@ -184,7 +188,7 @@ In LAMMPS, the coefficients of the force field also go into the input script or 
 
 ## 7. When it stops
 
-Table 3. Common problems.
+Table 5. Common problems.
 
 | Symptom | Main cause | What to do |
 | :--- | :--- | :--- |
@@ -198,14 +202,14 @@ Read the warnings of `grompp` before silencing them with `-maxwarn`.
 
 ## 8. In MoleditPy
 
-Table 4. Plugins for these programs.
+Table 6. Plugins for these programs.
 
 | Task | Plugin |
 | :--- | :--- |
 | Fill a box with molecules and water | [MD System Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20System%20Builder) |
 | Make force field parameters | [Force Field Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Force%20Field%20Builder) |
 | Write the input | [GROMACS Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GROMACS%20Input%20Generator), [LAMMPS Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=LAMMPS%20Input%20Generator), [OpenMM Script Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OpenMM%20Script%20Generator) |
-| View and analyse trajectories | [MD Trajectory Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20Trajectory%20Viewer), [Trajectory Analysis](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Trajectory%20Analysis) |
+| View and analyze trajectories | [MD Trajectory Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20Trajectory%20Viewer), [Trajectory Analysis](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Trajectory%20Analysis) |
 | Send jobs to a computer | [Job Manager](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Job%20Manager) |
 
 ## Official manuals

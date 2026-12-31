@@ -2,7 +2,7 @@
 
 [日本語](WAVEFUNCTION_JP.md) · [Home](../index.html)
 
-How the wavefunction methods for electron correlation work, how accurate they are, and when to use which. For the Hartree–Fock (HF) method and basis sets, see [Electronic Structure Theory](ELECTRONIC_STRUCTURE.md).
+How the wavefunction methods for electron correlation work, how accurate they are, and when to use which. For the Hartree–Fock (HF) method and basis sets, see [Theory of Electronic Structure](ELECTRONIC_STRUCTURE.md).
 
 ## Contents
 
@@ -149,7 +149,7 @@ Above 0.02, doubt the result [10]. For compounds of 3d metals the guide value is
 
 ## 5. Breaking a bond
 
-Stretching the bond of hydrogen fluoride, HF, brings out the differences between the methods.
+Stretching the bond of hydrogen fluoride brings out the differences between the methods.
 
 ![Energy of hydrogen fluoride as the bond is stretched](../img/bond_methods.png)
 
@@ -290,7 +290,7 @@ Table 10. Methods by purpose.
 
 - Structures rarely need a wavefunction method. The usual way is to take the DFT structure and recalculate only the energy
 - Use at least a triple-zeta basis set. CCSD(T) with double zeta can be less accurate than DFT
-- Methods for excited states are listed in [Electronic Structure Theory](ELECTRONIC_STRUCTURE.md#8-excited-states)
+- Methods for excited states are listed in [Theory of Electronic Structure](ELECTRONIC_STRUCTURE.md#8-excited-states)
 
 ## References
 
