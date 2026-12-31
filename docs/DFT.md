@@ -68,6 +68,14 @@ Kohn–Sham orbitals are a tool to build the density. Their shapes are useful in
 
 ## 5. Kinds of functionals
 
+Functionals form steps according to how much information they use. Perdew compared this to Jacob's ladder, which reaches from the earth to heaven [11]. At the bottom is the world of the Hartree approximation, at the top chemical accuracy.
+
+![Jacob's ladder of functionals](../img/jacobs_ladder.png)
+
+Figure 1. Jacob's ladder of density functionals. Each step uses 1 more kind of information. Examples are on the right.
+
+Higher steps are more accurate on average, and more expensive. They are not better for every system, and for some purposes a lower step is the best choice.
+
 ### LDA
 
 Each point takes the value of a uniform electron gas of the same density:
@@ -84,7 +92,7 @@ The gradient of the density is added, which tells how quickly it changes. PBE wa
 
 ### Meta-GGA
 
-The kinetic energy density *τ* is added. It distinguishes regions of covalent bonds, metallic bonds and weak interactions. r²SCAN [11] removes the numerical instability of SCAN and works for molecules and solids.
+The kinetic energy density *τ* is added. It distinguishes regions of covalent bonds, metallic bonds and weak interactions. r²SCAN [12] removes the numerical instability of SCAN and works for molecules and solids.
 
 ### Hybrid functionals
 
@@ -98,7 +106,7 @@ $$
 | :--- | ---: | :--- |
 | TPSSh | 10 % | Often used for transition metal complexes |
 | B3LYP | 20 % | Long record with organic molecules |
-| PBE0 [12] | 25 % | Share derived from theory |
+| PBE0 [13] | 25 % | Share derived from theory |
 | M06-2X | 54 % | Thermochemistry and barriers of main group elements; not for transition metals |
 
 More HF exchange reduces the self-interaction error but makes systems with static correlation worse. The spin states of transition metals are sensitive to its share: HF exchange tends to favor high spin, and GGA low spin.
@@ -115,7 +123,7 @@ The 1st term is the short range and the 2nd the long range. CAM-B3LYP and *ω*B9
 
 ### Double hybrids
 
-Correlation of MP2 type is mixed in as well as HF exchange [13]. They are accurate, but their cost and dependence on the basis set are close to those of MP2.
+Correlation of MP2 type is mixed in as well as HF exchange [14]. They are accurate, but their cost and dependence on the basis set are close to those of MP2.
 
 ## 6. Reading the names
 
@@ -127,14 +135,14 @@ Correlation of MP2 type is mixed in as well as HF exchange [13]. They are accura
 | h at the end | Hybrid | TPSSh |
 | CAM-, LC-, *ω* | Range-separated | CAM-B3LYP |
 | -D3(BJ), -D4 | Dispersion correction | PBE0-D3(BJ) |
-| -V | Nonlocal correlation VV10 | *ω*B97M-V [14] |
+| -V | Nonlocal correlation VV10 | *ω*B97M-V [15] |
 | B2, (2) | Double hybrid | B2PLYP |
 
 The same name can stand for different things in different programs. The energy of B3LYP depends on which of the VWN formulas is used for the local correlation. Check this before comparing values from two programs.
 
 ## 7. How to choose
 
-1. Look for a paper that compares functionals on systems like yours. For general molecules, GMTKN55 [15] helps
+1. Look for a paper that compares functionals on systems like yours. For general molecules, GMTKN55 [16] helps
 2. Add a dispersion correction
 3. Use 2 or 3 functionals from different rungs and see whether the conclusion stays the same
 4. If it does not, check with CCSD(T) or experiment
@@ -162,8 +170,9 @@ Changing the functional until the result agrees is fitting, not prediction. Choo
 8. J. P. Perdew, K. Burke, M. Ernzerhof, *Phys. Rev. Lett.* **1996**, *77*, 3865–3868. [doi:10.1103/PhysRevLett.77.3865](https://doi.org/10.1103/PhysRevLett.77.3865)
 9. S. Grimme, J. Antony, S. Ehrlich, H. Krieg, *J. Chem. Phys.* **2010**, *132*, 154104. [doi:10.1063/1.3382344](https://doi.org/10.1063/1.3382344)
 10. J. Sun, A. Ruzsinszky, J. P. Perdew, *Phys. Rev. Lett.* **2015**, *115*, 036402. [doi:10.1103/PhysRevLett.115.036402](https://doi.org/10.1103/PhysRevLett.115.036402)
-11. J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, J. Sun, *J. Phys. Chem. Lett.* **2020**, *11*, 8208–8215. [doi:10.1021/acs.jpclett.0c02405](https://doi.org/10.1021/acs.jpclett.0c02405)
-12. C. Adamo, V. Barone, *J. Chem. Phys.* **1999**, *110*, 6158–6170. [doi:10.1063/1.478522](https://doi.org/10.1063/1.478522)
-13. S. Grimme, *J. Chem. Phys.* **2006**, *124*, 034108. [doi:10.1063/1.2148954](https://doi.org/10.1063/1.2148954)
-14. N. Mardirossian, M. Head-Gordon, *J. Chem. Phys.* **2016**, *144*, 214110. [doi:10.1063/1.4952647](https://doi.org/10.1063/1.4952647)
-15. L. Goerigk, A. Hansen, C. Bauer, S. Ehrlich, A. Najibi, S. Grimme, *Phys. Chem. Chem. Phys.* **2017**, *19*, 32184–32215. [doi:10.1039/C7CP04913G](https://doi.org/10.1039/C7CP04913G)
+11. J. P. Perdew, K. Schmidt, *AIP Conf. Proc.* **2001**, *577*, 1–20. [doi:10.1063/1.1390175](https://doi.org/10.1063/1.1390175)
+12. J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, J. Sun, *J. Phys. Chem. Lett.* **2020**, *11*, 8208–8215. [doi:10.1021/acs.jpclett.0c02405](https://doi.org/10.1021/acs.jpclett.0c02405)
+13. C. Adamo, V. Barone, *J. Chem. Phys.* **1999**, *110*, 6158–6170. [doi:10.1063/1.478522](https://doi.org/10.1063/1.478522)
+14. S. Grimme, *J. Chem. Phys.* **2006**, *124*, 034108. [doi:10.1063/1.2148954](https://doi.org/10.1063/1.2148954)
+15. N. Mardirossian, M. Head-Gordon, *J. Chem. Phys.* **2016**, *144*, 214110. [doi:10.1063/1.4952647](https://doi.org/10.1063/1.4952647)
+16. L. Goerigk, A. Hansen, C. Bauer, S. Ehrlich, A. Najibi, S. Grimme, *Phys. Chem. Chem. Phys.* **2017**, *19*, 32184–32215. [doi:10.1039/C7CP04913G](https://doi.org/10.1039/C7CP04913G)

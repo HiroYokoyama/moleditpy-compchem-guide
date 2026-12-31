@@ -4,6 +4,10 @@
 
 How to study the structure, reactions and properties of a single molecule with quantum chemistry: how to choose the method, and how much the errors matter.
 
+![Electrostatic potential of benzene](../img/esp_benzene.png)
+
+Figure 1. An example of a calculated property: the electrostatic potential in color on a surface of the electron density of benzene. It is negative (red) above and below the ring and positive (blue) on the side of the hydrogens. Drawn with ESP Analyzer in MoleditPy.
+
 ## Contents
 
 - [1. Steps of a study](#1-steps-of-a-study)

@@ -78,6 +78,10 @@ Models trained on a wide range of elements and structures are available and can 
 
 If a model does not fit your purpose, it can be trained further on a small amount of DFT data (fine-tuning).
 
+![Paclitaxel](../img/paclitaxel.png)
+
+Figure 1. Paclitaxel (C₄₇H₅₁NO₁₄, 113 atoms). Optimizing it with DFT takes long, but a general-purpose model for organic molecules does it quickly. Drawn in MoleditPy.
+
 ## 5. Checking a model
 
 The mean error on test data is not enough. If the test data resemble the training data, the error looks small.

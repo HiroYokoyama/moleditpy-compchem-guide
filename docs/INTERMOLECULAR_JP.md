@@ -4,6 +4,10 @@
 
 分子が集まったときに働く力と、溶媒の効果をどう計算するかを説明します。
 
+![HIV-1 プロテアーゼと阻害剤](../img/hiv_protease.png)
+
+図 1. 分子の集合体の例。HIV-1 プロテアーゼは 2 本の鎖（橙、青）が集まった酵素で、その間に薬の分子（球）が収まります（PDB 1HPV）。鎖どうしも、酵素と薬も、共有結合ではなく分子間力で集まっています。MoleditPy の Large System Viewer で描画。
+
 ## 目次
 
 - [1. 分子間力の成分](#1-分子間力の成分)
@@ -95,6 +99,10 @@ $$
 ## 6. 結果を図で見る
 
 相互作用がどこにあるかは、NCI や IGMH の等値面で見られます。読み方は、[波動関数の読み方](https://hiroyokoyama.github.io/moleditpy_qtaim_analyzer/docs/WAVEFUNCTION_ANALYSIS_JP.html)で説明しています。図は場所を示すもので、エネルギーの代わりにはなりません。
+
+![積み重なった塩基対の IGMH](../img/igmh_base_pairs.png)
+
+図 2. 積み重なった 2 組のアデニン・チミン塩基対の相互作用。面の色は sign(*λ*₂)*ρ* です。塩基対の中の小さな円盤が水素結合、上下の塩基の間に広がる緑の面がスタッキングです。MoleditPy の IGMH Analyzer で描画。
 
 ## 7. MoleditPy のプラグイン
 

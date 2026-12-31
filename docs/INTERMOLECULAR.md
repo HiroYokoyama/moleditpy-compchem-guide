@@ -4,6 +4,10 @@
 
 The forces between molecules, and how to calculate them and the effect of a solvent.
 
+![HIV-1 protease with an inhibitor](../img/hiv_protease.png)
+
+Figure 1. An example of an aggregate. HIV-1 protease is an enzyme made of 2 chains (orange, blue), with a drug molecule (spheres) between them (PDB 1HPV). Intermolecular forces, not covalent bonds, hold the chains together and the drug in place. Drawn with Large System Viewer in MoleditPy.
+
 ## Contents
 
 - [1. Components of the interaction](#1-components-of-the-interaction)
@@ -95,6 +99,10 @@ Results with a few added solvent molecules depend on where they are placed. Vary
 ## 6. Seeing the interactions
 
 Isosurfaces of NCI and IGMH show where the interactions are. [Reading a Wavefunction](https://hiroyokoyama.github.io/moleditpy_qtaim_analyzer/docs/WAVEFUNCTION_ANALYSIS.html) explains how to read them. The pictures show places and do not replace energies.
+
+![IGMH of stacked base pairs](../img/igmh_base_pairs.png)
+
+Figure 2. Interactions in 2 stacked adenine–thymine base pairs. The color of the surfaces is sign(*λ*₂)*ρ*. The small discs within the base pairs are hydrogen bonds, and the green surfaces between the upper and lower bases show stacking. Drawn with IGMH Analyzer in MoleditPy.
 
 ## 7. Plugins for MoleditPy
 
