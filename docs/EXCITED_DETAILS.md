@@ -99,7 +99,7 @@ Calculated lines are usually replaced by Gaussian curves of a chosen width, abou
 | 4.0 | 310 | 335 |
 | 2.0 | 620 | 729 |
 
-Compare energies, not wavelengths, when you judge a method.
+
 
 ## 4. Valence, Rydberg and charge-transfer states
 
