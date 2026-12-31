@@ -106,7 +106,7 @@ xtb water.xyz --ohess tight --alpb water --chrg 0 --uhf 0 -P 8 > water.out
 - `--uhf`：不対電子の数。スピン多重度ではない。一重項は 0、二重項は 1、三重項は 2
 - `-P`：使うコア数
 
-方法は、指定しなければ GFN2-xTB です。最適化した構造は `xtbopt.xyz` に入ります。
+方法は、指定しなければ GFN2-xTB です。GFN1-xTB は `--gfn 1`、GFN-FF は `--gfnff` で選びます（[使い分け](ELECTRONIC_STRUCTURE_JP.md#gfn-法の使い分け)）。最適化した構造は `xtbopt.xyz` に入ります。
 
 配座探索は CREST で行います。
 

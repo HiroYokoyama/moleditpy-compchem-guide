@@ -50,6 +50,7 @@ Terms and the sections that explain them.
 - Defects: [Periodic systems](PERIODIC_SYSTEMS.md#8-defects-and-disorder)
 - DFT+*U*: [Periodic systems](PERIODIC_SYSTEMS.md#dftu)
 - DFT: [DFT](DFT.md#4-the-kohnsham-method), [Electronic structure](ELECTRONIC_STRUCTURE.md#5-density-functional-theory-dft)
+- DFTB: [Electronic structure](ELECTRONIC_STRUCTURE.md#two-families)
 - Diffuse functions: [Electronic structure](ELECTRONIC_STRUCTURE.md#diffuse-functions)
 - Diffusion coefficient: [Molecular dynamics](MOLECULAR_DYNAMICS.md#6-what-can-be-obtained)
 - Dirac: [Electronic structure](ELECTRONIC_STRUCTURE.md#the-equation-is-known-but-cannot-be-solved)
@@ -78,7 +79,8 @@ Terms and the sections that explain them.
 ## G
 
 - Gaussian (program): [ORCA, Gaussian and xTB](INPUT_MOLECULE.md#3-gaussian)
-- GFN2-xTB: [Electronic structure](ELECTRONIC_STRUCTURE.md#6-semiempirical-methods)
+- GFN-FF: [Electronic structure](ELECTRONIC_STRUCTURE.md#choosing-a-gfn-method)
+- GFN2-xTB: [Electronic structure](ELECTRONIC_STRUCTURE.md#choosing-a-gfn-method)
 - GGA: [DFT](DFT.md#gga)
 - GMTKN55: [Comparing functionals](DFT_COMPARISON.md#1-what-a-benchmark-measures)
 - GROMACS: [GROMACS, LAMMPS and OpenMM](INPUT_MD.md#2-gromacs-input)
@@ -139,6 +141,7 @@ Terms and the sections that explain them.
 - Periodic boundaries: [Molecular dynamics](MOLECULAR_DYNAMICS.md#3-periodic-boundaries-and-long-range-forces)
 - Phonons: [Periodic systems](PERIODIC_SYSTEMS.md#6-what-can-be-obtained)
 - Plane waves: [Periodic systems](PERIODIC_SYSTEMS.md#3-plane-waves-and-the-cutoff)
+- PM7: [Electronic structure](ELECTRONIC_STRUCTURE.md#two-families)
 - Polarization functions: [Electronic structure](ELECTRONIC_STRUCTURE.md#polarization-functions)
 - Potential energy surface: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
 
