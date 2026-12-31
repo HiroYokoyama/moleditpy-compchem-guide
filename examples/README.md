@@ -8,6 +8,10 @@
 | `gromacs_water/` | GROMACS 2025.3 | Liquid water, SPC/E: minimization, NVT, NPT and 2 ns of production. `run.txt` lists the main results |
 | `orca_hcn_irc/` | ORCA 6.1.1 | Transition state and IRC of HCN to HNC, PBE0/def2-TZVP |
 | `qe_silicon/` | Quantum ESPRESSO 7.6 | Silicon with PBE: relaxation of the cell (`si`), then the density (`scf`) and the bands (`bands`) at the relaxed cell. Pseudopotential: `Si_PBE_USPP.UPF` |
+| `qe_convergence/` | Quantum ESPRESSO 7.6 | Total energies with PBE: silicon against the cutoff (`ecut`), the grid (`ksi`) and the lattice constant (`eos`), copper against the grid (`kcu`) |
+| `qe_dos/` | Quantum ESPRESSO 7.6 | Bands and density of states of copper with PBE |
+| `qe_phonon/` | Quantum ESPRESSO 7.6 | Phonons of silicon with PBE on a 4 x 4 x 4 grid: `ph`, `q2r`, then `matdyn` for the dispersion and `phdos` for the density of states |
+| `qe_sic/` | Quantum ESPRESSO 7.6 | Cubic SiC with PBE: relaxation of the cell, then phonons at the zone center, Born effective charges and permittivity |
 | `lammps_water/` | LAMMPS (22 Jul 2025) | Liquid water, SPC/E: 60 ps of equilibration and 100 ps of production at 298.15 K and 1 bar |
 | `mace_ethanol/` | MACE-OFF23 (mace 0.3.17, ASE 3.30.0) | Optimization, frequencies and MD of ethanol, and the comparison with DFT |
 | `wavefunction/` | ORCA 6.1.1 | Hydrogen fluoride at 0.917 and 3.0 angstrom with each method, the 2 x 2 FCI of hydrogen, and helium |

@@ -25,6 +25,7 @@ Which calculation answers which question, from single atoms to biomolecules and 
 | :--- | :--- |
 | [Calculations on Molecules](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/MOLECULE.html) | [分子の計算](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/MOLECULE_JP.html) |
 | [DFT of Periodic Systems: Crystals and Surfaces](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/PERIODIC_SYSTEMS.html) | [周期系の DFT：結晶と表面](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/PERIODIC_SYSTEMS_JP.html) |
+| [DFT of Periodic Systems: Details](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/PERIODIC_DETAILS.html) | [周期系の DFT：詳しい説明](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/PERIODIC_DETAILS_JP.html) |
 | [Intermolecular Forces, Aggregates and Solutions](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INTERMOLECULAR.html) | [分子間力、集合体、溶液](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INTERMOLECULAR_JP.html) |
 | [Molecular Dynamics and Statistical Mechanics](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/MOLECULAR_DYNAMICS.html) | [分子動力学と統計力学](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/MOLECULAR_DYNAMICS_JP.html) |
 | [Machine-Learning Potentials (MLIP)](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/ML_POTENTIALS.html) | [機械学習ポテンシャル（MLIP）](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/ML_POTENTIALS_JP.html) |

@@ -47,6 +47,8 @@ In metals the occupation changes abruptly at the Fermi surface. Smearing, which 
 
 Figure 1. A crystal of GaAs. The white, red, green and blue lines are the unit cell. Only the unit cell is calculated; the rest follows from the periodicity.
 
+For the reciprocal lattice, how bands form and the kinds of smearing, see the [details](PERIODIC_DETAILS.md#1-reciprocal-lattice-and-bands).
+
 ## 3. Plane waves and the cutoff
 
 A periodic function is a Fourier series. Only plane waves with a kinetic energy up to a limit are used:
@@ -59,6 +61,8 @@ Raising the cutoff *E*<sub>cut</sub> improves the accuracy systematically. Plane
 
 Core orbitals oscillate too quickly for plane waves. A pseudopotential replaces the effect of the core, or the PAW method [2] treats the region near the nuclei separately. VASP [3] uses PAW. Each pseudopotential has a recommended cutoff.
 
+For the number of plane waves, the types of pseudopotentials and charged cells, see the [details](PERIODIC_DETAILS.md#3-plane-waves-and-pseudopotentials).
+
 ## 4. Checking convergence
 
 Check in this order for each system:
@@ -68,6 +72,8 @@ Check in this order for each system:
 3. For metals, vary the width of the smearing and look at its effect
 
 Calculations to be compared must share the cutoff and the density of *k* points. Look at the difference you are interested in, not at the total energy. A common goal is 1 meV per atom.
+
+For an example with silicon and copper, see the [details](PERIODIC_DETAILS.md#4-an-example-of-convergence).
 
 ## 5. Choosing the functional
 
@@ -109,6 +115,8 @@ $$
 
 Imaginary phonons mean that the structure is unstable at 0 K. Look for a structure of lower symmetry. The free energy of the phonons gives an estimate of the effect of temperature.
 
+For the equation of state, the density of states and [phonons](PERIODIC_DETAILS.md#7-phonons), see the [details](PERIODIC_DETAILS.md#6-equation-of-state-density-of-states-and-stability).
+
 ## 7. Surfaces
 
 A surface is calculated with a slab model, in which layers of atoms alternate with vacuum.
@@ -137,9 +145,13 @@ Adsorption is favorable if it is negative. Some papers define the opposite sign.
 
 The NEB method finds transition states by optimizing a path between the initial and final states. For electrode reactions, the computational hydrogen electrode is common: it replaces H⁺ plus an electron by half the free energy of a hydrogen molecule [7]. This holds at 0 V against the standard hydrogen electrode; at a potential *E*, −*eE* is added per electron.
 
+For the work function, dipoles and the effect of a surrounding gas, see the [details](PERIODIC_DETAILS.md#8-surfaces).
+
 ## 8. Defects and disorder
 
 An impurity or vacancy is placed once in a large supercell. Charged defects need a correction for the electrostatic interaction between their images. Solid solutions and amorphous materials have no single structure, so many arrangements are studied. If there are very many, [machine-learning potentials](ML_POTENTIALS.md) help.
+
+For the formation energy and its corrections, see the [details](PERIODIC_DETAILS.md#9-defects-and-disorder).
 
 ## References
 
