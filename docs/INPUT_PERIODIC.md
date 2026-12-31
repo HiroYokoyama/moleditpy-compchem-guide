@@ -4,7 +4,7 @@
 
 This page shows the input for two programs side by side, and how to read the results. The example is the optimization of crystalline silicon. The syntax is that of Quantum ESPRESSO (QE) 7 and VASP 6. For the meaning of *k* points and cutoffs, see [DFT of Periodic Systems](PERIODIC_SYSTEMS.md).
 
-Only the basic steps are covered. The [MoleditPy plugins](#9-in-moleditpy) let you prepare the input and analyze the results on screen, and the [links](#further-information) at the end lead to the details of each program.
+Only the basic steps are covered; the [links](#further-information) at the end lead to the details.
 
 ## Contents
 
@@ -278,6 +278,8 @@ The files for the density of states of copper, the phonons of silicon and the co
 - A cutoff value cannot be carried over from one program to the other. Check the convergence for each pseudopotential
 
 ## 9. In MoleditPy
+
+The input can also be prepared, and the results viewed, on screen with plugins.
 
 Table 4. Plugins for these programs.
 
