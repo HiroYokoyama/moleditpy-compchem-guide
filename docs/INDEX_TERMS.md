@@ -266,7 +266,7 @@ Terms and the sections that explain them.
 - Tensor product: [Machine-learning potentials in detail](ML_DETAILS.md#equivariant-features)
 - Thermodynamic cycle: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#acidity-and-redox-potentials)
 - Thermodynamic integration: [MD in detail](MD_DETAILS.md#thermodynamic-integration)
-- Thermostat: [Molecular dynamics](MOLECULAR_DYNAMICS.md#ensembles)
+- Thermostat: [Molecular dynamics](MOLECULAR_DYNAMICS.md#ensembles), [MD in detail](MD_DETAILS.md#thermostats-nvt)
 - Time step: [Molecular dynamics](MOLECULAR_DYNAMICS.md#time-step)
 - Transition state: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
 - *T*₁ diagnostic: [Wavefunction methods](WAVEFUNCTION.md#is-it-safe-to-use-the-t-diagnostic)

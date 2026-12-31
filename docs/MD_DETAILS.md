@@ -153,6 +153,8 @@ It is a small difference between large numbers. In a box of a few nm, the instan
 
 ## 5. Thermostats and barostats
 
+### Thermostats (NVT)
+
 At constant temperature the kinetic energy is not constant. The correct distribution has the width
 
 $$
