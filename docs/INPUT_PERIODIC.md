@@ -202,7 +202,7 @@ Table 3. Plugins for these programs.
 
 ## Official manuals
 
-This page covers only the common part. For details and the current syntax, see the official manuals.
+For details and the current syntax, see the official manuals.
 
 - [VASP Wiki](https://www.vasp.at/wiki/)
 - [Input description of pw.x](https://www.quantum-espresso.org/Doc/INPUT_PW.html)

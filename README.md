@@ -2,7 +2,7 @@
 
 Which calculation answers which question, from single atoms to biomolecules and crystals, in English and Japanese.
 
-The pages are `index.html` and `docs/`; files ending in `_JP` are the Japanese versions. `tools/figures.py` draws the figures. `tools/basis_convergence.py` calculates the tables on basis set convergence.
+The pages are `index.html` and `docs/`; files ending in `_JP` are the Japanese versions. `tools/figures.py` draws the figures. `tools/orca_calculations.py` writes the ORCA inputs behind the tables on basis sets and wavefunction methods and reads the outputs.
 
 ## License
 

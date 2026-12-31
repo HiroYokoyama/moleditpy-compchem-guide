@@ -118,7 +118,7 @@ Checking the model and the sampling often helps more than a more accurate method
 
 ## 8. Scales above the atoms
 
-At sizes where atoms can no longer be counted, the variables are quantities that combine many of them. This site is about the chemistry of molecules and only names the methods.
+At sizes where atoms can no longer be counted, the variables are quantities that combine many of them. The main methods are:
 
 | Method | Variables | Used for |
 | :--- | :--- | :--- |
