@@ -24,7 +24,7 @@ The sets differ greatly in the size of their energies: a reaction may release 10
 
 Table 1. Weighted errors (WTMAD-2, kcal/mol) in GMTKN55, with a dispersion correction; smaller is better. A selection, rounded, from the [values published by the authors](https://chemie.uni-bonn.de/grimme/de/software/gmtkn/gmtkn55) of the set [1].
 
-| Functional | Rung | Barriers | Noncovalent | All |
+| Functional | Kind | Barriers | Noncovalent | All |
 | :--- | :--- | ---: | ---: | ---: |
 | PBE | GGA | 18.4 | 9.9 | 10.3 |
 | TPSS | meta-GGA | 16.5 | 8.0 | 9.1 |
@@ -39,12 +39,12 @@ The tables of the authors list many more functionals and all categories.
 ## 3. What the numbers show
 
 - The largest step is from no HF exchange to some. It nearly halves the error for barriers, because the self-interaction error makes stretched bonds too stable
-- Functionals on the same rung differ as much as neighboring rungs do. The label "hybrid" alone says little
+- Functionals of the same kind differ as much as functionals of different kinds can. The label "hybrid" alone says little
 - *ω*B97X-V matches the double hybrid B2PLYP without the MP2 part, so it depends less on the basis set
 - The dispersion correction matters as much as the functional. Without it, the overall error of B3LYP is 16.4, worse than PBE with the correction
 - For M06-2X the correction changes almost nothing (4.9 in both cases), since its parameters already cover attraction at short distances. At long distances the attraction is still missing
 
-Newer functionals move the limits of a rung. The meta-GGA r²SCAN with D4 reaches 7.5 [2], not far from the hybrids, at the cost of a meta-GGA.
+Newer functionals of the same kind can be more accurate. The meta-GGA r²SCAN with D4 reaches 7.5 [2], not far from the hybrids, at the cost of a meta-GGA.
 
 ## 4. Metal complexes
 
@@ -77,7 +77,7 @@ The cheap and the expensive functional can share the work: optimize the structur
 4. Look at the sign of the errors as well as their size. An error in the same direction every time partly cancels when similar reactions are compared
 5. Look at the largest error too. A good average can hide one failure
 
-If two functionals differ by 3 kcal/mol for your reaction, the result is uncertain by at least about that much. Agreement between functionals does not prove the result right: functionals of one rung often share the same error.
+If two functionals differ by 3 kcal/mol for your reaction, the result is uncertain by at least about that much. Agreement between functionals does not prove the result right: functionals of the same kind often share the same error.
 
 ## References
 
