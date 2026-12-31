@@ -1,0 +1,208 @@
+# Using VASP and Quantum ESPRESSO
+
+[日本語](INPUT_PERIODIC_JP.md) · [Home](../index.html)
+
+This page shows the input for two programs side by side, and how to read the results. The example is the optimization of crystalline silicon. The syntax is that of VASP 6 and Quantum ESPRESSO (QE) 7. For the meaning of *k*-points and cutoffs, see [DFT for periodic systems](PERIODIC_SYSTEMS.md).
+
+## Contents
+
+- [1. Differences](#1-differences)
+- [2. VASP](#2-vasp)
+- [3. Quantum ESPRESSO](#3-quantum-espresso)
+- [4. Matching settings](#4-matching-settings)
+- [5. Checking the results](#5-checking-the-results)
+- [6. Band structure](#6-band-structure)
+- [7. Before comparing values](#7-before-comparing-values)
+- [8. In MoleditPy](#8-in-moleditpy)
+- [Official manuals](#official-manuals)
+
+## 1. Differences
+
+| | VASP | Quantum ESPRESSO |
+| :--- | :--- | :--- |
+| Terms | Paid | Open source |
+| Input | 4 files | 1 file and pseudopotentials |
+| Pseudopotentials | PAW data supplied with it (POTCAR) | You choose and download them (UPF) |
+| Unit of energy | eV | Ry (1 Ry = 13.606 eV) |
+| Functional | Set by POTCAR, changed in INCAR | Set by the UPF file, changed in the input |
+
+## 2. VASP
+
+Put 4 files with fixed names in one folder.
+
+`INCAR`: the settings.
+
+```text
+SYSTEM = Si, cell and positions
+ENCUT  = 400
+EDIFF  = 1E-6
+ISMEAR = 0
+SIGMA  = 0.05
+IBRION = 2
+ISIF   = 3
+NSW    = 50
+EDIFFG = -0.01
+```
+
+- `ENCUT`: cutoff (eV). Without it, the value in POTCAR is used. Always write it, so that calculations to be compared share the same value
+- `EDIFF`: convergence of the electronic state (eV)
+- `ISMEAR` and `SIGMA`: type and width (eV) of the smearing. 0 is Gaussian, which works for metals and insulators. The default, 1, is for metals and must not be used for insulators
+- `ISIF`: 3 moves the cell and the atoms, 2 moves only the atoms
+- `EDIFFG`: a negative value is the convergence limit for the forces (eV/Å)
+
+`POSCAR`: the structure. The second line is a scale factor for the whole cell (Å).
+
+```text
+Si, diamond structure
+5.431
+0.0 0.5 0.5
+0.5 0.0 0.5
+0.5 0.5 0.0
+Si
+2
+Direct
+0.00 0.00 0.00
+0.25 0.25 0.25
+```
+
+`KPOINTS`: the *k*-point mesh.
+
+```text
+Regular mesh
+0
+Gamma
+8 8 8
+0 0 0
+```
+
+`POTCAR`: the PAW data of each element. Join the files supplied with VASP in the order of the elements in POSCAR. In a wrong order, the atoms are calculated as other elements. The files are licensed and must not be published or passed on.
+
+```text
+mpirun -np 16 vasp_std > vasp.out
+```
+
+The optimized structure is in `CONTCAR`. To continue, copy `CONTCAR` to `POSCAR`.
+
+## 3. Quantum ESPRESSO
+
+The structure, the *k*-points and the settings go into one file, `si.in`. The pseudopotentials go into the folder given as `pseudo_dir`.
+
+```text
+&CONTROL
+  calculation = 'vc-relax'
+  prefix = 'si'
+  pseudo_dir = './pseudo'
+  outdir = './tmp'
+/
+&SYSTEM
+  ibrav = 0
+  nat = 2
+  ntyp = 1
+  ecutwfc = 50
+  ecutrho = 400
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+/
+&IONS
+/
+&CELL
+/
+ATOMIC_SPECIES
+Si 28.085 Si.pbe-n-rrkjus_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+0.0000 2.7155 2.7155
+2.7155 0.0000 2.7155
+2.7155 2.7155 0.0000
+ATOMIC_POSITIONS crystal
+Si 0.00 0.00 0.00
+Si 0.25 0.25 0.25
+K_POINTS automatic
+8 8 8 0 0 0
+```
+
+- `ecutwfc`: cutoff for the wavefunctions (Ry). 50 Ry is 680 eV
+- `ecutrho`: cutoff for the density (Ry). The default is 4 times `ecutwfc`. Ultrasoft pseudopotentials need 8 to 12 times
+- `conv_thr`: convergence of the electronic state (Ry). It is for the whole system, so it is stricter the more atoms there are
+- `ATOMIC_SPECIES`: element, atomic mass, file name of the pseudopotential
+- `K_POINTS`: size of the mesh, and whether to shift it (0 or 1)
+
+For metals, add for example `occupations = 'smearing'`, `smearing = 'cold'` and `degauss = 0.02` to `&SYSTEM`.
+
+A safe way to choose pseudopotentials is a list with recommended cutoffs, such as [SSSP](https://sssp.materialscloud.org/).
+
+```text
+mpirun -np 16 pw.x -in si.in > si.out
+```
+
+## 4. Matching settings
+
+Table 1. How to ask for the same thing.
+
+| Setting | VASP | Quantum ESPRESSO |
+| :--- | :--- | :--- |
+| Energy only | `NSW = 0` | `calculation = 'scf'` |
+| Optimize the atoms | `IBRION = 2`, `ISIF = 2` | `calculation = 'relax'` |
+| Optimize the cell and the atoms | `IBRION = 2`, `ISIF = 3` | `calculation = 'vc-relax'` |
+| Convergence of the forces | `EDIFFG` (eV/Å) | `forc_conv_thr` (Ry/bohr) |
+| D3(BJ) | `IVDW = 12` | `vdw_corr = 'dft-d3'`, `dftd3_version = 4` |
+| Spin polarization | `ISPIN = 2`, `MAGMOM` | `nspin = 2`, `starting_magnetization` |
+| DFT+*U* | `LDAU` and others | `HUBBARD` card |
+| Dipole correction | `LDIPOL`, `IDIPOL` | `tefield`, `dipfield`, `edir` |
+| Fixed atoms | `Selective dynamics` and `F` | `0 0 0` after the coordinates |
+
+For forces, 1 Ry/bohr = 25.7 eV/Å. The default of QE, 10<sup>−3</sup>, is about 0.026 eV/Å.
+
+The result of a spin-polarized calculation depends on the starting magnetic moments. The default in QE is 0, so always set them.
+
+## 5. Checking the results
+
+Table 2. What to look for in the output.
+
+| Question | VASP | Quantum ESPRESSO |
+| :--- | :--- | :--- |
+| Did it reach the end? | List of timings at the end of `OUTCAR` | `JOB DONE` |
+| Did the optimization converge? | `reached required accuracy` | `Begin final coordinates` |
+| Energy | `energy(sigma->0)` in `OUTCAR` | `total energy` in the line starting with `!` |
+| Optimized structure | `CONTCAR` | After `Begin final coordinates` |
+| Stress | `external pressure` | `P=` |
+
+- Did the electronic state converge at every step? In VASP, a step that stopped at `NELM` iterations did not
+- Did the optimization stop at the maximum number of steps (`NSW`, `nstep`)?
+- Are the cutoff and the *k*-points [converged](PERIODIC_SYSTEMS.md#4-checking-convergence)?
+
+When the cell moves, the set of plane waves stays that of the first cell, which causes an error in the stress. Use a higher cutoff, and in VASP optimize once more from `CONTCAR`. At the end, calculate the energy again with the structure fixed.
+
+## 6. Band structure
+
+Both programs need 2 calculations.
+
+1. Converge the density with a normal *k*-point mesh
+2. Fix the density and calculate the bands along lines between points of high symmetry
+
+For the second one, VASP uses `ICHARG = 11` and a `KPOINTS` file in line mode, and QE uses `calculation = 'bands'` and `K_POINTS crystal_b`. In QE, `bands.x` then sorts the data. Choose a path that fits the unit cell you use.
+
+## 7. Before comparing values
+
+- The total energy depends on the pseudopotentials. Values from VASP and QE cannot be compared directly, and calculations with different pseudopotentials cannot be subtracted
+- What can be compared: lattice constants, reaction and adsorption energies, band gaps and the like
+- For one element, there are pseudopotentials with different numbers of electrons. In VASP, they are marked `_pv` or `_sv`
+- A cutoff value cannot be carried over from one program to the other. Check the convergence for each pseudopotential
+
+## 8. In MoleditPy
+
+Table 3. Plugins for these programs.
+
+| Task | Plugin |
+| :--- | :--- |
+| Build crystals and surfaces | [Cell Editor](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Cell%20Editor), [Slab Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Slab%20Builder) |
+| Write the input | [VASP Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=VASP%20Input%20Generator), [Quantum ESPRESSO Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Quantum%20ESPRESSO%20Input%20Generator) |
+| View the results | [VASP Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=VASP%20Result%20Analyzer), [Quantum ESPRESSO Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Quantum%20ESPRESSO%20Result%20Analyzer) |
+| Send jobs to a computer | [Job Manager](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Job%20Manager) |
+
+## Official manuals
+
+This page covers only the common part. For details and the current syntax, see the official manuals.
+
+- [VASP Wiki](https://www.vasp.at/wiki/)
+- [Input description of pw.x](https://www.quantum-espresso.org/Doc/INPUT_PW.html)
