@@ -14,6 +14,7 @@ Terms and the sections that explain them.
 - Adsorption: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
 - AIMD: [Molecular dynamics](MOLECULAR_DYNAMICS.md#8-aimd)
 - AIMNet2: [Machine-learning potentials](ML_POTENTIALS.md#4-general-purpose-models)
+- Axilrod–Teller term: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#many-body-dispersion)
 
 ## B
 
@@ -25,6 +26,7 @@ Terms and the sections that explain them.
 - Binding energy: [Intermolecular forces](INTERMOLECULAR.md#3-binding-energies)
 - Bloch's theorem: [Periodic systems](PERIODIC_SYSTEMS.md#2-blochs-theorem-and-k-points)
 - Born effective charge: [Periodic systems: details](PERIODIC_DETAILS.md#polar-crystals)
+- Born model: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#born-and-onsager)
 - Born–Oppenheimer approximation: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
 - Brillouin's theorem: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#1-operators-and-matrix-elements)
 - Brillouin zone: [Periodic systems: details](PERIODIC_DETAILS.md#reciprocal-lattice-and-brillouin-zone)
@@ -36,6 +38,7 @@ Terms and the sections that explain them.
 - CASPT2: [Wavefunction methods](WAVEFUNCTION.md#adding-dynamic-correlation)
 - CASSCF: [Electronic structure](ELECTRONIC_STRUCTURE.md#multireference-methods), [Wavefunction methods](WAVEFUNCTION.md#casscf)
 - CCSD(T): [Electronic structure](ELECTRONIC_STRUCTURE.md#coupled-cluster-ccsdt), [Wavefunction methods](WAVEFUNCTION.md#4-coupled-cluster)
+- Charge penetration: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#1-electrostatics)
 - Charge-transfer state: [Excited states in detail](EXCITED_DETAILS.md#charge-transfer-at-long-distance)
 - Chemical accuracy: [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - Coarse-grained models: [A map of the field](MAP.md#2-how-to-get-the-energy)
@@ -82,6 +85,7 @@ Terms and the sections that explain them.
 - Effective core potential: [Electronic structure](ELECTRONIC_STRUCTURE.md#how-to-include-them)
 - El-Sayed's rule: [Excited states in detail](EXCITED_DETAILS.md#spinorbit-coupling)
 - Energetic span: [Reactions in detail](REACTION_DETAILS.md#catalytic-cycles)
+- Energy decomposition: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#5-energy-decomposition)
 - Ensembles: [Molecular dynamics](MOLECULAR_DYNAMICS.md#ensembles)
 - Entropy: [Intermolecular forces](INTERMOLECULAR.md#free-energy)
 - Equation of state: [Periodic systems: details](PERIODIC_DETAILS.md#equation-of-state)
@@ -102,6 +106,7 @@ Terms and the sections that explain them.
 ## G
 
 - Gaussian (program): [ORCA, Gaussian and xTB](INPUT_MOLECULE.md#3-gaussian)
+- Generalized Born model: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#cavities-in-the-shape-of-the-molecule)
 - GFN-FF: [Electronic structure](ELECTRONIC_STRUCTURE.md#choosing-a-gfn-method)
 - GFN2-xTB: [Electronic structure](ELECTRONIC_STRUCTURE.md#choosing-a-gfn-method)
 - GGA: [DFT](DFT.md#gga)
@@ -115,6 +120,7 @@ Terms and the sections that explain them.
 - Hessian: [Reactions in detail](REACTION_DETAILS.md#the-hessian-and-normal-modes)
 - Hohenberg–Kohn theorems: [DFT](DFT.md#3-the-hohenbergkohn-theorems)
 - Hybrid functionals: [DFT](DFT.md#hybrid-functionals)
+- Hydrogen bond: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#hydrogen-bonds-and-stacking)
 
 ## I
 
@@ -153,6 +159,7 @@ Terms and the sections that explain them.
 - Metadynamics: [Molecular dynamics](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events)
 - Monte Carlo: [Molecular dynamics](MOLECULAR_DYNAMICS.md#monte-carlo)
 - MP2: [Electronic structure](ELECTRONIC_STRUCTURE.md#perturbation-theory-mp2), [Wavefunction methods](WAVEFUNCTION.md#3-perturbation-theory-mp2)
+- Multipole expansion: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#1-electrostatics)
 - Multireference methods: [Electronic structure](ELECTRONIC_STRUCTURE.md#multireference-methods)
 
 ## N
@@ -182,8 +189,10 @@ Terms and the sections that explain them.
 - PAW: [Periodic systems: details](PERIODIC_DETAILS.md#pseudopotentials-and-paw)
 - Periodic boundaries: [Molecular dynamics](MOLECULAR_DYNAMICS.md#3-periodic-boundaries-and-long-range-forces)
 - Phonons: [Periodic systems: details](PERIODIC_DETAILS.md#7-phonons), [QE and VASP](INPUT_PERIODIC.md#7-density-of-states-and-phonons)
+- p*K*<sub>a</sub>: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#acidity-and-redox-potentials)
 - Plane waves: [Periodic systems](PERIODIC_SYSTEMS.md#3-plane-waves-and-the-cutoff)
 - PM7: [Electronic structure](ELECTRONIC_STRUCTURE.md#two-families)
+- Polarizability: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#2-induction)
 - Polarization functions: [Electronic structure](ELECTRONIC_STRUCTURE.md#polarization-functions)
 - Potential energy surface: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
 - Pseudopotentials: [Periodic systems: details](PERIODIC_DETAILS.md#pseudopotentials-and-paw)
@@ -198,12 +207,14 @@ Terms and the sections that explain them.
 
 - Radial distribution function: [Molecular dynamics](MOLECULAR_DYNAMICS.md#6-what-can-be-obtained)
 - Range-separated functionals: [DFT](DFT.md#range-separated-functionals)
+- Redox potential: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#acidity-and-redox-potentials)
 - Relativistic effects: [Electronic structure](ELECTRONIC_STRUCTURE.md#9-relativistic-effects)
 - Roothaan–Hall equation: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#2-the-hartreefock-equations)
 - Rydberg state: [Excited states in detail](EXCITED_DETAILS.md#4-valence-rydberg-and-charge-transfer-states)
 
 ## S
 
+- SAPT: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#5-energy-decomposition)
 - Schrödinger equation: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
 - Second quantization: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#1-operators-and-matrix-elements)
 - Selectivity: [Reactions in detail](REACTION_DETAILS.md#selectivity-and-errors)
@@ -215,8 +226,10 @@ Terms and the sections that explain them.
 - Slater–Condon rules: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#1-operators-and-matrix-elements)
 - SMD: [Intermolecular forces](INTERMOLECULAR.md#continuum-models), [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - Smearing: [Periodic systems: details](PERIODIC_DETAILS.md#metals-and-smearing)
+- Solvation free energy: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#9-solvation-free-energies)
 - Spin contamination: [DFT in detail](DFT_DETAILS.md#spin-contamination)
 - Spin–orbit coupling: [Electronic structure](ELECTRONIC_STRUCTURE.md#9-relativistic-effects)
+- Stacking: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#hydrogen-bonds-and-stacking)
 - Standard state: [Molecules](MOLECULE.md#5-kinds-of-energy)
 - Static correlation: [Electronic structure](ELECTRONIC_STRUCTURE.md#2-hartreefock)
 - Statistical error: [Molecular dynamics](MOLECULAR_DYNAMICS.md#statistical-error)
@@ -228,6 +241,7 @@ Terms and the sections that explain them.
 
 - TDA: [Excited states in detail](EXCITED_DETAILS.md#2-linear-response-and-td-dft)
 - TD-DFT: [Electronic structure](ELECTRONIC_STRUCTURE.md#8-excited-states)
+- Thermodynamic cycle: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#acidity-and-redox-potentials)
 - Thermostat: [Molecular dynamics](MOLECULAR_DYNAMICS.md#ensembles)
 - Time step: [Molecular dynamics](MOLECULAR_DYNAMICS.md#time-step)
 - Transition state: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
