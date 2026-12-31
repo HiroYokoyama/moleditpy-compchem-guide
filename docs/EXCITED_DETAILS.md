@@ -281,13 +281,24 @@ The measured absorption maxima [19] are compared with the first strong band from
 | Anthracene | cyclohexane | 356 | 432 | 397 | 387 | 358 | 362 | 351 |
 | Perylene | cyclohexane | 436 | 505 | 465 | 452 | 416 | 420 | 404 |
 | Coumarin 1 | ethanol | 373 | 414 | 364 | 353 | 329 | 328 | 318 |
-| Mean absolute error (eV) | | | 0.54 | 0.31 | 0.26 | 0.16 | 0.19 | 0.20 |
+| DANS | benzene | 432 | 642 | 516 | 486 | 408 | 407 | 379 |
+| Nile red | 1,4-dioxane | 519 | 544 | 496 | 484 | 451 | 452 | 439 |
+| Crystal violet | water | 591 | 574 | 509 | 498 | 470 | 457 | 441 |
+| Mean absolute error (eV) | | | 0.48 | 0.31 | 0.27 | 0.24 | 0.26 | 0.32 |
 
 ![Calculated and measured absorption wavelengths of dyes](../img/dye_wavelengths.png)
 
 Figure 6. The values of the table on a wavelength axis. The vertical bars are the measured absorption maxima.
 
-The more HF exchange, the shorter the wavelength. The best functional differs between molecules: *ω*B97X-D3 and M06-2X are close for stilbene and anthracene, B3LYP for coumarin 1. To choose a functional, first calculate molecules of similar structure whose spectra are known.
+DANS is 4-dimethylamino-4′-nitrostilbene.
+
+The more HF exchange, the shorter the wavelength. The best functional differs between molecules.
+
+- *ω*B97X-D3 and M06-2X are close for stilbene and anthracene, B3LYP for coumarin 1 and Nile red
+- The absorption of DANS involves charge transfer from the dimethylamino group to the nitro group ([Section 4](#4-valence-rydberg-and-charge-transfer-states)). PBE is 0.9 eV too low, while CAM-B3LYP and M06-2X agree within 0.2 eV
+- For the cation crystal violet, every functional gives too short a wavelength. The energy is 0.3 eV too high with B3LYP and 0.7 eV with *ω*B97X-D3
+
+To choose a functional, first calculate molecules of similar structure whose spectra are known.
 
 The same error of 0.1 eV is 7 nm at 300 nm but 29 nm at 600 nm. Compare methods by energy, not by wavelength. The vertical excitation energy is also not exactly the absorption maximum ([Section 3](#3-the-shape-and-strength-of-a-band)).
 
