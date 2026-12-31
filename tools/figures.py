@@ -211,6 +211,7 @@ def sto_gto():
 EXAMPLES = OUT.parent / "examples"
 INK = "#15253c"
 BLUE = "#1f5fa8"
+ORANGE = "#c8641b"
 
 # H-C-C-H angle in degrees and energy in hartree, relaxed scan of ethane with r2SCAN-3c
 ETHANE = [(-60, -79.79184680), (-30, -79.78974712), (0, -79.78743272), (30, -79.78974733), (60, -79.79184785)]
@@ -312,6 +313,133 @@ def rdf():
     print("RDF: first peak", r[g.argmax()], g.max())
 
 
+def chain():
+    """Hueckel levels of open chains of N hydrogen atoms, and the band of the infinite chain."""
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.7), sharey=True, gridspec_kw={"width_ratios": [1.25, 1]})
+    sizes = [2, 4, 8, 16, 32]
+    for x, n in enumerate(sizes):
+        for j in range(1, n + 1):
+            e = -2 * np.cos(np.pi * j / (n + 1))
+            a.plot([x - 0.32, x + 0.32], [e, e], color=BLUE if j <= n // 2 else ORANGE, lw=1.6 if n < 16 else 1.1)
+    a.set_xticks(range(len(sizes)), sizes)
+    a.set_xlabel("Number of atoms $N$")
+    a.set_ylabel(r"$(\varepsilon - \alpha)\,/\,|\beta|$")
+    k = np.linspace(-1, 1, 201)
+    e = -2 * np.cos(np.pi * k)
+    b.plot(k, np.where(np.abs(k) <= 0.5, e, np.nan), color=BLUE, lw=2)
+    for side in (k <= -0.5, k >= 0.5):
+        b.plot(k[side], e[side], color=ORANGE, lw=2)
+    b.set_xticks([-1, 0, 1], ["\u2212\u03c0/$a$", "0", "\u03c0/$a$"])
+    b.set_xlabel("$k$")
+    b.text(0, -0.9, "bonding", ha="center", color=INK, fontsize=10)
+    b.text(0, 1.6, "antibonding", ha="center", color=INK, fontsize=10)
+    for ax in (a, b):
+        plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "chain_band.png", dpi=130)
+
+
+def qe_energy(name):
+    """Total energy in Ry from the output of pw.x."""
+    text = (EXAMPLES / "qe_convergence" / (name + ".out")).read_text()
+    return float(re.findall(r"^!.*=\s*(\S+) Ry", text, re.M)[-1])
+
+
+def convergence():
+    mev = 13605.693
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.6, 3.7), sharey=True)
+    cut = [15, 20, 25, 30, 35, 40, 50, 60]
+    e = {c: (qe_energy(f"ecut_{c}_5.4709"), qe_energy(f"ecut_{c}_5.3600")) for c in cut + [80]}
+    total = [(e[c][0] - e[80][0]) * mev / 2 for c in cut]
+    diff = [abs((e[c][1] - e[c][0]) - (e[80][1] - e[80][0])) * mev / 2 for c in cut]
+    a.semilogy(cut, total, "-o", color=BLUE, lw=1.8, ms=5)
+    a.semilogy(cut, diff, "-s", color=ORANGE, lw=1.8, ms=5)
+    a.text(27, 9, "total energy", color=INK, fontsize=10)
+    a.text(15, 0.07, "energy\ndifference", color=INK, fontsize=10)
+    a.set_xlabel("Cutoff (Ry)")
+    a.set_ylabel("Error (meV per atom)")
+    a.set_title("(a) silicon, cutoff", fontsize=11, color=INK)
+    n_si, n_cu = [2, 3, 4, 5, 6, 8, 10, 12], [2, 3, 4, 5, 6, 8, 10, 12, 14, 16]
+    si = [abs(qe_energy(f"ksi_{n}") - qe_energy("ksi_14")) * mev / 2 for n in n_si]
+    cu = [abs(qe_energy(f"kcu_{n}") - qe_energy("kcu_20")) * mev for n in n_cu]
+    b.semilogy(n_si, si, "-o", color=BLUE, lw=1.8, ms=5)
+    b.semilogy(n_cu, cu, "-s", color=ORANGE, lw=1.8, ms=5)
+    b.text(6.0, 2.2, "Si", color=INK, fontsize=11, ha="right")
+    b.text(10.4, 19, "Cu", color=INK, fontsize=11)
+    b.set_xlabel("$N$ of the $N$ \u00d7 $N$ \u00d7 $N$ grid")
+    b.set_title("(b) $k$ points", fontsize=11, color=INK)
+    b.set_xticks(range(2, 17, 2))
+    for ax in (a, b):
+        ax.axhline(1, color="#8d939c", lw=1, ls="--", zorder=0)
+        ax.yaxis.set_major_formatter(lambda v, _: f"{v:g}")
+        ax.tick_params(labelleft=True)
+        plain(ax)
+    a.text(60, 1.15, "1 meV", color="#5b616b", fontsize=9, ha="right")
+    a.set_ylim(0.007, 3000)
+    fig.tight_layout()
+    fig.savefig(OUT / "convergence.png", dpi=130)
+    print("Convergence: Si 30 Ry %.1f, difference %.2f; N=10 %.2f; Cu N=16 %.2f meV" % (total[3], diff[3], si[6], cu[-1]))
+
+
+def dos():
+    folder = EXAMPLES / "qe_dos"
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.7))
+    for ax, name, title in zip(axes, ("si", "cu"), ("silicon", "copper")):
+        lines = (folder / (name + ".dos")).read_text().splitlines()
+        e, d, n = np.array([row.split() for row in lines[1:]], float).T
+        zero = float(re.search(r"EFermi =\s*(\S+)", lines[0])[1])
+        if name == "si":  # top of the occupied bands: the last energy below the gap with states
+            zero = e[(n < 7.999) & (d > 1e-3)].max()
+        x = e - zero
+        ax.plot(x, d, color=BLUE, lw=1.4)
+        ax.fill_between(x, d, where=x <= 0.001, color=BLUE, alpha=0.25, lw=0)
+        ax.axvline(0, color="#8d939c", lw=1, ls="--", zorder=0)
+        ax.set_xlim(-13 if name == "si" else -10, 6)
+        ax.set_ylim(0, None)
+        ax.set_title(title, fontsize=11, color=INK)
+        ax.set_xlabel("Energy (eV)")
+        plain(ax)
+    axes[1].text(-6.0, 2.9, "3d", color=INK, fontsize=11)
+    axes[0].set_ylabel("States per eV and unit cell")
+    fig.tight_layout()
+    fig.savefig(OUT / "dos.png", dpi=130)
+
+
+def phonon():
+    folder = EXAMPLES / "qe_phonon"
+    head, body = (folder / "si.freq").read_text().split("/", 1)
+    nb, nk = map(int, re.search(r"nbnd=\s*(\d+), nks=\s*(\d+)", head).groups())
+    w = np.array(body.split(), float).reshape(nk, 4 + nb)
+    q, w = w[:, :3], w[:, 4:]
+    step = np.linalg.norm(np.diff(q, axis=0), axis=1)
+    step[102] = 0  # X and U, K lie side by side: the path jumps to an equivalent point
+    x = np.concatenate([[0], np.cumsum(step)])
+    fig, (a, b) = plt.subplots(1, 2, figsize=(6.8, 4.2), sharey=True, gridspec_kw={"width_ratios": [4, 1]})
+    a.plot(x, w, color=BLUE, lw=1.7)
+    ticks = [x[0], x[40], x[86], x[102], x[-1]]
+    for t in ticks[1:-1]:
+        a.axvline(t, color="#b5b9c0", lw=0.8, zorder=0)
+    a.set_xticks(ticks, ["L", "\u0393", "X", "U, K", "\u0393"])
+    a.set_xlim(x[0], x[-1])
+    a.set_ylim(0, 530)
+    a.set_ylabel("Frequency (cm$^{-1}$)")
+    mid = 63
+    a.text(x[mid], w[mid, 0] - 34, "TA", color=INK, fontsize=10)
+    a.text(x[mid] - 0.02, w[mid, 2] + 14, "LA", color=INK, fontsize=10, ha="right")
+    a.text(x[mid], 503, "optical", color=INK, fontsize=10)
+    d = np.loadtxt(folder / "si.phdos")
+    b.plot(d[:, 1], d[:, 0], color=BLUE, lw=1.3)
+    b.fill_betweenx(d[:, 0], d[:, 1], color=BLUE, alpha=0.2, lw=0)
+    b.set_xticks([])
+    b.set_xlim(0, None)
+    b.set_xlabel("DOS")
+    for ax in (a, b):
+        plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "si_phonon.png", dpi=130)
+    print("Phonons: optical at Gamma %.0f, TA at X %.0f cm-1" % (w[40, -1], w[86, 0]))
+
+
 if __name__ == "__main__":
     scales()
     ladder()
@@ -323,3 +451,7 @@ if __name__ == "__main__":
     irc()
     bands()
     rdf()
+    chain()
+    convergence()
+    dos()
+    phonon()

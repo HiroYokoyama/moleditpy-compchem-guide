@@ -12,8 +12,9 @@ This page shows the input for two programs side by side, and how to read the res
 - [4. Matching settings](#4-matching-settings)
 - [5. Checking the results](#5-checking-the-results)
 - [6. Band structure](#6-band-structure)
-- [7. Before comparing values](#7-before-comparing-values)
-- [8. In MoleditPy](#8-in-moleditpy)
+- [7. Density of states and phonons](#7-density-of-states-and-phonons)
+- [8. Before comparing values](#8-before-comparing-values)
+- [9. In MoleditPy](#9-in-moleditpy)
 - [Official manuals](#official-manuals)
 
 ## 1. Differences
@@ -155,6 +156,8 @@ Table 2. How to ask for the same thing.
 | Spin polarization | `nspin = 2`, `starting_magnetization` | `ISPIN = 2`, `MAGMOM` |
 | DFT+*U* | `HUBBARD` card | `LDAU` and others |
 | Dipole correction | `tefield`, `dipfield`, `edir` | `LDIPOL`, `IDIPOL` |
+| Smearing | `occupations = 'smearing'`, `smearing`, `degauss` (Ry) | `ISMEAR`, `SIGMA` (eV) |
+| Tetrahedron method | `occupations = 'tetrahedra_opt'` | `ISMEAR = -5` |
 | Fixed atoms | `0 0 0` after the coordinates | `Selective dynamics` and `F` |
 
 For forces, 1 Ry/bohr = 25.7 eV/Å. The default of QE, 10<sup>−3</sup>, is about 0.026 eV/Å.
@@ -188,14 +191,91 @@ Both programs need 2 calculations.
 
 For the second one, QE uses `calculation = 'bands'` and `K_POINTS crystal_b` or `tpiba_b`, and VASP uses `ICHARG = 11` and a `KPOINTS` file in line mode. In QE, `bands.x` then sorts the data. Choose a path that fits the unit cell you use.
 
-## 7. Before comparing values
+## 7. Density of states and phonons
+
+### Density of states
+
+1. Converge the density as usual
+2. Calculate the orbital energies on a finer grid with the tetrahedron method: `calculation = 'nscf'` and `occupations = 'tetrahedra_opt'` in QE, `ICHARG = 11` and `ISMEAR = -5` in VASP
+3. In QE, run `dos.x`, or `projwfc.x` for the contribution of each orbital. VASP writes `DOSCAR`; `LORBIT = 11` adds the contributions
+
+```text
+&DOS
+  prefix = 'si'
+  outdir = './tmp'
+  fildos = 'si.dos'
+  DeltaE = 0.05
+/
+```
+
+### Phonons with Quantum ESPRESSO
+
+After an SCF calculation with a strict limit such as `conv_thr = 1.0d-12`, run three programs. The meaning of each step is explained in [Phonons](PERIODIC_SYSTEMS.md#7-phonons).
+
+`ph.in`, linear response on a grid of *q* points. The first line is a title.
+
+```text
+Phonons of silicon
+&INPUTPH
+  prefix = 'si'
+  outdir = './tmp'
+  fildyn = 'si.dyn'
+  ldisp = .true.
+  nq1 = 4, nq2 = 4, nq3 = 4
+  tr2_ph = 1.0d-15
+/
+```
+
+`q2r.in`, conversion to force constants.
+
+```text
+&INPUT
+  fildyn = 'si.dyn'
+  zasr = 'crystal'
+  flfrc = 'si.fc'
+/
+```
+
+`matdyn.in`, frequencies along lines. The number after each point is the number of steps to the next one.
+
+```text
+&INPUT
+  asr = 'crystal'
+  flfrc = 'si.fc'
+  flfrq = 'si.freq'
+  q_in_band_form = .true.
+/
+3
+0.5 0.5 0.5 40
+0.0 0.0 0.0 46
+0.0 1.0 0.0 1
+```
+
+```text
+mpirun -np 16 ph.x -in ph.in > ph.out
+q2r.x < q2r.in > q2r.out
+matdyn.x < matdyn.in > matdyn.out
+```
+
+- The *q* grid must divide the *k* grid: 4 × 4 × 4 goes with 8 × 8 × 8
+- For the density of states, use `dos = .true.` and `nk1`, `nk2`, `nk3` in `matdyn.in`
+- For insulators, `ph.x` with `ldisp` also gives the Born effective charges and the permittivity at Γ. For Γ alone, set `epsil = .true.`. In polar crystals they are needed for the LO–TO splitting
+- `asr` and `zasr` set the acoustic modes at Γ to 0
+
+### Phonons with VASP
+
+`IBRION = 6` uses finite displacements and `IBRION = 8` linear response. Both give the frequencies at Γ of the cell in `POSCAR`; to obtain the force constants for other *q* points, use a supercell. `LEPSILON = .TRUE.` gives the Born effective charges and the permittivity. For the dispersion, [phonopy](https://phonopy.github.io/phonopy/) is the usual tool; it also works with QE.
+
+The files for the density of states and the phonons of silicon, and the convergence tests, are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples).
+
+## 8. Before comparing values
 
 - The total energy depends on the pseudopotentials. Values from QE and VASP cannot be compared directly, and calculations with different pseudopotentials cannot be subtracted
 - What can be compared: lattice constants, reaction and adsorption energies, band gaps and the like
 - For one element, there are pseudopotentials with different numbers of electrons. In VASP, they are marked `_pv` or `_sv`
 - A cutoff value cannot be carried over from one program to the other. Check the convergence for each pseudopotential
 
-## 8. In MoleditPy
+## 9. In MoleditPy
 
 Table 4. Plugins for these programs.
 

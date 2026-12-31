@@ -12,8 +12,9 @@
 - [4. 設定の対応](#4-設定の対応)
 - [5. 結果の確認](#5-結果の確認)
 - [6. バンド構造](#6-バンド構造)
-- [7. 値を比べるときの注意](#7-値を比べるときの注意)
-- [8. MoleditPy で使う](#8-moleditpy-で使う)
+- [7. 状態密度とフォノン](#7-状態密度とフォノン)
+- [8. 値を比べるときの注意](#8-値を比べるときの注意)
+- [9. MoleditPy で使う](#9-moleditpy-で使う)
 - [公式の説明書](#公式の説明書)
 
 ## 1. 違い
@@ -155,6 +156,8 @@ mpirun -np 16 vasp_std > vasp.out
 | スピン分極 | `nspin = 2`、`starting_magnetization` | `ISPIN = 2`、`MAGMOM` |
 | DFT+*U* | `HUBBARD` の欄 | `LDAU` など |
 | 双極子補正 | `tefield`、`dipfield`、`edir` | `LDIPOL`、`IDIPOL` |
+| スメアリング | `occupations = 'smearing'`、`smearing`、`degauss`（Ry） | `ISMEAR`、`SIGMA`（eV） |
+| テトラヘドロン法 | `occupations = 'tetrahedra_opt'` | `ISMEAR = -5` |
 | 原子の固定 | 座標の後ろに `0 0 0` | `Selective dynamics` と `F` |
 
 力の単位は 1 Ry/bohr = 25.7 eV/Å です。QE の既定値 10<sup>−3</sup> は、約 0.026 eV/Å になります。
@@ -188,14 +191,91 @@ mpirun -np 16 vasp_std > vasp.out
 
 2 回目の設定は、QE では `calculation = 'bands'` と `K_POINTS crystal_b` か `tpiba_b`、VASP では `ICHARG = 11` と、線に沿って点を取る形式（line mode）の `KPOINTS` です。QE では、続けて `bands.x` でデータを整理します。経路は、使っている単位胞に合ったものを選びます。
 
-## 7. 値を比べるときの注意
+## 7. 状態密度とフォノン
+
+### 状態密度
+
+1. 普通に電子密度を収束させる
+2. 細かい格子で、テトラヘドロン法を使って軌道エネルギーを求める。QE では `calculation = 'nscf'` と `occupations = 'tetrahedra_opt'`、VASP では `ICHARG = 11` と `ISMEAR = -5`
+3. QE では続けて `dos.x` を実行する。軌道ごとの寄与は `projwfc.x` で求める。VASP では `DOSCAR` に書き出され、`LORBIT = 11` で寄与も加わる
+
+```text
+&DOS
+  prefix = 'si'
+  outdir = './tmp'
+  fildos = 'si.dos'
+  DeltaE = 0.05
+/
+```
+
+### Quantum ESPRESSO でのフォノン
+
+`conv_thr = 1.0d-12` のような厳しい条件で SCF を計算してから、3 つのプログラムを順に実行します。それぞれの意味は[フォノンの説明](PERIODIC_SYSTEMS_JP.md#7-フォノン)にあります。
+
+`ph.in`：格子状の *q* 点での線形応答。1 行目は題名です。
+
+```text
+Phonons of silicon
+&INPUTPH
+  prefix = 'si'
+  outdir = './tmp'
+  fildyn = 'si.dyn'
+  ldisp = .true.
+  nq1 = 4, nq2 = 4, nq3 = 4
+  tr2_ph = 1.0d-15
+/
+```
+
+`q2r.in`：力の定数への変換。
+
+```text
+&INPUT
+  fildyn = 'si.dyn'
+  zasr = 'crystal'
+  flfrc = 'si.fc'
+/
+```
+
+`matdyn.in`：線に沿った振動数。各点の後ろの数は、次の点までの分割数です。
+
+```text
+&INPUT
+  asr = 'crystal'
+  flfrc = 'si.fc'
+  flfrq = 'si.freq'
+  q_in_band_form = .true.
+/
+3
+0.5 0.5 0.5 40
+0.0 0.0 0.0 46
+0.0 1.0 0.0 1
+```
+
+```text
+mpirun -np 16 ph.x -in ph.in > ph.out
+q2r.x < q2r.in > q2r.out
+matdyn.x < matdyn.in > matdyn.out
+```
+
+- *q* 点の格子は、*k* 点の格子を割り切る大きさにする。4 × 4 × 4 なら、*k* 点は 8 × 8 × 8 など
+- 状態密度を求めるには、`matdyn.in` で `dos = .true.` と `nk1`、`nk2`、`nk3` を指定する
+- 絶縁体では、`ldisp` を使うと、`ph.x` は Γ 点でボルン有効電荷と誘電率も求める。Γ 点だけの計算では `epsil = .true.` を指定する。極性のある結晶では、LO–TO 分裂に必要
+- `asr` と `zasr` は、Γ 点の音響モードを 0 に補正する設定
+
+### VASP でのフォノン
+
+`IBRION = 6` は有限変位法、`IBRION = 8` は線形応答です。どちらも `POSCAR` の単位胞の Γ 点での振動数を求めます。ほかの *q* 点に必要な力の定数を得るには、スーパーセルを使います。`LEPSILON = .TRUE.` でボルン有効電荷と誘電率が求まります。分散を求めるときは、[phonopy](https://phonopy.github.io/phonopy/) がよく使われます。phonopy は QE でも使えます。
+
+ケイ素の状態密度とフォノン、収束の確認に使ったファイルは [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples) に置いてあります。
+
+## 8. 値を比べるときの注意
 
 - 全エネルギーは擬ポテンシャルで変わる。QE と VASP の値を直接比べることも、擬ポテンシャルの違う計算の差をとることもできない
 - 比べられるのは、格子定数、反応や吸着のエネルギー、バンドギャップなど
 - 同じ元素でも、扱う電子の数が違う擬ポテンシャルがある。VASP では `_pv` や `_sv` が付く
 - カットオフの数値は、2 つのプログラムの間でそのまま使えない。擬ポテンシャルごとに収束を確かめる
 
-## 8. MoleditPy で使う
+## 9. MoleditPy で使う
 
 表 4. 使えるプラグイン。
 

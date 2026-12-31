@@ -10,7 +10,7 @@ Terms and the sections that explain them.
 
 - Active learning: [Machine-learning potentials](ML_POTENTIALS.md#active-learning)
 - Active space: [Wavefunction methods](WAVEFUNCTION.md#casscf)
-- Adsorption: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
+- Adsorption: [Periodic systems](PERIODIC_SYSTEMS.md#8-surfaces)
 - AIMD: [Molecular dynamics](MOLECULAR_DYNAMICS.md#8-aimd)
 - AIMNet2: [Machine-learning potentials](ML_POTENTIALS.md#4-general-purpose-models)
 
@@ -18,12 +18,14 @@ Terms and the sections that explain them.
 
 - B3LYP: [DFT](DFT.md#hybrid-functionals)
 - Band gap: [Periodic systems](PERIODIC_SYSTEMS.md#why-band-gaps-are-too-small)
-- Band structure: [Periodic systems](PERIODIC_SYSTEMS.md#6-what-can-be-obtained)
+- Band structure: [Periodic systems](PERIODIC_SYSTEMS.md#how-bands-form)
 - Basis set: [Electronic structure](ELECTRONIC_STRUCTURE.md#3-the-lcao-approximation-and-basis-sets), [Molecules](MOLECULE.md#basis-set)
 - Basis set superposition error: [Intermolecular forces](INTERMOLECULAR.md#basis-set-superposition-error-bsse)
 - Binding energy: [Intermolecular forces](INTERMOLECULAR.md#3-binding-energies)
 - Bloch's theorem: [Periodic systems](PERIODIC_SYSTEMS.md#2-blochs-theorem-and-k-points)
+- Born effective charge: [Periodic systems](PERIODIC_SYSTEMS.md#polar-crystals)
 - Born–Oppenheimer approximation: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
+- Brillouin zone: [Periodic systems](PERIODIC_SYSTEMS.md#reciprocal-lattice-and-brillouin-zone)
 
 ## C
 
@@ -47,7 +49,8 @@ Terms and the sections that explain them.
 
 ## D
 
-- Defects: [Periodic systems](PERIODIC_SYSTEMS.md#8-defects-and-disorder)
+- Defects: [Periodic systems](PERIODIC_SYSTEMS.md#9-defects-and-disorder)
+- Density of states: [Periodic systems](PERIODIC_SYSTEMS.md#density-of-states), [QE and VASP](INPUT_PERIODIC.md#7-density-of-states-and-phonons)
 - DFT+*U*: [Periodic systems](PERIODIC_SYSTEMS.md#dftu)
 - DFT: [DFT](DFT.md#4-the-kohnsham-method), [Electronic structure](ELECTRONIC_STRUCTURE.md#5-density-functional-theory-dft)
 - DFTB: [Electronic structure](ELECTRONIC_STRUCTURE.md#two-families)
@@ -65,6 +68,7 @@ Terms and the sections that explain them.
 - Effective core potential: [Electronic structure](ELECTRONIC_STRUCTURE.md#how-to-include-them)
 - Ensembles: [Molecular dynamics](MOLECULAR_DYNAMICS.md#ensembles)
 - Entropy: [Intermolecular forces](INTERMOLECULAR.md#free-energy)
+- Equation of state: [Periodic systems](PERIODIC_SYSTEMS.md#equation-of-state)
 - Equivariant models: [Machine-learning potentials](ML_POTENTIALS.md#2-symmetries-to-respect)
 - Excited states: [Electronic structure](ELECTRONIC_STRUCTURE.md#8-excited-states)
 
@@ -109,9 +113,10 @@ Terms and the sections that explain them.
 ## L
 
 - LAMMPS: [GROMACS, LAMMPS and OpenMM](INPUT_MD.md#6-matching-settings)
-- Lattice constant: [Periodic systems](PERIODIC_SYSTEMS.md#3-plane-waves-and-the-cutoff), [What it can tell you](SCOPE.md#3-how-well-results-agree)
+- Lattice constant: [Periodic systems](PERIODIC_SYSTEMS.md#equation-of-state), [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - LCAO approximation: [Electronic structure](ELECTRONIC_STRUCTURE.md#3-the-lcao-approximation-and-basis-sets)
 - LDA: [DFT](DFT.md#lda)
+- LO–TO splitting: [Periodic systems](PERIODIC_SYSTEMS.md#polar-crystals)
 
 ## M
 
@@ -137,13 +142,14 @@ Terms and the sections that explain them.
 ## P
 
 - Particle mesh Ewald: [Molecular dynamics](MOLECULAR_DYNAMICS.md#3-periodic-boundaries-and-long-range-forces)
-- PAW: [Periodic systems](PERIODIC_SYSTEMS.md#3-plane-waves-and-the-cutoff)
+- PAW: [Periodic systems](PERIODIC_SYSTEMS.md#pseudopotentials-and-paw)
 - Periodic boundaries: [Molecular dynamics](MOLECULAR_DYNAMICS.md#3-periodic-boundaries-and-long-range-forces)
-- Phonons: [Periodic systems](PERIODIC_SYSTEMS.md#6-what-can-be-obtained)
+- Phonons: [Periodic systems](PERIODIC_SYSTEMS.md#7-phonons), [QE and VASP](INPUT_PERIODIC.md#7-density-of-states-and-phonons)
 - Plane waves: [Periodic systems](PERIODIC_SYSTEMS.md#3-plane-waves-and-the-cutoff)
 - PM7: [Electronic structure](ELECTRONIC_STRUCTURE.md#two-families)
 - Polarization functions: [Electronic structure](ELECTRONIC_STRUCTURE.md#polarization-functions)
 - Potential energy surface: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
+- Pseudopotentials: [Periodic systems](PERIODIC_SYSTEMS.md#pseudopotentials-and-paw)
 
 ## Q
 
@@ -163,14 +169,15 @@ Terms and the sections that explain them.
 - Self-interaction error: [DFT](DFT.md#hybrid-functionals), [Electronic structure](ELECTRONIC_STRUCTURE.md#well-known-errors)
 - Semiempirical methods: [Electronic structure](ELECTRONIC_STRUCTURE.md#6-semiempirical-methods)
 - Size consistency: [Wavefunction methods](WAVEFUNCTION.md#truncating-the-expansion)
-- Slab model: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
+- Slab model: [Periodic systems](PERIODIC_SYSTEMS.md#8-surfaces)
 - SMD: [Intermolecular forces](INTERMOLECULAR.md#continuum-models), [What it can tell you](SCOPE.md#3-how-well-results-agree)
+- Smearing: [Periodic systems](PERIODIC_SYSTEMS.md#metals-and-smearing)
 - Spin–orbit coupling: [Electronic structure](ELECTRONIC_STRUCTURE.md#9-relativistic-effects)
 - Standard state: [Molecules](MOLECULE.md#5-kinds-of-energy)
 - Static correlation: [Electronic structure](ELECTRONIC_STRUCTURE.md#2-hartreefock)
 - Statistical error: [Molecular dynamics](MOLECULAR_DYNAMICS.md#statistical-error)
 - STO: [Electronic structure](ELECTRONIC_STRUCTURE.md#sto-and-gto)
-- Surfaces: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
+- Surfaces: [Periodic systems](PERIODIC_SYSTEMS.md#8-surfaces)
 
 ## T
 
@@ -192,6 +199,7 @@ Terms and the sections that explain them.
 
 ## W
 
+- Work function: [Periodic systems](PERIODIC_SYSTEMS.md#work-function)
 - WTMAD-2: [Comparing functionals](DFT_COMPARISON.md#1-what-a-benchmark-measures)
 
 ## X
