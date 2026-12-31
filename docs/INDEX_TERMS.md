@@ -148,7 +148,7 @@ Terms and the sections that explain them.
 ## Q
 
 - QM/MM: [Molecular dynamics](MOLECULAR_DYNAMICS.md#9-qmmm)
-- Quantum ESPRESSO: [VASP and QE](INPUT_PERIODIC.md#3-quantum-espresso)
+- Quantum ESPRESSO: [QE and VASP](INPUT_PERIODIC.md#2-quantum-espresso)
 - quasi-RRHO: [Molecules](MOLECULE.md#5-kinds-of-energy)
 
 ## R
@@ -187,7 +187,7 @@ Terms and the sections that explain them.
 
 ## V
 
-- VASP: [VASP and QE](INPUT_PERIODIC.md#2-vasp)
+- VASP: [QE and VASP](INPUT_PERIODIC.md#3-vasp)
 - Velocity Verlet: [Molecular dynamics](MOLECULAR_DYNAMICS.md#1-solving-the-equations-of-motion)
 
 ## W

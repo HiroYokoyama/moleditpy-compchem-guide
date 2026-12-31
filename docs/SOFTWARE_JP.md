@@ -61,15 +61,15 @@
 
 | プログラム | 利用条件 | 得意なこと |
 | :--- | :--- | :--- |
-| [VASP](https://www.vasp.at/) | 有償 | PAW 法の平面波 DFT。論文での使用例が多い |
 | [Quantum ESPRESSO](https://www.quantum-espresso.org/) | 公開 | 平面波 DFT。フォノンやバンドのツールが付属 |
+| [VASP](https://www.vasp.at/) | 有償 | PAW 法の平面波 DFT。論文での使用例が多い |
 | [CP2K](https://www.cp2k.org/) | 公開 | ガウス関数と平面波の併用。大きい系の AIMD |
 | [ABINIT](https://www.abinit.org/) | 公開 | 平面波 DFT、応答関数、*GW* |
 | [GPAW](https://gpaw.readthedocs.io/) | 公開 | PAW 法。Python と ASE から使う |
 | [SIESTA](https://siesta-project.org/siesta/) | 公開 | 局在した原子軌道の基底。大きい系向き |
 | [Phonopy](https://phonopy.github.io/phonopy/) | 公開 | ほかの DFT の力からフォノンを計算 |
 
-入力の書き方は [VASP と Quantum ESPRESSO の使い方](INPUT_PERIODIC_JP.md)にあります。
+入力の書き方は [Quantum ESPRESSO と VASP の使い方](INPUT_PERIODIC_JP.md)にあります。
 
 ## 5. 分子動力学
 

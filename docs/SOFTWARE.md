@@ -61,15 +61,15 @@ For the input, see [Using ORCA, Gaussian and xTB](INPUT_MOLECULE.md).
 
 | Program | Terms | Known for |
 | :--- | :--- | :--- |
-| [VASP](https://www.vasp.at/) | Paid | Plane-wave DFT with PAW; used in a great many papers |
 | [Quantum ESPRESSO](https://www.quantum-espresso.org/) | Open source | Plane-wave DFT with tools for phonons and bands |
+| [VASP](https://www.vasp.at/) | Paid | Plane-wave DFT with PAW; used in a great many papers |
 | [CP2K](https://www.cp2k.org/) | Open source | Gaussians combined with plane waves; AIMD of large systems |
 | [ABINIT](https://www.abinit.org/) | Open source | Plane-wave DFT, response functions, *GW* |
 | [GPAW](https://gpaw.readthedocs.io/) | Open source | PAW; used from Python through ASE |
 | [SIESTA](https://siesta-project.org/siesta/) | Open source | Localized atomic orbitals; suits large systems |
 | [Phonopy](https://phonopy.github.io/phonopy/) | Open source | Phonons from the forces of other DFT programs |
 
-For the input, see [Using VASP and Quantum ESPRESSO](INPUT_PERIODIC.md).
+For the input, see [Using Quantum ESPRESSO and VASP](INPUT_PERIODIC.md).
 
 ## 5. Molecular dynamics
 
