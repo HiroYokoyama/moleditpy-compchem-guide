@@ -172,7 +172,7 @@ Scaling methods with too narrow a distribution can also move energy from vibrati
 
 ### Barostats
 
-The Parrinello–Rahman method treats the box vectors as particles with a mass, so the shape can change, as crystals need [16]. It oscillates if the start is far from equilibrium. Stochastic cell rescaling adds a random term to the Berendsen barostat; it can be used for both equilibration and production [17]. With a correct method, the fluctuation of the volume gives the isothermal compressibility:
+A run at constant pressure and temperature (NPT) needs a barostat as well as a thermostat. It changes the volume of the box to keep the average pressure at the target. The Parrinello–Rahman method treats the box vectors as particles with a mass, so the shape can change, as crystals need [16]. It oscillates if the start is far from equilibrium. Stochastic cell rescaling adds a random term to the Berendsen barostat; it can be used for both equilibration and production [17]. With a correct method, the fluctuation of the volume gives the isothermal compressibility:
 
 $$
 \kappa_T = \frac{\langle V^2\rangle - \langle V\rangle^2}{k_{\mathrm{B}}T\,\langle V\rangle}
