@@ -4,6 +4,7 @@
 | :--- | :--- | :--- |
 | `orca_water/` | ORCA 6.1.1 | Optimization and frequencies of water, PBE0-D3(BJ)/def2-TZVP with SMD |
 | `xtb_water/` | xtb 6.7.1 | `xtb water.xyz --ohess tight --alpb water --chrg 0 --uhf 0 -P 4` |
+| `xtb_hcn/` | xtb 6.7.1 | HCN (`--opt`) and the transition state to HNC at the PBE0 structure (single point), with `--gfn 1` and `--gfn 2` |
 | `gromacs_water/` | GROMACS 2025.3 | Liquid water, SPC/E: minimization, NVT, NPT and 2 ns of production. `run.txt` lists the main results |
 | `orca_hcn_irc/` | ORCA 6.1.1 | Transition state and IRC of HCN to HNC, PBE0/def2-TZVP |
 | `qe_silicon/` | Quantum ESPRESSO 7.6 | Silicon with PBE: relaxation of the cell (`si`), then the density (`scf`) and the bands (`bands`) at the relaxed cell. Pseudopotential: `Si_PBE_USPP.UPF` |
