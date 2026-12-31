@@ -1,0 +1,992 @@
+
+                                 *****************
+                                 * O   R   C   A *
+                                 *****************
+
+                                            #,                                       
+                                            ###                                      
+                                            ####                                     
+                                            #####                                    
+                                            ######                                   
+                                           ########,                                 
+                                     ,,################,,,,,                         
+                               ,,#################################,,                 
+                          ,,##########################################,,             
+                       ,#########################################, ''#####,          
+                    ,#############################################,,   '####,        
+                  ,##################################################,,,,####,       
+                ,###########''''           ''''###############################       
+              ,#####''   ,,,,##########,,,,          '''####'''          '####       
+            ,##' ,,,,###########################,,,                        '##       
+           ' ,,###''''                  '''############,,,                           
+         ,,##''                                '''############,,,,        ,,,,,,###''
+      ,#''                                            '''#######################'''  
+     '                                                          ''''####''''         
+             ,#######,   #######,   ,#######,      ##                                
+            ,#'     '#,  ##    ##  ,#'     '#,    #''#        ,####,    ,#,          
+            ##       ##  ##   ,#'  ##            #'  '#       #'       ,# #          
+            ##       ##  #######   ##           ,######,      #####,      #          
+            '#,     ,#'  ##    ##  '#,     ,#' ,#      #,     #,   #      #          
+             '#######'   ##     ##  '#######'  #'      '#     '####' #    #          
+
+
+
+                #########################################################
+                #                        -***-                          #
+                #          Department of theory and spectroscopy        #
+                #                                                       #
+                #                      Frank Neese                      #
+                #                                                       #
+                #     Directorship, Architecture, Infrastructure        #
+                #                    SHARK, DRIVERS                     #
+                #        Core code/Algorithms in most modules           #
+                #                                                       #
+                #        Max Planck Institute fuer Kohlenforschung      #
+                #                Kaiser Wilhelm Platz 1                 #
+                #                 D-45470 Muelheim/Ruhr                 #
+                #                      Germany                          #
+                #                                                       #
+                #                  All rights reserved                  #
+                #                        -***-                          #
+                #########################################################
+
+
+                         Program Version 6.1.1  -  RELEASE   -
+                                (GIT: $487d211c$)
+                          ($2025-11-21 10:33:24 +0100$)
+
+
+ With contributions from (in alphabetic order):
+[Max-Planck-Institut fuer Kohlenforschung]                               
+  Daniel Aravena         : Magnetic Suceptibility                        
+  Michael Atanasov       : Ab Initio Ligand Field Theory (pilot matlab implementation)
+  Alexander A. Auer      : GIAO ZORA, VPT2 properties, NMR spectrum      
+  Ute Becker             : All parallelization in ORCA, NUMFREQ, NUMCALC 
+  Giovanni Bistoni       : ED, misc. LED, open-shell LED, HFLD           
+  Dmytro Bykov           : pre 5.0 version of the SCF Hessian            
+  Marcos Casanova-Páez   : Triplet and SCS-CIS(D). UHF-(DLPNO)-IP/EA/STEOM-CCSD. UHF-CVS-IP/STEOM-CCSD   
+  Vijay G. Chilkuri      : MRCI spin determinant printing, contributions to CSF-ICE 
+  Pauline Colinet        : FMM embedding                                 
+  Dipayan Datta          : RHF DLPNO-CCSD density                        
+  Achintya Kumar Dutta   : EOM-CC, STEOM-CC                              
+  Nicolas Foglia         : Exact transition moments, OPA infrastructure, MCD improvements    
+  Dmitry Ganyushin       : Spin-Orbit,Spin-Spin,Magnetic field MRCI      
+  Miquel Garcia-Rates    : C-PCM and meta-GGA Hessian, CCSD/C-PCM, Gaussian charge scheme 
+  Tiago L. C. Gouveia    : GS-ROHF, GS-ROCIS                             
+  Yang Guo               : DLPNO-NEVPT2, F12-NEVPT2, CIM, IAO-localization        
+  Andreas Hansen         : Spin unrestricted coupled pair/coupled cluster methods 
+  Ingolf Harden          : AUTO-CI MPn and infrastructure                
+  Benjamin Helmich-Paris : MC-RPA, TRAH-(SCF,CASSCF), AVAS, COSX integrals, SCF dyn. polar., MC-PDFT, srDFT 
+  Lee Huntington         : MR-EOM, pCC                                   
+  Robert Izsak           : Overlap fitted RIJCOSX, COSX-SCS-MP3, EOM     
+  Riya Kayal             : Wick's Theorem for AUTO-CI, AUTO-CI UHF-CCSDT 
+  Emily Kempfer          : AUTO-CI RHF CISDT and CCSDT, approximate NEVPT4
+  Christian Kollmar      : KDIIS, OOCD, Brueckner-CCSD(T), CCSD density, CASPT2, CASPT2-K, improved NEVPT2 
+  Axel Koslowski         : Symmetry handling                             
+  Simone Kossmann        : meta-GGA functionals, TD-DFT gradient, OOMP2, (MP2 Hessian; deprecated post 5.0) 
+  Lucas Lang             : DCDCAS, Hyperfine gauge corrections, ICE-SOC+SSC
+  Marvin Lechner         : AUTO-CI (C++ implementation), FIC-MRCC        
+  Spencer Leger          : CASSCF response                               
+  Dagmar Lenk            : GEPOL surface, SMD, ORCA-2-JSON               
+  Dimitrios Liakos       : Extrapolation schemes; Compound Job, Property file
+  Dimitrios Manganas     : Further ROCIS development; embedding schemes. LFT, Crystal Embedding 
+  Dimitrios Pantazis     : SARC Basis sets                               
+  Anastasios Papadopoulos: AUTO-CI, single reference methods and gradients 
+  Taras Petrenko         : pre 6.0 DFT Hessian and TD-DFT gradient,  ECA, NRVS 
+  Petra Pikulova         : Analytic Raman intensities                    
+  Peter Pinski           : DLPNO-MP2, DLPNO-MP2 Gradient                 
+  Shashank Vittal Rao    : ES-AILFT, MagRelax                            
+  Christoph Reimann      : Effective Core Potentials                     
+  Marius Retegan         : Local ZFS, SOC                                
+  Christoph Riplinger    : Optimizer, TS searches, QM/MM, DLPNO-CCSD(T), (RO)-DLPNO pert. Triples 
+  Michael Roemelt        : Original ROCIS implementation, recursive CI coupling coefficients
+  Masaaki Saitow         : Open-shell DLPNO-CCSD energy and density      
+  Barbara Sandhoefer     : DKH picture change effects                    
+  Yorick L. A. Schmerwitz: GMF and freeze-and-release deltaSCF, NEB S-IDPP initial path                    
+  Kantharuban Sivalingam : CASSCF convergence/infrastructure, NEVPT2, NEVPT3, NEVPT4(SD), FIC-MRCI and CEPA variants
+  Bernardo de Souza      : ESD, SOC TD-DFT                               
+  Georgi L. Stoychev     : AutoAux, RI-MP2 NMR, DLPNO-MP2 response, X2C  
+  Van Anh Tran           : RI-MP2 g-tensors                              
+  Willem Van den Heuvel  : Paramagnetic NMR                              
+  Zikuan Wang            : NOTCH, Electric field optimization            
+  Frank Wennmohs         : Technical directorship and infrastructure     
+  Hang Xu                : AUTO-CI-Response properties                   
+                                                                         
+[FACCTs GmbH]                                                            
+  Markus Bursch, Nicolas Foglia, Miquel Garcia-Rates, Ingolf Harden, Hagen Neugebauer, Anastasios Papadopoulos, 
+  Christoph Riplinger, Bernardo de Souza, Georgi L. Stoychev                                                    
+                                                                 
+  APM, various basis sets, CI-OPT, improved COSX, DLPNO-Multilevel,           
+  DOCKER, DRACO, updates on ESD, Fragmentator, GOAT, IRC, LR-CPCM, L-BFGS, MBIS, meta-GGA TD-DFT gradient, ML-optimized integration grids, 
+  MM, NACMEs, nearIR, NEB, NEB-TS, NL-DFT gradient (VV10), 2- and 3-layer-ONIOM, interface openCOSMO-RS, QMMM,   
+  Crystal-QMMM, RESP, rigid body optimization, SF, symmetry and pop. for TD-DFT, various functionals, SOLVATOR                                   
+                                                                         
+[Other institutions]                                                     
+  V. Asgeirsson          : NEB                                           
+  Christoph Bannwarth    : sTDA-DFT, sTD-DFT, PBEh-3c, B97-3c, D3        
+  Giovanni Bistoni       : ETS/NOCV, ADLD/ADEX, COVALED                  
+  Martin Brehm           : Molecular dynamics                            
+  Ronald Cardenas        : ETS/NOCV                                      
+  Martina Colucci        : COVALED                                       
+  Sebastian Ehlert       : rSCAN, r2SCAN, r2SCAN-3c, D4, dhf basis sets  
+  Marvin Friede          : D4 for Fr, Ra, Ac-Lr                          
+  Lars Goerigk           : TD-DFT with DH, B97 family of functionals     
+  Stefan Grimme          : VdW corrections, initial TS optimization, DFT functionals, gCP, sTDA/sTD-DF 
+  Waldemar Hujo          : DFT-NL                                        
+  H. Jonsson             : NEB                                           
+  Holger Kruse           : gCP                                           
+  Marcel Mueller         : wB97X-3c, vDZP basis set                      
+  Hagen Neugebauer       : wr2SCAN, Native XTB                           
+  Gianluca Regni         : ADLD/ADEX                                     
+  Tobias Risthaus        : pre 6.0 range-separated hybrid DFT and stability analysis
+  Lukas Wittmann         : regularized MP2, r2SCAN double-hybrids, wr2SCAN        
+                                                                         
+We gratefully acknowledge several colleagues who have allowed us to      
+interface, adapt or use parts of their codes:                            
+  Ed Valeev, F. Pavosevic, A. Kumar             : LibInt (2-el integral package), F12 methods 
+  Garnet Chan, S. Sharma, J. Yang, R. Olivares  : DMRG                   
+  Ulf Ekstrom                                   : XCFun DFT Library      
+  Mihaly Kallay                                 : mrcc  (arbitrary order and MRCC methods)
+  Frank Weinhold                                : gennbo (NPA and NBO analysis)           
+  Simon Mueller                                 : openCOSMO-RS                            
+  Christopher J. Cramer and Donald G. Truhlar   : smd solvation model                     
+  S Lehtola, MJT Oliveira, MAL Marques          : LibXC Library                           
+  Liviu Ungur et al                             : ANISO software                          
+
+
+ Your calculation uses the libint2 library for the computation of 2-el integrals
+ For citations please refer to: http://libint.valeyev.net
+
+ Your ORCA version has been built with support for libXC version: 7.0.0
+ For citations please refer to: https://libxc.gitlab.io
+
+ This ORCA versions uses:
+   CBLAS   interface :  Fast vector & matrix operations
+   LAPACKE interface :  Fast linear algebra routines
+   SCALAPACK package :  Parallel linear algebra routines
+   Shared memory     :  Shared parallel matrices
+   BLAS/LAPACK       :  OpenBLAS 0.3.29  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Cooperlake SINGLE_THREADED
+        Core in use  :  Cooperlake
+   Copyright (c) 2011-2014, The OpenBLAS Project
+
+
+  ***********************************
+  * Starting time: Thu Dec 31 23:58:47 2026
+  * Host name:     host
+  * Process ID:    2790434
+  * Working dir.:  /mnt/work-disk/work/20270101_000008_guide-vpt2_3f3796ca8b3a
+  ***********************************
+
+NOTE: MaxCore=2000 MB was set to SCF,MP2,MDCI,CIPSI,MRCI,RASCI and CIS
+      => If you want to overwrite this, your respective input block should be placed after the MaxCore statement
+
+
+***************************************
+The coordinates will be read from file: formaldehyde.xyz
+***************************************
+
+
+Warning: RI is on but no J-basis has been assigned. Assigning Def2/J (nothing to worry about!)
+================================================================================
+
+----- Orbital basis set information -----
+Your calculation utilizes the basis: def2-QZVPP
+   F. Weigend and R. Ahlrichs, Phys. Chem. Chem. Phys. 7, 3297 (2005).
+
+----- AuxJ basis set information -----
+Your calculation utilizes the auxiliary basis: def2/J
+   H-Rn: F. Weigend, Phys. Chem. Chem. Phys. 8, 1057 (2006).
+   Fr-Lr: K. Eichkorn, F. Weigend, O. Treutler, R. Ahlrichs; Theor. Chem. Acc. 97, 119 (1997).
+
+================================================================================
+                                        WARNINGS
+                       Please study these warnings very carefully!
+================================================================================
+
+
+WARNING: Instead of the default, updated atomic masses from 2016 are used.
+
+
+================================================================================
+                                       INPUT FILE
+================================================================================
+NAME = formaldehyde_B3LYP_VPT2.inp
+|  1> ! B3LYP def2-QZVPP ExtremeSCF VPT2 defgrid3
+|  2> %pal nprocs 2 end
+|  3> %maxcore 2000
+|  4> * xyzfile 0 1 formaldehyde.xyz
+|  5> 
+|  6>                          ****END OF INPUT****
+================================================================================
+
+numfreqdx 0.005000 AnHess 1 RunTyp 0 
+                     *******************************
+                     *              VPT2           *
+                     *******************************
+
+    Basename = formaldehyde_B3LYP_VPT2
+    Pickettname = 
+    MinimiseOrcaOutput = true
+    SymThresh = 1.00e-04
+    AnharmDisp = 0.050
+    PropDisp = 0.050
+    HessianCutoff = 1.00e-14
+    print_level = 1
+    AvgProp = 0
+    SkipModes = 0
+    CubicXTB = 0
+
+
+Rotating Geometry into its principle axis frame!
+ -----------------------------------------------
+| PLEASE NOTE :                                 |
+| In contrast to most parts of ORCA, which keep |
+| the orientation of a system from the input,   |
+| the VPT2 module will rotate the system into   |
+| the principlal axes frame. This influences    |
+| all directional properties like dipole        |
+| or transition dipole components. Please check |
+| the geometry output below for the new coords !|
+ -----------------------------------------------
+
+ > Obtaining the initial Hessian.
+calling ORCA analytical Hessian for initial Hessian 
+VPT2 initial Hessian finished in   222.782344 seconds 
+VPT2 initial property finished in     0.000001 seconds 
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0   -4.57   -nan       -nan (      -nan       -nan       -nan)
+1   -4.53   -nan       -nan (      -nan       -nan       -nan)
+2   -3.77   -nan       -nan (      -nan       -nan       -nan)
+3   -0.00   -nan       -nan (      -nan       -nan       -nan)
+4    0.01  0.000   0.000265 ( -0.000027   0.000482   0.016276)
+5    0.07  0.004   0.003325 ( -0.000001  -0.057664   0.000203)
+6  1200.93  4.486   0.000231 ( -0.000036   0.000004   0.015188)
+7  1267.55 12.432   0.000606 (  0.000000  -0.024610   0.000007)
+8  1532.41 11.395   0.000459 (  0.021429   0.000000   0.000051)
+9  1815.94 114.781   0.003903 ( -0.062475   0.000000  -0.000147)
+10  2878.28 72.769   0.001561 (  0.039512  -0.000003   0.000093)
+11  2934.65 126.639   0.002665 ( -0.000002  -0.051621   0.000014)
+ > Generate 12 displacements .
+generating displaced geometries for force field 
+generating displaced geometries for property derivatives 
+Storing displaced geometries for hessian and property derivatives
+List of participating nodes    ...  formaldehyde_B3LYP_VPT2.hostnames
+
+	<< Calculating Hessian on displaced geometry   1 (of  12)   >>
+	<< Calculating Hessian on displaced geometry   2 (of  12)   >>
+	<< Calculating Hessian on displaced geometry   3 (of  12)   >>
+	<< Calculating Hessian on displaced geometry   4 (of  12)   >>
+	<< Calculating Hessian on displaced geometry   5 (of  12)   >>
+	<< Calculating Hessian on displaced geometry   6 (of  12)   >>
+	<< Calculating Hessian on displaced geometry   7 (of  12)   >>
+	<< Calculating Hessian on displaced geometry   8 (of  12)   >>
+	<< Calculating Hessian on displaced geometry   9 (of  12)   >>
+	<< Calculating Hessian on displaced geometry  10 (of  12)   >>
+	<< Calculating Hessian on displaced geometry  11 (of  12)   >>
+	<< Calculating Hessian on displaced geometry  12 (of  12)   >>
+VPT2 displaced Hessians finished in  2925.113229 seconds 
+ 
+------- collect hessians vpt2 -------- 
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0   -3.31   -nan       -nan (      -nan       -nan       -nan)
+1   -2.74   -nan       -nan (      -nan       -nan       -nan)
+2   -0.00   -nan       -nan (      -nan       -nan       -nan)
+3    0.01  0.000   0.000889 (  0.000011   0.000179   0.029824)
+4    0.09  0.018   0.012055 ( -0.000003  -0.109795   0.000446)
+5    9.56  0.001   0.000008 (  0.000000   0.000367  -0.002879)
+6  1200.95  4.492   0.000231 (  0.000474   0.000004   0.015190)
+7  1267.57 12.432   0.000606 (  0.000000  -0.024610   0.000007)
+8  1532.42 11.397   0.000459 (  0.021430   0.000000   0.000021)
+9  1815.93 114.782   0.003903 ( -0.062475   0.000000   0.000059)
+10  2878.14 72.770   0.001561 (  0.039513  -0.000003   0.000090)
+11  2934.48 126.656   0.002665 (  0.000002   0.051626  -0.000014)
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0   -3.33   -nan       -nan (      -nan       -nan       -nan)
+1   -2.72   -nan       -nan (      -nan       -nan       -nan)
+2    0.00  0.000   0.000000 ( -0.000009   0.000001  -0.000019)
+3    0.01  0.000   0.000666 (  0.000128  -0.000131  -0.025798)
+4    0.09  0.018   0.012331 ( -0.000004   0.111046   0.000166)
+5    9.56  0.009   0.000061 (  0.000013   0.007236  -0.002870)
+6  1200.95  4.492   0.000231 (  0.000546  -0.000004  -0.015188)
+7  1267.57 12.432   0.000606 ( -0.000000   0.024610  -0.000007)
+8  1532.42 11.397   0.000459 (  0.021430   0.000000   0.000080)
+9  1815.93 114.782   0.003903 ( -0.062474  -0.000000  -0.000354)
+10  2878.14 72.770   0.001561 (  0.039513  -0.000003   0.000097)
+11  2934.48 126.656   0.002665 ( -0.000002  -0.051626   0.000014)
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0  -53.85   -nan       -nan (      -nan       -nan       -nan)
+1   -3.16   -nan       -nan (      -nan       -nan       -nan)
+2    0.00  0.000   0.000000 (  0.000001   0.000003  -0.000010)
+3    0.00  0.000   0.000000 (  0.000014   0.000187  -0.000025)
+4    0.10  0.017   0.010085 (  0.000018   0.100425  -0.000069)
+5   53.97  9.137   0.010455 ( -0.000242   0.000065   0.102248)
+6  1200.94  4.486   0.000231 (  0.000036  -0.000004  -0.015188)
+7  1267.54 12.431   0.000606 (  0.000278   0.024607  -0.000006)
+8  1532.44 11.398   0.000459 ( -0.021428   0.000347  -0.000051)
+9  1815.92 114.785   0.003903 (  0.062476  -0.000208   0.000148)
+10  2878.17 72.769   0.001561 (  0.039512  -0.000139   0.000093)
+11  2934.53 126.649   0.002665 (  0.000001  -0.051624   0.000014)
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0  -53.87   -nan       -nan (      -nan       -nan       -nan)
+1   -3.16   -nan       -nan (      -nan       -nan       -nan)
+2   -0.00   -nan       -nan (      -nan       -nan       -nan)
+3    0.00  0.000   0.000000 ( -0.000007  -0.000014   0.000125)
+4    0.10  0.016   0.010036 (  0.000018  -0.100179  -0.000016)
+5   53.99  9.137   0.010452 (  0.000242   0.000012  -0.102233)
+6  1200.94  4.486   0.000231 (  0.000036  -0.000004  -0.015188)
+7  1267.54 12.431   0.000606 ( -0.000278   0.024607  -0.000007)
+8  1532.44 11.398   0.000459 ( -0.021428  -0.000347  -0.000050)
+9  1815.92 114.785   0.003903 (  0.062476   0.000208   0.000147)
+10  2878.17 72.769   0.001561 ( -0.039512  -0.000133  -0.000093)
+11  2934.53 126.649   0.002665 ( -0.000005  -0.051624   0.000014)
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0  -54.41   -nan       -nan (      -nan       -nan       -nan)
+1  -42.98   -nan       -nan (      -nan       -nan       -nan)
+2   -0.00   -nan       -nan (      -nan       -nan       -nan)
+3    0.00  0.000   0.000000 ( -0.000018  -0.000001   0.000115)
+4    0.01  0.000   0.000004 (  0.000003   0.002089  -0.000004)
+5   78.47  0.000   0.000000 ( -0.000000  -0.000017   0.000011)
+6  1199.41  4.499   0.000232 (  0.000036  -0.000004  -0.015220)
+7  1270.34 12.566   0.000611 (  0.000000  -0.024715   0.000007)
+8  1531.11 11.025   0.000445 ( -0.021086  -0.000000  -0.000050)
+9  1818.81 115.205   0.003911 (  0.062540  -0.000000   0.000148)
+10  2878.07 72.665   0.001559 (  0.039485  -0.000003   0.000093)
+11  2937.85 125.258   0.002633 ( -0.000002  -0.051311   0.000014)
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0  -78.75   -nan       -nan (      -nan       -nan       -nan)
+1   -0.01   -nan       -nan (      -nan       -nan       -nan)
+2   -0.00   -nan       -nan (      -nan       -nan       -nan)
+3    0.00  0.000   0.000000 ( -0.000015  -0.000000   0.000098)
+4   42.53 16.154   0.023455 ( -0.000000   0.153152  -0.000039)
+5   53.85 18.292   0.020978 ( -0.000342   0.000037   0.144836)
+6  1202.46  4.473   0.000230 ( -0.000036   0.000004   0.015156)
+7  1264.76 12.295   0.000600 (  0.000000  -0.024501   0.000007)
+8  1533.66 11.797   0.000475 (  0.021794   0.000000   0.000051)
+9  1813.12 114.337   0.003894 (  0.062402  -0.000000   0.000147)
+10  2878.32 72.870   0.001563 ( -0.039539   0.000003  -0.000093)
+11  2931.23 128.041   0.002697 ( -0.000002  -0.051936   0.000014)
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0   -0.00   -nan       -nan (      -nan       -nan       -nan)
+1   -0.00   -nan       -nan (      -nan       -nan       -nan)
+2    0.00  0.000   0.000000 ( -0.000017   0.000298   0.000120)
+3   61.70  0.000   0.000000 (  0.000000   0.000165  -0.000110)
+4   68.79 16.144   0.014493 ( -0.000000   0.120386  -0.000021)
+5   69.68 18.482   0.016380 ( -0.000302   0.000024   0.127984)
+6  1200.14  4.603   0.000237 ( -0.000036   0.000004   0.015390)
+7  1267.07 12.297   0.000599 (  0.000000  -0.024480   0.000007)
+8  1529.69 12.240   0.000494 (  0.022228   0.000000   0.000052)
+9  1801.68 112.559   0.003858 ( -0.062111   0.000000  -0.000147)
+10  2879.05 71.300   0.001529 (  0.039106  -0.000003   0.000092)
+11  2938.04 123.463   0.002595 ( -0.000002  -0.050940   0.000014)
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0  -70.76   -nan       -nan (      -nan       -nan       -nan)
+1  -69.74   -nan       -nan (      -nan       -nan       -nan)
+2  -62.07   -nan       -nan (      -nan       -nan       -nan)
+3   -0.00   -nan       -nan (      -nan       -nan       -nan)
+4   -0.00   -nan       -nan (      -nan       -nan       -nan)
+5    0.00  0.000   0.000000 ( -0.000005   0.000688  -0.000036)
+6  1201.71  4.370   0.000225 (  0.000035  -0.000004  -0.014985)
+7  1268.00 12.570   0.000612 ( -0.000000   0.024742  -0.000007)
+8  1535.07 10.621   0.000427 (  0.020670   0.000000   0.000049)
+9  1830.34 116.938   0.003945 ( -0.062811   0.000000  -0.000148)
+10  2877.48 74.266   0.001594 ( -0.039922   0.000003  -0.000094)
+11  2931.21 129.871   0.002736 ( -0.000002  -0.052306   0.000014)
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0   -0.00   -nan       -nan (      -nan       -nan       -nan)
+1   -0.00   -nan       -nan (      -nan       -nan       -nan)
+2    0.00  0.000   0.000000 (  0.000015   0.000004  -0.000100)
+3   38.75 18.123   0.028878 (  0.000402  -0.000046  -0.169936)
+4   68.63 16.175   0.014555 (  0.000000  -0.120642   0.000033)
+5  168.04  0.000   0.000000 (  0.000000   0.000004  -0.000003)
+6  1208.57  4.511   0.000231 ( -0.000036   0.000004   0.015182)
+7  1272.94 12.421   0.000603 (  0.000000  -0.024547   0.000007)
+8  1534.25 11.774   0.000474 (  0.021769   0.000000   0.000051)
+9  1817.40 115.853   0.003936 ( -0.062741   0.000000  -0.000148)
+10  2845.03 73.513   0.001596 (  0.039945  -0.000005   0.000094)
+11  2899.52 129.593   0.002760 ( -0.000004  -0.052535   0.000014)
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0  -170.67   -nan       -nan (      -nan       -nan       -nan)
+1  -70.56   -nan       -nan (      -nan       -nan       -nan)
+2  -40.26   -nan       -nan (      -nan       -nan       -nan)
+3   -0.00   -nan       -nan (      -nan       -nan       -nan)
+4    0.00  0.000   0.000000 (  0.000013  -0.000262   0.000350)
+5    0.01  0.000   0.000001 (  0.000005   0.000807   0.000032)
+6  1192.92  4.456   0.000231 ( -0.000036   0.000004   0.015187)
+7  1261.91 12.450   0.000609 (  0.000000  -0.024682   0.000007)
+8  1530.36 11.006   0.000444 (  0.021074   0.000000   0.000050)
+9  1814.45 113.732   0.003871 ( -0.062214  -0.000000  -0.000147)
+10  2911.82 72.013   0.001527 ( -0.039079   0.000001  -0.000092)
+11  2970.08 123.724   0.002572 ( -0.000001  -0.050718   0.000013)
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0  -82.58   -nan       -nan (      -nan       -nan       -nan)
+1  -10.77   -nan       -nan (      -nan       -nan       -nan)
+2   -0.00   -nan       -nan (      -nan       -nan       -nan)
+3    0.00  0.000   0.000000 ( -0.000015  -0.000001   0.000103)
+4    0.03  0.000   0.000256 (  0.000055  -0.016015   0.000030)
+5   76.97  9.354   0.007504 (  0.000205  -0.000007  -0.086625)
+6  1200.90  4.480   0.000230 ( -0.000036   0.000004   0.015178)
+7  1267.30 12.453   0.000607 (  0.000117  -0.024632   0.000007)
+8  1532.36 11.382   0.000459 ( -0.021416  -0.000154  -0.000051)
+9  1815.91 114.840   0.003905 ( -0.062487   0.000768  -0.000148)
+10  2861.47 84.907   0.001832 ( -0.035979   0.023191  -0.000091)
+11  2951.80 114.498   0.002395 ( -0.016356  -0.046127  -0.000026)
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0  -82.56   -nan       -nan (      -nan       -nan       -nan)
+1  -10.74   -nan       -nan (      -nan       -nan       -nan)
+2   -0.00   -nan       -nan (      -nan       -nan       -nan)
+3    0.00  0.000   0.000000 ( -0.000013  -0.000004   0.000085)
+4    0.03  0.000   0.000256 ( -0.000055  -0.016011  -0.000022)
+5   76.98  9.352   0.007502 ( -0.000205   0.000039   0.086614)
+6  1200.90  4.480   0.000230 (  0.000036  -0.000004  -0.015178)
+7  1267.30 12.453   0.000607 (  0.000117   0.024632  -0.000006)
+8  1532.36 11.382   0.000459 (  0.021416  -0.000154   0.000051)
+9  1815.91 114.840   0.003905 ( -0.062487  -0.000768  -0.000147)
+10  2861.47 84.904   0.001832 (  0.035980   0.023189   0.000079)
+11  2951.80 114.500   0.002395 (  0.016355  -0.046129   0.000051)
+----- collect hessians vpt2 done ! ---
+
+processing dipole derivatives 
+
+ Computing mean and mean square displacements of normal modes 
+
+ mode      frequency         <q>          <q^2>
+------------------------------------------------
+  0     1200.9282409     0.0000000     0.0501276
+  1     1267.5487600    -0.0000000     0.0474930
+  2     1532.4069668    -0.0110248     0.0392844
+  3     1815.9366061     0.0199543     0.0331508
+  4     2878.2820227     0.0368929     0.0209151
+  5     2934.6515496    -0.0000021     0.0205134
+------------------------------------------------
+
+Write the harmonic data into the VPT2 file.
+Calling the VPT2 program via:
+    orca_vpt2 formaldehyde_B3LYP_VPT2.vpt2 
+orca_vpt vpt2_filename: formaldehyde_B3LYP_VPT2.vpt2
+
+
+  *******************************
+                         .@      
+                      .@@@       
+                   @@@@@@*       
+                @@@@@@@@         
+               @@@@@@@@          
+             @@@@@@@@@           
+            @@@@@@@@@@           
+           @@@@@@@@@@@           
+         @@@@@@@@@@@@@@          
+   @@@@@@@@@@@@@@@@@@@@@         
+   @@@@@@@@@@@@@@@@@    @@@@@@@  
+         ORCA VPT2/GVPT2 Analysis
+  *******************************
+
+VPT2 Settings:
+    Basename:                                formaldehyde_B3LYP_VPT2
+    Pickettname:                                
+    Minimise the Orca amount of output:      true
+    Rotational symmetry detection threshold: 1.00e-04
+    Anharmonic displacement factor:          0.050
+    Property deriv. displ. factor:           0.050
+    Cutoff value when reading the Hessian:   1.00e-14
+    Print-level:                             1  
+    Averaged prop. (0=none,1=NMR,2=Atensor,3=Jcouplings, 4=Gtensor): 0  
+
+geometry reading: formaldehyde_B3LYP_VPT2.vpt2
+geometry read: formaldehyde_B3LYP_VPT2.vpt2
+-----------------------------------------------------------------
+                         IR Intensities                      
+-----------------------------------------------------------------
+Mode freq     Int          T2   (      Tx       Ty       Tz     )  
+     cm-1    km/mol        a.u.                                 
+----------------------------------------------------------------
+0   -4.57   -nan       -nan (      -nan       -nan       -nan)
+1   -4.53   -nan       -nan (      -nan       -nan       -nan)
+2   -3.77   -nan       -nan (      -nan       -nan       -nan)
+3   -0.00   -nan       -nan (      -nan       -nan       -nan)
+4    0.01  0.000   0.000262 ( -0.000028   0.000480   0.016192)
+5    0.07  0.004   0.003325 ( -0.000001  -0.057664   0.000203)
+6  1200.93  4.486   0.000231 ( -0.000036   0.000004   0.015188)
+7  1267.55 12.432   0.000606 (  0.000000  -0.024610   0.000007)
+8  1532.41 11.395   0.000459 (  0.021429   0.000000   0.000051)
+9  1815.94 114.781   0.003903 ( -0.062475   0.000000  -0.000147)
+10  2878.28 72.769   0.001561 (  0.039512  -0.000003   0.000093)
+11  2934.65 126.639   0.002665 ( -0.000002  -0.051621   0.000014)
+
+ Analysis of possible Fermi resonances with VPT2 denominators 
+ below 10 wavenumbers (denominator values in wavenumbers): 
+
+ 
+                                                  ... done 
+
+evaluating centrifugal distortion constants...................  
+centrifugal distortion constants -- 
+  i  j  k  l    Tau [cm-1]  
+  0  0  0  0  -2.722917e-03 
+  0  0  0  1  -5.143785e-10 
+  0  0  0  2  -5.752722e-07 
+  0  0  1  0  -1.094165e-09 
+  0  0  1  1  3.816674e-05 
+  0  0  1  2  -1.207151e-08 
+  0  0  2  0  -5.751941e-07 
+  0  0  2  1  -1.207170e-08 
+  0  0  2  2  -1.038129e-05 
+  0  1  0  0  -5.143785e-10 
+  0  1  0  1  -1.102652e-04 
+  0  1  0  2  2.579357e-08 
+  0  1  1  0  -1.102636e-04 
+  0  1  1  1  5.972801e-12 
+  0  1  1  2  -3.149955e-08 
+  0  1  2  0  2.578694e-08 
+  0  1  2  1  -3.147311e-08 
+  0  1  2  2  2.654121e-11 
+  0  2  0  0  -5.752722e-07 
+  0  2  0  1  2.579357e-08 
+  0  2  0  2  -2.817172e-09 
+  0  2  1  0  2.579283e-08 
+  0  2  1  1  1.864948e-07 
+  0  2  1  2  4.817842e-12 
+  0  2  2  0  -2.818079e-09 
+  0  2  2  1  4.811560e-12 
+  0  2  2  2  1.356696e-07 
+  1  0  0  0  -1.094165e-09 
+  1  0  0  1  -1.102636e-04 
+  1  0  0  2  2.579283e-08 
+  1  0  1  0  -1.102621e-04 
+  1  0  1  1  3.070466e-11 
+  1  0  1  2  -3.149910e-08 
+  1  0  2  0  2.578620e-08 
+  1  0  2  1  -3.147266e-08 
+  1  0  2  2  3.716004e-11 
+  1  1  0  0  3.816674e-05 
+  1  1  0  1  5.972801e-12 
+  1  1  0  2  1.864948e-07 
+  1  1  1  0  3.070466e-11 
+  1  1  1  1  -1.237232e-05 
+  1  1  1  2  1.692244e-10 
+  1  1  2  0  1.865551e-07 
+  1  1  2  1  1.692308e-10 
+  1  1  2  2  -9.000476e-06 
+  1  2  0  0  -1.207151e-08 
+  1  2  0  1  -3.149955e-08 
+  1  2  0  2  4.817842e-12 
+  1  2  1  0  -3.149910e-08 
+  1  2  1  1  1.692244e-10 
+  1  2  1  2  -9.052016e-12 
+  1  2  2  0  4.816293e-12 
+  1  2  2  1  -9.044463e-12 
+  1  2  2  2  -4.599964e-11 
+  2  0  0  0  -5.751941e-07 
+  2  0  0  1  2.578694e-08 
+  2  0  0  2  -2.818079e-09 
+  2  0  1  0  2.578620e-08 
+  2  0  1  1  1.865551e-07 
+  2  0  1  2  4.816293e-12 
+  2  0  2  0  -2.819032e-09 
+  2  0  2  1  4.810553e-12 
+  2  0  2  2  1.357173e-07 
+  2  1  0  0  -1.207170e-08 
+  2  1  0  1  -3.147311e-08 
+  2  1  0  2  4.811560e-12 
+  2  1  1  0  -3.147266e-08 
+  2  1  1  1  1.692308e-10 
+  2  1  1  2  -9.044463e-12 
+  2  1  2  0  4.810553e-12 
+  2  1  2  1  -9.036922e-12 
+  2  1  2  2  -4.599745e-11 
+  2  2  0  0  -1.038129e-05 
+  2  2  0  1  2.654121e-11 
+  2  2  0  2  1.356696e-07 
+  2  2  1  0  3.716004e-11 
+  2  2  1  1  -9.000476e-06 
+  2  2  1  2  -4.599964e-11 
+  2  2  2  0  1.357173e-07 
+  2  2  2  1  -4.599745e-11 
+  2  2  2  2  -7.106123e-06 
+----------------------------------- 
+ quartic centrifugal distortion parameters for Watson's symmetrically 
+ and asymmetrically reduced Hamiltonian in cm-1 : 
+ --------------------------------------------------------
+ R5    -1.058398e-05  
+ R6    -2.308527e-08  
+ sigma 1.044887e+02  
+
+         s-reduced       
+ --------------------------------------------------------
+ DJ    2.287342e-06  
+ DK    6.344239e-04  
+ DJK   4.401814e-05  
+ D1    -3.291375e-07  
+ D2    -7.373179e-08  
+
+         a-reduced       
+ --------------------------------------------------------
+ DJ    2.388635e-06 
+ DK    6.349304e-04 
+ DJK   4.341038e-05 
+ DelJ  2.434806e-06 
+ DelK  6.351612e-04 
+ DelJK 4.313336e-05 
+ delJ  3.291375e-07 
+ delK  3.081656e-05 
+
+                                           ................... done.
+
+Generating anharmonicity constants accoding to Amos et al. 
+J. Chem. Phys. 8323 (1991) (doi:10.1063/1.461259) eq. 5 & 6 
+Definition of Fermi resonances as described by Franke et al.  
+J. Phys. Chem. A 1301 (2021)  (doi:10.1021/acs.jpca.0c09526) 
+eq. 37 and 38 (see also Papousek/Alijev, 1982, 160 pp.) 
+ 
+                                              ................ done. 
+
+evaluating zero point vibrational energies ...................  
+                                           ................... done. 
+
+
+ combination band and overtone Analysis according 
+ to Barone et al. PCCP 16, 1759 (2014) 
+ using the VPT2 anharmonicity constants (see above). 
+ unphysical contributions to the intensities due           
+ to resonances in the anharmonic terms are circumvented by 
+ eliminating contributions for which the denominator 
+ |wi + wj - wk| is larger than 2 cm-1 
+ 
+                                              ................ done.
+
+
+
+============================ Geometry ==========================
+
+
+Coordinates in Angstroem
+--------------------------------------------------------------
+Atom         x               y               z        Mass [u]
+--------------------------------------------------------------
+C       0.599385689     0.000000261     0.001415025  12.000000
+O      -0.599039526    -0.000000258    -0.001414179  15.994915
+H       1.185205124    -0.937972688     0.003047413   1.007825
+H       1.185204152     0.937973675     0.002548171   1.007825
+--------------------------------------------------------------
+
+
+===================== Rotational Analysis ======================
+
+
+Moment of inertia tensor [u * Angstrom^2]
+-----------------------------------------
+Axis      x            y            z
+-----------------------------------------
+ x    1.7734281   -0.0000046   -0.0304116
+ y   -0.0000046   12.8823830    0.0004719
+ z   -0.0304116    0.0004719   14.6556673
+-----------------------------------------
+
+Vibrational-rotational constants [1/cm]
+---------------------------------------------------
+ a    i      T1         T2+3       T4        Total
+---------------------------------------------------
+ x    0   -0.00000    1.70518   -0.04780    1.65738
+ x    1   -0.03737   -1.50903   -0.08462   -1.63102
+ x    2   -0.07889    0.00000    0.01192   -0.06696
+ x    3   -0.01538   -0.00000    0.01902    0.00364
+ x    4   -0.13666   -0.00000    0.30325    0.16658
+ x    5   -0.00621   -0.16919    0.26282    0.08742
+ y    0   -0.00000    0.01388   -0.00116    0.01272
+ y    1   -0.00514    0.00000    0.00240   -0.00274
+ y    2   -0.00244   -0.00864    0.00110   -0.00998
+ y    3   -0.00351   -0.00379    0.01467    0.00738
+ y    4   -0.00006   -0.00118    0.00151    0.00027
+ y    5   -0.00086   -0.00000    0.00230    0.00144
+ z    0   -0.00000    0.00000   -0.00160   -0.00160
+ z    1   -0.00000    0.00559    0.00062    0.00621
+ z    2   -0.00084    0.00248    0.00102    0.00267
+ z    3   -0.00292   -0.00019    0.01161    0.00850
+ z    4   -0.00047   -0.00291    0.00560    0.00223
+ z    5   -0.00000   -0.00435    0.00562    0.00128
+---------------------------------------------------
+
+Rotational constants B_e and B_0 [1/cm]
+----------------------------------------------
+Const          x            y            z
+----------------------------------------------
+B_e          9.50606      1.30858      1.15024
+B_0          9.39753      1.30404      1.14060
+B_e-B_0      0.10852      0.00454      0.00964
+----------------------------------------------
+
+
+===================== Vibrational Analysis =====================
+
+
+Anharmonic constants [1/cm]
+---------------------------
+  r      s        chi[r][s] 
+---------------------------
+  0      0         -3.06442 
+  1      0          7.01055 
+  1      1         -2.23133 
+  2      0          0.34303 
+  2      1        -29.60147 
+  2      2          0.84727 
+  3      0         -5.20971 
+  3      1          8.59562 
+  3      2         -5.80050 
+  3      3         -9.32852 
+  4      0         -6.89094 
+  4      1         -7.12599 
+  4      2        -31.58942 
+  4      3          0.81486 
+  4      4        -31.37026 
+  5      0        -19.99108 
+  5      1        -13.46035 
+  5      2         -3.28849 
+  5      3        -13.29614 
+  5      4       -131.23846 
+  5      5        -36.59353 
+---------------------------
+
+Fundamental transitions [1/cm] 
+-----------------------------------------
+Mode     w(harm)      v(fund)      Diff
+-----------------------------------------
+  0     1200.928     1182.430     -18.498
+  1     1267.549     1245.795     -21.753
+  2     1532.407     1499.133     -33.274
+  3     1815.937     1789.832     -26.105
+  4     2878.282     2727.527    -150.755
+  5     2934.652     2770.827    -163.824
+-----------------------------------------
+
+Zero-point ro-vibrational energy [1/cm]
+---------------------------------------
+Harmonic contribution:         5814.877
+Anharmonic correction:          -83.117
+Ro-vibrational correction:        8.100
+---------------------------------------
+Total:                         5739.860
+
+
+Overtones and combination bands 
+--------------------------------------------------------------------------------
+  modes   freq      eps        Int     T**2     (  Tx          Ty          Tz )
+         [cm-1] [L/(mol*cm)] [km/mol] [a.u.]     
+--------------------------------------------------------------------------------
+  0   0  2358.73  0.000482    2.43   0.000064   ( 0.007983 -0.000000  0.000019)
+  0   1  2435.24  0.000000    0.00   0.000000   (-0.000000 -0.000000 -0.000000)
+  0   2  2681.91  0.000003    0.01   0.000000   (-0.000001  0.000000  0.000548)
+  0   3  2967.05  0.000107    0.54   0.000011   (-0.000008  0.000001  0.003347)
+  0   4  3903.07  0.000005    0.03   0.000000   ( 0.000001 -0.000000 -0.000650)
+  0   5  3933.27  0.000000    0.00   0.000000   (-0.000000  0.000000  0.000000)
+  1   1  2487.13  0.000071    0.36   0.000009   ( 0.002986 -0.000000  0.000007)
+  1   2  2715.33  0.000238    1.20   0.000027   (-0.000000 -0.005227  0.000001)
+  1   3  3044.22  0.000000    0.00   0.000000   (-0.000000  0.000168 -0.000000)
+  1   4  3966.20  0.000064    0.33   0.000005   ( 0.000000 -0.002250  0.000001)
+  1   5  4003.16  0.000016    0.08   0.000001   ( 0.001130  0.000000  0.000003)
+  2   2  2999.96  0.000682    3.45   0.000071   ( 0.008425  0.000000  0.000020)
+  2   3  3283.16  0.000002    0.01   0.000000   ( 0.000449 -0.000000  0.000001)
+  2   4  4195.07  0.000001    0.01   0.000000   ( 0.000288  0.000000  0.000001)
+  2   5  4266.67  0.000125    0.63   0.000009   (-0.000000  0.003023 -0.000001)
+  3   3  3561.01  0.000883    4.46   0.000077   ( 0.008798  0.000000  0.000021)
+  3   4  4518.17  0.000368    1.86   0.000025   (-0.005038  0.000001 -0.000012)
+  3   5  4547.36  0.001048    5.29   0.000072   ( 0.000000  0.008479 -0.000002)
+  4   4  5392.31  0.000009    0.04   0.000001   (-0.000711 -0.000000 -0.000002)
+  4   5  5367.12  0.000103    0.52   0.000006   ( 0.000000 -0.002450  0.000001)
+  5   5  5468.47  0.000277    1.40   0.000016   ( 0.003972  0.000000  0.000009)
+
+
+============================== End =============================
+
+
+--------------------------------
+SUGGESTED CITATIONS FOR THIS RUN
+--------------------------------
+
+Below you find a list of papers that are relevant to this ORCA run
+We neither can nor want to force you to cite these papers, but we appreciate if you do
+You receive ORCA, which is the product of decades of hard work by many enthusiastic individuals, for free
+The only thing we kindly ask in return is that you cite our papers,
+We deeply appreciate it, if you show your appreciation for ORCA by not just citing the generic ORCA reference.
+
+Please note that relegating all ORCA citations to the supporting information does *not* help us.
+SI sections are not indexed - citations you put there will not count into any citation statistics
+But we need these citations in order to attract the funding resources that allow us to do what we are doing
+
+Therefore, if you are a happy ORCA user, please consider citing a few of the papers listed below in the main body of your paper
+
+In addition to the list printed below, the program has created the file formaldehyde_B3LYP_VPT2.bibtex that contains the list in bibtex format
+You can import this file easily into all common literature databanks and citation aid programs
+
+It goes without saying that in many instances, there are alternative algorithms to achieve similar
+results as the ones you have gotten from ORCA. It is, of course, also the case that in some instances
+ORCA just re-implements algorithms worked out by others. We are fully aware of that and we are also
+fully appreciative of our colleagues work. Hence this citation list should not be read as indicating
+that the listed papers, which are focused on our own work, are the only ones worth citing. It simply
+meant to make it easier for users to cite ORCA specific papers. It is not a substitute for doing your
+own literature research and citing the relevant literature in a scientifically appropriate manner.
+
+List of essential papers. We consider these as the minimum necessary citations
+
+  1. Neese, F.
+     Software update: the ORCA program system, version 6.0
+     WIRES Comput. Molec. Sci. 2025 15(1), e70019
+     doi.org/10.1002/wcms.70019
+
+List of papers to cite with high priority. The work reported in these papers was absolutely
+necessary for this run to complete.
+Our perspective: the developers of density functionals and basis sets usually get cited in chemistry papers
+Good! But without the algorithms to do something with them, the functionals or basis sets would not do anything.
+Hence, in our opinion, the algorithm design and method developments papers are equally worthy of getting cited
+
+  1. Neese, F.
+     An improvement of the resolution of the identity approximation for the formation of the Coulomb matrix
+     J. Comp. Chem. 2003 24(14), 1740-1747
+     doi.org/10.1002/jcc.10318
+  2. Neese, F.; Wennmohs, F.; Hansen, A.; Becker, U.
+     Efficient, approximate and parallel Hartree-Fock and hybrid DFT calculations. A 'chain-of-spheres' algorithm for the Hartree-Fock exchange
+     Chem. Phys. 2009 356(1-3), 98-109
+     doi.org/10.1016/j.chemphys.2008.10.036
+  3. Helmich-Paris, B.; de Souza, B.; Neese, F.; Izsák, R.
+     An improved chain of spheres for exchange algorithm
+     J. Chem. Phys. 2021 155(10), 104109
+     doi.org/10.1063/5.0058766
+  4. Neese, F.
+     The SHARK Integral Generation and Digestion System
+     J. Comp. Chem. 2022 44(3), 381
+     doi.org/10.1002/jcc.26942
+
+List of suggested additional citations. These are papers that are important in the 'surrounding' of 
+of this run, or papers that preceded the highly important papers. If you like your results we are grateful for a citation.
+
+  1. Mills, I.M.
+     Molecular Spectroscopy: Modern Research
+     In:Rao, K.N.; Matthews, C.W. (Eds)
+     Academic, New York 1972 115-140
+  2. Izsak, R.; Neese, F.
+     An overlap fitted chain of spheres exchange method
+     J. Chem. Phys. 2011 135 , 144105
+     doi.org/10.1063/1.3646921
+  3. Izsak, R.; Hansen, A.; Neese, F.
+     The resolution of identity and chain of spheres approximations for the LPNO-CCSD singles Fock term
+     Molec. Phys. 2012 110 , 2413-2417
+     doi.org/10.1080/00268976.2012.687466
+  4. Neese, F.
+     The ORCA program system
+     WIRES Comput. Molec. Sci. 2012 2(1), 73-78
+     doi.org/10.1002/wcms.81
+  5. Izsak, R.; Neese, F.; Klopper, W.
+     Robust fitting techniques in the chain of spheres approximation to the Fock exchange: The role of the complementary space
+     J. Chem. Phys. 2013 139 , 
+     doi.org/10.1063/1.4819264
+  6. Barone, V.; Biczysko, M.; Bloino, J.
+     Fully anharmonic IR and Raman spectra of medium-size molecular 
+      systems: accuracy and interpretation
+     Phys. Chem. Chem. Phys. 2014 16 , 1759-1787
+     doi.org/10.1039/C3CP53413H
+  7. Neese, F.
+     Software update: the ORCA program system, version 4.0
+     WIRES Comput. Molec. Sci. 2018 8(1), 1-6
+     doi.org/10.1002/wcms.1327
+  8. Neese, F.; Wennmohs, F.; Becker, U.; Riplinger, C.
+     The ORCA quantum chemistry program package
+     J. Chem. Phys. 2020 152(22), 224108
+     doi.org/10.1063/5.0004608
+  9. Franke, P.R.; Stanton, J.F.; Douberly, G.E.
+     How to VPT2: Accurate and Intuitive Simulations of CH Stretching 
+     Infrared Spectra Using VPT2+K with Large Effective Hamiltonian 
+     Resonance Treatments
+     J. Phys. Chem. A 2021 125(6), 1301-1324
+     doi.org/10.1021/acs.jpca.0c09526
+ 10. Neese, F.
+     Software update: The ORCA program system—Version 5.0
+     WIRES Comput. Molec. Sci. 2022 12(1), e1606
+     doi.org/10.1002/wcms.1606
+
+List of optional additional citations
+
+  1. Waston, J.K.
+     Determination of Centrifugal Distortion Coefficients of Asymmetric-Top Molecules
+     J. Chem. Phys. 1967 46 , 1035
+     doi.org/10.1063/1.1840957
+  2. Amos, R.D.; Handy, N.C.; Green, W.H.; Jayatilaka, D.; Willetts, A.; Palmieri, P.
+     Anharmonic vibrational properties of CH2F2 : 
+     A comparison of theory and experiment
+     J. Chem. Phys. 1991 95 , 8323-8336
+     doi.org/10.1063/1.461259
+  3. Neese, F.
+     Approximate second-order SCF convergence for spin unrestricted wavefunctions
+     Chem. Phys. Lett. 2000 325(1-3), 93-98
+     doi.org/10.1016/s0009-2614(00)00662-x
+
+Timings for individual modules:
+
+Sum of individual times          ...       26.123 sec (=   0.435 min)
+Startup calculation              ...        1.177 sec (=   0.020 min)   4.5 %
+SCF iterations                   ...       24.423 sec (=   0.407 min)  93.5 %
+Property calculations            ...        0.523 sec (=   0.009 min)   2.0 %
+                             ****ORCA TERMINATED NORMALLY****
+TOTAL RUN TIME: 0 days 0 hours 52 minutes 55 seconds 563 msec
