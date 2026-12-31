@@ -36,7 +36,7 @@ The table assumes closed-shell organic molecules described well by one electron 
 | [Conformers](MOLECULE.md#2-conformers) | Search with CREST [4], then optimize and rank with r²SCAN-3c | CREST with GFN2-xTB only | *ω*B97M-V/def2-QZVPP//r²SCAN-3c |
 | Reaction energy | *ω*B97M-V/def2-QZVPP//r²SCAN-3c | r²SCAN-3c | DLPNO-CCSD(T)/CBS |
 | [Reaction barrier](REACTION_DETAILS.md) | *ω*B97M-V or *ω*B97X-V/def2-QZVPP | PBEh-3c (only to find candidate transition states) | DLPNO-CCSD(T)/CBS |
-| [Binding energy between molecules](INTERMOLECULAR.md#3-binding-energies) | r²SCAN-3c | GFN2-xTB | *ω*B97M-V/def2-QZVPP, DLPNO-CCSD(T)/CBS |
+| [Interaction energy between molecules](INTERMOLECULAR.md#3-interaction-energies-and-binding-energies) | r²SCAN-3c | GFN2-xTB | *ω*B97M-V/def2-QZVPP, DLPNO-CCSD(T)/CBS |
 | Free energy in solution | Energy as above, plus vibrational corrections (quasi-RRHO) and SMD [5] | r²SCAN-3c and SMD | Add a few solvent molecules, AIMD |
 | p*K*<sub>a</sub>, redox potential | Free energies in solution, relative to a measured value of a similar compound | | Add a few solvent molecules |
 | Bond breaking, diradicals | [CASSCF and NEVPT2](WAVEFUNCTION.md#7-multireference-methods) | Unrestricted DFT for a first estimate | Larger active space |

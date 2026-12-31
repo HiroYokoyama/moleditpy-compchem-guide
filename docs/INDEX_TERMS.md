@@ -31,7 +31,7 @@ Terms and the sections that explain them.
 - Basis set superposition error: [Intermolecular forces](INTERMOLECULAR.md#basis-set-superposition-error-bsse)
 - Bennett acceptance ratio (BAR): [MD in detail](MD_DETAILS.md#perturbation-and-bar)
 - B factor: [Biomolecules](BIOMOLECULES.md#reading-the-results)
-- Binding energy: [Intermolecular forces](INTERMOLECULAR.md#3-binding-energies)
+- Binding energy: [Intermolecular forces](INTERMOLECULAR.md#3-interaction-energies-and-binding-energies)
 - Bloch's theorem: [Periodic systems](PERIODIC_SYSTEMS.md#2-blochs-theorem-and-k-points)
 - Block averaging: [MD in detail](MD_DETAILS.md#7-statistical-error)
 - Born effective charge: [Periodic systems: details](PERIODIC_DETAILS.md#polar-crystals)
@@ -157,6 +157,7 @@ Terms and the sections that explain them.
 - Imaginary frequencies: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
 - Infrared spectrum: [Spectra in detail](SPECTRA_DETAILS.md#2-infrared-spectra)
 - Integration grid: [DFT in detail](DFT_DETAILS.md#integration-grids)
+- Interaction energy: [Intermolecular forces](INTERMOLECULAR.md#3-interaction-energies-and-binding-energies)
 - Intrinsic reaction coordinate: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
 - Intruder state: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#perturbation-theory-and-intruder-states)
 
