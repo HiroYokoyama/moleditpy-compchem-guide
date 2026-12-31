@@ -45,6 +45,7 @@ Which calculation answers which question, from single atoms to biomolecules and 
 | [Comparing DFT Functionals](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/DFT_COMPARISON.html) | [DFT の汎関数を比べる](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/DFT_COMPARISON_JP.html) |
 | [Reactions and Transition States in Detail](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/REACTION_DETAILS.html) | [反応と遷移状態の詳しい説明](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/REACTION_DETAILS_JP.html) |
 | [Excited States in Detail](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/EXCITED_DETAILS.html) | [励起状態の詳しい説明](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/EXCITED_DETAILS_JP.html) |
+| [Spectra in Detail](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/SPECTRA_DETAILS.html) | [スペクトルの詳しい説明](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/SPECTRA_DETAILS_JP.html) |
 
 ### Using the programs
 

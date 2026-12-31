@@ -1032,6 +1032,68 @@ def wavelength_errors():
     fig.savefig(OUT / "wavelength_errors.png", dpi=130)
 
 
+def nmr_errors():
+    text = (EXAMPLES / "orca_spectra" / "values.txt").read_text().split("linear_fit")[0]
+    rows = [line.split() for line in text.splitlines()[2:] if line.strip()]
+    measured = np.array([float(r[1]) for r in rows])
+    calculated = np.array([float(r[6]) for r in rows])
+    chlorine = np.array(["chloro" in r[0] for r in rows])
+    line = np.polyfit(calculated[~chlorine], measured[~chlorine], 1)
+    fig, ax = plt.subplots(figsize=(6.6, 3.9))
+    ax.axhline(0, color=INK, lw=0.9)
+    ax.plot(measured, calculated - measured, "o", color=ORANGE, ms=6.5, mec="white", label="Referenced to TMS")
+    ax.plot(measured, np.polyval(line, calculated) - measured, "s", color=BLUE, ms=6, mec="white", label="Corrected with a straight line")
+    for x, y, s in ((53.52, 14.96, "CH$_2$Cl$_2$"), (77.36, 26.21, "CHCl$_3$")):
+        ax.text(x + 4, y, s, color=INK, fontsize=9.5, va="center")
+    ax.set_xlabel("Measured chemical shift (ppm)")
+    ax.set_ylabel("Error (ppm)")
+    ax.set_ylim(-5, 31)
+    plain(ax)
+    ax.legend(frameon=False, fontsize=9.5, loc="upper right")
+    fig.tight_layout()
+    fig.savefig(OUT / "nmr_errors.png", dpi=130)
+
+
+def karplus():
+    text = (EXAMPLES / "orca_spectra" / "values.txt").read_text()
+    points = [(int(a), float(j)) for a, j in re.findall(r"(?m)^J +(\d+) +(\S+)", text)]
+    a, b, c = map(float, re.search(r"karplus_fit (\S+) (\S+) (\S+)", text).groups())
+    x = np.linspace(0, 180, 181)
+    cos = np.cos(np.radians(x))
+    fig, ax = plt.subplots(figsize=(6, 3.8))
+    ax.plot(x, a * cos**2 + b * cos + c, color=BLUE, lw=1.8)
+    ax.plot(*zip(*points), "o", color=ORANGE, ms=6.5, mec="white")
+    ax.set_xticks(range(0, 181, 30))
+    ax.set_ylim(0, 20)
+    ax.set_xlabel("Dihedral angle H–C–C–H (degrees)")
+    ax.set_ylabel(r"$^3J_{\mathrm{HH}}$ (Hz)")
+    plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "karplus.png", dpi=130)
+
+
+def dye_wavelengths():
+    dyes = json.loads((EXAMPLES / "orca_wavelengths" / "values.json").read_text())["dyes"]
+    names = {"stilbene": "trans-Stilbene", "azobenzene": "Azobenzene", "anthracene": "Anthracene", "perylene": "Perylene", "coumarin1": "Coumarin 1"}
+    style = (("PBE", ORANGE, "o"), ("B3LYP", "#e0a030", "s"), ("PBE0", GREEN, "D"), ("M062X", "#8a5fb0", "v"), ("CAM-B3LYP", "#5fa3dd", "^"), ("wB97X-D3", BLUE, "h"))
+    order = sorted(names, key=lambda n: dyes[n]["measured_nm"])
+    fig, ax = plt.subplots(figsize=(7.2, 4))
+    for y, n in enumerate(order):
+        ax.axhline(y, color="#d5dbe3", lw=0.8, zorder=0)
+        ax.plot([dyes[n]["measured_nm"]] * 2, [y - 0.32, y + 0.32], color=INK, lw=2.6, solid_capstyle="butt", label="Measured" if y == 0 else None)
+        for m, c, mark in style:
+            ax.plot(dyes[n]["calculated_nm"][m], y, mark, color=c, ms=8, mec="white", mew=0.8, label=m.replace("M062X", "M06-2X").replace("wB97X", "ωB97X") if y == 0 else None)
+    ax.set_yticks(range(len(order)), [names[n] for n in order])
+    ax.set_ylim(len(order) - 0.5, -0.5)
+    ax.set_xlabel("Wavelength (nm)")
+    plain(ax)
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    fig.legend(*ax.get_legend_handles_labels(), frameon=False, ncol=4, loc="upper center", fontsize=9.5)
+    fig.tight_layout(rect=(0, 0, 1, 0.88))
+    fig.savefig(OUT / "dye_wavelengths.png", dpi=130)
+
+
 if __name__ == "__main__":
     scales()
     ladder()
@@ -1069,3 +1131,6 @@ if __name__ == "__main__":
     md_blocks()
     md_methane()
     wavelength_errors()
+    nmr_errors()
+    karplus()
+    dye_wavelengths()
