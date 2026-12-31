@@ -229,6 +229,7 @@ Terms and the sections that explain them.
 - Path integral MD: [MD in detail](MD_DETAILS.md#10-quantum-effects-of-the-nuclei)
 - PAW: [Periodic systems: details](PERIODIC_DETAILS.md#pseudopotentials-and-paw)
 - PBEsol: [Recommended methods](RECOMMENDED_METHODS.md#5-crystals-and-surfaces)
+- pcSseg-*n*, pcJ-*n*: [Spectra in detail](SPECTRA_DETAILS.md#why-pcsseg-n-suits-shielding-constants)
 - Periodic boundaries: [Molecular dynamics](MOLECULAR_DYNAMICS.md#3-periodic-boundaries-and-long-range-forces)
 - Phonons: [Periodic systems: details](PERIODIC_DETAILS.md#7-phonons), [QE and VASP](INPUT_PERIODIC.md#7-density-of-states-and-phonons)
 - p*K*<sub>a</sub>: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#acidity-and-redox-potentials)
@@ -336,5 +337,4 @@ Terms and the sections that explain them.
 ## Z
 
 - 0-0 energy: [Excited states in detail](EXCITED_DETAILS.md#1-the-energies-of-absorption-and-emission)
-- pcSseg-*n*, pcJ-*n*: [Spectra in detail](SPECTRA_DETAILS.md#why-pcsseg-n-suits-shielding-constants)
 - Zero-point energy: [Molecules](MOLECULE.md#5-kinds-of-energy)
