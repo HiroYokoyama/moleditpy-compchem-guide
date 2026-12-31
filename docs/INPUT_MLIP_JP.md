@@ -161,7 +161,7 @@ mace_run_train --name=my_model \
 | :--- | :--- |
 | AIMNet2 で計算する | [AIMNet2 Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=AIMNet2%20Calculator) |
 | OMol25 で学習したモデルで計算する | [OrbMol Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OrbMol%20Calculator) |
-| MD の軌跡を解析する | [Trajectory Analysis](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Trajectory%20Analysis) |
+| MD のトラジェクトリを解析する | [Trajectory Analysis](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Trajectory%20Analysis) |
 
 ## 公式の説明書
 

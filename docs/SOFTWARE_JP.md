@@ -111,7 +111,7 @@ MD では、プログラムとは別に力場を選びます。同じ力場を�
 | :--- | :--- | :--- |
 | [MoleditPy](https://hiroyokoyama.github.io/python_molecular_editor/) | 公開 | 分子の作成、入力の作成、結果の表示 |
 | [Avogadro](https://avogadro.cc/) | 公開 | 分子の作成と入力の作成 |
-| [VMD](https://www.tcbg.illinois.edu/Research/vmd/) | 非商用無料 | MD の軌跡の表示と解析 |
+| [VMD](https://www.tcbg.illinois.edu/Research/vmd/) | 非商用無料 | MD のトラジェクトリの表示と解析 |
 | [PyMOL](https://pymol.org/) | 公開版と有償版 | タンパク質の描画 |
 | [VESTA](https://jp-minerals.org/vesta/en/) | 非商用無料 | 結晶構造と体積データの表示 |
 | [Multiwfn](http://sobereva.com/multiwfn/) | 公開 | 波動関数の解析 |
