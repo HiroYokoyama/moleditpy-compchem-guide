@@ -109,6 +109,7 @@
 - 基底関数重なり誤差：[分子間力と溶媒](INTERMOLECULAR_JP.md#基底関数重なり誤差bsse)
 - 擬ポテンシャル：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#擬ポテンシャルと-paw)
 - 軌道エネルギー：[DFT の詳しい説明](DFT_DETAILS_JP.md#7-軌道エネルギーの意味)
+- 吸収波長（方法の比較）：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#色素の吸収波長)
 - 吸着：[周期系](PERIODIC_SYSTEMS_JP.md#7-表面)
 - 虚振動：[分子](MOLECULE_JP.md#4-停留点と反応)
 - 計算水素電極：[周期系](PERIODIC_SYSTEMS_JP.md#触媒反応と電極)
