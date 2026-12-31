@@ -31,6 +31,8 @@ The interaction between molecules is divided into 4 components of different orig
 
 Hydrogen bonds are mainly electrostatic, with contributions of induction and dispersion. Dispersion dominates in the stacking of aromatic rings and between alkanes. It is weak for one pair of atoms but grows with their number, so it becomes decisive in large molecules.
 
+The formula for each force and energy decomposition are explained in [Intermolecular Forces and Solvents in Detail](INTERMOLECULAR_DETAILS.md#1-electrostatics).
+
 ## 2. Dispersion corrections
 
 Ordinary functionals contain no correlation between distant electrons. D3 [2] adds an attraction for each pair of atoms:
@@ -40,6 +42,8 @@ E_{\mathrm{disp}} = -\sum_{A<B} \sum_{n=6,8} s_n \frac{C_n^{AB}}{R_{AB}^n + f(R_
 $$
 
 The coefficients *C*<sub>*n*</sub> depend on the elements and their coordination numbers, and *f* prevents the sum from diverging at short distance (Becke–Johnson form). The correction takes almost no time.
+
+The origin of the coefficients and many-body effects are explained in [Intermolecular Forces and Solvents in Detail](INTERMOLECULAR_DETAILS.md#3-dispersion).
 
 ## 3. Binding energies
 
@@ -55,9 +59,13 @@ The interaction energy subtracts A and B in the shapes they have in the complex.
 
 With a small basis set, a molecule in the complex borrows functions of its partner and becomes too stable. The counterpoise method [3] recalculates the single molecules with ghost atoms, which carry only basis functions, in place of the partner. For DFT, the error becomes much smaller with triple-zeta or larger basis sets.
 
+Calculated examples of the counterpoise correction and extrapolation are in [Intermolecular Forces and Solvents in Detail](INTERMOLECULAR_DETAILS.md#6-basis-sets-and-interaction-energies).
+
 ### Free energy
 
 When 2 molecules become one, some freedom of translation and rotation is lost, and the entropy decreases. New low-frequency vibrations return part of it, but at 298 K and 1 atm a penalty remains of about 5 kcal/mol for small molecules and more than 10 kcal/mol for large ones, so molecules may not associate although Δ*E* is negative. Use Δ*G* to compare binding with experiment.
+
+The terms of the binding free energy, hydrogen bonds and stacking are explained in [Intermolecular Forces and Solvents in Detail](INTERMOLECULAR_DETAILS.md#7-from-the-interaction-to-the-binding-free-energy).
 
 ## 4. Searching arrangements
 
@@ -84,6 +92,8 @@ $$
 
 Besides the electrostatic term, there are terms for making the cavity and for dispersion and repulsion. The electrostatic term of CPCM alone is not a solvation free energy. For solubilities and p*K*<sub>a</sub>, use a model with the other terms, such as SMD [5].
 
+The formulas of the models are in [Intermolecular Forces and Solvents in Detail](INTERMOLECULAR_DETAILS.md#8-continuum-models).
+
 ### Adding solvent molecules
 
 | Case | Method |
@@ -94,6 +104,8 @@ Besides the electrostatic term, there are terms for making the cavity and for di
 | Free energies in solution | MD with free-energy calculations |
 
 Results with a few added solvent molecules depend on where they are placed. Vary their number and arrangement. The [page on molecular dynamics](MOLECULAR_DYNAMICS.md) explains the theory of MD.
+
+Ions, mixed models, acidity and redox potentials are covered in [Intermolecular Forces and Solvents in Detail](INTERMOLECULAR_DETAILS.md#9-solvation-free-energies).
 
 ## 6. Seeing the interactions
 

@@ -782,6 +782,65 @@ def n2_dissociation():
     fig.savefig(OUT / "n2_dissociation.png", dpi=130)
 
 
+def forces_table(name):
+    text = (EXAMPLES / "orca_intermolecular" / "results.txt").read_text()
+    block = text.split("# " + name + "\n")[1].split("\n#")[0].strip().splitlines()[1:]
+    return np.array([[float(x) for x in line.split()] for line in block])
+
+
+def methane_dimer():
+    r, pbe, d3, cc = forces_table("methane dimer").T
+    fine = np.linspace(r[0], r[-1], 400)
+    fig, ax = plt.subplots(figsize=(5.8, 4))
+    for y, c, name, marker in ((pbe, ORANGE, "PBE", "o"), (cc, INK, "CCSD(T)", "s"), (d3, BLUE, "PBE-D3(BJ)", "^")):
+        ax.plot(fine, CubicSpline(r, y)(fine), color=c, lw=1.9)
+        ax.plot(r, y, marker, color=c, ms=4.5)
+        ax.plot([], [], marker + "-", color=c, lw=1.9, ms=4.5, label=name)
+    ax.legend(frameon=False)
+    ax.axhline(0, color="#8d939c", lw=0.8, zorder=0)
+    ax.set_xlim(3.1, 8)
+    ax.set_ylim(-0.8, 1.2)
+    ax.set_xlabel("C\u2013C distance (\u00c5)")
+    ax.set_ylabel("Interaction energy (kcal/mol)")
+    plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "methane_dimer.png", dpi=130)
+
+
+def counterpoise():
+    rows = forces_table("water dimer")
+    fig, axes = plt.subplots(1, 2, figsize=(7.8, 3.9), sharey=True)
+    for ax, title, raw, cp in ((axes[0], "(a) MP2", 1, 2), (axes[1], "(b) PBE0", 3, 4)):
+        for col, c, name in ((raw, ORANGE, "uncorrected"), (cp, BLUE, "counterpoise")):
+            ax.plot(rows[:, 0], rows[:, col], "o-", color=c, lw=1.9, ms=5, label=name)
+        ax.set_title(title, fontsize=11, color=INK)
+        ax.set_xticks([2, 3, 4, 5], ["DZ", "TZ", "QZ", "5Z"])
+        ax.set_xlabel("Basis set (cc-pV$X$Z)")
+        plain(ax)
+    axes[0].set_ylabel("Interaction energy (kcal/mol)")
+    axes[1].legend(frameon=False, loc="lower right")
+    fig.tight_layout()
+    fig.savefig(OUT / "counterpoise.png", dpi=130)
+
+
+def permittivity():
+    eps, na, cl, water = forces_table("continuum").T
+    fig, ax = plt.subplots(figsize=(5.8, 3.9))
+    x = np.linspace(1, 80, 400)
+    ax.plot(x, 1 - 1 / x, color="#8d939c", lw=1.4, zorder=0)
+    ax.text(27, 0.905, r"Born: $1-1/\varepsilon$", color=INK, fontsize=10)
+    for y, c, name, marker in ((na, BLUE, "Na$^+$", "o"), (cl, GREEN, "Cl$^-$", "s"), (water, ORANGE, "water", "^")):
+        ax.plot(eps, y / y[-1] * (1 - 1 / eps[-1]), marker, color=c, ms=6, label=name)
+    ax.set_xlabel(r"Relative permittivity $\varepsilon$")
+    ax.set_ylabel("Share of the limit")
+    ax.set_xlim(0, 82)
+    ax.set_ylim(0, 1.05)
+    ax.legend(frameon=False, loc="lower right")
+    plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "permittivity.png", dpi=130)
+
+
 if __name__ == "__main__":
     scales()
     ladder()
@@ -808,3 +867,6 @@ if __name__ == "__main__":
     entropy()
     mp_series()
     n2_dissociation()
+    methane_dimer()
+    counterpoise()
+    permittivity()

@@ -11,7 +11,9 @@
 - 0-0 エネルギー：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#1-吸収と発光のエネルギー)
 - AIMD：[分子動力学](MOLECULAR_DYNAMICS_JP.md#8-aimd)
 - AIMNet2：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#4-汎用モデル)
+- Axilrod–Teller の項：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#多体の分散力)
 - B3LYP：[DFT](DFT_JP.md#ハイブリッド)
+- Born の式：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#born-と-onsager-のモデル)
 - Casida 方程式：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#2-線形応答と-td-dft)
 - CASPT2：[波動関数法](WAVEFUNCTION_JP.md#動的相関を加える)
 - CASSCF：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#多参照法)、[波動関数法](WAVEFUNCTION_JP.md#casscf)
@@ -54,10 +56,12 @@
 - OpenMM：[GROMACS、LAMMPS、OpenMM](INPUT_MD_JP.md#6-設定の対応)
 - ORCA：[ORCA、Gaussian、xTB](INPUT_MOLECULE_JP.md#2-orca)
 - PAW 法：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#擬ポテンシャルと-paw)
+- p*K*<sub>a</sub>：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#酸性度と酸化還元電位)
 - PM7：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#2-つの系統)
 - QM/MM：[分子動力学](MOLECULAR_DYNAMICS_JP.md#9-qmmm)
 - Quantum ESPRESSO：[QE と VASP](INPUT_PERIODIC_JP.md#2-quantum-espresso)
 - quasi-RRHO：[分子](MOLECULE_JP.md#5-エネルギーの種類)
+- SAPT：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#5-エネルギー分割)
 - SMD：[分子間力と溶媒](INTERMOLECULAR_JP.md#連続体モデル)、[何がわかるか](SCOPE_JP.md#3-どれくらい合うか)
 - STO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#sto-と-gto)
 - TDA：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#2-線形応答と-td-dft)
@@ -71,6 +75,8 @@
 ## あ行
 
 - アンサンブル：[分子動力学](MOLECULAR_DYNAMICS_JP.md#アンサンブル)
+- 一般化 Born モデル：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#分子の形の空洞)
+- エネルギー分割：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#5-エネルギー分割)
 - 円錐交差：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#td-dft-が合わない場合)、[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#9-状態の交差)
 - エントロピー：[分子間力と溶媒](INTERMOLECULAR_JP.md#自由エネルギー)
 - *ω* の調整：[DFT](DFT_JP.md#分子ごとに-ω-を調整する)
@@ -107,6 +113,7 @@
 
 - サイズ示量性：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#サイズ無矛盾性とサイズ示量性)
 - サイズ無矛盾性：[波動関数法](WAVEFUNCTION_JP.md#途中で打ち切ると)
+- 酸化還元電位：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#酸性度と酸化還元電位)
 - 三重項不安定性：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#三重項不安定性)
 - 仕事関数：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#仕事関数)
 - 時間刻み：[分子動力学](MOLECULAR_DYNAMICS_JP.md#時間刻み)
@@ -120,7 +127,9 @@
 - 状態密度：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#状態密度)、[QE と VASP](INPUT_PERIODIC_JP.md#7-状態密度とフォノン)
 - 振動子強度：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#3-吸収帯の形と強さ)
 - 侵入状態：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#摂動論と侵入状態)
+- 水素結合：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#水素結合とスタッキング)
 - 垂直励起エネルギー：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#1-吸収と発光のエネルギー)
+- スタッキング：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#水素結合とスタッキング)
 - スピン軌道相互作用：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#9-相対論効果)
 - スピン混入：[DFT の詳しい説明](DFT_DETAILS_JP.md#スピン混入)
 - スメアリング：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#金属とスメアリング)
@@ -144,12 +153,14 @@
 - 対称性の破れた解：[DFT の詳しい説明](DFT_DETAILS_JP.md#6-静的相関と対称性の破れ)
 - 第二量子化：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#1-演算子と行列要素)
 - 多参照法：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#多参照法)
+- 多重極展開：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#1-静電相互作用)
 - 断熱接続：[DFT の詳しい説明](DFT_DETAILS_JP.md#3-断熱接続とハイブリッド汎関数)
 - 短縮 GTO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#gto-を束ねる)
 - 長距離補正：[DFT](DFT_JP.md#長距離補正)
 - 対自然軌道（PNO）：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#7-局所的な相関)
 - ディラック：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#方程式はわかっているが解けない)
 - 電荷移動状態：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#離れた分子の間の電荷移動)
+- 電荷の侵入：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#1-静電相互作用)
 - Δ 学習：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#7-δ-学習)
 - 統計誤差：[分子動力学](MOLECULAR_DYNAMICS_JP.md#統計誤差)
 - 動径分布関数：[分子動力学](MOLECULAR_DYNAMICS_JP.md#6-何が求まるか)
@@ -161,6 +172,7 @@
 - 内殻の相関：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#内殻電子)
 - 二重ハイブリッド：[DFT](DFT_JP.md#二重ハイブリッド)
 - 熱浴：[分子動力学](MOLECULAR_DYNAMICS_JP.md#アンサンブル)
+- 熱力学サイクル：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#酸性度と酸化還元電位)
 - 能動学習：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#能動学習)
 
 ## は行
@@ -184,6 +196,7 @@
 - ブリルアンの定理：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#1-演算子と行列要素)
 - ブロッホの定理：[周期系](PERIODIC_SYSTEMS_JP.md#2-ブロッホの定理と-k-点)
 - 分極関数：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#分極関数)
+- 分極率：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#2-誘起)
 - 分散力：[分子間力と溶媒](INTERMOLECULAR_JP.md#2-分散力の補正)
 - 分配関数：[反応の詳しい説明](REACTION_DETAILS_JP.md#3-振動から自由エネルギーへ)
 - 平面波：[周期系](PERIODIC_SYSTEMS_JP.md#3-平面波とカットオフ)
@@ -205,6 +218,7 @@
 
 - ヤコブのはしご：[DFT](DFT_JP.md#5-汎関数の種類)、[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#ヤコブのはしご)
 - 有効内殻ポテンシャル：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#計算への取り入れ方)
+- 溶媒和自由エネルギー：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#9-溶媒和自由エネルギー)
 
 ## ら行
 
