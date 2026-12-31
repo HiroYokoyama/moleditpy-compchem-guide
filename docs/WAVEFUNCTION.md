@@ -153,7 +153,7 @@ Stretching the bond of hydrogen fluoride brings out the differences between the 
 
 ![Energy of hydrogen fluoride as the bond is stretched](../img/bond_methods.png)
 
-Figure 1. Energy of hydrogen fluoride as the bond is stretched (cc-pVDZ, 1s of fluorine frozen). The value of each method at the equilibrium distance, 0.917 Å, is set to 0. RHF is the HF method that puts 2 electrons into each orbital.
+Figure 1. Energy of hydrogen fluoride as the bond is stretched (cc-pVDZ, 1s of fluorine frozen). The value of each method at the equilibrium distance, 0.917 Å, is set to 0. RHF is the HF method that puts 2 electrons into each orbital. The dashed line is NEVPT2, which starts from several configurations.
 
 Table 5. Numbers from the calculations of Figure 1. The share of the correlation energy is that at 0.917 Å.
 
