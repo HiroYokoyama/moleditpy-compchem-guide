@@ -91,7 +91,7 @@
 - 周期境界：[分子動力学](MOLECULAR_DYNAMICS_JP.md#3-周期境界と長距離力)
 - シュレーディンガー方程式：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#1-出発点シュレーディンガー方程式)
 - スピン軌道相互作用：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#9-相対論効果)
-- スラブ模型：[周期系](PERIODIC_SYSTEMS_JP.md#7-表面)
+- スラブモデル：[周期系](PERIODIC_SYSTEMS_JP.md#7-表面)
 - 静的相関：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#2-ハートリーフォック法)
 - 遷移状態：[分子](MOLECULE_JP.md#4-停留点と反応)
 - ゼロ点エネルギー：[分子](MOLECULE_JP.md#5-エネルギーの種類)
