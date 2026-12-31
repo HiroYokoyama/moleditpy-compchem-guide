@@ -52,7 +52,7 @@ Terms and the sections that explain them.
 - Diffusion coefficient: [Molecular dynamics](MOLECULAR_DYNAMICS.md#6-what-can-be-obtained)
 - Dirac: [Electronic structure](ELECTRONIC_STRUCTURE.md#the-equation-is-known-but-cannot-be-solved)
 - Dispersion: [Intermolecular forces](INTERMOLECULAR.md#2-dispersion-corrections)
-- DLPNO: [Electronic structure](ELECTRONIC_STRUCTURE.md#cost), [Wavefunction methods](WAVEFUNCTION.md#7-larger-molecules)
+- DLPNO: [Electronic structure](ELECTRONIC_STRUCTURE.md#cost), [Wavefunction methods](WAVEFUNCTION.md#8-larger-molecules)
 - DMRG: [Wavefunction methods](WAVEFUNCTION.md#approaching-fci)
 - Double hybrids: [DFT](DFT.md#double-hybrids)
 - Δ-learning: [Machine-learning potentials](ML_POTENTIALS.md#7-δ-learning)

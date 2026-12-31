@@ -119,7 +119,7 @@ BOND = {
     "CCSD": [31.6, 4.0, 0.0, 3.8, 22.4, 45.5, 74.2, 101.5, 119.2, 129.2, 134.6, 137.3, 138.8],
     "CCSD(T)": [31.8, 4.1, 0.0, 3.7, 22.0, 44.7, 72.4, 97.6, 111.6, 116.5, 116.0, 113.0, 109.6],
     "NEVPT2": [34.1, 4.7, 0.0, 3.3, 21.6, 44.8, 73.7, 100.4, 116.2, 124.0, 127.5, 129.1, 129.7],
-    "FCI": [31.9, 4.1, 0.0, 3.6, 21.9, 44.4, 72.1, 97.5, 112.6, 120.2, 123.8, 125.3, 126.0],
+    "FCI": [31.9, 4.1, 0.0, 3.7, 21.9, 44.4, 72.1, 97.5, 112.6, 120.3, 123.8, 125.3, 126.0],
 }
 
 
@@ -147,6 +147,41 @@ def bond():
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(OUT / "bond_methods.png", dpi=130)
+
+
+# error of the energy of helium in kcal/mol against -2.903724 hartree, cc-pVXZ; from
+# orca_calculations.py; limit: X^-3 from 5 and 6 plus the HF limit -2.861680 hartree
+METHOD_BASIS = {
+    "HF": [30.5, 26.7, 26.5, 26.4, 26.4, 26.4],
+    "MP2": [14.3, 5.9, 4.2, 3.6, 3.3, 2.9],
+    "FCI": [10.1, 2.2, 0.8, 0.4, 0.2, 0.0],
+}
+
+
+def method_basis():
+    cols = ["D", "T", "Q", "5", "6", "limit"]
+    z = np.array(list(METHOD_BASIS.values()))
+    fig, ax = plt.subplots(figsize=(7.2, 3.9))
+    ax.pcolormesh(np.log10(z + 0.3), cmap="Blues", vmin=-0.7, vmax=2.1, edgecolor="white", lw=3)
+    for i, row in enumerate(z):
+        for j, v in enumerate(row):
+            ax.text(j + 0.5, i + 0.5, f"{v:.1f}", ha="center", va="center", fontsize=12,
+                    color="white" if v > 20 else "#15253c")
+    ax.add_patch(plt.Rectangle((5.03, 2.03), 0.94, 0.94, fill=False, ec="#c8641b", lw=2.5))
+    ax.annotate("exact", (5.5, 3.0), (5.5, 3.28), ha="center", color="#15253c", fontsize=11)
+    arrow = dict(arrowstyle="-|>", color="#15253c", lw=1.6)
+    ax.annotate("", (6, -0.55), (0, -0.55), arrowprops=arrow, annotation_clip=False)
+    ax.annotate("", (-0.85, 3), (-0.85, 0), arrowprops=arrow, annotation_clip=False)
+    ax.text(3, -0.85, "Larger basis set", ha="center", va="center", fontsize=11)
+    ax.text(-1.08, 1.5, "Better method", ha="center", va="center", rotation=90, fontsize=11)
+    ax.set_xticks(np.arange(6) + 0.5, cols)
+    ax.set_yticks(np.arange(3) + 0.5, list(METHOD_BASIS))
+    ax.tick_params(length=0, labelsize=11)
+    ax.spines[:].set_visible(False)
+    ax.set_xlim(0, 6)
+    ax.set_ylim(0, 3.45)
+    fig.tight_layout()
+    fig.savefig(OUT / "method_basis.png", dpi=130, bbox_inches="tight")
 
 
 def sto_gto():
@@ -178,3 +213,4 @@ if __name__ == "__main__":
     jacob()
     sto_gto()
     bond()
+    method_basis()

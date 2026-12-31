@@ -18,7 +18,7 @@
 - DFT+*U*：[周期系](PERIODIC_SYSTEMS_JP.md#dftu)
 - DFT：[DFT](DFT_JP.md#4-コーンシャム法)、[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#5-密度汎関数理論dft)
 - diffuse 関数：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#diffuse-関数)
-- DLPNO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#計算量)、[波動関数法](WAVEFUNCTION_JP.md#7-大きな分子で使う)
+- DLPNO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#計算量)、[波動関数法](WAVEFUNCTION_JP.md#8-大きな分子で使う)
 - DMRG：[波動関数法](WAVEFUNCTION_JP.md#fci-に近づける方法)
 - FCI：[波動関数法](WAVEFUNCTION_JP.md#fci-の組み立て方)
 - Gaussian（プログラム）：[ORCA、Gaussian、xTB](INPUT_MOLECULE_JP.md#3-gaussian)

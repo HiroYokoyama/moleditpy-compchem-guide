@@ -67,6 +67,8 @@ The structures that will be needed cannot all be prepared in advance. Repeat the
 
 ## 4. General-purpose models
 
+For how to run them, see [Using Machine-Learning Potentials](INPUT_MLIP.md).
+
 Models trained on a wide range of elements and structures are available and can be used without training.
 
 | Systems | Examples | Watch out for |

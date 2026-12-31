@@ -154,6 +154,8 @@ An optimization prints the energy many times. Use the last one. A stable structu
 - Out of memory: use fewer cores, or give more memory per core
 - The SCF does not converge: first suspect a wrong charge, multiplicity or structure
 
+[Sample outputs](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples) of ORCA and xTB are on GitHub.
+
 ## 7. Before comparing values
 
 The same keyword can mean different things.
@@ -175,6 +177,8 @@ Table 3. Plugins for these programs.
 | View the results | [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer), [Gaussian Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Result%20Analyzer) |
 | Optimize with xTB | [xTB Optimizer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=xTB%20Optimizer) |
 | Send jobs to a computer | [Job Manager](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Job%20Manager) |
+
+To try a calculation right away, see the [PySCF Calculator tutorials](https://hiroyokoyama.github.io/moleditpy_pyscf-calculator/tutorial/index.html). They run calculations on molecules from start to finish inside MoleditPy, with PySCF.
 
 ## Official manuals
 

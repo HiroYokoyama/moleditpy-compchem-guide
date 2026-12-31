@@ -25,15 +25,21 @@ def inputs():
         return name, HEAD.format(keys, block, q, m, xyz)
 
     for r in R:
-        # bond of HF in cc-pVDZ, 1s of F frozen, against near-full CI
+        # bond of HF in cc-pVDZ, 1s of F frozen, against full CI
         xyz = f"F 0 0 0\nH 0 0 {r}"
         yield one(f"hf_cc_{r}", "RHF cc-pVDZ CCSD(T)", xyz, "%mdci MaxIter 300 end")
         yield one(f"hf_mp2_{r}", "RHF cc-pVDZ MP2", xyz)
         yield one(f"hf_cisd_{r}", "RHF cc-pVDZ CISD", xyz, "%mdci MaxIter 300 end")
         cas = "%casscf nel 8 norb 5 mult 1 nroots 1 PTMethod SC_NEVPT2 end"
         yield one(f"hf_cas_{r}", "cc-pVDZ", xyz, cas)
-        ice = "%ice nel 8 norb 18 nroots 1 tgen 1e-6 integrals exact end"
-        yield one(f"hf_ice_{r}", "RHF cc-pVDZ", xyz, ice)
+        # every configuration of 8 electrons in the 18 orbitals: 9 363 600 determinants
+        scf = one("", "RHF cc-pVDZ", xyz, '%base "scf"')[1]
+        fci = '%base "fci"\n%moinp "scf.gbw"\n%maxcore 24000\n'
+        # near dissociation a 1Pi state is almost degenerate: solve for 3 states, take the lowest
+        n = 3 if r >= 3 else 1
+        fci += f"%casscf nel 8 norb 18 mult 1 nroots {n} cistep csfci etol 1e-9 end"
+        fci = one("", "cc-pVDZ NoIter MORead", xyz, fci)[1]
+        yield f"hf_fci_{r}", scf + "\n$new_job\n" + fci
     for r in (0.7414, 3.0):
         # 2 x 2 CI problem of H2 in a minimal basis
         cas = "%casscf nel 2 norb 2 mult 1 nroots 3 end"
@@ -44,9 +50,11 @@ def inputs():
             yield one(f"ne{n}_{m.lower()}", f"RHF cc-pVDZ {m}", xyz)
     for n, xyz in MOL.items():
         yield one(f"t1_{n}", "RHF cc-pVTZ CCSD", xyz)
-    for x in "DTQ5":
+    for x in "DTQ56":
         # for two electrons, CCSD is full CI
         yield one(f"he_{x}", f"RHF cc-pV{x}Z CCSD", "He 0 0 0")
+        yield one(f"hemp2_{x}", f"RHF cc-pV{x}Z MP2", "He 0 0 0")
+    for x in "DTQ5":
         for p in "", "aug-":
             yield one(f"hm_{p}{x}", f"RHF {p}cc-pV{x}Z CCSD", "H 0 0 0", q=-1)
             yield one(f"h_{p}{x}", f"UHF {p}cc-pV{x}Z", "H 0 0 0", m=2)

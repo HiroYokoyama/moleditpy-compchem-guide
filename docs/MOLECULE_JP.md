@@ -142,6 +142,8 @@
 
 どの方法に移るかは、[計算化学の地図](MAP_JP.md)の 6 節にまとめています。
 
+すぐに試したいときは、[PySCF Calculator のチュートリアル](https://hiroyokoyama.github.io/moleditpy_pyscf-calculator/tutorial/index.html)があります。MoleditPy の中で PySCF を使い、分子の計算を最初から最後まで行えます。
+
 ## 参考文献
 
 1. P. Pracht, F. Bohle, S. Grimme, *Phys. Chem. Chem. Phys.* **2020**, *22*, 7169–7192. [doi:10.1039/C9CP06869D](https://doi.org/10.1039/C9CP06869D)
