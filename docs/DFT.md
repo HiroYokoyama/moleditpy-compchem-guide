@@ -138,6 +138,38 @@ Calculated examples of the self-interaction error are in [DFT in Detail](DFT_DET
 
 Correlation of MP2 type is mixed in as well as HF exchange [14]. They are accurate, but their cost and dependence on the basis set are close to those of MP2.
 
+### How the parameters are set
+
+The numbers in a functional are set in 2 ways.
+
+- **From conditions**: PBE takes its constants from properties that the exact functional must have
+- **By fitting**: the form is chosen first, and its coefficients are fitted by least squares to accurate energies of many molecules
+
+A fitted functional is accurate for systems like those it was trained on, but less reliable far from them. With too many parameters, it also follows accidental features of the data (overfitting). Its quality is therefore judged with data that were not used in the fit. For *ω*B97M-V, about 10¹⁰ candidates were fitted to 870 data points and compared with 2964 others [15].
+
+| Functional | Fitted parameters | HF exchange, short to long range | *ω* (bohr⁻¹) | Dispersion |
+| :--- | ---: | :--- | ---: | :--- |
+| PBE0 [13] | 0 | 25% | – | Added separately |
+| B3LYP [6, 7] | 3 | 20% | – | Added separately |
+| *ω*B97X-D [16] | 15 | 22% to 100% | 0.2 | Included (-D), fitted together |
+| *ω*B97M-V [15] | 12 | 15% to 100% | 0.3 | Included (VV10), fitted together |
+
+The parameters of a dispersion correction belong to their functional as well: D3(BJ) has 3 for each functional [17], and those of another one must not be used.
+
+#### Tuning *ω* for one molecule
+
+In a range-separated functional, *ω* can be chosen for each molecule without experimental data [18]. With the exact functional, the energy of the highest occupied orbital equals −*I*. *ω* is changed until this holds as closely as possible, with the ionization energy *I* from the energies of the molecule and its cation in the same functional:
+
+$$
+J(\omega) = \left|\,\varepsilon_{\mathrm{HOMO}}^{\omega}(N) + I^{\omega}(N)\,\right|, \qquad I^{\omega}(N) = E^{\omega}(N-1) - E^{\omega}(N)
+$$
+
+The *ω* that makes *J* smallest is used. Often the same condition for the anion is added. The method improves orbital energies, gaps and charge-transfer excitations, but has limits:
+
+- *ω* depends on the molecule. In conjugated chains, 1/*ω* grows almost in proportion to the length [19]
+- Energies calculated with different *ω* cannot be compared. If each molecule has its own *ω*, errors in binding energies can reach several eV [20]. For reactions, use one *ω* for all
+- Changing *ω* or the share of HF exchange until one result agrees with an experiment is a fit to one number, and says little about other systems
+
 ## 6. Reading the names
 
 | Part | Meaning | Example |
@@ -157,7 +189,7 @@ The kinds of dispersion correction are compared in [DFT in Detail](DFT_DETAILS.m
 
 ## 7. How to choose
 
-1. Look for a paper that compares functionals on systems like yours. For general molecules, GMTKN55 [16] helps; [Comparing DFT Functionals](DFT_COMPARISON.md) shows some of its numbers
+1. Look for a paper that compares functionals on systems like yours. For general molecules, GMTKN55 [21] helps; [Comparing DFT Functionals](DFT_COMPARISON.md) shows some of its numbers
 2. Add a dispersion correction
 3. Use 2 or 3 functionals from different rungs and see whether the conclusion stays the same
 4. If it does not, check with CCSD(T) or experiment
@@ -183,4 +215,9 @@ Integration grids, density fitting and SCF convergence are covered in [DFT in De
 13. C. Adamo, V. Barone, *J. Chem. Phys.* **1999**, *110*, 6158–6170. [doi:10.1063/1.478522](https://doi.org/10.1063/1.478522)
 14. S. Grimme, *J. Chem. Phys.* **2006**, *124*, 034108. [doi:10.1063/1.2148954](https://doi.org/10.1063/1.2148954)
 15. N. Mardirossian, M. Head-Gordon, *J. Chem. Phys.* **2016**, *144*, 214110. [doi:10.1063/1.4952647](https://doi.org/10.1063/1.4952647)
-16. L. Goerigk, A. Hansen, C. Bauer, S. Ehrlich, A. Najibi, S. Grimme, *Phys. Chem. Chem. Phys.* **2017**, *19*, 32184–32215. [doi:10.1039/C7CP04913G](https://doi.org/10.1039/C7CP04913G)
+16. J.-D. Chai, M. Head-Gordon, *Phys. Chem. Chem. Phys.* **2008**, *10*, 6615–6620. [doi:10.1039/b810189b](https://doi.org/10.1039/b810189b)
+17. S. Grimme, S. Ehrlich, L. Goerigk, *J. Comput. Chem.* **2011**, *32*, 1456–1465. [doi:10.1002/jcc.21759](https://doi.org/10.1002/jcc.21759)
+18. R. Baer, E. Livshits, U. Salzner, *Annu. Rev. Phys. Chem.* **2010**, *61*, 85–109. [doi:10.1146/annurev.physchem.012809.103321](https://doi.org/10.1146/annurev.physchem.012809.103321)
+19. T. Körzdörfer, J. S. Sears, C. Sutton, J.-L. Brédas, *J. Chem. Phys.* **2011**, *135*, 204107. [doi:10.1063/1.3663856](https://doi.org/10.1063/1.3663856)
+20. A. Karolewski, L. Kronik, S. Kümmel, *J. Chem. Phys.* **2013**, *138*, 204115. [doi:10.1063/1.4807325](https://doi.org/10.1063/1.4807325)
+21. L. Goerigk, A. Hansen, C. Bauer, S. Ehrlich, A. Najibi, S. Grimme, *Phys. Chem. Chem. Phys.* **2017**, *19*, 32184–32215. [doi:10.1039/C7CP04913G](https://doi.org/10.1039/C7CP04913G)

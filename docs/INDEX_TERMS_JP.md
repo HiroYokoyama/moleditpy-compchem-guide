@@ -75,11 +75,13 @@
 
 ## か行
 
+- *ω* の調整：[DFT](DFT_JP.md#分子ごとに-ω-を調整する)
 - カーティン・ハメットの原理：[反応の詳しい説明](REACTION_DETAILS_JP.md#選択性と誤差)
 - カウンターポイズ法：[分子間力と溶媒](INTERMOLECULAR_JP.md#基底関数重なり誤差bsse)
 - 化学的精度：[何がわかるか](SCOPE_JP.md#3-どれくらい合うか)
 - 拡散係数：[分子動力学](MOLECULAR_DYNAMICS_JP.md#6-何が求まるか)
 - 学習していない系：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#学習していない系)
+- 過剰適合：[DFT](DFT_JP.md#パラメータの決め方)
 - 活性空間：[波動関数法](WAVEFUNCTION_JP.md#casscf)
 - カットオフ：[周期系](PERIODIC_SYSTEMS_JP.md#3-平面波とカットオフ)
 - 完全配置間相互作用：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#方程式はわかっているが解けない)
@@ -157,6 +159,7 @@
 - 配座：[分子](MOLECULE_JP.md#2-配座)
 - 配置間相互作用（CI）：[波動関数法](WAVEFUNCTION_JP.md#2-配置間相互作用と-fci)
 - ハイブリッド：[DFT](DFT_JP.md#ハイブリッド)
+- パラメータ（汎関数）：[DFT](DFT_JP.md#パラメータの決め方)
 - 半経験的方法：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#6-半経験的方法)
 - バンドギャップ：[周期系](PERIODIC_SYSTEMS_JP.md#バンドギャップが小さく出る理由)
 - バンド構造：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#バンドのでき方)

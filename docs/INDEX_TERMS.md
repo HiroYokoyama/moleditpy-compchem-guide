@@ -159,12 +159,15 @@ Terms and the sections that explain them.
 ## O
 
 - OpenMM: [GROMACS, LAMMPS and OpenMM](INPUT_MD.md#6-matching-settings)
+- Optimal tuning: [DFT](DFT.md#tuning-ω-for-one-molecule)
 - Orbital energies: [DFT in detail](DFT_DETAILS.md#7-what-orbital-energies-mean)
 - ORCA: [ORCA, Gaussian and xTB](INPUT_MOLECULE.md#2-orca)
 - Oscillator strength: [Excited states in detail](EXCITED_DETAILS.md#3-the-shape-and-strength-of-a-band)
+- Overfitting: [DFT](DFT.md#how-the-parameters-are-set)
 
 ## P
 
+- Parameters of functionals: [DFT](DFT.md#how-the-parameters-are-set)
 - Particle mesh Ewald: [Molecular dynamics](MOLECULAR_DYNAMICS.md#3-periodic-boundaries-and-long-range-forces)
 - Partition function: [Reactions in detail](REACTION_DETAILS.md#3-from-vibrations-to-free-energy)
 - PAW: [Periodic systems: details](PERIODIC_DETAILS.md#pseudopotentials-and-paw)
