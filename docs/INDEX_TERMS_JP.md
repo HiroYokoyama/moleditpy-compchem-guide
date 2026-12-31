@@ -2,7 +2,7 @@
 
 [English](INDEX_TERMS.md) ・ [トップ](../index_JP.html)
 
-用語と、それを説明している節です。
+用語ごとに、説明している節を示します。
 
 [A–Z](#az) · [あ行](#あ行) · [か行](#か行) · [さ行](#さ行) · [た行](#た行) · [な行](#な行) · [は行](#は行) · [ま行](#ま行) · [や行](#や行) · [ら行](#ら行)
 
@@ -11,13 +11,16 @@
 - AIMD：[分子動力学](MOLECULAR_DYNAMICS_JP.md#8-aimd)
 - AIMNet2：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#4-汎用モデル)
 - B3LYP：[DFT](DFT_JP.md#ハイブリッド)
-- CASSCF：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#多参照法)
-- CCSD(T)：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#結合クラスター法ccsdt)
+- CASPT2：[波動関数法](WAVEFUNCTION_JP.md#動的相関を加える)
+- CASSCF：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#多参照法)、[波動関数法](WAVEFUNCTION_JP.md#casscf)
+- CCSD(T)：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#結合クラスター法ccsdt)、[波動関数法](WAVEFUNCTION_JP.md#4-結合クラスター法)
 - CREST：[ORCA、Gaussian、xTB](INPUT_MOLECULE_JP.md#4-xtb-と-crest)
 - DFT+*U*：[周期系](PERIODIC_SYSTEMS_JP.md#dftu)
 - DFT：[DFT](DFT_JP.md#4-コーンシャム法)、[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#5-密度汎関数理論dft)
 - diffuse 関数：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#diffuse-関数)
-- DLPNO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#計算量)
+- DLPNO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#計算量)、[波動関数法](WAVEFUNCTION_JP.md#7-大きな分子で使う)
+- DMRG：[波動関数法](WAVEFUNCTION_JP.md#fci-に近づける方法)
+- FCI：[波動関数法](WAVEFUNCTION_JP.md#fci-の組み立て方)
 - Gaussian（プログラム）：[ORCA、Gaussian、xTB](INPUT_MOLECULE_JP.md#3-gaussian)
 - GFN2-xTB：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#6-半経験的方法)
 - GGA：[DFT](DFT_JP.md#gga)
@@ -28,8 +31,9 @@
 - LDA：[DFT](DFT_JP.md#lda)
 - MBAR：[分子動力学](MOLECULAR_DYNAMICS_JP.md#7-自由エネルギーとまれな現象)
 - meta-GGA：[DFT](DFT_JP.md#meta-gga)
-- MP2：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#摂動論mp2)
+- MP2：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#摂動論mp2)、[波動関数法](WAVEFUNCTION_JP.md#3-摂動論mp2)
 - NEB 法：[周期系](PERIODIC_SYSTEMS_JP.md#触媒反応と電極)
+- NEVPT2：[波動関数法](WAVEFUNCTION_JP.md#動的相関を加える)
 - ORCA：[ORCA、Gaussian、xTB](INPUT_MOLECULE_JP.md#2-orca)
 - PAW 法：[周期系](PERIODIC_SYSTEMS_JP.md#3-平面波とカットオフ)
 - QM/MM：[分子動力学](MOLECULAR_DYNAMICS_JP.md#9-qmmm)
@@ -38,6 +42,7 @@
 - SMD：[分子間力と溶媒](INTERMOLECULAR_JP.md#連続体モデル)、[何がわかるか](SCOPE_JP.md#3-どれくらい合うか)
 - STO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#sto-と-gto)
 - TD-DFT：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#8-励起状態)
+- *T*₁ 診断：[波動関数法](WAVEFUNCTION_JP.md#使ってよいかを確かめるt₁-診断)
 - VASP：[VASP と QE](INPUT_PERIODIC_JP.md#2-vasp)
 - WTMAD-2：[汎関数の比較](DFT_COMPARISON_JP.md#1-ベンチマークの見方)
 - xTB：[ORCA、Gaussian、xTB](INPUT_MOLECULE_JP.md#4-xtb-と-crest)

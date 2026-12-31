@@ -9,6 +9,7 @@ Terms and the sections that explain them.
 ## A
 
 - Active learning: [Machine-learning potentials](ML_POTENTIALS.md#active-learning)
+- Active space: [Wavefunction methods](WAVEFUNCTION.md#casscf)
 - Adsorption: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
 - AIMD: [Molecular dynamics](MOLECULAR_DYNAMICS.md#8-aimd)
 - AIMNet2: [Machine-learning potentials](ML_POTENTIALS.md#4-general-purpose-models)
@@ -25,12 +26,14 @@ Terms and the sections that explain them.
 
 ## C
 
-- CASSCF: [Electronic structure](ELECTRONIC_STRUCTURE.md#multireference-methods)
-- CCSD(T): [Electronic structure](ELECTRONIC_STRUCTURE.md#coupled-cluster-ccsdt)
+- CASPT2: [Wavefunction methods](WAVEFUNCTION.md#adding-dynamic-correlation)
+- CASSCF: [Electronic structure](ELECTRONIC_STRUCTURE.md#multireference-methods), [Wavefunction methods](WAVEFUNCTION.md#casscf)
+- CCSD(T): [Electronic structure](ELECTRONIC_STRUCTURE.md#coupled-cluster-ccsdt), [Wavefunction methods](WAVEFUNCTION.md#4-coupled-cluster)
 - Chemical accuracy: [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - Coarse-grained models: [A map of the field](MAP.md#2-how-to-get-the-energy)
 - Composite methods: [Comparing functionals](DFT_COMPARISON.md#6-composite-methods)
 - Computational hydrogen electrode: [Periodic systems](PERIODIC_SYSTEMS.md#catalysis-and-electrodes)
+- Configuration interaction (CI): [Wavefunction methods](WAVEFUNCTION.md#2-configuration-interaction-and-fci)
 - Conformers: [Molecules](MOLECULE.md#2-conformers)
 - Conical intersections: [Electronic structure](ELECTRONIC_STRUCTURE.md#where-td-dft-fails)
 - Continuum model: [Intermolecular forces](INTERMOLECULAR.md#continuum-models)
@@ -42,16 +45,17 @@ Terms and the sections that explain them.
 
 ## D
 
-- Δ-learning: [Machine-learning potentials](ML_POTENTIALS.md#7-δ-learning)
 - Defects: [Periodic systems](PERIODIC_SYSTEMS.md#8-defects-and-disorder)
-- DFT: [DFT](DFT.md#4-the-kohnsham-method), [Electronic structure](ELECTRONIC_STRUCTURE.md#5-density-functional-theory-dft)
 - DFT+*U*: [Periodic systems](PERIODIC_SYSTEMS.md#dftu)
+- DFT: [DFT](DFT.md#4-the-kohnsham-method), [Electronic structure](ELECTRONIC_STRUCTURE.md#5-density-functional-theory-dft)
 - Diffuse functions: [Electronic structure](ELECTRONIC_STRUCTURE.md#diffuse-functions)
 - Diffusion coefficient: [Molecular dynamics](MOLECULAR_DYNAMICS.md#6-what-can-be-obtained)
 - Dirac: [Electronic structure](ELECTRONIC_STRUCTURE.md#the-equation-is-known-but-cannot-be-solved)
 - Dispersion: [Intermolecular forces](INTERMOLECULAR.md#2-dispersion-corrections)
-- DLPNO: [Electronic structure](ELECTRONIC_STRUCTURE.md#cost)
+- DLPNO: [Electronic structure](ELECTRONIC_STRUCTURE.md#cost), [Wavefunction methods](WAVEFUNCTION.md#7-larger-molecules)
+- DMRG: [Wavefunction methods](WAVEFUNCTION.md#approaching-fci)
 - Double hybrids: [DFT](DFT.md#double-hybrids)
+- Δ-learning: [Machine-learning potentials](ML_POTENTIALS.md#7-δ-learning)
 
 ## E
 
@@ -63,6 +67,7 @@ Terms and the sections that explain them.
 
 ## F
 
+- FCI: [Wavefunction methods](WAVEFUNCTION.md#how-fci-is-built)
 - Fine-tuning: [Machine-learning potentials](ML_POTENTIALS.md#4-general-purpose-models)
 - Force field: [Molecular dynamics](MOLECULAR_DYNAMICS.md#2-classical-force-fields)
 - Free energy: [Molecular dynamics](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events), [Molecules](MOLECULE.md#5-kinds-of-energy)
@@ -109,12 +114,13 @@ Terms and the sections that explain them.
 - Meta-GGA: [DFT](DFT.md#meta-gga)
 - Metadynamics: [Molecular dynamics](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events)
 - Monte Carlo: [Molecular dynamics](MOLECULAR_DYNAMICS.md#monte-carlo)
-- MP2: [Electronic structure](ELECTRONIC_STRUCTURE.md#perturbation-theory-mp2)
+- MP2: [Electronic structure](ELECTRONIC_STRUCTURE.md#perturbation-theory-mp2), [Wavefunction methods](WAVEFUNCTION.md#3-perturbation-theory-mp2)
 - Multireference methods: [Electronic structure](ELECTRONIC_STRUCTURE.md#multireference-methods)
 
 ## N
 
 - NEB method: [Periodic systems](PERIODIC_SYSTEMS.md#catalysis-and-electrodes)
+- NEVPT2: [Wavefunction methods](WAVEFUNCTION.md#adding-dynamic-correlation)
 
 ## O
 
@@ -146,6 +152,7 @@ Terms and the sections that explain them.
 - Schrödinger equation: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
 - Self-interaction error: [DFT](DFT.md#hybrid-functionals), [Electronic structure](ELECTRONIC_STRUCTURE.md#well-known-errors)
 - Semiempirical methods: [Electronic structure](ELECTRONIC_STRUCTURE.md#6-semiempirical-methods)
+- Size consistency: [Wavefunction methods](WAVEFUNCTION.md#truncating-the-expansion)
 - Slab model: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
 - SMD: [Intermolecular forces](INTERMOLECULAR.md#continuum-models), [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - Spin–orbit coupling: [Electronic structure](ELECTRONIC_STRUCTURE.md#9-relativistic-effects)
@@ -161,6 +168,7 @@ Terms and the sections that explain them.
 - Thermostat: [Molecular dynamics](MOLECULAR_DYNAMICS.md#ensembles)
 - Time step: [Molecular dynamics](MOLECULAR_DYNAMICS.md#time-step)
 - Transition state: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
+- *T*₁ diagnostic: [Wavefunction methods](WAVEFUNCTION.md#is-it-safe-to-use-the-t₁-diagnostic)
 
 ## U
 

@@ -167,7 +167,7 @@ mpirun -np 16 pw.x -in si.in > si.out
 | 最適化した構造 | `CONTCAR` | `Begin final coordinates` の後 |
 | 応力 | `external pressure` | `P=` |
 
-- 電子状態が毎回収束しているか。VASP では、`NELM` の回数まで進んで止まっていれば未収束
+- 最適化の各ステップで、電子状態が収束しているか。VASP では、`NELM` の回数まで進んで止まっていれば未収束
 - 最適化の回数が、上限（`NSW`、`nstep`）に達していないか
 - カットオフと *k* 点が[収束](PERIODIC_SYSTEMS_JP.md#4-収束の確認)しているか
 
@@ -180,7 +180,7 @@ mpirun -np 16 pw.x -in si.in > si.out
 1. 普通の *k* 点の格子で、電子密度を収束させる
 2. 密度を固定し、対称性の高い点を結ぶ線の上でバンドを計算する
 
-2 回目の設定は、VASP では `ICHARG = 11` と線の形式の `KPOINTS`、QE では `calculation = 'bands'` と `K_POINTS crystal_b` です。QE では、続けて `bands.x` でデータを整理します。経路は、使っている単位胞に合ったものを選びます。
+2 回目の設定は、VASP では `ICHARG = 11` とline mode の `KPOINTS`、QE では `calculation = 'bands'` と `K_POINTS crystal_b` です。QE では、続けて `bands.x` でデータを整理します。経路は、使っている単位胞に合ったものを選びます。
 
 ## 7. 値を比べるときの注意
 
@@ -202,7 +202,7 @@ mpirun -np 16 pw.x -in si.in > si.out
 
 ## 公式の説明書
 
-ここに書いたのは、よく使う部分だけです。詳しい設定と最新の書き方は、公式の説明書で確かめてください。
+詳しい設定と最新の書き方は、公式の説明書で確かめてください。
 
 - [VASP Wiki](https://www.vasp.at/wiki/)
 - [pw.x の入力の説明](https://www.quantum-espresso.org/Doc/INPUT_PW.html)

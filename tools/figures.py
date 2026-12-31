@@ -1,4 +1,4 @@
-"""Draw the figures of the guide into img/. Needs matplotlib."""
+"""Draw the figures of the guide into img/. Needs matplotlib and scipy."""
 from pathlib import Path
 
 import matplotlib
@@ -7,6 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import FancyBboxPatch
+from scipy.interpolate import CubicSpline
 
 OUT = Path(__file__).resolve().parent.parent / "img"
 
@@ -110,6 +111,44 @@ def jacob():
     fig.savefig(OUT / "jacobs_ladder.png", dpi=130)
 
 
+# energy of HF relative to R = 0.917 angstrom in kcal/mol, cc-pVDZ; from orca_calculations.py
+BOND_R = [0.75, 0.85, 0.917, 1.0, 1.15, 1.3, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0]
+BOND = {
+    "RHF": [27.2, 2.2, 0.0, 6.0, 28.6, 56.1, 92.0, 130.9, 162.7, 188.2, 208.6, 224.7, 237.4],
+    "MP2": [31.9, 4.1, 0.0, 3.8, 22.5, 46.2, 76.6, 107.6, 129.8, 144.0, 151.1, 152.5, 149.0],
+    "CCSD": [31.6, 4.0, 0.0, 3.8, 22.4, 45.5, 74.2, 101.5, 119.2, 129.2, 134.6, 137.3, 138.8],
+    "CCSD(T)": [31.8, 4.1, 0.0, 3.7, 22.0, 44.7, 72.4, 97.6, 111.6, 116.5, 116.0, 113.0, 109.6],
+    "NEVPT2": [34.1, 4.7, 0.0, 3.3, 21.6, 44.8, 73.7, 100.4, 116.2, 124.0, 127.5, 129.1, 129.7],
+    "FCI": [31.9, 4.1, 0.0, 3.6, 21.9, 44.4, 72.1, 97.5, 112.6, 120.2, 123.8, 125.3, 126.0],
+}
+
+
+def bond():
+    style = {
+        "RHF": ("#8a8f98", "-"),
+        "MP2": ("#2a9d8f", "-"),
+        "CCSD": ("#8a4fbf", "-"),
+        "CCSD(T)": ("#c8641b", "-"),
+        "NEVPT2": ("#1f5fa8", "--"),
+        "FCI": ("#15253c", "-"),
+    }
+    dy = {"MP2": 6, "CCSD": 4.5, "NEVPT2": 2, "FCI": -5, "CCSD(T)": -1}
+    x = np.linspace(BOND_R[0], BOND_R[-1], 300)
+    fig, ax = plt.subplots(figsize=(6.8, 4.4))
+    for name, e in BOND.items():
+        color, ls = style[name]
+        ax.plot(x, CubicSpline(BOND_R, e)(x), color=color, ls=ls, lw=2.6 if name == "FCI" else 1.8)
+        ax.text(3.05, e[-1] + dy.get(name, 0), name, color="#15253c", va="center", fontsize=10)
+    ax.set_xlabel("H\u2013F distance (\u00c5)")
+    ax.set_ylabel("Energy (kcal/mol)")
+    ax.set_xlim(0.7, 3.5)
+    ax.set_xticks([1.0, 1.5, 2.0, 2.5, 3.0])
+    ax.set_ylim(-5, 245)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(OUT / "bond_methods.png", dpi=130)
+
+
 def sto_gto():
     r = np.linspace(-4, 4, 1601)
     sto = np.exp(-abs(r)) / np.sqrt(np.pi)
@@ -138,3 +177,4 @@ if __name__ == "__main__":
     ladder()
     jacob()
     sto_gto()
+    bond()

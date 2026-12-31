@@ -181,7 +181,7 @@ These have small exponents and reach far from the nucleus. The need for them dep
 | Cations | Rarely needed: the electrons are pulled in |
 | Structures of neutral molecules | Rarely needed |
 
-The hydride ion H⁻ shows this clearly. The table gives the electron affinity of hydrogen, calculated for this page with full configuration interaction:
+The hydride ion H⁻ shows this clearly. The table gives the electron affinity of hydrogen, calculated with full configuration interaction:
 
 | *X* | cc-pV*X*Z / eV | aug-cc-pV*X*Z / eV |
 | :--- | ---: | ---: |
@@ -196,14 +196,14 @@ In the names, diffuse functions appear as + in 6-31+G(d), as aug- in aug-cc-pVTZ
 
 #### Convergence of the correlation energy
 
-The exact wavefunction has a cusp where two electrons meet. Products of orbitals are smooth there and imitate it only with many functions of high angular momentum, so the correlation energy converges slowly. The HF energy has no such difficulty. For the helium atom, also calculated for this page:
+The exact wavefunction has a cusp where two electrons meet. Products of orbitals are smooth there and imitate it only with many functions of high angular momentum, so the correlation energy converges slowly. The HF energy has no such difficulty. For the helium atom, calculated in the same way:
 
 | *X* | Error of HF / kcal/mol | Missing correlation / kcal/mol | Correlation recovered |
 | :--- | ---: | ---: | ---: |
-| D | 4.08 | 6.03 | 77.1 % |
-| T | 0.32 | 1.86 | 92.9 % |
-| Q | 0.09 | 0.72 | 97.3 % |
-| 5 | 0.02 | 0.32 | 98.8 % |
+| D | 4.09 | 6.03 | 77.1 % |
+| T | 0.33 | 1.86 | 92.9 % |
+| Q | 0.10 | 0.72 | 97.3 % |
+| 5 | 0.03 | 0.32 | 98.8 % |
 
 In systematic series such as cc-pV*X*Z the error of the correlation energy is inversely proportional to the third power of *X*, which allows extrapolation to the limit [9]:
 
@@ -225,6 +225,8 @@ What follows from this depends on the method:
 With a small basis set, two molecules that approach each other borrow functions, and their binding looks too strong. The page on [intermolecular forces](INTERMOLECULAR.md) treats this basis set superposition error (BSSE).
 
 ## 4. Methods for electron correlation
+
+For a detailed comparison of the methods and how FCI is built, see [Comparing Wavefunction Methods](WAVEFUNCTION.md).
 
 ### Perturbation theory (MP2)
 

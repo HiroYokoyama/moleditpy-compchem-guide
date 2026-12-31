@@ -75,7 +75,7 @@ H   0.000000  -0.757200  -0.469200
 - `%Mem`：全体のメモリ。ORCA と違い、1 コアあたりではない
 - `%Chk`：軌道などを残すファイル。続きの計算や軌道の表示に使う
 - `#P` の行：方法、基底関数、計算の種類。PBE0 は `PBE1PBE` と書く
-- 空行：`#P` の行、題名、座標のあとに必ず 1 行ずつ入れる。ファイルの最後の空行も忘れやすい
+- 空行：`#P` の行、題名、座標のあとに必ず 1 行ずつ入れる。ファイルの末尾の空行は忘れやすいので注意する
 
 ```text
 g16 < water.gjf > water.log
@@ -145,7 +145,7 @@ ORCA の DLPNO-CCSD(T) は、`! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF` のよ
 | 電子エネルギー | `FINAL SINGLE POINT ENERGY` | `SCF Done` | `TOTAL ENERGY` |
 | 自由エネルギー | `Final Gibbs free energy` | `Sum of electronic and thermal Free Energies` | `TOTAL FREE ENERGY` |
 
-最適化ではエネルギーが何度も出るので、最後の値を使います。振動数は、安定構造なら虚数が 0 個、遷移状態なら 1 個です。虚の振動数は、負の値で表示されます。
+最適化ではエネルギーが何度も出るので、最後の値を使います。虚の振動数は、安定構造なら 0 個、遷移状態なら 1 個です。出力では負の値で表示されます。
 
 ### うまくいかないとき
 
@@ -178,7 +178,7 @@ ORCA の DLPNO-CCSD(T) は、`! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF` のよ
 
 ## 公式の説明書
 
-ここに書いたのは、よく使う部分だけです。詳しい設定と最新の書き方は、公式の説明書で確かめてください。
+詳しい設定と最新の書き方は、公式の説明書で確かめてください。
 
 - [ORCA 6 manual](https://www.faccts.de/docs/orca/6.0/manual/)
 - [Gaussian 16 keywords](https://gaussian.com/keywords/)

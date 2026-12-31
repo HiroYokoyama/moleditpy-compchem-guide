@@ -178,7 +178,7 @@ Table 3. Plugins for these programs.
 
 ## Official manuals
 
-This page covers only the common part. For details and the current syntax, see the official manuals.
+For details and the current syntax, see the official manuals.
 
 - [ORCA 6 manual](https://www.faccts.de/docs/orca/6.0/manual/)
 - [Gaussian 16 keywords](https://gaussian.com/keywords/)
