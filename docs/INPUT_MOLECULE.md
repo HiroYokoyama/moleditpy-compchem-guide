@@ -76,6 +76,7 @@ H   0.000000  -0.757200  -0.469200
 - `%Chk`: file that keeps the orbitals and more, for follow-up calculations and for plotting orbitals
 - The `#P` line: method, basis set, type of calculation. PBE0 is written `PBE1PBE`
 - Blank lines: one is needed after the `#P` line, after the title and after the coordinates. The one at the end of the file is easy to forget
+- Coordinates: write them with a decimal point, as in `0.0`. With integers such as `0`, the job stops with an error
 
 ```text
 g16 < water.gjf > water.log
