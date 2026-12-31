@@ -10,6 +10,7 @@ Terms and the sections that explain them.
 
 - Active learning: [Machine-learning potentials](ML_POTENTIALS.md#active-learning)
 - Active space: [Wavefunction methods](WAVEFUNCTION.md#casscf)
+- Adiabatic connection: [DFT in detail](DFT_DETAILS.md#3-the-adiabatic-connection-and-hybrid-functionals)
 - Adsorption: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
 - AIMD: [Molecular dynamics](MOLECULAR_DYNAMICS.md#8-aimd)
 - AIMNet2: [Machine-learning potentials](ML_POTENTIALS.md#4-general-purpose-models)
@@ -26,6 +27,7 @@ Terms and the sections that explain them.
 - Born effective charge: [Periodic systems: details](PERIODIC_DETAILS.md#polar-crystals)
 - Born–Oppenheimer approximation: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
 - Brillouin zone: [Periodic systems: details](PERIODIC_DETAILS.md#reciprocal-lattice-and-brillouin-zone)
+- Broken symmetry: [DFT in detail](DFT_DETAILS.md#6-static-correlation-and-broken-symmetry)
 
 ## C
 
@@ -50,12 +52,15 @@ Terms and the sections that explain them.
 ## D
 
 - Defects: [Periodic systems](PERIODIC_SYSTEMS.md#8-defects-and-disorder)
+- Delocalization error: [DFT in detail](DFT_DETAILS.md#5-fractional-electrons-and-delocalization)
+- Density fitting (RI): [DFT in detail](DFT_DETAILS.md#density-fitting)
 - Density of states: [Periodic systems: details](PERIODIC_DETAILS.md#density-of-states), [QE and VASP](INPUT_PERIODIC.md#7-density-of-states-and-phonons)
 - DFT+*U*: [Periodic systems](PERIODIC_SYSTEMS.md#dftu)
 - DFT: [DFT](DFT.md#4-the-kohnsham-method), [Electronic structure](ELECTRONIC_STRUCTURE.md#5-density-functional-theory-dft)
 - DFTB: [Electronic structure](ELECTRONIC_STRUCTURE.md#two-families)
 - Diffuse functions: [Electronic structure](ELECTRONIC_STRUCTURE.md#diffuse-functions)
 - Diffusion coefficient: [Molecular dynamics](MOLECULAR_DYNAMICS.md#6-what-can-be-obtained)
+- DIIS: [DFT in detail](DFT_DETAILS.md#scf-convergence)
 - Dirac: [Electronic structure](ELECTRONIC_STRUCTURE.md#the-equation-is-known-but-cannot-be-solved)
 - Dispersion: [Intermolecular forces](INTERMOLECULAR.md#2-dispersion-corrections)
 - DLPNO: [Electronic structure](ELECTRONIC_STRUCTURE.md#cost), [Wavefunction methods](WAVEFUNCTION.md#8-larger-molecules)
@@ -70,6 +75,7 @@ Terms and the sections that explain them.
 - Entropy: [Intermolecular forces](INTERMOLECULAR.md#free-energy)
 - Equation of state: [Periodic systems: details](PERIODIC_DETAILS.md#equation-of-state)
 - Equivariant models: [Machine-learning potentials](ML_POTENTIALS.md#2-symmetries-to-respect)
+- Exchange-correlation hole: [DFT in detail](DFT_DETAILS.md#the-exchange-correlation-hole)
 - Excited states: [Electronic structure](ELECTRONIC_STRUCTURE.md#8-excited-states)
 
 ## F
@@ -99,11 +105,13 @@ Terms and the sections that explain them.
 ## I
 
 - Imaginary frequencies: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
+- Integration grid: [DFT in detail](DFT_DETAILS.md#integration-grids)
 - Intrinsic reaction coordinate: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
 
 ## J
 
 - Jacob's ladder: [DFT](DFT.md#5-kinds-of-functionals), [Electronic structure](ELECTRONIC_STRUCTURE.md#jacobs-ladder)
+- Janak's theorem: [DFT in detail](DFT_DETAILS.md#7-what-orbital-energies-mean)
 
 ## K
 
@@ -116,6 +124,7 @@ Terms and the sections that explain them.
 - Lattice constant: [Periodic systems: details](PERIODIC_DETAILS.md#equation-of-state), [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - LCAO approximation: [Electronic structure](ELECTRONIC_STRUCTURE.md#3-the-lcao-approximation-and-basis-sets)
 - LDA: [DFT](DFT.md#lda)
+- Lieb–Oxford bound: [DFT in detail](DFT_DETAILS.md#4-exact-conditions-and-the-form-of-a-gga)
 - LO–TO splitting: [Periodic systems: details](PERIODIC_DETAILS.md#polar-crystals)
 
 ## M
@@ -137,6 +146,7 @@ Terms and the sections that explain them.
 ## O
 
 - OpenMM: [GROMACS, LAMMPS and OpenMM](INPUT_MD.md#6-matching-settings)
+- Orbital energies: [DFT in detail](DFT_DETAILS.md#7-what-orbital-energies-mean)
 - ORCA: [ORCA, Gaussian and xTB](INPUT_MOLECULE.md#2-orca)
 
 ## P
@@ -172,6 +182,7 @@ Terms and the sections that explain them.
 - Slab model: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
 - SMD: [Intermolecular forces](INTERMOLECULAR.md#continuum-models), [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - Smearing: [Periodic systems: details](PERIODIC_DETAILS.md#metals-and-smearing)
+- Spin contamination: [DFT in detail](DFT_DETAILS.md#spin-contamination)
 - Spin–orbit coupling: [Electronic structure](ELECTRONIC_STRUCTURE.md#9-relativistic-effects)
 - Standard state: [Molecules](MOLECULE.md#5-kinds-of-energy)
 - Static correlation: [Electronic structure](ELECTRONIC_STRUCTURE.md#2-hartreefock)

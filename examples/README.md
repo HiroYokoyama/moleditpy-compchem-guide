@@ -7,6 +7,7 @@
 | `xtb_hcn/` | xtb 6.7.1 | HCN (`--opt`) and the transition state to HNC at the PBE0 structure (single point), with `--gfn 1` and `--gfn 2` |
 | `gromacs_water/` | GROMACS 2025.3 | Liquid water, SPC/E: minimization, NVT, NPT and 2 ns of production. `run.txt` lists the main results |
 | `orca_hcn_irc/` | ORCA 6.1.1 | Transition state and IRC of HCN to HNC, PBE0/def2-TZVP |
+| `orca_dft_errors/` | ORCA 6.1.1 | Dissociation of H2+ and H2, ionization of water and the grid dependence of benzene. `energies.txt` lists all energies; some of the outputs are included |
 | `qe_silicon/` | Quantum ESPRESSO 7.6 | Silicon with PBE: relaxation of the cell (`si`), then the density (`scf`) and the bands (`bands`) at the relaxed cell. Pseudopotential: `Si_PBE_USPP.UPF` |
 | `qe_convergence/` | Quantum ESPRESSO 7.6 | Total energies with PBE: silicon against the cutoff (`ecut`), the grid (`ksi`) and the lattice constant (`eos`), copper against the grid (`kcu`) |
 | `qe_dos/` | Quantum ESPRESSO 7.6 | Bands and density of states of copper with PBE |
@@ -16,4 +17,4 @@
 | `mace_ethanol/` | MACE-OFF23 (mace 0.3.17, ASE 3.30.0) | Optimization, frequencies and MD of ethanol, and the comparison with DFT |
 | `wavefunction/` | ORCA 6.1.1 | Hydrogen fluoride at 0.917 and 3.0 angstrom with each method, the 2 x 2 FCI of hydrogen, and helium |
 
-The pages [Using ORCA, Gaussian and xTB](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_MOLECULE.html), [Using Quantum ESPRESSO and VASP](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_PERIODIC.html), [Using GROMACS, LAMMPS and OpenMM](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_MD.html), [Using Machine-Learning Potentials](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_MLIP.html) and [Comparing Wavefunction Methods](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/WAVEFUNCTION.html) explain them.
+The pages [Using ORCA, Gaussian and xTB](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_MOLECULE.html), [Using Quantum ESPRESSO and VASP](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_PERIODIC.html), [Using GROMACS, LAMMPS and OpenMM](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_MD.html), [Using Machine-Learning Potentials](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_MLIP.html), [DFT in Detail](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/DFT_DETAILS.html) and [Comparing Wavefunction Methods](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/WAVEFUNCTION.html) explain them.
