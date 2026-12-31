@@ -170,7 +170,7 @@ For 1000 rigid water molecules at 298.15 K, *N*<sub>f</sub> = 5997 and the formu
 
 Scaling methods with too narrow a distribution can also move energy from vibrations into the motion of the whole system. The molecules then freeze while the system flies ("flying ice cube") [15]. For diffusion and time correlations, use NVE, or a global thermostat with weak coupling.
 
-### Barostats
+### Barostats (NPT)
 
 A run at constant pressure and temperature (NPT) needs a barostat as well as a thermostat. It changes the volume of the box to keep the average pressure at the target. The Parrinello–Rahman method treats the box vectors as particles with a mass, so the shape can change, as crystals need [16]. It oscillates if the start is far from equilibrium. Stochastic cell rescaling adds a random term to the Berendsen barostat; it can be used for both equilibration and production [17]. With a correct method, the fluctuation of the volume gives the isothermal compressibility:
 
