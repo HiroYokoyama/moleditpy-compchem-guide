@@ -14,7 +14,6 @@
 - [6. 半経験的方法](#6-半経験的方法)
 - [7. 力と励起状態](#7-力と励起状態)
 - [8. 方法の選び方](#8-方法の選び方)
-- [9. MoleditPy のプラグイン](#9-moleditpy-のプラグイン)
 - [参考文献](#参考文献)
 
 ## 1. 出発点：シュレーディンガー方程式
@@ -256,16 +255,6 @@ HF、DFT では、エネルギーとあまり変わらない時間で解析的�
 | 電荷移動励起 | 長距離補正汎関数の TD-DFT |
 
 実際の手順は[分子のページ](MOLECULE_JP.md)、結晶への応用は[周期系のページ](PERIODIC_SYSTEMS_JP.md)で説明しています。
-
-## 9. MoleditPy のプラグイン
-
-| 目的 | プラグイン |
-| :--- | :--- |
-| MoleditPy の中で計算 | [PySCF Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=PySCF%20Calculator)、[Tblite Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Tblite%20Calculator) |
-| 量子化学の入力 | [ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro)、[Gaussian Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Input%20Generator%20Pro)、[GAMESS Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Input%20Generator%20Pro)、[Q-Chem Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Q-Chem%20Input%20Generator)、[Psi4 Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Psi4%20Input%20Generator) |
-| 多参照法、結合クラスターの入力 | [OpenMolcas Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OpenMolcas%20Input%20Generator)、[Molpro Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Molpro%20Input%20Generator)、[CFOUR Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CFOUR%20Input%20Generator) |
-| 軌道とエネルギーの表示 | [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer)、[Gaussian Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Result%20Analyzer)、[GAMESS Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Result%20Analyzer)、[Molden Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Molden%20Analyzer) |
-| 軌道の比較 | [Orbital Comparator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Orbital%20Comparator) |
 
 ## 参考文献
 

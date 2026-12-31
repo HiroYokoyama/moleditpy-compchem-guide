@@ -6,7 +6,7 @@
 
 ![ベンゼンの静電ポテンシャル](../img/esp_benzene.png)
 
-図 1. 計算からわかる性質の例。ベンゼンの電子密度の面に、静電ポテンシャルを色で示しました。環の上下は負（赤）、水素の側は正（青）です。MoleditPy の ESP Analyzer で描画。
+図 1. 計算からわかる性質の例。ベンゼンの電子密度の面に、静電ポテンシャルを色で示しました。環の上下は負（赤）、水素の側は正（青）です。
 
 ## 目次
 
@@ -17,7 +17,6 @@
 - [5. エネルギーの種類](#5-エネルギーの種類)
 - [6. 性質の計算](#6-性質の計算)
 - [7. 分子 1 つでは足りないとき](#7-分子-1-つでは足りないとき)
-- [8. MoleditPy のプラグイン](#8-moleditpy-のプラグイン)
 - [参考文献](#参考文献)
 
 ## 1. 計算の流れ
@@ -59,8 +58,8 @@
 | GGA | PBE、BP86 | 速い。構造の最適化に使える。反応障壁を低く見積もりやすい |
 | meta-GGA | TPSS、r²SCAN | GGA に近い速さで、精度が上がることが多い |
 | ハイブリッド | B3LYP、PBE0、M06-2X | 有機分子の反応エネルギーと障壁の標準 |
-| 長距離補正 | ωB97X-D、CAM-B3LYP | 電荷移動励起、広がった電子 |
-| 二重ハイブリッド | B2PLYP、ωB97M(2) | DFT の中では高精度。MP2 と同程度の計算量 |
+| 長距離補正 | *ω*B97X-D、CAM-B3LYP | 電荷移動励起、広がった電子 |
+| 二重ハイブリッド | B2PLYP、*ω*B97M(2) | DFT の中では高精度。MP2 と同程度の計算量 |
 
 分散力補正（D3、D4、または VV10）は、小さい分子でも付けるのが標準です。B3LYP/6-31G(d) を補正なしで使う組み合わせは、誤差が偶然打ち消し合って合うことがあり、今は勧められていません [2]。汎関数どうしの比較は GMTKN55 [3] にまとまっています。
 
@@ -142,19 +141,6 @@
 - 配座が多すぎる、温度の効果が大きい：MD で平均をとる
 
 どの方法に移るかは、[計算化学の地図](MAP_JP.md)の 6 節にまとめています。
-
-## 8. MoleditPy のプラグイン
-
-| 段階 | プラグイン |
-| :--- | :--- |
-| 配座 | [Conformational Search](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Conformational%20Search)、[xTB Optimizer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=xTB%20Optimizer) |
-| 計算の入力 | [ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro)、[Gaussian Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Input%20Generator%20Pro)、[GAMESS Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Input%20Generator%20Pro)、[PySCF Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=PySCF%20Input%20Generator)、[Psi4 Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Psi4%20Input%20Generator) |
-| MoleditPy の中で計算 | [PySCF Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=PySCF%20Calculator)、[Tblite Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Tblite%20Calculator)、[AIMNet2 Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=AIMNet2%20Calculator) |
-| 結果の表示（軌道、振動、スペクトル） | [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer)、[Gaussian Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Result%20Analyzer)、[GAMESS Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Result%20Analyzer)、[Molden Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Molden%20Analyzer) |
-| 反応のエネルギー図 | [Reaction Energy Diagram](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Reaction%20Energy%20Diagram) |
-| NMR の予測 | [NMR Predictor (nmrshiftdb2)](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NMR%20Predictor%20%28nmrshiftdb2%29)、[NMR Predictor (CASCADE)](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NMR%20Predictor%20%28CASCADE%29)、[NMR 2D Predictor (nmrshiftdb2)](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NMR%202D%20Predictor%20%28nmrshiftdb2%29) |
-| 芳香族性 | [NICS Placer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NICS%20Placer)、[HOMA Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=HOMA%20Analyzer) |
-| 波動関数解析 | [QTAIM Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=QTAIM%20Analyzer)、[NCI Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NCI%20Analyzer)、[IGMH Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=IGMH%20Analyzer)、[ESP Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ESP%20Analyzer)、[ELF Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ELF%20Analyzer)、[Fukui Function Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Fukui%20Function%20Analyzer) |
 
 ## 参考文献
 

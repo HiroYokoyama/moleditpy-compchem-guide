@@ -6,7 +6,7 @@
 
 ![HIV-1 プロテアーゼと阻害剤](../img/hiv_protease.png)
 
-図 1. 分子の集合体の例。HIV-1 プロテアーゼは 2 本の鎖（橙、青）が集まった酵素で、その間に薬の分子（球）が収まります（PDB 1HPV）。鎖どうしも、酵素と薬も、共有結合ではなく分子間力で集まっています。MoleditPy の Large System Viewer で描画。
+図 1. 分子の集合体の例。HIV-1 プロテアーゼは 2 本の鎖（橙、青）が集まった酵素で、その間に薬の分子（球）が収まります（PDB 1HPV）。鎖どうしも、酵素と薬も、共有結合ではなく分子間力で集まっています。
 
 ## 目次
 
@@ -16,7 +16,6 @@
 - [4. 配置の探索](#4-配置の探索)
 - [5. 溶媒の効果](#5-溶媒の効果)
 - [6. 結果を図で見る](#6-結果を図で見る)
-- [7. MoleditPy のプラグイン](#7-moleditpy-のプラグイン)
 - [参考文献](#参考文献)
 
 ## 1. 分子間力の成分
@@ -94,7 +93,7 @@ $$
 | 溶媒の構造、拡散 | 周期境界条件の MD |
 | 溶液中の自由エネルギー | MD と自由エネルギー計算 |
 
-溶媒分子を少しだけ加える方法は、置き方で結果が変わります。個数と配置を変えて確かめます。MD の理論は[次のページ](MOLECULAR_DYNAMICS_JP.md)で説明します。
+溶媒分子を少しだけ加える方法は、置き方で結果が変わります。個数と配置を変えて確かめます。MD の理論は[分子動力学のページ](MOLECULAR_DYNAMICS_JP.md)で説明します。
 
 ## 6. 結果を図で見る
 
@@ -102,17 +101,7 @@ $$
 
 ![積み重なった塩基対の IGMH](../img/igmh_base_pairs.png)
 
-図 2. 積み重なった 2 組のアデニン・チミン塩基対の相互作用。面の色は sign(*λ*₂)*ρ* です。塩基対の中の小さな円盤が水素結合、上下の塩基の間に広がる緑の面がスタッキングです。MoleditPy の IGMH Analyzer で描画。
-
-## 7. MoleditPy のプラグイン
-
-| 目的 | プラグイン |
-| :--- | :--- |
-| 相互作用の図 | [NCI Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NCI%20Analyzer)、[IGMH Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=IGMH%20Analyzer) |
-| 静電ポテンシャル | [ESP Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ESP%20Analyzer)、[Mapped Cube Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Mapped%20Cube%20Viewer) |
-| ゴースト原子の編集 | [XYZ Editor](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=XYZ%20Editor) |
-| 構造の最適化 | [xTB Optimizer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=xTB%20Optimizer)、[AIMNet2 Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=AIMNet2%20Calculator)、[OrbMol Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OrbMol%20Calculator) |
-| 溶媒を入れた箱 | [MD System Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20System%20Builder) |
+図 2. 積み重なった 2 組のアデニン・チミン塩基対の相互作用。面の色は sign(*λ*₂)*ρ* です。塩基対の中の小さな円盤が水素結合、上下の塩基の間に広がる緑の面がスタッキングです。
 
 ## 参考文献
 

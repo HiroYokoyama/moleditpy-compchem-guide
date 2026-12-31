@@ -14,7 +14,6 @@ What wavefunction methods and DFT solve, and where they approximate. Equations a
 - [6. Semiempirical methods](#6-semiempirical-methods)
 - [7. Forces and excited states](#7-forces-and-excited-states)
 - [8. Choosing a method](#8-choosing-a-method)
-- [9. Plugins for MoleditPy](#9-plugins-for-moleditpy)
 - [References](#references)
 
 ## 1. Starting point: the Schrödinger equation
@@ -256,16 +255,6 @@ Excited states are often calculated with TD-DFT, which solves for the response o
 | Charge-transfer excitations | TD-DFT with a range-separated functional |
 
 The page on [molecules](MOLECULE.md) describes the practical steps, and that on [periodic systems](PERIODIC_SYSTEMS.md) the application to crystals.
-
-## 9. Plugins for MoleditPy
-
-| Purpose | Plugins |
-| :--- | :--- |
-| Calculation inside MoleditPy | [PySCF Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=PySCF%20Calculator), [Tblite Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Tblite%20Calculator) |
-| Quantum chemistry input | [ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro), [Gaussian Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Input%20Generator%20Pro), [GAMESS Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Input%20Generator%20Pro), [Q-Chem Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Q-Chem%20Input%20Generator), [Psi4 Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Psi4%20Input%20Generator) |
-| Multireference and coupled cluster input | [OpenMolcas Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OpenMolcas%20Input%20Generator), [Molpro Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Molpro%20Input%20Generator), [CFOUR Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CFOUR%20Input%20Generator) |
-| Orbitals and energies | [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer), [Gaussian Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Result%20Analyzer), [GAMESS Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Result%20Analyzer), [Molden Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Molden%20Analyzer) |
-| Comparing orbitals | [Orbital Comparator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Orbital%20Comparator) |
 
 ## References
 

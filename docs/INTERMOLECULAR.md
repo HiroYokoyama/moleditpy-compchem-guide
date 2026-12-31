@@ -6,7 +6,7 @@ The forces between molecules, and how to calculate them and the effect of a solv
 
 ![HIV-1 protease with an inhibitor](../img/hiv_protease.png)
 
-Figure 1. An example of an aggregate. HIV-1 protease is an enzyme made of 2 chains (orange, blue), with a drug molecule (spheres) between them (PDB 1HPV). Intermolecular forces, not covalent bonds, hold the chains together and the drug in place. Drawn with Large System Viewer in MoleditPy.
+Figure 1. An example of an aggregate. HIV-1 protease is an enzyme made of 2 chains (orange, blue), with a drug molecule (spheres) between them (PDB 1HPV). Intermolecular forces, not covalent bonds, hold the chains together and the drug in place.
 
 ## Contents
 
@@ -16,7 +16,6 @@ Figure 1. An example of an aggregate. HIV-1 protease is an enzyme made of 2 chai
 - [4. Searching arrangements](#4-searching-arrangements)
 - [5. Effects of the solvent](#5-effects-of-the-solvent)
 - [6. Seeing the interactions](#6-seeing-the-interactions)
-- [7. Plugins for MoleditPy](#7-plugins-for-moleditpy)
 - [References](#references)
 
 ## 1. Components of the interaction
@@ -94,7 +93,7 @@ Besides the electrostatic term, there are terms for making the cavity and for di
 | Solvent structure, diffusion | MD with periodic boundary conditions |
 | Free energies in solution | MD with free-energy calculations |
 
-Results with a few added solvent molecules depend on where they are placed. Vary their number and arrangement. The [next page](MOLECULAR_DYNAMICS.md) explains the theory of MD.
+Results with a few added solvent molecules depend on where they are placed. Vary their number and arrangement. The [page on molecular dynamics](MOLECULAR_DYNAMICS.md) explains the theory of MD.
 
 ## 6. Seeing the interactions
 
@@ -102,17 +101,7 @@ Isosurfaces of NCI and IGMH show where the interactions are. [Reading a Wavefunc
 
 ![IGMH of stacked base pairs](../img/igmh_base_pairs.png)
 
-Figure 2. Interactions in 2 stacked adenine–thymine base pairs. The color of the surfaces is sign(*λ*₂)*ρ*. The small discs within the base pairs are hydrogen bonds, and the green surfaces between the upper and lower bases show stacking. Drawn with IGMH Analyzer in MoleditPy.
-
-## 7. Plugins for MoleditPy
-
-| Purpose | Plugins |
-| :--- | :--- |
-| Pictures of interactions | [NCI Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NCI%20Analyzer), [IGMH Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=IGMH%20Analyzer) |
-| Electrostatic potential | [ESP Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ESP%20Analyzer), [Mapped Cube Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Mapped%20Cube%20Viewer) |
-| Editing ghost atoms | [XYZ Editor](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=XYZ%20Editor) |
-| Optimization | [xTB Optimizer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=xTB%20Optimizer), [AIMNet2 Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=AIMNet2%20Calculator), [OrbMol Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OrbMol%20Calculator) |
-| Boxes with solvent | [MD System Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20System%20Builder) |
+Figure 2. Interactions in 2 stacked adenine–thymine base pairs. The color of the surfaces is sign(*λ*₂)*ρ*. The small discs within the base pairs are hydrogen bonds, and the green surfaces between the upper and lower bases show stacking.
 
 ## References
 

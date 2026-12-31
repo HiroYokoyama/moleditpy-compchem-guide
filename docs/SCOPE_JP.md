@@ -12,7 +12,6 @@
 - [4. 答えにくい問い](#4-答えにくい問い)
 - [5. 適用範囲を決めるもの](#5-適用範囲を決めるもの)
 - [6. 結果を信じる前に](#6-結果を信じる前に)
-- [7. MoleditPy のプラグイン](#7-moleditpy-のプラグイン)
 - [参考文献](#参考文献)
 
 ## 1. 計算が得意なこと
@@ -98,16 +97,6 @@
 4 番目がとくに大切です。2 つの経路の差が 1 kcal/mol で、方法の誤差が 3 kcal/mol なら、どちらが有利かは決められません。
 
 論文に書くときは、プログラムとその版、方法、基底関数、溶媒モデル、温度と標準状態、座標を残すと、ほかの人が同じ計算をできます。
-
-## 7. MoleditPy のプラグイン
-
-| 目的 | プラグイン |
-| :--- | :--- |
-| 量子化学の入力 | [ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro)、[Gaussian Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Input%20Generator%20Pro)、[GAMESS Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Input%20Generator%20Pro)、[Q-Chem Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Q-Chem%20Input%20Generator)、[Psi4 Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Psi4%20Input%20Generator) |
-| MoleditPy の中で計算 | [PySCF Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=PySCF%20Calculator)、[Tblite Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Tblite%20Calculator) |
-| 反応のエネルギー図 | [Reaction Energy Diagram](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Reaction%20Energy%20Diagram) |
-| MD の準備と解析 | [MD System Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20System%20Builder)、[Trajectory Analysis](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Trajectory%20Analysis) |
-| 結晶と表面 | [CIF Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CIF%20Viewer)、[Slab Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Slab%20Builder) |
 
 ## 参考文献
 

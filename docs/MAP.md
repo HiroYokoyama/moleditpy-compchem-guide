@@ -20,7 +20,6 @@ It is written for readers who have run one kind of calculation and want to see h
 - [6. Starting from the question](#6-starting-from-the-question)
 - [7. Where errors come from](#7-where-errors-come-from)
 - [8. Scales above the atoms](#8-scales-above-the-atoms)
-- [9. Plugins for MoleditPy](#9-plugins-for-moleditpy)
 - [References](#references)
 
 ## 1. What to look at
@@ -129,23 +128,6 @@ At sizes where atoms can no longer be counted, the variables are quantities that
 | Finite elements, fluid dynamics | Fields of stress, temperature and flow | Parts, reactors |
 
 Calculations at a lower scale pass values upward. Barriers from DFT give the rate constants of kinetic models, and viscosities or elastic moduli from MD enter continuum calculations. The errors of these values are passed on as well.
-
-## 9. Plugins for MoleditPy
-
-[MoleditPy](https://hiroyokoyama.github.io/python_molecular_editor/) is an editor for building structures and for handling the input and results of calculations. These plugins belong to the topics of this page.
-
-| Purpose | Plugins |
-| :--- | :--- |
-| Quantum chemistry of molecules | [PySCF Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=PySCF%20Calculator), [ORCA Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Input%20Generator%20Pro), [Gaussian Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Gaussian%20Input%20Generator%20Pro), [GAMESS Input Generator Pro](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GAMESS%20Input%20Generator%20Pro) |
-| Semiempirical methods | [xTB Optimizer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=xTB%20Optimizer), [Tblite Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Tblite%20Calculator), [MOPAC Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MOPAC%20Input%20Generator) |
-| Machine-learning potentials | [AIMNet2 Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=AIMNet2%20Calculator), [OrbMol Calculator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OrbMol%20Calculator) |
-| Classical MD | [Force Field Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Force%20Field%20Builder), [MD System Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20System%20Builder), [GROMACS Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=GROMACS%20Input%20Generator), [LAMMPS Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=LAMMPS%20Input%20Generator), [OpenMM Script Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=OpenMM%20Script%20Generator) |
-| Analysis of trajectories | [MD Trajectory Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20Trajectory%20Viewer), [Trajectory Analysis](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Trajectory%20Analysis) |
-| Lipid bilayers | [Bilayer Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Bilayer%20Builder%20%28Packmol-GUI%20for%20MoleditPy%29), [Membrane Analysis](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Membrane%20Analysis) |
-| Crystals and surfaces | [CIF Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CIF%20Viewer), [Cell Editor](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Cell%20Editor), [Slab Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Slab%20Builder), [VASP Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=VASP%20Input%20Generator), [Quantum ESPRESSO Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Quantum%20ESPRESSO%20Input%20Generator), [CP2K Input Generator](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CP2K%20Input%20Generator) |
-| Running calculations | [Job Manager](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Job%20Manager), [ORCA Batch Runner](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Batch%20Runner) |
-
-The [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) lists all of them.
 
 ## References
 
