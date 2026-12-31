@@ -33,6 +33,7 @@ Terms and the sections that explain them.
 - Coarse-grained models: [A map of the field](MAP.md#2-how-to-get-the-energy)
 - Composite methods: [Comparing functionals](DFT_COMPARISON.md#6-composite-methods)
 - Computational hydrogen electrode: [Periodic systems](PERIODIC_SYSTEMS.md#catalysis-and-electrodes)
+- Complete basis set limit (CBS): [Wavefunction methods](WAVEFUNCTION.md#approaching-a-complete-basis)
 - Configuration interaction (CI): [Wavefunction methods](WAVEFUNCTION.md#2-configuration-interaction-and-fci)
 - Conformers: [Molecules](MOLECULE.md#2-conformers)
 - Conical intersections: [Electronic structure](ELECTRONIC_STRUCTURE.md#where-td-dft-fails)
@@ -168,7 +169,7 @@ Terms and the sections that explain them.
 - Thermostat: [Molecular dynamics](MOLECULAR_DYNAMICS.md#ensembles)
 - Time step: [Molecular dynamics](MOLECULAR_DYNAMICS.md#time-step)
 - Transition state: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
-- *T*₁ diagnostic: [Wavefunction methods](WAVEFUNCTION.md#is-it-safe-to-use-the-t₁-diagnostic)
+- *T*₁ diagnostic: [Wavefunction methods](WAVEFUNCTION.md#is-it-safe-to-use-the-t-diagnostic)
 
 ## U
 
