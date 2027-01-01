@@ -112,7 +112,7 @@ AIMD が役に立つのは、構造が次々に変わる分子や、溶媒の中
 
 ![シリコンの結晶と液体の構造](../img/aimd_silicon_structures.png)
 
-図 2. 計算の最後の構造（MoleditPy の [CIF Viewer](https://github.com/HiroYokoyama/moleditpy_cif_viewer) で描画）。2.67 Å 以内の原子を棒で結んでいます。セルの境界をまたぐ結合は描いていません。
+図 2. 計算の最後の構造（MoleditPy の [CIF Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CIF%20Viewer) で描画）。2.67 Å 以内の原子を棒で結んでいます。セルの境界をまたぐ結合は描いていません。
 
 ![シリコンの結晶と液体の動径分布関数と平均二乗変位](../img/aimd_silicon.png)
 
