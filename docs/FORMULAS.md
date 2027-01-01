@@ -14,24 +14,31 @@ This page collects the formulas that turn the output of a calculation into quant
 - [6. Energy differences](#6-energy-differences)
 - [7. Spectra](#7-spectra)
 - [8. Crystals, surfaces and MD](#8-crystals-surfaces-and-md)
+- [References](#references)
 
 ## 1. Constants and units
 
 ### Constants
 
+These are the CODATA 2022 recommended values [1]. The digits in parentheses are the standard uncertainty of the last digits. Values with … are exact numbers, calculated from the defined constants and cut off.
+
 | Symbol | Name | Value |
 | :--- | :--- | :--- |
 | *c* | Speed of light | 2.99792458 × 10⁸ m/s (exact) |
 | *h* | Planck constant | 6.62607015 × 10⁻³⁴ J s (exact) |
-| *ħ* | *h*/2π | 1.054571818 × 10⁻³⁴ J s |
+| *ħ* | *h*/2π | 1.054571817… × 10⁻³⁴ J s |
 | *e* | Elementary charge | 1.602176634 × 10⁻¹⁹ C (exact) |
-| *k*<sub>B</sub> | Boltzmann constant | 1.380649 × 10⁻²³ J/K (exact), 8.617333 × 10⁻⁵ eV/K |
+| *k*<sub>B</sub> | Boltzmann constant | 1.380649 × 10⁻²³ J/K (exact), 8.617333262… × 10⁻⁵ eV/K |
 | *N*<sub>A</sub> | Avogadro constant | 6.02214076 × 10²³ mol⁻¹ (exact) |
-| *R* = *N*<sub>A</sub>*k*<sub>B</sub> | Gas constant | 8.314463 J/(mol K), 1.987204 cal/(mol K) |
-| *F* = *N*<sub>A</sub>*e* | Faraday constant | 96485.33 C/mol, 23.0605 kcal/(mol V) |
-| *m*<sub>e</sub> | Electron mass | 9.109384 × 10⁻³¹ kg |
-| u | Atomic mass unit | 1.660539 × 10⁻²⁷ kg = 1822.89 *m*<sub>e</sub> |
-| *ε*₀ | Vacuum permittivity | 8.854188 × 10⁻¹² F/m |
+| *R* = *N*<sub>A</sub>*k*<sub>B</sub> | Gas constant | 8.314462618… J/(mol K), 1.987204258… cal/(mol K) |
+| *F* = *N*<sub>A</sub>*e* | Faraday constant | 96485.33212… C/mol, 23.06054783… kcal/(mol V) |
+| *m*<sub>e</sub> | Electron mass | 9.1093837139(28) × 10⁻³¹ kg |
+| u | Atomic mass unit | 1.66053906892(52) × 10⁻²⁷ kg = 1822.888486 *m*<sub>e</sub> |
+| *ε*₀ | Vacuum permittivity | 8.8541878188(14) × 10⁻¹² F/m |
+| *a*₀ | Bohr radius | 0.529177210544(82) Å |
+| Eh | Hartree energy | 4.3597447222060(48) × 10⁻¹⁸ J = 27.211386245981(30) eV |
+
+A program uses the values recommended when it was written. Older values differ by about 10⁻⁷ in relative terms, which normally does not matter. It can show when large total energies are converted with different factors and then subtracted. Take the difference in Eh first, and convert afterwards.
 
 Combinations that are often needed at 298.15 K:
 
@@ -69,10 +76,10 @@ To convert a number, use the [calculators](CALCULATOR.md).
 
 | 1 unit | kcal/mol | kJ/mol | eV | cm⁻¹ |
 | :--- | ---: | ---: | ---: | ---: |
-| 1 Eh (hartree) | 627.509 | 2625.50 | 27.2114 | 219474.6 |
-| 1 eV | 23.0605 | 96.4853 | 1 | 8065.54 |
-| 1 kcal/mol | 1 | 4.184 | 0.0433641 | 349.755 |
-| 1 kJ/mol | 0.239006 | 1 | 0.0103643 | 83.5935 |
+| 1 Eh (hartree) | 627.509474 | 2625.49964 | 27.2113862 | 219474.631 |
+| 1 eV | 23.0605478 | 96.4853321 | 1 | 8065.54394 |
+| 1 kcal/mol | 1 | 4.184 | 0.0433641042 | 349.755088 |
+| 1 kJ/mol | 0.239005736 | 1 | 0.0103642697 | 83.5934723 |
 
 - Length: 1 bohr = 0.529177 Å
 - Energy: 1 Ry = 0.5 Eh = 13.6057 eV
@@ -300,3 +307,7 @@ D = \frac{1}{6}\,\frac{d}{dt}\left\langle |\mathbf{r}(t)-\mathbf{r}(0)|^2\right\
 $$
 
 1 Å²/ps = 10⁻⁸ m²/s. The correction for the size of the box is in [Molecular dynamics in detail](MD_DETAILS.md#diffusion-and-the-size-of-the-box).
+
+## References
+
+1. P. J. Mohr, D. B. Newell, B. N. Taylor, E. Tiesinga, *Rev. Mod. Phys.* **2025**, *97*, 025002. [doi:10.1103/RevModPhys.97.025002](https://doi.org/10.1103/RevModPhys.97.025002)
