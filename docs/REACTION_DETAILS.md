@@ -409,7 +409,7 @@ The table puts different masses into the same Hessian of methane (*ω*B97X-D3/de
 
 Some differences, such as that between the structures of liquid D₂O and H₂O, do not appear in classical MD. They are quantum effects of the nuclei and are treated with [path-integral MD](MD_DETAILS.md#10-quantum-effects-of-the-nuclei).
 
-That the electronic energy is exactly the same is an approximation. The correction for the motion of the nuclei (diagonal Born–Oppenheimer correction) is largest for hydrogen and is usually around 0.1 kcal/mol or less in relative energies.
+That the electronic energy is exactly the same is an approximation. The correction for the motion of the nuclei (diagonal Born–Oppenheimer correction) is inversely proportional to their mass. It is 1.62 kcal/mol in CH₄ and 1.31 kcal/mol in CD₄ (HF/cc-pVTZ, [`dboc.py`](https://github.com/HiroYokoyama/moleditpy-compchem-guide/blob/main/examples/orca_ch4_oh/dboc.py)). Most of it comes from the core electrons of carbon and nearly cancels in relative energies. The barrier of CH₄ + OH changes by +0.16 kcal/mol with H and +0.07 kcal/mol with D.
 
 ### Input for isotopes
 
@@ -482,7 +482,7 @@ H(Iso=2)    0.63120   0.63120   0.63120
 
 The default masses differ between programs. ORCA 6.1 uses atomic weights averaged over natural isotopes (C 12.011, Cl 35.453), and Gaussian the mass of the most abundant isotope (¹²C 12.000, ³⁵Cl 34.969). For isotope effects, specify isotopic masses for both species compared.
 
-The table can be calculated with [`isotopologues.py`](https://github.com/HiroYokoyama/moleditpy-compchem-guide/blob/main/examples/orca_ch4_oh/isotopologues.py).
+The table for methane can be calculated with [`isotopologues.py`](https://github.com/HiroYokoyama/moleditpy-compchem-guide/blob/main/examples/orca_ch4_oh/isotopologues.py).
 
 ### Kinetic isotope effect
 
@@ -501,7 +501,7 @@ Figure 6. Transition state of CH₄ + OH. The moving hydrogen is 1.21 Å from th
 | Tunneling (Wigner), 2.40 / 1.79 | 1.35 |
 | With tunneling | 10.5 |
 
-The rate expressions of Gierczak et al. [16] give 7.3 at this temperature. The zero-point energy is the largest part: a C–H bond has more of it than a C–D bond, and the bond that breaks has lost most of it at the transition state.
+The rate expressions of Gierczak et al. [16] give 7.3 at this temperature. One reason why the calculation is larger is the [correction to the electronic energy](#what-an-isotope-changes), which the table leaves out. Its difference of 0.09 kcal/mol in the barrier lowers 10.5 to 9.0. The zero-point energy is the largest part: a C–H bond has more of it than a C–D bond, and the bond that breaks has lost most of it at the transition state.
 
 - A large value (about 3 to 7 or more at room temperature) shows that a bond to hydrogen breaks in the step that decides the rate
 - A small effect between 0.8 and 1.4 comes from hydrogens near the reaction center (secondary effect)
