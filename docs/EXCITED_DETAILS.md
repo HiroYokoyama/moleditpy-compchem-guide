@@ -246,6 +246,10 @@ To check a TD-DFT result, compare a GGA, a hybrid and a range-separated function
 
 Vertical excitation energies of 10 small molecules were calculated and compared with theoretical values from high-level wavefunction methods [18]. The basis set is always aug-cc-pVTZ.
 
+![The ten molecules](../img/small_molecules.png)
+
+Figure 5. The ten molecules of this comparison.
+
 | Method | n→π\* (6 states) | π→π\* (8 states) | Rydberg 3s (6 states) |
 | :--- | ---: | ---: | ---: |
 | PBE | 0.48 (−0.48) | 0.39 (−0.28) | 1.02 (−1.02) |
@@ -261,7 +265,7 @@ The values are mean absolute errors, with the mean signed errors in parentheses 
 
 ![Errors of the excitation energies for each method](../img/wavelength_errors.png)
 
-Figure 5. The errors, state by state. Each point is one state. ADC(2) and EOM-CCSD have points only for the states in the table below.
+Figure 6. The errors, state by state. Each point is one state. ADC(2) and EOM-CCSD have points only for the states in the table below.
 
 - Rydberg states come out 1 eV too low with the GGA functional PBE. The error shrinks with more HF exchange, and *ω*B97X-D3, which reaches 100% at long range, agrees best
 - n→π\* states agree within 0.1 eV on average with the range-separated functionals
@@ -315,11 +319,11 @@ The measured absorption maxima [19] are compared with the first strong band from
 
 ![Structures of the nine dyes](../img/dye_structures.png)
 
-Figure 6. Structures of the dyes in the table. Crystal violet is a cation, drawn as one of its resonance forms.
+Figure 7. Structures of the dyes in the table. Crystal violet is a cation, drawn as one of its resonance forms.
 
 ![Calculated and measured absorption wavelengths of dyes](../img/dye_wavelengths.png)
 
-Figure 7. The values of the table on a wavelength axis. The vertical bars are the measured absorption maxima.
+Figure 8. The values of the table on a wavelength axis. The vertical bars are the measured absorption maxima.
 
 DANS is 4-dimethylamino-4′-nitrostilbene.
 

@@ -62,6 +62,10 @@ $$
 
 For the ring of 3 water molecules, MP2 with aug-cc-pVTZ gives −2.8 kcal/mol, which is 18% of the interaction energy of −15.3 kcal/mol. Force fields with fixed charges include such effects only on average, by using larger dipoles than those of the free molecule. Polarizable force fields calculate them.
 
+![Structures of the methane dimer, water dimer and water trimer](../img/cluster_structures.png)
+
+Figure 1. Structures used in the examples on this page: methane dimer (C–C distance 3.6 Å), water dimer and cyclic water trimer. The dotted lines are hydrogen bonds.
+
 ## 3. Dispersion
 
 Second-order perturbation theory describes two distant molecules whose electrons move in a correlated way. Both are excited at the same time by the interaction *V*:
@@ -88,7 +92,7 @@ It shows why large, soft atoms such as iodine attract each other strongly. For t
 
 ![Interaction energy of two methane molecules](../img/methane_dimer.png)
 
-Figure 1. Two methane molecules that face each other with 3 hydrogen atoms each. PBE with def2-QZVPP. CCSD(T) is an estimate for the complete basis set, from extrapolated MP2 and DLPNO-CCSD(T) with counterpoise correction (section 6).
+Figure 2. Two methane molecules that face each other with 3 hydrogen atoms each. PBE with def2-QZVPP. CCSD(T) is an estimate for the complete basis set, from extrapolated MP2 and DLPNO-CCSD(T) with counterpoise correction (section 6).
 
 Methane has neither charge nor dipole, so nearly all of the attraction is dispersion. The minimum of CCSD(T) is −0.51 kcal/mol. PBE gives −0.17 kcal/mol, and PBE-D3(BJ) −0.68 kcal/mol.
 
@@ -150,7 +154,7 @@ $$
 
 ![Water dimer against the basis set](../img/counterpoise.png)
 
-Figure 2. Interaction energy of the water dimer against the size of the basis set, with and without counterpoise correction. The O–O distance is 2.91 Å (MP2/aug-cc-pVTZ).
+Figure 3. Interaction energy of the water dimer against the size of the basis set, with and without counterpoise correction. The O–O distance is 2.91 Å (MP2/aug-cc-pVTZ).
 
 | Basis set | MP2 (kcal/mol) | MP2, counterpoise | PBE0 (kcal/mol) | PBE0, counterpoise |
 | :--- | ---: | ---: | ---: | ---: |
@@ -172,7 +176,7 @@ $$
 
 The HF energy converges much faster and is taken from the larger basis set or extrapolated separately. For the water dimer, the counterpoise-corrected MP2 values with cc-pVTZ and cc-pVQZ (−4.49 and −4.78 kcal/mol) extrapolate to −4.97 kcal/mol, and those with the aug-cc-pV*X*Z sets of the same size to −5.02 kcal/mol.
 
-CCSD(T) is too expensive for large basis sets. Since the difference between CCSD(T) and MP2 depends little on the basis set, it is calculated in a smaller one and added to the MP2 limit. Figure 1 was made in this way, with the difference from aug-cc-pVTZ.
+CCSD(T) is too expensive for large basis sets. Since the difference between CCSD(T) and MP2 depends little on the basis set, it is calculated in a smaller one and added to the MP2 limit. Figure 2 was made in this way, with the difference from aug-cc-pVTZ.
 
 DFT converges like HF. A triple-zeta set with diffuse functions, or a quadruple-zeta set, is usually enough without extrapolation.
 
@@ -226,7 +230,7 @@ if the dipole is fixed. A real molecule is polarized by the field it creates in 
 
 ![Electrostatic solvation energy against the permittivity](../img/permittivity.png)
 
-Figure 3. Electrostatic solvation energy from C-PCM (PBE0/def2-TZVPD), as a share of the limit for *ε* → ∞. The limit is estimated from the value at *ε* = 80. The line is the factor of the Born formula.
+Figure 4. Electrostatic solvation energy from C-PCM (PBE0/def2-TZVPD), as a share of the limit for *ε* → ∞. The limit is estimated from the value at *ε* = 80. The line is the factor of the Born formula.
 
 | *ε* | Na⁺ (kcal/mol) | Cl⁻ (kcal/mol) | Water (kcal/mol) |
 | ---: | ---: | ---: | ---: |
