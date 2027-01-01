@@ -307,6 +307,7 @@ Terms and the sections that explain them.
 - Selectivity: [Reactions in detail](REACTION_DETAILS.md#selectivity-and-errors)
 - Self-interaction error: [DFT](DFT.md#hybrid-functionals), [Electronic structure](ELECTRONIC_STRUCTURE.md#well-known-errors)
 - Semiempirical methods: [Electronic structure](ELECTRONIC_STRUCTURE.md#6-semiempirical-methods)
+- Sequential QM/MM: [QM/MM](QMMM.md#7-choosing-structures)
 - Shielding constant: [Spectra in detail](SPECTRA_DETAILS.md#shielding-and-chemical-shift)
 - Size consistency: [Wavefunction methods](WAVEFUNCTION.md#truncating-the-expansion)
 - Size extensivity: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#size-consistency-and-size-extensivity)

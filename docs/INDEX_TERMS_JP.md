@@ -92,6 +92,7 @@
 - QTAIM：[電子状態の解析](ANALYSIS_JP.md#4-電子密度の形qtaim)
 - RMSD、RMSF：[生体分子の計算](BIOMOLECULES_JP.md#結果の見方)
 - SAPT：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#5-エネルギー分割)
+- Sequential QM/MM：[QM/MM](QMMM_JP.md#7-構造の選び方)
 - SMD：[分子間力と溶媒](INTERMOLECULAR_JP.md#連続体モデル)、[何がわかるか](SCOPE_JP.md#3-どれくらい合うか)
 - SOAP：[機械学習ポテンシャルの詳しい説明](ML_DETAILS_JP.md#soap)
 - STO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#sto-と-gto)
