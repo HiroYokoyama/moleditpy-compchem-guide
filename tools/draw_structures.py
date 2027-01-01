@@ -3,10 +3,11 @@
     python tools/draw_structures.py            draw all pictures
     python tools/draw_structures.py complexes  draw one of them
 
-Needs MoleditPy (pip install moleditpy) and a display. Four pictures are drawn by
+Needs MoleditPy (pip install moleditpy) and a display. These pictures are drawn by
 plugins: formaldehyde_modes by ORCA Result Analyzer, crystals by CIF Viewer, slab by
-Slab Builder, base_pairs by IGMH Analyzer. Their repositories are expected next to this one; only these pictures
-need them. The structures are read from examples/. The settings of MoleditPy are not
+Slab Builder, base_pairs by IGMH Analyzer, qtaim, esp, elf and fukui by the analyzers of the same names. Their
+repositories are expected next to this one; only these pictures need them. The last four read
+result files saved by the plugins from the folder in ANALYZER_RESULTS. The structures are read from examples/. The settings of MoleditPy are not
 changed: the program runs with a temporary home folder.
 """
 
@@ -38,7 +39,7 @@ EXAMPLES, OUT = ROOT / "examples", ROOT / "img"
 FONT = str(Path(matplotlib.get_data_path()) / "fonts" / "ttf" / "DejaVuSans.ttf")
 INK = (15, 23, 42)
 RADII = {"H": 0.31, "C": 0.76, "N": 0.71, "O": 0.66, "S": 1.05, "Cl": 1.02, "Si": 1.15, "Fe": 1.5, "Co": 1.5, "Cu": 0.1}
-PLUGINS = ("moleditpy_orca_result_analyzer_plugin/orca_result_analyzer", "moleditpy_cif_viewer/cif_viewer", "moleditpy_slab_builder/slab_builder", "moleditpy_igmh_analyzer/igmh_analyzer")
+PLUGINS = ("moleditpy_orca_result_analyzer_plugin/orca_result_analyzer", "moleditpy_cif_viewer/cif_viewer", "moleditpy_slab_builder/slab_builder", "moleditpy_igmh_analyzer/igmh_analyzer", *(f"moleditpy_{p}_analyzer/{p}_analyzer" for p in ("qtaim", "fukui", "esp", "elf")))
 norm = np.linalg.norm
 app = window = None
 
@@ -424,6 +425,115 @@ def base_pairs():
     print("igmh_base_pairs.png", page.size)
 
 
+def open_results(title, dialog_name, name):
+    """Open a saved result file of an analyzer plugin, from the folder in ANALYZER_RESULTS."""
+    window.state_manager.has_unsaved_changes = False
+    window.init_manager.settings.update(stick_bond_radius=0.11)
+    next(a["callback"] for a in window.plugin_manager.menu_actions if a["path"].endswith(title + "..."))()
+    dialog = widget(dialog_name)
+    dialog.load_saved(str(Path(os.environ["ANALYZER_RESULTS"]) / name)) if hasattr(dialog, "load_saved") else dialog.load_file(str(Path(os.environ["ANALYZER_RESULTS"]) / name))
+    pump(0.5)
+    return dialog
+
+
+def plane_of(atoms=None):
+    """(normal, long axis) of the plane of the molecule that the window shows."""
+    x = window.current_mol.GetConformer().GetPositions()
+    axes = np.linalg.svd(x - x.mean(0))[2]
+    return axes[2], axes[0], (x.max(0) + x.min(0)) / 2
+
+
+def face(normal, axis, tilt=0.0):
+    """(view direction, up) that show a planar molecule from its front with `axis` to the right."""
+    up = np.cross(normal, axis)
+    return normal + tilt * up / norm(up), up
+
+
+def qtaim():
+    """Critical points and bond paths of benzene and the water dimer by QTAIM Analyzer."""
+    row = []
+    for name, half, text in (("qtaim_b_c6h6.npz", 3.0, "benzene"), ("qtaim_b_dimer.npz", 2.2, "water dimer")):
+        dialog = open_results("QTAIM Analyzer", "AimDialog", name)
+        pump(0.5)
+        normal, axis, center = plane_of()
+        row.append((shoot(*face(normal, axis), half, center), text))
+    dialog.close()
+    save("qtaim_points.png", [row], 82, 1100)
+
+
+def esp():
+    """Electrostatic potential on the 0.001 a.u. density surface by ESP Analyzer."""
+    row, limit = [], 45
+    for name, half, text in (("esp_b_c6h6.npz", 4.6, "benzene"), ("esp_q_h2o_def2-TZVP.npz", 3.2, "water"), ("esp_q_formamide_def2-TZVP.npz", 4.2, "formamide")):
+        dialog = open_results("ESP Analyzer", "EspDialog", name)
+        window.view_3d_manager.set_3d_style("stick")
+        dialog.units_combo.setCurrentIndex(next(i for i in range(dialog.units_combo.count()) if dialog.units_combo.itemText(i).startswith("kcal")))
+        dialog.range_combo.setCurrentText("Manual")
+        dialog.min_spin.setValue(-limit)
+        dialog.max_spin.setValue(limit)
+        dialog.show_extrema_check.setChecked(False)
+        dialog.opacity_spin.setValue(0.8)
+        pump(0.3)
+        p = window.view_3d_manager.plotter
+        for bar in list(p.scalar_bars.keys()):
+            p.remove_scalar_bar(bar)
+        prop = p.actors["esp_surface"].prop
+        prop.ambient, prop.diffuse, prop.specular = 0.75, 0.3, 0
+        normal, axis, center = plane_of()
+        row.append((shoot(*face(normal, axis, 0.6), half, center), text))
+    colors = matplotlib.colormaps[dialog.cmap_combo.currentText()]
+    assert dialog.units_combo.currentText().startswith("kcal"), dialog.units_combo.currentText()
+    dialog.close()
+    save("esp_surfaces.png", [row], 50, 1300)
+    picture = Image.open(OUT / "esp_surfaces.png")
+    page = Image.new("RGB", (1300, picture.height + 90), "white")
+    page.paste(picture, (0, 0))
+    pen, font, y = ImageDraw.Draw(page), ImageFont.truetype(FONT, 24), picture.height
+    for i in range(500):
+        pen.line((400 + i, y, 400 + i, y + 22), fill=tuple(int(255 * c) for c in colors(i / 499)[:3]))
+    for i, text in ((0, f"−{limit}"), (250, "0"), (500, f"+{limit} kcal/mol")):
+        pen.text((400 + i, y + 30), text, font=font, fill=INK, anchor="ma")
+    page.save(OUT / "esp_surfaces.png", optimize=True)
+
+
+def elf():
+    """Isosurfaces of ELF by ELF Analyzer."""
+    row = []
+    for name, text in (("elf_b_lif.npz", "LiF"), ("elf_b_n2.npz", "N₂"), ("elf_b_c2h4.npz", "ethylene"), ("elf_b_c2h2.npz", "acetylene")):
+        dialog = open_results("ELF Analyzer", "ElfDialog", name)
+        window.view_3d_manager.set_3d_style("stick")
+        dialog.settings.update(isovalue=0.85, opacity=0.6, surface_color="#3b82f6")
+        dialog.draw()
+        dialog._actor.prop.ambient, dialog._actor.prop.diffuse, dialog._actor.prop.specular = 0.5, 0.55, 0
+        pump(0.2)
+        normal, axis, center = plane_of()
+        row.append((shoot(*face(normal, axis, 0.45), 3.0, center), text))
+    dialog.close()
+    save("elf_surfaces.png", [row], 60)
+
+
+def fukui():
+    """Fukui functions of acrolein by Fukui Function Analyzer."""
+    dialog = open_results("Fukui Function Analyzer", "FukuiDialog", "fm_acrolein.npz")
+    window.view_3d_manager.set_3d_style("stick")
+    x = window.current_mol.GetConformer().GetPositions()
+    normal, _, center = plane_of()
+    axis = x[3] - x[0]
+    up = np.cross(normal, axis)
+    up *= np.sign(up @ (x[1] - x[0]))
+    row = []
+    for key, text in (("f_plus", "f⁺"), ("f_minus", "f⁻"), ("dual", "dual descriptor f⁺ − f⁻")):
+        dialog.settings.update(quantity=key, isovalue=0.01, opacity=0.55, color_positive="#3b82f6", color_negative="#f97316")
+        dialog.draw()
+        for actor in dialog._overlay_actors.values():
+            actor.prop.ambient, actor.prop.diffuse, actor.prop.specular = 0.5, 0.55, 0
+        pump(0.3)
+        out = np.cross(axis, up) / norm(np.cross(axis, up))
+        row.append((shoot(out + 0.3 * up / norm(up) - 0.25 * axis / norm(axis), up, 3.6, center), text))
+    dialog.close()
+    save("fukui_acrolein.png", [row], 62)
+
+
 def ethane():
     """Idealized tetrahedral geometry; only the rotation about the C-C bond differs."""
     row, angle = [], np.radians(70.5)
@@ -437,7 +547,7 @@ def ethane():
     save("ethane_conformers.png", [row], 100, 900)
 
 
-PICTURES = {f.__name__: f for f in (complexes, sn2, hydrogen_transfer, clusters, small_molecules, formaldehyde_modes, crystals, slab, base_pairs, ethane)}
+PICTURES = {f.__name__: f for f in (complexes, sn2, hydrogen_transfer, clusters, small_molecules, formaldehyde_modes, crystals, slab, base_pairs, qtaim, esp, elf, fukui, ethane)}
 
 if __name__ == "__main__":
     start()
