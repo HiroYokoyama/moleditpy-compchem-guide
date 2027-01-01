@@ -13,8 +13,9 @@ This page explains how to choose the spin state of a transition-metal complex in
 - [5. Energies of spin states](#5-energies-of-spin-states)
 - [6. Redox potentials](#6-redox-potentials)
 - [7. When one electron configuration is not enough](#7-when-one-electron-configuration-is-not-enough)
-- [8. Settings](#8-settings)
-- [9. Procedure](#9-procedure)
+- [8. d–d transitions](#8-dd-transitions)
+- [9. Settings](#9-settings)
+- [10. Procedure](#10-procedure)
 - [References](#references)
 
 ## 1. How they differ from organic molecules
@@ -171,7 +172,56 @@ The following signs help to detect it.
 
 For CASSCF and NEVPT2, start with the five d orbitals in the active space. With strongly covalent bonds, add the ligand orbitals that mix with the metal ([wavefunction methods](WAVEFUNCTION.md#casscf)). With two or more metals, a [broken-symmetry solution](DFT_DETAILS.md#6-static-correlation-and-broken-symmetry) approximates the state in which the spins point in opposite directions.
 
-## 8. Settings
+## 8. d–d transitions
+
+Excitations between d orbitals are called d–d transitions, and they give many complexes their color. Most of them appear at 400–1200 nm. In octahedral complexes they are forbidden by symmetry, so they are much weaker than charge-transfer bands.
+
+The energies of d–d transitions give the splitting *Δ*<sub>o</sub>. In octahedral d³ and d⁸ complexes, the first transition without a change of spin multiplicity corresponds to *Δ*<sub>o</sub>.
+
+Many of the excited states are mixtures of several electron configurations. TD-DFT starts from a single configuration and has difficulty with them, so CASSCF and NEVPT2 with the five d orbitals in the active space are used.
+
+Table 4. Energies of d–d transitions without a change of spin multiplicity (cm⁻¹). CASSCF and SC-NEVPT2/def2-TZVPP, CPCM (water). Structures: r²SCAN-D4/def2-TZVP, CPCM (water). The measured values are absorption maxima [6].
+
+| Complex | Transition | CASSCF | NEVPT2 | Measured |
+| :--- | :--- | ---: | ---: | ---: |
+| [Ti(H₂O)₆]³⁺ | <sup>2</sup>*T*<sub>2g</sub> → <sup>2</sup>*E*<sub>g</sub> | 18900 | 20500 | 20000 [7] |
+| [V(H₂O)₆]³⁺ | <sup>3</sup>*T*<sub>1g</sub> → <sup>3</sup>*T*<sub>2g</sub> | 16400 | 18600 | 17200 |
+|  | <sup>3</sup>*T*<sub>1g</sub> → <sup>3</sup>*T*<sub>1g</sub>(P) | 29700 | 28800 | 25600 |
+| [Cr(H₂O)₆]³⁺ | <sup>4</sup>*A*<sub>2g</sub> → <sup>4</sup>*T*<sub>2g</sub> | 16100 | 18600 | 17400 |
+|  | <sup>4</sup>*A*<sub>2g</sub> → <sup>4</sup>*T*<sub>1g</sub>(F) | 25000 | 27000 | 24500 |
+|  | <sup>4</sup>*A*<sub>2g</sub> → <sup>4</sup>*T*<sub>1g</sub>(P) | 39300 | 40900 | 37800 |
+| [Ni(H₂O)₆]²⁺ | <sup>3</sup>*A*<sub>2g</sub> → <sup>3</sup>*T*<sub>2g</sub> | 7200 | 9600 | 8500 |
+|  | <sup>3</sup>*A*<sub>2g</sub> → <sup>3</sup>*T*<sub>1g</sub>(F) | 12500 | 16100 | 13800 |
+|  | <sup>3</sup>*A*<sub>2g</sub> → <sup>3</sup>*T*<sub>1g</sub>(P) | 28500 | 28000 | 25300 |
+
+The calculated values are averages over the split components.
+
+- CASSCF puts the first transition 800–1300 cm⁻¹ too low, because the splitting is too small
+- CASSCF puts the transitions marked (P) 1500–4100 cm⁻¹ too high, because it overestimates the repulsion between electrons. Adding dynamic correlation with NEVPT2 reduces the difference for V and Ni
+- NEVPT2 is 500–3200 cm⁻¹ (0.06–0.40 eV) too high for every transition. The order of the transitions is correct
+
+These calculations include only the six water molecules bound to the metal. Water outside them has been reported to change the excitation energies by up to 0.5 eV. With a sufficiently large active space and basis set as well, the mean error of NEVPT2 falls to 0.13 eV [8].
+
+In [Ni(H₂O)₆]²⁺, a singlet state lies close to the second transition (16400 cm⁻¹ with NEVPT2). [Spin–orbit coupling](EXCITED_DETAILS.md#spinorbit-coupling) mixes the two, so include it when comparing with the shape of the measured band.
+
+This is the ORCA input for [Cr(H₂O)₆]³⁺.
+
+```text
+! def2-TZVPP def2-TZVPP/C RIJCOSX def2/JK TightSCF CPCM(water)
+%casscf
+ nel 3
+ norb 5
+ mult 4,2
+ nroots 10,40
+ actorbs dorbs
+ PTMethod SC_NEVPT2
+end
+* xyzfile 3 4 craq.xyz
+```
+
+`nel` is the number of d electrons and `norb` the number of d orbitals. `nroots` is the number of states that arise from this configuration, for each spin multiplicity. After convergence, make sure that the five active orbitals are the d orbitals of the metal.
+
+## 9. Settings
 
 | Item | Setting |
 | :--- | :--- |
@@ -205,7 +255,7 @@ This ORCA input optimizes the high-spin state of [Fe(NH₃)₆]²⁺.
 - Do other starting orbitals lead to the same energy?
 - Does a stability analysis find a lower solution?
 
-## 9. Procedure
+## 10. Procedure
 
 1. List all possible spin multiplicities from the oxidation state and the number of d electrons
 2. Optimize the structure for each multiplicity and make sure there are no imaginary frequencies
@@ -222,3 +272,6 @@ This ORCA input optimizes the high-spin state of [Fe(NH₃)₆]²⁺.
 3. M. Reiher, O. Salomon, B. A. Hess, *Theor. Chem. Acc.* **2001**, *107*, 48–55. [doi:10.1007/s00214-001-0300-3](https://doi.org/10.1007/s00214-001-0300-3)
 4. B. M. Flöser, Y. Guo, C. Riplinger, F. Tuczek, F. Neese, *J. Chem. Theory Comput.* **2020**, *16*, 2224–2235. [doi:10.1021/acs.jctc.9b01109](https://doi.org/10.1021/acs.jctc.9b01109)
 5. N. G. Connelly, W. E. Geiger, *Chem. Rev.* **1996**, *96*, 877–910. [doi:10.1021/cr940053x](https://doi.org/10.1021/cr940053x)
+6. Interpretation of Electronic Absorption Spectra: Tanabe-Sugano Diagrams, LibreTexts Chemistry. [chem.libretexts.org](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_%28Housecroft%29/20%3A_d-Block_Metal_Chemistry_-_Coordination_Complexes/20.07%3A_Electronic_Spectra_-_Absorption/20.7F%3A_Interpretation_of_Electronic_Absorption_Spectra_-_Tanabe-Sugano_Diagrams)
+7. Ti(H2O)6, LibreTexts Chemistry. [chem.libretexts.org](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_%28Rioux%29/06%3A_Group_Theory_with_Mathcad/6.07%3A_Ti%28H2O%296_3)
+8. M. Radoń, G. Drabik, *J. Chem. Theory Comput.* **2018**, *14*, 4010–4027. [doi:10.1021/acs.jctc.8b00200](https://doi.org/10.1021/acs.jctc.8b00200)

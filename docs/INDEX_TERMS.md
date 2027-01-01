@@ -80,6 +80,7 @@ Terms and the sections that explain them.
 
 ## D
 
+- d–d transitions: [Metal complexes](METAL_COMPLEXES.md#8-dd-transitions)
 - Defects: [Periodic systems](PERIODIC_SYSTEMS.md#8-defects-and-disorder)
 - Delocalization error: [DFT in detail](DFT_DETAILS.md#5-fractional-electrons-and-delocalization)
 - Density fitting (RI): [DFT in detail](DFT_DETAILS.md#density-fitting)

@@ -25,6 +25,7 @@
 - CBS（基底関数極限）：[波動関数法](WAVEFUNCTION_JP.md#完全な基底に近づける)
 - CCSD(T)：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#結合クラスター法ccsdt)、[波動関数法](WAVEFUNCTION_JP.md#4-結合クラスター法)
 - CREST：[ORCA、Gaussian、xTB](INPUT_MOLECULE_JP.md#4-xtb-と-crest)
+- d–d 遷移：[金属錯体の計算](METAL_COMPLEXES_JP.md#8-dd-遷移)
 - DFT：[DFT](DFT_JP.md#4-コーンシャム法)、[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#5-密度汎関数理論dft)
 - DFT+*U*：[周期系](PERIODIC_SYSTEMS_JP.md#dftu)
 - DFTB：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#2-つの系統)

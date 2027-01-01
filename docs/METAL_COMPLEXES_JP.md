@@ -13,8 +13,9 @@
 - [5. スピン状態のエネルギー](#5-スピン状態のエネルギー)
 - [6. 酸化還元電位](#6-酸化還元電位)
 - [7. 1 つの電子配置で足りないとき](#7-1-つの電子配置で足りないとき)
-- [8. 計算の設定](#8-計算の設定)
-- [9. 手順](#9-手順)
+- [8. d–d 遷移](#8-dd-遷移)
+- [9. 計算の設定](#9-計算の設定)
+- [10. 手順](#10-手順)
 - [参考文献](#参考文献)
 
 ## 1. 有機分子との違い
@@ -171,7 +172,56 @@ BP86 と TPSS がここで合うのは、この 2 組の錯体での結果です
 
 CASSCF と NEVPT2 では、まず 5 つの d 軌道を活性空間に入れます。共有結合性が強いときは、金属と混ざる配位子の軌道も加えます（[波動関数法](WAVEFUNCTION_JP.md#casscf)）。金属が 2 つ以上あるときは、[対称性の破れた解](DFT_DETAILS_JP.md#6-静的相関と対称性の破れ)で、スピンが逆向きに並んだ状態を近似します。
 
-## 8. 計算の設定
+## 8. d–d 遷移
+
+d 軌道の間の励起を d–d 遷移といい、錯体の色のもとになります。多くは 400〜1200 nm に現れます。八面体の錯体では対称性で禁じられるため、電荷移動の吸収よりずっと弱くなります。
+
+d–d 遷移のエネルギーから、分裂の幅 *Δ*<sub>o</sub> がわかります。d³ と d⁸ の八面体の錯体では、スピン多重度が変わらない最初の遷移が *Δ*<sub>o</sub> にあたります。
+
+励起状態の多くは、複数の電子配置の重ね合わせです。1 つの配置から出発する TD-DFT では扱いにくいので、5 つの d 軌道を活性空間に入れた CASSCF と NEVPT2 を使います。
+
+表 4. スピン多重度が変わらない d–d 遷移のエネルギー（cm⁻¹）。CASSCF と SC-NEVPT2/def2-TZVPP、CPCM（水）。構造は r²SCAN-D4/def2-TZVP、CPCM（水）。実測は吸収の極大 [6]。
+
+| 錯体 | 遷移 | CASSCF | NEVPT2 | 実測 |
+| :--- | :--- | ---: | ---: | ---: |
+| [Ti(H₂O)₆]³⁺ | <sup>2</sup>*T*<sub>2g</sub> → <sup>2</sup>*E*<sub>g</sub> | 18900 | 20500 | 20000 [7] |
+| [V(H₂O)₆]³⁺ | <sup>3</sup>*T*<sub>1g</sub> → <sup>3</sup>*T*<sub>2g</sub> | 16400 | 18600 | 17200 |
+|  | <sup>3</sup>*T*<sub>1g</sub> → <sup>3</sup>*T*<sub>1g</sub>(P) | 29700 | 28800 | 25600 |
+| [Cr(H₂O)₆]³⁺ | <sup>4</sup>*A*<sub>2g</sub> → <sup>4</sup>*T*<sub>2g</sub> | 16100 | 18600 | 17400 |
+|  | <sup>4</sup>*A*<sub>2g</sub> → <sup>4</sup>*T*<sub>1g</sub>(F) | 25000 | 27000 | 24500 |
+|  | <sup>4</sup>*A*<sub>2g</sub> → <sup>4</sup>*T*<sub>1g</sub>(P) | 39300 | 40900 | 37800 |
+| [Ni(H₂O)₆]²⁺ | <sup>3</sup>*A*<sub>2g</sub> → <sup>3</sup>*T*<sub>2g</sub> | 7200 | 9600 | 8500 |
+|  | <sup>3</sup>*A*<sub>2g</sub> → <sup>3</sup>*T*<sub>1g</sub>(F) | 12500 | 16100 | 13800 |
+|  | <sup>3</sup>*A*<sub>2g</sub> → <sup>3</sup>*T*<sub>1g</sub>(P) | 28500 | 28000 | 25300 |
+
+計算値は、分裂した成分の平均です。
+
+- CASSCF は、最初の遷移を 800〜1300 cm⁻¹ 低く見積もる。分裂の幅が小さすぎるためである
+- CASSCF は、(P) の付いた遷移を 1500〜4100 cm⁻¹ 高く見積もる。電子どうしの反発を大きく見積もるためで、NEVPT2 で動的相関を加えると、V と Ni では差が縮まる
+- NEVPT2 は、どの遷移でも 500〜3200 cm⁻¹（0.06〜0.40 eV）高い。遷移の順番は正しい
+
+この計算では、水は金属に結合した 6 分子だけです。外側の水を加えると、励起エネルギーが最大で 0.5 eV 変わるという報告があります。活性空間と基底関数も十分に大きくすると、NEVPT2 の平均の誤差は 0.13 eV になります [8]。
+
+[Ni(H₂O)₆]²⁺ では、2 番目の遷移の近くに一重項の状態があります（NEVPT2 で 16400 cm⁻¹）。両者は[スピン軌道相互作用](EXCITED_DETAILS_JP.md#スピン軌道相互作用)で混ざるので、実測の形と比べるときは、これも計算に入れます。
+
+[Cr(H₂O)₆]³⁺ を計算する ORCA の入力です。
+
+```text
+! def2-TZVPP def2-TZVPP/C RIJCOSX def2/JK TightSCF CPCM(water)
+%casscf
+ nel 3
+ norb 5
+ mult 4,2
+ nroots 10,40
+ actorbs dorbs
+ PTMethod SC_NEVPT2
+end
+* xyzfile 3 4 craq.xyz
+```
+
+`nel` は d 電子の数、`norb` は d 軌道の数です。`nroots` には、この配置から生じる状態の数を、スピン多重度ごとに書きます。収束したら、活性空間の 5 つの軌道が金属の d 軌道であることを確かめます。
+
+## 9. 計算の設定
 
 | 項目 | 設定 |
 | :--- | :--- |
@@ -205,7 +255,7 @@ CASSCF と NEVPT2 では、まず 5 つの d 軌道を活性空間に入れま�
 - 別の初期軌道から始めても、同じエネルギーになるか
 - 安定性解析で、より低い解が見つからないか
 
-## 9. 手順
+## 10. 手順
 
 1. 酸化数と d 電子の数から、可能なスピン多重度をすべて書き出す
 2. スピン多重度ごとに構造を最適化し、虚振動がないことを確かめる
@@ -222,3 +272,6 @@ CASSCF と NEVPT2 では、まず 5 つの d 軌道を活性空間に入れま�
 3. M. Reiher, O. Salomon, B. A. Hess, *Theor. Chem. Acc.* **2001**, *107*, 48–55. [doi:10.1007/s00214-001-0300-3](https://doi.org/10.1007/s00214-001-0300-3)
 4. B. M. Flöser, Y. Guo, C. Riplinger, F. Tuczek, F. Neese, *J. Chem. Theory Comput.* **2020**, *16*, 2224–2235. [doi:10.1021/acs.jctc.9b01109](https://doi.org/10.1021/acs.jctc.9b01109)
 5. N. G. Connelly, W. E. Geiger, *Chem. Rev.* **1996**, *96*, 877–910. [doi:10.1021/cr940053x](https://doi.org/10.1021/cr940053x)
+6. Interpretation of Electronic Absorption Spectra: Tanabe-Sugano Diagrams, LibreTexts Chemistry. [chem.libretexts.org](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_%28Housecroft%29/20%3A_d-Block_Metal_Chemistry_-_Coordination_Complexes/20.07%3A_Electronic_Spectra_-_Absorption/20.7F%3A_Interpretation_of_Electronic_Absorption_Spectra_-_Tanabe-Sugano_Diagrams)
+7. Ti(H2O)6, LibreTexts Chemistry. [chem.libretexts.org](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_%28Rioux%29/06%3A_Group_Theory_with_Mathcad/6.07%3A_Ti%28H2O%296_3)
+8. M. Radoń, G. Drabik, *J. Chem. Theory Comput.* **2018**, *14*, 4010–4027. [doi:10.1021/acs.jctc.8b00200](https://doi.org/10.1021/acs.jctc.8b00200)
