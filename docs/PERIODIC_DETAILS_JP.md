@@ -129,7 +129,7 @@ $$
 
 ![ケイ素と銅の単位胞](../img/crystal_cells.png)
 
-図 2. ケイ素（ダイヤモンド構造）と銅（面心立方、fcc）の、立方体の単位胞。計算には、体積がこの 4 分の 1 の基本単位胞を使います。原子の数は、ケイ素が 2 個、銅が 1 個です。
+図 2. ケイ素（ダイヤモンド構造）と銅（面心立方、fcc）の、立方体の単位胞。計算には、体積がこの 4 分の 1 の基本単位胞を使います。原子の数は、ケイ素が 2 個、銅が 1 個です。[CIF Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CIF%20Viewer) で描画。
 
 ![カットオフと k 点に対する収束](../img/convergence.png)
 

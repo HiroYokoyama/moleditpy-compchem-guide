@@ -52,7 +52,7 @@ A harmonic frequency is not the same quantity as a measured fundamental *ν*. Th
 
 ![The six normal modes of formaldehyde](../img/formaldehyde_modes.png)
 
-Figure 1. Normal modes and harmonic frequencies of formaldehyde (B3LYP). The arrows are the displacements of the atoms, drawn so that the largest has the same length in every mode. Small displacements are hidden inside the atoms.
+Figure 1. Normal modes and harmonic frequencies of formaldehyde (B3LYP). The arrows are the displacements of the atoms, drawn so that the largest has the same length in every mode. Small displacements are hidden inside the atoms. Drawn with [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer).
 
 PBE comes close to experiment because two errors cancel: its harmonic frequencies are too low, and anharmonicity is neglected.
 
@@ -108,7 +108,7 @@ The calculation gives only positions and intensities. To resemble a measured spe
 
 ![Calculated infrared spectrum of ethyl acetate](../img/ethyl_acetate_ir.png)
 
-Figure 2. Infrared spectrum of ethyl acetate, calculated with r²SCAN-3c. The bars are the calculated lines, and the curve includes the width.
+Figure 2. Infrared spectrum of ethyl acetate, calculated with r²SCAN-3c. The bars are the calculated lines, and the curve includes the width. Drawn with [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer).
 
 ### Isotopes
 
@@ -235,7 +235,7 @@ Ethyl acetate calculated with PBE0/pcJ-2 gives:
 
 ![Calculated 1H NMR spectrum of ethyl acetate](../img/ethyl_acetate_nmr.png)
 
-Figure 5. ¹H NMR spectrum of ethyl acetate drawn from the calculated *δ* and *J* (400 MHz).
+Figure 5. ¹H NMR spectrum of ethyl acetate drawn from the calculated *δ* and *J* (400 MHz). Drawn with [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer).
 
 ## 6. EPR
 

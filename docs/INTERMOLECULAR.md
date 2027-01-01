@@ -6,7 +6,7 @@ The forces between molecules, and how to calculate them and the effect of a solv
 
 ![HIV-1 protease with an inhibitor](../img/hiv_protease.png)
 
-Figure 1. An example of an aggregate. HIV-1 protease is an enzyme made of 2 chains (orange, blue), with a drug molecule (spheres) between them (PDB 1HPV). Intermolecular forces, not covalent bonds, hold the chains together and the drug in place.
+Figure 1. An example of an aggregate. HIV-1 protease is an enzyme made of 2 chains (orange, blue), with a drug molecule (spheres) between them (PDB 1HPV). Intermolecular forces, not covalent bonds, hold the chains together and the drug in place. Drawn with [Large System Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Large%20System%20Viewer).
 
 ## Contents
 

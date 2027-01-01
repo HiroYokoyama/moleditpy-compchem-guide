@@ -47,7 +47,7 @@ The C=O bond grows from 1.197 to 1.283 Å and the molecule becomes pyramidal, so
 
 ![The n and π* orbitals of formaldehyde](../img/ch2o_orbitals.png)
 
-Figure 2. The n orbital (HOMO), which the electron leaves in this excitation, and the π\* orbital (LUMO), which it enters. PBE0/def2-TZVP, surfaces at ±0.06. Oxygen is red, carbon black and hydrogen white; the colors of the surfaces show the sign of the orbital.
+Figure 2. The n orbital (HOMO), which the electron leaves in this excitation, and the π\* orbital (LUMO), which it enters. PBE0/def2-TZVP, surfaces at ±0.06. Oxygen is red, carbon black and hydrogen white; the colors of the surfaces show the sign of the orbital. Drawn with [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer).
 
 The n orbital lies in the plane of the molecule, and the π\* orbital above and below it. The π\* orbital has a node between C and O, so an electron in it weakens the C=O bond.
 

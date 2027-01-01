@@ -169,7 +169,7 @@ $$
 
 ![ELF of LiF, N₂, ethylene and acetylene](../img/elf_surfaces.png)
 
-*Isosurfaces at ELF = 0.85.*
+*Isosurfaces at ELF = 0.85. Drawn with [ELF Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ELF%20Analyzer).*
 
 - N₂: the 2 lone pairs are on the outside and the bond is in between
 - Ethylene: the region of the C=C bond extends above and below the plane of the molecule
@@ -181,8 +181,6 @@ $$
 The electrostatic potential (ESP) is the energy of a +1 point charge at each position [12]. It depends only on the electron density and the positions of the nuclei, not on a division into atoms. It is usually shown as colors on the surface where *ρ* = 0.001 a.u.
 
 ![Electrostatic potential of benzene, water and formamide](../img/esp_surfaces.png)
-
-*The 3 molecules have the same color range.*
 
 | Molecule | Minimum (kcal/mol) | Maximum (kcal/mol) |
 | :--- | ---: | ---: |
@@ -221,7 +219,7 @@ All 3 densities are calculated at the structure of the neutral molecule. *f*<sup
 
 ![Fukui functions of acrolein](../img/fukui_acrolein.png)
 
-*Isosurfaces at 0.01 a.u. Blue is positive, orange is negative.*
+*Isosurfaces at 0.01 a.u. Blue is positive, orange is negative. Drawn with [Fukui Function Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Fukui%20Function%20Analyzer).*
 
 Values divided among the atoms (Becke's partition):
 
@@ -276,7 +274,7 @@ NICS [16] is the magnetic shielding at the center of a ring, or at a point above
 
 ![NICSzz above the rings of 4 molecules](../img/nics_probes.png)
 
-*NICS<sub>zz</sub> in ppm at 0, 0.5, 1, 1.5, 2 and 3 Å above the center of the ring. Blue is negative, red is positive.*
+*NICS<sub>zz</sub> in ppm at 0, 0.5, 1, 1.5, 2 and 3 Å above the center of the ring. Blue is negative, red is positive. Drawn with [ORCA NICS Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20NICS%20Analyzer).*
 
 For benzene, pyridine and pyrrole, the value at 1 Å is the most negative of these. For cyclobutadiene, the values are positive at every height.
 

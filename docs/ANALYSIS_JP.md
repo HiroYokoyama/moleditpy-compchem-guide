@@ -169,7 +169,7 @@ $$
 
 ![LiF、N₂、エチレン、アセチレンの ELF](../img/elf_surfaces.png)
 
-*ELF = 0.85 の等値面です。*
+*ELF = 0.85 の等値面です。[ELF Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ELF%20Analyzer) で描画。*
 
 - N₂：2 つの孤立電子対が外側に、結合が間に見える
 - エチレン：C=C 結合の領域が、分子面の上下に伸びている
@@ -181,8 +181,6 @@ $$
 静電ポテンシャル（ESP）は、その位置に +1 の点電荷を置いたときのエネルギーです [12]。電子密度と原子核の位置だけで決まるので、原子の分け方によりません。ふつうは、*ρ* = 0.001 a.u. の面の上の値を色で表します。
 
 ![ベンゼン、水、ホルムアミドの静電ポテンシャル](../img/esp_surfaces.png)
-
-*3 つの分子で同じ色の範囲を使っています。*
 
 | 分子 | 最小（kcal/mol） | 最大（kcal/mol） |
 | :--- | ---: | ---: |
@@ -221,7 +219,7 @@ $$
 
 ![アクロレインの福井関数](../img/fukui_acrolein.png)
 
-*0.01 a.u. の等値面です。青が正、橙が負です。*
+*0.01 a.u. の等値面です。青が正、橙が負です。[Fukui Function Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Fukui%20Function%20Analyzer) で描画。*
 
 原子ごとに分けた値（Becke の分け方）です。
 
@@ -276,7 +274,7 @@ NICS [16] は、環の中心や、その上に置いた点での磁気遮蔽の�
 
 ![4 つの分子の環の上の NICSzz](../img/nics_probes.png)
 
-*環の中心から 0、0.5、1、1.5、2、3 Å の高さの NICS<sub>zz</sub>（ppm）です。青が負、赤が正です。*
+*環の中心から 0、0.5、1、1.5、2、3 Å の高さの NICS<sub>zz</sub>（ppm）です。青が負、赤が正です。[ORCA NICS Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20NICS%20Analyzer) で描画。*
 
 ベンゼン、ピリジン、ピロールでは、この中で 1 Å の値が最も大きく負になります。シクロブタジエンでは、どの高さでも正です。
 

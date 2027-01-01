@@ -129,7 +129,7 @@ The average potential in a crystal is also arbitrary. Orbital energies of differ
 
 ![Unit cells of silicon and copper](../img/crystal_cells.png)
 
-Figure 2. Cubic unit cells of silicon (diamond structure) and copper (fcc). The calculations use the primitive cell, which has a quarter of this volume and contains two atoms for silicon and one for copper.
+Figure 2. Cubic unit cells of silicon (diamond structure) and copper (fcc). The calculations use the primitive cell, which has a quarter of this volume and contains two atoms for silicon and one for copper. Drawn with [CIF Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CIF%20Viewer).
 
 ![Convergence with the cutoff and the k points](../img/convergence.png)
 

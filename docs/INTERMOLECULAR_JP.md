@@ -6,7 +6,7 @@
 
 ![HIV-1 プロテアーゼと阻害剤](../img/hiv_protease.png)
 
-図 1. 分子の集合体の例。HIV-1 プロテアーゼは 2 本の鎖（橙、青）が集まった酵素で、その間に薬の分子（球）が収まります（PDB 1HPV）。鎖どうしも、酵素と薬も、共有結合ではなく分子間力で集まっています。
+図 1. 分子の集合体の例。HIV-1 プロテアーゼは 2 本の鎖（橙、青）が集まった酵素で、その間に薬の分子（球）が収まります（PDB 1HPV）。鎖どうしも、酵素と薬も、共有結合ではなく分子間力で集まっています。[Large System Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Large%20System%20Viewer) で描画。
 
 ## 目次
 

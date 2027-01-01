@@ -47,7 +47,7 @@ C=O 結合が 1.197 Å から 1.283 Å に伸び、分子がピラミッド形�
 
 ![ホルムアルデヒドの n 軌道と π* 軌道](../img/ch2o_orbitals.png)
 
-図 2. この励起で電子が抜ける n 軌道（HOMO）と、電子が入る π\* 軌道（LUMO）。PBE0/def2-TZVP、等値面は ±0.06 です。赤が酸素、黒が炭素、白が水素で、面の色は軌道の符号です。
+図 2. この励起で電子が抜ける n 軌道（HOMO）と、電子が入る π\* 軌道（LUMO）。PBE0/def2-TZVP、等値面は ±0.06 です。赤が酸素、黒が炭素、白が水素で、面の色は軌道の符号です。[ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer) で描画。
 
 n 軌道は分子面の中に、π\* 軌道は面の上下に広がります。π\* 軌道は C と O の間に節をもつので、電子が入ると C=O 結合が弱くなります。
 

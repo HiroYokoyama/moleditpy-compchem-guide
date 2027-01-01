@@ -82,7 +82,7 @@ $$
 
 ![水の箱](../img/water_box.png)
 
-図 1. イブプロフェン 1 分子を水 784 分子に入れた周期的な箱（2385 原子）。MD の出発点になります。
+図 1. イブプロフェン 1 分子を水 784 分子に入れた周期的な箱（2385 原子）。MD の出発点になります。[MD System Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20System%20Builder) で作成し、[Large System Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Large%20System%20Viewer) で描画。
 
 Ewald 法、カットオフの補正、圧力の式は[詳しい説明](MD_DETAILS_JP.md#4-長距離の相互作用と圧力)にあります。
 

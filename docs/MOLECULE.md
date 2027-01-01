@@ -6,7 +6,7 @@ How to study the structure, reactions and properties of a single molecule with q
 
 ![Electrostatic potential of benzene](../img/esp_benzene.png)
 
-Figure 1. An example of a calculated property: the electrostatic potential in color on a surface of the electron density of benzene, seen from above the ring. It is negative (red) above and below the ring and positive (blue) on the side of the hydrogens.
+Figure 1. An example of a calculated property: the electrostatic potential in color on a surface of the electron density of benzene, seen from above the ring. It is negative (red) above and below the ring and positive (blue) on the side of the hydrogens. Drawn with [ESP Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ESP%20Analyzer).
 
 ## Contents
 
