@@ -125,6 +125,8 @@ The values at the BCP show the type of bond. All are in atomic units (a.u.).
 
 A bond path alone does not prove that there is an attraction. Judge it together with energies and distances. Ways to show weak interactions as regions in space are in [Intermolecular forces and solvents](INTERMOLECULAR.md).
 
+The MoleditPy plugin [QTAIM Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=QTAIM%20Analyzer) calculates critical points, bond paths and QTAIM charges from `.wfn` and `.wfx` files.
+
 ## 5. Orbitals: localized orbitals and NBO
 
 The canonical orbitals of a calculation extend over the whole molecule. Occupied orbitals can be mixed with each other without changing the total energy or the density. Localized orbitals use this freedom to gather each orbital on one bond or atom. With the Pipek–Mezey method [9], the 4 valence orbitals of water become 2 O–H bonds and 2 lone pairs.
