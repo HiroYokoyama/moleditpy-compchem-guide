@@ -247,6 +247,7 @@ Terms and the sections that explain them.
 - Polarization functions: [Electronic structure](ELECTRONIC_STRUCTURE.md#polarization-functions)
 - Potential energy surface: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
 - Protein: [Biomolecules](BIOMOLECULES.md#1-what-to-study)
+- Proton, free energy of: [Reactions in detail](REACTION_DETAILS.md#the-proton-and-monatomic-ions)
 - Protonation states: [Biomolecules](BIOMOLECULES.md#protonation-states)
 - Pseudopotentials: [Periodic systems: details](PERIODIC_DETAILS.md#pseudopotentials-and-paw)
 

@@ -283,7 +283,7 @@ The electrostatic term alone has the wrong sign for methane and is too large for
 
 ### Why ions are difficult
 
-- The energies are large. The value for the proton in water is −265.9 kcal/mol, with an uncertainty of no less than 2 kcal/mol [21]. Single ions cannot be measured separately, so all other ions depend on this value
+- The energies are large. The value for the proton in water is −265.9 kcal/mol, with an uncertainty of no less than 2 kcal/mol [21]. The [value in the gas phase](REACTION_DETAILS.md#the-proton-and-monatomic-ions) can be calculated. Single ions cannot be measured separately, so all other ions depend on this value
 - The nearest solvent molecules are held tightly, and are not a uniform dielectric. The mean error of SMD is 0.6–1.0 kcal/mol for neutral molecules but about 4 kcal/mol for ions [18]
 - Anions with a concentrated charge, such as OH⁻, are the worst cases
 

@@ -237,6 +237,35 @@ Reactions in solution refer to 1 mol/L. A solvent that takes part as a reactant 
 
 The correction only changes the reference concentration. In solution, molecules are surrounded by solvent and do not move as in a gas. The solvation free energy of a solvent model contains this effect only roughly, so the error is larger for reactions that change the number of molecules.
 
+### The proton and monatomic ions
+
+A single atom has no rotation and no vibration, so it needs neither an optimization nor a frequency calculation. Only the translation is added.
+
+The proton has no electrons, so there is no electronic structure to calculate either. *E* is 0, and *G* follows directly. Cl⁻ has electrons, and *E* comes from a single-point calculation.
+
+| 298.15 K, 1 atm (kcal/mol) | H⁺ | Cl⁻ |
+| :--- | ---: | ---: |
+| *E* | 0 | From the single point |
+| Zero-point energy, vibration, rotation | 0 | 0 |
+| *H* − *E* = (5/2)*RT* | +1.48 | +1.48 |
+| *TS* (translation) | 7.76 | 10.92 |
+| *G* − *E* | −6.27 | −9.44 |
+| *G* − *E* (1 mol/L) | −4.38 | −7.54 |
+
+(5/2)*RT* is the sum of (3/2)*RT* for the translation and *RT* for *pV*. The ORCA input for Cl⁻ is
+
+```
+! wB97X-D3 def2-TZVPD TightSCF
+* xyz -1 1
+Cl 0 0 0
+*
+```
+
+- The electrons of an anion are spread out, so use a basis set with diffuse functions
+- A radical such as the chlorine atom has a multiplicity of 2, and spin–orbit coupling lowers its energy further, by about 0.8 kcal/mol for chlorine. Closed-shell ions such as Cl⁻ do not need this
+
+For the proton in water, add the experimental hydration free energy, −265.9 kcal/mol, to the value in the gas phase. With 1 mol/L as the reference, this gives −4.4 − 265.9 = −270.3 kcal/mol. H⁺ in water is bound strongly to water molecules, so a bare H⁺ in a continuum model does not give the right value. [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#acidity-and-redox-potentials) explains the uncertainty of this number, and how to obtain p*K*<sub>a</sub> without it.
+
 ## 4. From free energy to the rate
 
 Transition state theory assumes that the transition state is in equilibrium with the reactants, and that every molecule crossing it goes on to the product [10]:

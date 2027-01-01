@@ -264,6 +264,7 @@
 - ブリルアンの定理：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#1-演算子と行列要素)
 - ブロック平均：[MD の詳しい説明](MD_DETAILS_JP.md#7-統計誤差)
 - ブロッホの定理：[周期系](PERIODIC_SYSTEMS_JP.md#2-ブロッホの定理と-k-点)
+- プロトンの自由エネルギー：[反応の詳しい説明](REACTION_DETAILS_JP.md#プロトンと-1-原子のイオン)
 - プロトン化の状態：[生体分子の計算](BIOMOLECULES_JP.md#プロトン化の状態)
 - 分極関数：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#分極関数)
 - 分極力場：[MD の詳しい説明](MD_DETAILS_JP.md#水と分極)
