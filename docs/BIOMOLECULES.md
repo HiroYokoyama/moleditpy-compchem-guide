@@ -131,7 +131,7 @@ Figure 1. For the Cα atoms, (a) RMSD from the crystal structure in the 3 runs, 
 
 ![Motion of ubiquitin during 50 ns](../img/ubiquitin_md.gif)
 
-Figure 2. One of the 3 runs, shown every 0.5 ns with the structures fitted on residues 1–70 (drawn with PyMOL). The color is the fluctuation of the Cα atoms after 5 ns. The gray line is the structure before the MD. The part that swings widely is the C-terminus, and the pale part at the upper right is the loop of residues 8–10.
+Figure 2. One of the 3 runs, shown every 0.5 ns with the structures fitted on residues 1–70, drawn in MoleditPy with [Large System Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Large%20System%20Viewer). The color runs from the N-terminus (blue) to the C-terminus (red). The red end, which swings widely, is the C-terminus, and the blue loop at the upper right is residues 8–10. The helices and sheets are those assigned in the crystal structure.
 
 The inputs and tables of the results are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/gromacs_ubiquitin).
 

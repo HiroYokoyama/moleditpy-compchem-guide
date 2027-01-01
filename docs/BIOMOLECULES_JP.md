@@ -131,7 +131,7 @@ $$
 
 ![50 ns の間のユビキチンの動き](../img/ubiquitin_md.gif)
 
-図 2. 3 本のうち 1 本の計算を、残基 1〜70 で重ね合わせて 0.5 ns ごとに表示したもの（PyMOL で描画）。色は 5 ns 以降の Cα 原子のゆらぎ、灰色の線は MD を始める前の構造。大きく振れているのが C 末端、右上の色の薄い部分が残基 8〜10 のループ。
+図 2. 3 本のうち 1 本の計算を、残基 1〜70 で重ね合わせて 0.5 ns ごとに表示したもの。MoleditPy の [Large System Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Large%20System%20Viewer) で描画。色は N 末端（青）から C 末端（赤）への順番。大きく振れている赤い端が C 末端、右上の青いループが残基 8〜10。ヘリックスとシートの範囲は、結晶構造で割り当てられたもの。
 
 入力と結果の表は [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/gromacs_ubiquitin) に置いてあります。
 
