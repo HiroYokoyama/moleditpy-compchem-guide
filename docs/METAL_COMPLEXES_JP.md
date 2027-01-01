@@ -170,7 +170,7 @@ BP86 と TPSS がここで合うのは、この 2 組の錯体での結果です
 - CCSD の *T*₁ と *D*₁ が大きい（[診断に使う値](WAVEFUNCTION_DETAILS_JP.md#診断に使う値)）
 - 汎関数によって結論が変わる
 
-CASSCF と NEVPT2 では、まず 5 つの d 軌道を活性空間に入れます。共有結合性が強いときは、金属と混ざる配位子の軌道も加えます（[波動関数法](WAVEFUNCTION_JP.md#casscf)）。金属が 2 つ以上あるときは、[対称性の破れた解](DFT_DETAILS_JP.md#6-静的相関と対称性の破れ)で、スピンが逆向きに並んだ状態を近似します。
+CASSCF と NEVPT2 では、まず 5 つの d 軌道を活性空間に入れます。共有結合性が強いときは、金属と混ざる配位子の軌道も加えます（[波動関数法](WAVEFUNCTION_JP.md#casscf)）。金属が 2 つ以上あるときは、[broken symmetry 解](DFT_DETAILS_JP.md#6-静的相関と-broken-symmetry)で、スピンが逆向きに並んだ状態を近似します。
 
 ## 8. d–d 遷移
 

@@ -19,6 +19,7 @@
 - B3LYP：[DFT](DFT_JP.md#ハイブリッド)
 - BAR：[MD の詳しい説明](MD_DETAILS_JP.md#摂動法と-bar)
 - Born の式：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#born-と-onsager-のモデル)
+- broken symmetry（BS）解：[DFT の詳しい説明](DFT_DETAILS_JP.md#6-静的相関と-broken-symmetry)
 - Casida 方程式：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#2-線形応答と-td-dft)
 - CASPT2：[波動関数法](WAVEFUNCTION_JP.md#動的相関を加える)
 - CASSCF：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#多参照法)、[波動関数法](WAVEFUNCTION_JP.md#casscf)
@@ -204,7 +205,6 @@
 
 - 対称数：[反応の詳しい説明](REACTION_DETAILS_JP.md#3-振動から自由エネルギーへ)
 - 対称性関数：[機械学習ポテンシャルの詳しい説明](ML_DETAILS_JP.md#対称性関数)
-- 対称性の破れた解：[DFT の詳しい説明](DFT_DETAILS_JP.md#6-静的相関と対称性の破れ)
 - 第二量子化：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#1-演算子と行列要素)
 - 多参照法：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#多参照法)
 - 多重極展開：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#1-静電相互作用)
