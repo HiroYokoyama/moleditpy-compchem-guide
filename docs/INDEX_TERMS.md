@@ -19,7 +19,9 @@ Terms and the sections that explain them.
 - Alchemical free-energy calculation (FEP): [Molecular dynamics](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events)
 - AlphaFold: [Biomolecules](BIOMOLECULES.md#2-obtaining-a-structure)
 - Anharmonicity: [Spectra in detail](SPECTRA_DETAILS.md#anharmonicity)
+- Aromaticity: [Analysis of the electronic structure](ANALYSIS.md#9-aromaticity)
 - Atomic cluster expansion (ACE): [Machine-learning potentials in detail](ML_DETAILS.md#body-order)
+- Atomic charges: [Analysis of the electronic structure](ANALYSIS.md#2-atomic-charges)
 - Atomic units (a.u.): [Common formulas](FORMULAS.md#atomic-units-au)
 - Axilrod–Teller term: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#many-body-dispersion)
 
@@ -37,6 +39,7 @@ Terms and the sections that explain them.
 - Binding energy: [Intermolecular forces](INTERMOLECULAR.md#3-interaction-energies-and-binding-energies)
 - Bloch's theorem: [Periodic systems](PERIODIC_SYSTEMS.md#2-blochs-theorem-and-k-points)
 - Block averaging: [MD in detail](MD_DETAILS.md#7-statistical-error)
+- Bond order: [Analysis of the electronic structure](ANALYSIS.md#3-bond-orders)
 - Born effective charge: [Periodic systems: details](PERIODIC_DETAILS.md#polar-crystals)
 - Born model: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#born-and-onsager)
 - Born–Oppenheimer approximation: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
@@ -111,6 +114,8 @@ Terms and the sections that explain them.
 
 - Effective core potential: [Electronic structure](ELECTRONIC_STRUCTURE.md#how-to-include-them)
 - El-Sayed's rule: [Excited states in detail](EXCITED_DETAILS.md#spinorbit-coupling)
+- Electrostatic potential: [Analysis of the electronic structure](ANALYSIS.md#7-electrostatic-potential)
+- ELF: [Analysis of the electronic structure](ANALYSIS.md#6-elf)
 - Energetic span: [Reactions in detail](REACTION_DETAILS.md#catalytic-cycles)
 - Energy decomposition: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#5-energy-decomposition)
 - Ensembles: [Molecular dynamics](MOLECULAR_DYNAMICS.md#ensembles)
@@ -133,6 +138,7 @@ Terms and the sections that explain them.
 - Force field: [Molecular dynamics](MOLECULAR_DYNAMICS.md#2-classical-force-fields)
 - Franck–Condon principle: [Excited states in detail](EXCITED_DETAILS.md#vibrational-structure)
 - Free energy: [Molecular dynamics](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events), [Molecules](MOLECULE.md#5-kinds-of-energy)
+- Fukui functions: [Analysis of the electronic structure](ANALYSIS.md#fukui-functions)
 - Full configuration interaction: [Electronic structure](ELECTRONIC_STRUCTURE.md#the-equation-is-known-but-cannot-be-solved)
 
 ## G
@@ -157,6 +163,8 @@ Terms and the sections that explain them.
 - Hartree–Fock: [Electronic structure](ELECTRONIC_STRUCTURE.md#2-hartreefock)
 - Hessian: [Reactions in detail](REACTION_DETAILS.md#the-hessian-and-normal-modes)
 - Hohenberg–Kohn theorems: [DFT](DFT.md#3-the-hohenbergkohn-theorems)
+- HOMA: [Analysis of the electronic structure](ANALYSIS.md#homa)
+- HOMO and LUMO: [Analysis of the electronic structure](ANALYSIS.md#homo-and-lumo)
 - Hybrid functionals: [DFT](DFT.md#hybrid-functionals)
 - Hydrogen bond: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#hydrogen-bonds-and-stacking)
 - Hydrogen mass repartitioning: [MD in detail](MD_DETAILS.md#hydrogen-mass-repartitioning)
@@ -195,6 +203,7 @@ Terms and the sections that explain them.
 - Learning curve: [Machine-learning potentials in detail](ML_DETAILS.md#learning-curves)
 - Lieb–Oxford bound: [DFT in detail](DFT_DETAILS.md#4-exact-conditions-and-the-form-of-a-gga)
 - Lipid membranes: [Biomolecules](BIOMOLECULES.md#9-nucleic-acids-membranes-and-disordered-proteins)
+- Localized orbitals: [Analysis of the electronic structure](ANALYSIS.md#5-orbitals-localized-orbitals-and-nbo)
 - log *P*: [Common formulas](FORMULAS.md#partition-coefficient)
 - LO–TO splitting: [Periodic systems: details](PERIODIC_DETAILS.md#polar-crystals)
 
@@ -219,8 +228,10 @@ Terms and the sections that explain them.
 
 - Natural orbitals: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#8-density-matrices-and-casscf)
 - Natural transition orbitals: [Excited states in detail](EXCITED_DETAILS.md#6-the-character-of-a-state)
+- NBO: [Analysis of the electronic structure](ANALYSIS.md#nbo)
 - NEB method: [Periodic systems](PERIODIC_SYSTEMS.md#catalysis-and-electrodes), [Reactions in detail](REACTION_DETAILS.md#2-finding-a-transition-state)
 - NEVPT2: [Wavefunction methods](WAVEFUNCTION.md#adding-dynamic-correlation)
+- NICS: [Analysis of the electronic structure](ANALYSIS.md#nics)
 - NMR: [Spectra in detail](SPECTRA_DETAILS.md#4-nmr-chemical-shifts)
 - Normal modes: [Reactions in detail](REACTION_DETAILS.md#the-hessian-and-normal-modes)
 - Nucleic acids: [Biomolecules](BIOMOLECULES.md#9-nucleic-acids-membranes-and-disordered-proteins)
@@ -264,6 +275,7 @@ Terms and the sections that explain them.
 ## Q
 
 - QM/MM: [Molecular dynamics](MOLECULAR_DYNAMICS.md#9-qmmm), [Biomolecules](BIOMOLECULES.md#8-enzyme-reactions)
+- QTAIM: [Analysis of the electronic structure](ANALYSIS.md#4-the-shape-of-the-density-qtaim)
 - Quantum ESPRESSO: [QE and VASP](INPUT_PERIODIC.md#2-quantum-espresso)
 - quasi-RRHO: [Reactions in detail](REACTION_DETAILS.md#low-frequencies)
 

@@ -8,6 +8,7 @@
 | `xtb_hcn/` | xtb 6.7.1 | HCN (`--opt`) and the transition state to HNC at the PBE0 structure (single point), with `--gfn 1` and `--gfn 2` |
 | `gromacs_water/` | GROMACS 2025.3 | Liquid water, SPC/E: minimization, NVT, NPT and 2 ns of production. `run.txt` lists the main results |
 | `orca_hcn_irc/` | ORCA 6.1.1 | Transition state and IRC of HCN to HNC, PBE0/def2-TZVP |
+| `orca_analysis/` | ORCA 6.1.1, NBO 7 | Charges (`charges_*`), bond orders and NBO (`bonds_*`), NICS (`nics_*`) and the three densities for the Fukui functions of acrolein (`fukui_*`). `values.json` lists the charges for all basis sets, the QTAIM results and the condensed Fukui functions |
 | `orca_dft_errors/` | ORCA 6.1.1 | Dissociation of H2+ and H2, ionization of water and the grid dependence of benzene. `energies.txt` lists all energies; some of the outputs are included |
 | `qe_silicon/` | Quantum ESPRESSO 7.6 | Silicon with PBE: relaxation of the cell (`si`), then the density (`scf`) and the bands (`bands`) at the relaxed cell. Pseudopotential: `Si_PBE_USPP.UPF` |
 | `qe_convergence/` | Quantum ESPRESSO 7.6 | Total energies with PBE: silicon against the cutoff (`ecut`), the grid (`ksi`) and the lattice constant (`eos`), copper against the grid (`kcu`) |

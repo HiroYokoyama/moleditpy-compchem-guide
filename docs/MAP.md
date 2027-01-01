@@ -98,6 +98,7 @@ Functionals, basis sets and force fields for each purpose are listed in [Recomme
 | Question | First calculation | If that is not enough |
 | :--- | :--- | :--- |
 | Structure and reactivity of a molecule | DFT optimization and frequencies | Single point with DLPNO-CCSD(T) |
+| Charges, bonds and reactive sites | DFT single point and [analysis of the electronic structure](ANALYSIS.md) | 2 or more methods of analysis, transition states |
 | Spin state of a [metal complex](METAL_COMPLEXES.md) | DFT with two or more shares of HF exchange | DLPNO-CCSD(T), NEVPT2 |
 | Shape of a flexible molecule | Conformer search with xTB, then DFT | MD with solvent |
 | Solvent structure, diffusion coefficient | Classical MD | MLIP MD, AIMD |
