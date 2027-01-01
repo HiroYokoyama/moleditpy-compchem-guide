@@ -115,6 +115,8 @@ $$
 
 図 2. 積み重なった 2 組のアデニン・チミン塩基対の相互作用。面の色は sign(*λ*₂)*ρ* です。塩基対の中の、中央が青い円盤が水素結合、上下の塩基の間に広がる緑の面がスタッキングです。
 
+これらの等値面は、MoleditPy のプラグイン [NCI Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NCI%20Analyzer) と [IGMH Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=IGMH%20Analyzer) で `.wfn` や `.wfx` ファイルから計算して表示できます。
+
 ## 参考文献
 
 1. B. Jeziorski, R. Moszynski, K. Szalewicz, *Chem. Rev.* **1994**, *94*, 1887–1930. [doi:10.1021/cr00031a008](https://doi.org/10.1021/cr00031a008)
