@@ -9,7 +9,9 @@
 ## A–Z
 
 - 0-0 エネルギー：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#1-吸収と発光のエネルギー)
+- ACID：[環電流の計算](RING_CURRENT_JP.md#4-aicd図を描く)
 - ADC(2)：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#小さな分子)
+- AICD（プログラム）：[環電流の計算](RING_CURRENT_JP.md#3-aicdgaussian-の計算)
 - AIMD：[分子動力学](MOLECULAR_DYNAMICS_JP.md#8-aimd)
 - AIMNet2：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#4-汎用モデル)
 - AlphaFold：[生体分子の計算](BIOMOLECULES_JP.md#2-構造を手に入れる)
@@ -48,6 +50,7 @@
 - GFN-FF：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#gfn-法の使い分け)
 - GFN2-xTB：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#gfn-法の使い分け)
 - GGA：[DFT](DFT_JP.md#gga)
+- GIMIC（プログラム）：[環電流の計算](RING_CURRENT_JP.md#6-gimic電流の強さ)
 - GIAO：[スペクトルの詳しい説明](SPECTRA_DETAILS_JP.md#遮蔽定数と化学シフト)
 - GMTKN55：[汎関数の比較](DFT_COMPARISON_JP.md#1-ベンチマークの見方)
 - GoodVibes：[反応の詳しい説明](REACTION_DETAILS_JP.md#低い振動数)
@@ -139,6 +142,7 @@
 - カスプ：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#カスプ)
 - カットオフ：[周期系](PERIODIC_SYSTEMS_JP.md#3-平面波とカットオフ)
 - 完全配置間相互作用：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#方程式はわかっているが解けない)
+- 環電流：[環電流の計算](RING_CURRENT_JP.md)、[電子状態の解析](ANALYSIS_JP.md#9-芳香族性)
 - 基準振動：[反応の詳しい説明](REACTION_DETAILS_JP.md#ヘシアンと基準振動)
 - 基底関数：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#3-lcao-近似と基底関数)、[分子](MOLECULE_JP.md#基底関数)
 - 基底関数重なり誤差：[分子間力と溶媒](INTERMOLECULAR_JP.md#基底関数重なり誤差bsse)

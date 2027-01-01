@@ -300,7 +300,7 @@ NICS examines, at a point, the magnetic field that the current makes. Other meth
 | ACID [18] | Where the electrons are delocalized, as an isosurface with arrows for the direction of the current | AICD, used together with Gaussian |
 | GIMIC [19] | The strength (nA/T) and direction of the current, integrated over a plane that cuts a bond | GIMIC, which reads the results of CFOUR, Turbomole, Gaussian, Q-Chem, LSDalton and others |
 
-With the magnetic field pointing toward the viewer, a net clockwise (diatropic) current along the ring means an aromatic ring, and a net counterclockwise (paratropic) current an antiaromatic ring. In fused rings, these methods show which rings and bonds carry the current.
+With the magnetic field pointing toward the viewer, a net clockwise (diatropic) current along the ring means an aromatic ring, and a net counterclockwise (paratropic) current an antiaromatic ring. In fused rings, these methods show which rings and bonds carry the current. For inputs and steps, see [Calculating Ring Currents](RING_CURRENT.md).
 
 ### Energy
 
