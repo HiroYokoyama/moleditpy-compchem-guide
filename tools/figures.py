@@ -453,6 +453,36 @@ def phonon():
 GREEN = "#2a9d8f"
 
 
+def range_separation():
+    """Share of HF exchange as a function of the distance between two electrons."""
+    from math import erf
+
+    r = np.linspace(0, 8, 400)
+    bohr = 0.529177
+    f = np.vectorize(erf)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(8.6, 3.7), sharey=True)
+    for share, name, c in ((54, "M06-2X", ORANGE), (25, "PBE0", GREEN), (20, "B3LYP", INK), (0, "PBE", BLUE)):
+        a.axhline(share, color=c, lw=2)
+        a.text(7.9, share + (-7 if name == "B3LYP" else 1.5), name, ha="right", fontsize=10, color=INK)
+    for lo, hi, w, name, c, ls, at in (
+        (0, 100, 0.33, "LC-BLYP", ORANGE, "-", (1.55, 89)),
+        (19.57, 100, 0.25, r"$\omega$B97X-D3", BLUE, "-", (4.4, 88)),
+        (19, 65, 0.33, "CAM-B3LYP", GREEN, "-", (5.6, 57)),
+        (25, 0, 0.11, "HSE06", INK, "--", (5.6, 7)),
+    ):
+        b.plot(r, lo + (hi - lo) * f(w * r / bohr), color=c, lw=2, ls=ls)
+        b.text(*at, name, fontsize=10, color=INK, ha="right" if name == "LC-BLYP" else "left")
+    for ax, t in ((a, "(a)"), (b, "(b)")):
+        ax.set_title(t, fontsize=11)
+        ax.set_xlim(0, 8)
+        ax.set_ylim(-3, 104)
+        ax.set_xlabel("Distance between electrons (Å)")
+        plain(ax)
+    a.set_ylabel("HF exchange (%)")
+    fig.tight_layout()
+    fig.savefig(OUT / "range_separation.png", dpi=130)
+
+
 def enhancement():
     """Exchange enhancement factors for a density without spin polarization."""
     s = np.linspace(0, 4, 400)
@@ -1466,6 +1496,7 @@ if __name__ == "__main__":
     optimization_steps()
     benzene_formation()
     camphor_ecd()
+    range_separation()
     aimd_water()
     nmr_errors()
     karplus()

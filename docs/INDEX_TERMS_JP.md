@@ -23,6 +23,7 @@
 - BFGS：[構造最適化と熱化学](MOLECULE_DETAILS_JP.md#1-最適化の進み方)
 - Born の式：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#born-と-onsager-のモデル)
 - broken symmetry（BS）解：[DFT の詳しい説明](DFT_DETAILS_JP.md#6-静的相関と-broken-symmetry)
+- CAM-B3LYP、HSE06：[DFT](DFT_JP.md#長距離補正)
 - Casida 方程式：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#2-線形応答と-td-dft)
 - CASPT2：[波動関数法](WAVEFUNCTION_JP.md#動的相関を加える)
 - CASSCF：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#多参照法)、[波動関数法](WAVEFUNCTION_JP.md#casscf)
