@@ -274,6 +274,12 @@ NICS [16] is the magnetic shielding at the center of a ring, or at a point above
 - NICS(1): 1 Å above. The effect of the *π* electrons is clearer
 - NICS(1)<sub>*zz*</sub>: the component perpendicular to the ring, which shows the ring current best [17]
 
+![NICSzz above the rings of 4 molecules](../img/nics_probes.png)
+
+*NICS<sub>zz</sub> in ppm at 0, 0.5, 1, 1.5, 2 and 3 Å above the center of the ring. Blue is negative, red is positive.*
+
+For benzene, pyridine and pyrrole, the value at 1 Å is the most negative of these. For cyclobutadiene, the values are positive at every height.
+
 | Molecule | HOMA | NICS(0) | NICS(1) | NICS(1)<sub>*zz*</sub> |
 | :--- | ---: | ---: | ---: | ---: |
 | Benzene | 1.00 | −7.9 | −10.1 | −30.0 |
