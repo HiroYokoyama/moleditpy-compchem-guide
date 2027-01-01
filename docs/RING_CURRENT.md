@@ -40,6 +40,9 @@ PovChem is not included in AICD. Download it from its own site and put `povchem.
 
 With `iop(10/93=1)` added to `nmr=csgt`, the data of the current are written to a file.
 
+<details markdown="1">
+<summary>Input (Gaussian)</summary>
+
 ```text
 %nproc=4
 %mem=8gb
@@ -54,6 +57,8 @@ C  0.783146  0.664093  0.000001
 cyclobutadiene_current.txt
 
 ```
+
+</details>
 
 - After the coordinates, leave a blank line and give **the name of the file to write**, then end with another blank line. Without the name, the calculation stops with an error
 - Do not add `nosymm`. AICD reads the "Standard orientation" of the output
@@ -99,12 +104,17 @@ Whether the isosurface is connected around the ring depends on the isovalue. Use
 
 ## 5. GIMIC: the Gaussian calculation and conversion
 
+<details markdown="1">
+<summary>Input (Gaussian)</summary>
+
 ```text
 %chk=benzene_gimic.chk
 %nproc=4
 %mem=8gb
 #p PBE1PBE/Def2TZVP scf=tight int=(ultrafine,NoBasisTransform) nosymm nmr=giao iop(10/33=2)
 ```
+
+</details>
 
 - `iop(10/33=2)`: writes the change of the density matrix caused by the magnetic field
 - `NoBasisTransform`: uses the basis functions without transforming them
@@ -122,6 +132,9 @@ This makes `MOL` (structure and basis set) and `XDENS` (density matrices). Run t
 ## 6. GIMIC: strength of the current
 
 The current is integrated over a plane that cuts a bond. Lengths are in bohr.
+
+<details markdown="1">
+<summary>Input (GIMIC, strength of the current)</summary>
 
 ```text
 calc=integral
@@ -154,11 +167,16 @@ Grid(bond) {
 
 The remaining `Advanced` and `Essential` blocks are in the [sample inputs](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/ring_current).
 
+</details>
+
 ```bash
 gimic benzene_integral.inp > benzene_integral.out
 ```
 
 The strength is `Induced current (nA/T)` at the end of the output.
+
+<details markdown="1">
+<summary>Output (GIMIC)</summary>
 
 ```text
     Induced current (au)    :     0.430831
@@ -167,6 +185,8 @@ The strength is `Induced current (nA/T)` at the end of the output.
 
     Induced current (nA/T)  :    12.140574
 ```
+
+</details>
 
 Table 1. Strength of the ring current (PBE0/def2-TZVP), clockwise positive.
 
@@ -186,6 +206,9 @@ In fused rings, integrating bond by bond shows which ring the current follows.
 
 `calc=cdens` writes the vectors of the current density on a grid.
 
+<details markdown="1">
+<summary>Input (GIMIC, picture of the current)</summary>
+
 ```text
 calc=cdens
 …
@@ -198,6 +221,8 @@ Grid(base) {
  grid_points=[65, 65, 33]
 }
 ```
+
+</details>
 
 This makes `jvec.vti` (vectors of the current density), `jmod.vti` (magnitude) and `acid.vti` (ACID). Open them in ParaView to draw streamlines or arrows. PyVista reads them in Python.
 

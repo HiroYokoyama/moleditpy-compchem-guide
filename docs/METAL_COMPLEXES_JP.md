@@ -210,7 +210,8 @@ d–d 遷移のエネルギーから、分裂の幅 *Δ*<sub>o</sub> がわか�
 
 [Ni(H₂O)₆]²⁺ では、2 番目の遷移の近くに一重項の状態があります（NEVPT2 で 16400 cm⁻¹）。両者は[スピン軌道相互作用](EXCITED_DETAILS_JP.md#スピン軌道相互作用)で混ざるので、実測の形と比べるときは、これも計算に入れます。
 
-[Cr(H₂O)₆]³⁺ を計算する ORCA の入力です。
+<details markdown="1">
+<summary>入力例（ORCA、[Cr(H₂O)₆]³⁺）</summary>
 
 ```text
 ! def2-TZVPP def2-TZVPP/C RIJCOSX def2/JK TightSCF CPCM(water)
@@ -227,6 +228,8 @@ end
 
 `nel` は d 電子の数、`norb` は d 軌道の数です。`nroots` には、この配置から生じる状態の数を、スピン多重度ごとに書きます。収束したら、活性空間の 5 つの軌道が金属の d 軌道であることを確かめます。
 
+</details>
+
 ## 9. 計算の設定
 
 | 項目 | 設定 |
@@ -238,7 +241,8 @@ end
 | 第 5 周期以降の金属 | def2 系列の基底関数と ECP。または ZORA、DKH（[相対論効果](ELECTRONIC_STRUCTURE_JP.md#9-相対論効果)） |
 | 積分グリッド | M06-L など、グリッドに敏感な汎関数では細かくする |
 
-[Fe(NH₃)₆]²⁺ の高スピンを最適化する ORCA の入力です。
+<details markdown="1">
+<summary>入力例（ORCA、高スピンの [Fe(NH₃)₆]²⁺ の最適化）</summary>
 
 ```text
 ! UKS r2SCAN D4 def2-TZVP def2/J TightSCF SlowConv DefGrid3 Opt Freq CPCM(water)
@@ -246,6 +250,8 @@ end
 ```
 
 `2 5` は、電荷 +2 とスピン多重度 5 です。低スピンは `2 1` にします。
+
+</details>
 
 ### SCF が収束しないとき
 

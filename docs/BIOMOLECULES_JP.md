@@ -92,6 +92,9 @@ PDB の座標は、そのままでは計算に使えません。上から順に�
 
 ## 5. MD の進め方
 
+<details markdown="1">
+<summary>手順の例（GROMACS）</summary>
+
 GROMACS の手順の例です。力場は、入っているものから選びます。
 
 ```bash
@@ -101,6 +104,8 @@ gmx solvate -cp box.gro -cs spc216.gro -p topol.top -o solv.gro
 gmx grompp -f em.mdp -c solv.gro -p topol.top -o ions.tpr
 gmx genion -s ions.tpr -p topol.top -o start.gro -neutral -conc 0.15
 ```
+
+</details>
 
 続けて、次の順に計算します。
 

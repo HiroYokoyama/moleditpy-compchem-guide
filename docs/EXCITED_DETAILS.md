@@ -99,8 +99,6 @@ Calculated lines are usually replaced by Gaussian curves of a chosen width, abou
 | 4.0 | 310 | 335 |
 | 2.0 | 620 | 729 |
 
-
-
 ## 4. Valence, Rydberg and charge-transfer states
 
 - **Valence states**: the electron stays within the bonds of the molecule. The orbitals overlap well, and most functionals work
@@ -274,6 +272,9 @@ Figure 6. The errors, state by state. Each point is one state. ADC(2) and EOM-CC
 
 The NEVPT2 result depends on the active space. The strong band of butadiene (theoretical value 6.22 eV) lies at 5.68 eV with only the 4 π orbitals in the active space, and at 6.63 eV with 8 π orbitals.
 
+<details markdown="1">
+<summary>Values of ADC(2) and EOM-CCSD for each state</summary>
+
 The ADC(2) and EOM-CCSD values, for the same structures and basis set, are as follows (eV).
 
 | Molecule | State | Theory [18] | *ω*B97X-D3 | NEVPT2 | ADC(2) | EOM-CCSD |
@@ -296,6 +297,8 @@ The ADC(2) and EOM-CCSD values, for the same structures and basis set, are as fo
 
 A dash marks a state that was not calculated.
 
+</details>
+
 - EOM-CCSD is 0.01–0.24 eV too high for every state, so its errors all have the same sign. The mean error is 0.10 eV
 - ADC(2) is too low for every state: by 0.04–0.20 eV for the n→π\* and π→π\* states, and by 0.03–0.06 eV for the Rydberg states of the hydrocarbons
 - For the Rydberg states of formaldehyde and acetone, ADC(2) is 0.6–0.7 eV too low. These are excitations from the lone pair of oxygen to 3s, and EOM-CCSD agrees within about 0.1 eV
@@ -303,6 +306,9 @@ A dash marks a state that was not calculated.
 ### Absorption wavelengths of dyes
 
 The measured absorption maxima [19] are compared with the first strong band from TD-DFT. The structures are optimized with PBE0-D3(BJ)/def2-SVP, the excitations use def2-TZVP, and the solvent is included with CPCM.
+
+<details markdown="1">
+<summary>Table of the absorption wavelengths of the nine dyes</summary>
 
 | Molecule | Solvent | Measured (nm) | PBE | B3LYP | PBE0 | M06-2X | CAM-B3LYP | *ω*B97X-D3 |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -316,6 +322,8 @@ The measured absorption maxima [19] are compared with the first strong band from
 | Crystal violet | water | 591 | 574 | 509 | 498 | 470 | 457 | 441 |
 | β-Carotene | hexane | 451 | 708 | 614 | 595 | 521 | 520 | 493 |
 | Mean absolute error (eV) | | | 0.53 | 0.35 | 0.32 | 0.25 | 0.28 | 0.31 |
+
+</details>
 
 ![Structures of the nine dyes](../img/dye_structures.png)
 

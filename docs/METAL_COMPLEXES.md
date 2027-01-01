@@ -210,7 +210,8 @@ These calculations include only the six water molecules bound to the metal. The 
 
 In [Ni(H₂O)₆]²⁺, a singlet state lies close to the second transition (16400 cm⁻¹ with NEVPT2). [Spin–orbit coupling](EXCITED_DETAILS.md#spinorbit-coupling) mixes the two, so include it when comparing with the shape of the measured band.
 
-This is the ORCA input for [Cr(H₂O)₆]³⁺.
+<details markdown="1">
+<summary>Input (ORCA, [Cr(H₂O)₆]³⁺)</summary>
 
 ```text
 ! def2-TZVPP def2-TZVPP/C RIJCOSX def2/JK TightSCF CPCM(water)
@@ -227,6 +228,8 @@ end
 
 `nel` is the number of d electrons and `norb` the number of d orbitals. `nroots` is the number of states that arise from this configuration, for each spin multiplicity. After convergence, make sure that the five active orbitals are the d orbitals of the metal.
 
+</details>
+
 ## 9. Settings
 
 | Item | Setting |
@@ -238,7 +241,8 @@ end
 | Metals from period 5 on | def2 basis sets with an ECP, or ZORA or DKH ([relativistic effects](ELECTRONIC_STRUCTURE.md#9-relativistic-effects)) |
 | Integration grid | Make it finer for functionals sensitive to the grid, such as M06-L |
 
-This ORCA input optimizes the high-spin state of [Fe(NH₃)₆]²⁺.
+<details markdown="1">
+<summary>Input (ORCA, optimization of high-spin [Fe(NH₃)₆]²⁺)</summary>
 
 ```text
 ! UKS r2SCAN D4 def2-TZVP def2/J TightSCF SlowConv DefGrid3 Opt Freq CPCM(water)
@@ -246,6 +250,8 @@ This ORCA input optimizes the high-spin state of [Fe(NH₃)₆]²⁺.
 ```
 
 `2 5` is the charge +2 and the spin multiplicity 5. For low spin, use `2 1`.
+
+</details>
 
 ### If the SCF does not converge
 

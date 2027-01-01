@@ -241,6 +241,9 @@ Points to check in the calculation:
 - Use diffuse functions for the anion (ma-def2-TZVP, def2-TZVPD and others)
 - If the electron affinity is negative, the added electron is not bound to the molecule. It moves further out as the basis set grows, so *f*<sup>+</sup> is only a rough guide. The −0.09 eV of acrolein above is at this limit
 
+<details markdown="1">
+<summary>Example: phenol and diffuse functions</summary>
+
 Phenol shows the second problem clearly.
 
 | Phenol | def2-TZVP | ma-def2-TZVP |
@@ -251,6 +254,8 @@ Phenol shows the second problem clearly.
 | *f*<sup>−</sup>: *para* carbon | 0.16 | 0.16 |
 
 With diffuse functions, the added electron leaves the ring and spreads outside the hydrogens, and *f*<sup>+</sup> no longer shows the reactive site. *f*<sup>−</sup> does not depend on the basis set. Among the carbons it is largest at the *para* position, which agrees with the preference for electrophilic substitution there.
+
+</details>
 
 ## 9. Aromaticity
 

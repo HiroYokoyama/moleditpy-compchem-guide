@@ -250,12 +250,17 @@ $$
 - 比べる構造は、すべて同じ設定で計算する。反応の座標に沿ってドメインが変わると、エネルギーに小さな段差ができることがある
 - 伸びた構造とたたまれた構造の差は、分散力と BSSE の両方の影響を受ける。基底関数と PNO の基準を両方上げて確かめる
 
+<details markdown="1">
+<summary>入力例（ORCA）</summary>
+
 ORCA の入力の例です。10⁻⁷ の計算では、`%mdci` の行を除きます。
 
 ```text
 ! DLPNO-CCSD(T1) cc-pVTZ cc-pVTZ/C TightPNO TightSCF
 %mdci TCutPNO 1e-6 end
 ```
+
+</details>
 
 **開殻の分子**
 

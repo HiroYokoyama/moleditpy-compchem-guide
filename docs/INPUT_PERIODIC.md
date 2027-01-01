@@ -214,6 +214,9 @@ For the second one, QE uses `calculation = 'bands'` and `K_POINTS crystal_b` or 
 
 After an SCF calculation with a strict limit such as `conv_thr = 1.0d-12`, run three programs. The meaning of each step is explained in [Phonons](PERIODIC_DETAILS.md#7-phonons).
 
+<details markdown="1">
+<summary>Input (ph.x, q2r.x, matdyn.x)</summary>
+
 `ph.in`, linear response on a grid of *q* points. The first line is a title.
 
 ```text
@@ -258,6 +261,8 @@ mpirun -np 16 ph.x -in ph.in > ph.out
 q2r.x < q2r.in > q2r.out
 matdyn.x < matdyn.in > matdyn.out
 ```
+
+</details>
 
 - The *q* grid must divide the *k* grid: 4 × 4 × 4 goes with 8 × 8 × 8
 - For the density of states, use `dos = .true.` and `nk1`, `nk2`, `nk3` in `matdyn.in`

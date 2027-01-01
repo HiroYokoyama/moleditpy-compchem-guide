@@ -250,12 +250,17 @@ $$
 - Use the same settings for all structures compared. When the domains change along a reaction coordinate, the energy can show small steps
 - Differences between extended and folded structures are affected by both dispersion and BSSE. Tighten both the basis set and the PNO threshold to check
 
+<details markdown="1">
+<summary>Input (ORCA)</summary>
+
 An ORCA input. For the calculation with 10⁻⁷, leave out the `%mdci` line.
 
 ```text
 ! DLPNO-CCSD(T1) cc-pVTZ cc-pVTZ/C TightPNO TightSCF
 %mdci TCutPNO 1e-6 end
 ```
+
+</details>
 
 **Open-shell molecules**
 
