@@ -322,6 +322,29 @@ Figure 8. C 1s spectrum of ethyl trifluoroacetate. Blue is ΔSCF (PBE0), and the
 
 The shifts are differences from the CH₃ carbon in eV.
 
+<details markdown="1">
+<summary>From the output to the values (ORCA)</summary>
+
+The ionization energy is not printed. For ΔSCF, take the difference of the total energies in two outputs. This is the example of the CH₃ carbon.
+
+| Calculation | `FINAL SINGLE POINT ENERGY` (Eh) |
+| :--- | ---: |
+| Neutral molecule | −605.072649 |
+| One electron removed from the 1s of CH₃ | −594.387623 |
+
+The difference, 10.685026 Eh, times 27.2114 is 290.75 eV.
+
+Orbital energies are listed under `ORBITAL ENERGIES` in the output of the neutral molecule. This line is the 1s of CH₃ with PBE0, which gives 278.52 eV after changing the sign.
+
+```text
+  NO   OCC          E(Eh)            E(eV)
+   8   2.0000     -10.235255      -278.5155
+```
+
+The number on the left is the one used in the ΔSCF input to choose the orbital that loses an electron, as in `IonizeAlpha 8`.
+
+</details>
+
 - The orbital energies themselves are more than 10 eV from experiment: too large with HF, too small with PBE0 and B3LYP. The differences between the carbons agree with experiment within 0.6 eV for every method
 - With ΔSCF, the values themselves agree with experiment within 1 eV
 - In a ΔSCF calculation, check that the core hole is on the intended atom, for example from the spin density. With equivalent atoms, the hole can spread over several of them
