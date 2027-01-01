@@ -63,6 +63,8 @@ For Rydberg states and anions use def2-TZVPD or aug-cc-pVTZ.
 
 ## 4. Metal complexes
 
+Calculated examples of spin states and redox potentials are in [Calculations on Metal Complexes](METAL_COMPLEXES.md).
+
 | Purpose | Standard | Check |
 | :--- | :--- | :--- |
 | Structure | r²SCAN-3c | Compare with PBE0-D4/def2-TZVP |
