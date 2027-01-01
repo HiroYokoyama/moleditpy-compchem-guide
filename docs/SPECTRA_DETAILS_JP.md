@@ -133,7 +133,7 @@ $$
 
 ¹³C、¹⁵N、¹⁸O では質量の比が 1 に近く、ずれは小さくなります。メタンの伸縮は ¹³C で約 10 cm⁻¹ 下がります。このずれは方法の誤差より小さいので、実測値とは、振動数そのものでなく、ずれの大きさを比べます。
 
-図の値は [`ir_isotopes.py`](https://github.com/HiroYokoyama/moleditpy-compchem-guide/blob/main/examples/orca_ch4_oh/ir_isotopes.py) で計算できます。ほかの量への影響は[同位体で変わるもの](REACTION_DETAILS_JP.md#同位体で変わるもの)にまとめています。
+図の値は [`ir_isotopes.py`](https://github.com/HiroYokoyama/moleditpy-compchem-guide/blob/main/examples/orca_ch4_oh/ir_isotopes.py) で計算できます。入力の書き方は[同位体の入力例](REACTION_DETAILS_JP.md#同位体の入力例)、ほかの量への影響は[同位体で変わるもの](REACTION_DETAILS_JP.md#同位体で変わるもの)にまとめています。
 
 ## 3. ラマンスペクトル
 

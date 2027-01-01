@@ -129,6 +129,7 @@ crest molecule.xyz --gfn2 --alpb water -T 8 > crest.out
 | 振動 | `Freq` | `Freq` | `--hess` |
 | 遷移状態 | `OptTS` と `%geom Calc_Hess true end` | `Opt=(TS,CalcFC,NoEigenTest)` | |
 | 反応経路（IRC） | `IRC` | `IRC=CalcFC` | |
+| [同位体](REACTION_DETAILS_JP.md#同位体の入力例)（重水素） | 座標の後ろに `M 2.0141` | `H(Iso=2)` | |
 | 励起状態 | `%tddft nroots 10 end` | `TD=(NStates=10)` | |
 | PBE0 | `PBE0` | `PBE1PBE` | |
 | D3(BJ) | `D3BJ` | `EmpiricalDispersion=GD3BJ` | 組み込み済み |
