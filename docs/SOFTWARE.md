@@ -124,5 +124,3 @@ For how to run them, see [Using Machine-Learning Potentials](INPUT_MLIP.md).
 | [RDKit](https://www.rdkit.org/) | Open source | Handling SMILES, generating conformers | Requires some Python. Weak with metal complexes |
 | [Open Babel](https://openbabel.org/) | Open source | Converting file formats | The 3D structures it builds are rough. Optimize them first |
 | [MDAnalysis](https://www.mdanalysis.org/) | Open source | Analysis of MD in Python | Requires some Python. It does not display structures |
-
-For figures of proteins, PyMOL and ChimeraX are good choices, and for studying MD trajectories, VMD. To cut out part of an MD structure for quantum chemistry, MoleditPy can be used as well. Its plugin [Large System Viewer](https://hiroyokoyama.github.io/moleditpy_large_system_viewer/) shows proteins, and [MD Trajectory Viewer](https://github.com/HiroYokoyama/moleditpy_md_trajectory_viewer) reads XTC, TRR and DCD files.
