@@ -61,6 +61,7 @@
 - LCAO 近似：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#3-lcao-近似と基底関数)
 - LDA：[DFT](DFT_JP.md#lda)
 - Lieb–Oxford の下限：[DFT の詳しい説明](DFT_DETAILS_JP.md#4-厳密な条件と-gga-の形)
+- log *P*：[よく使う計算式と定数](FORMULAS_JP.md#分配係数)
 - LO–TO 分裂：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#極性のある結晶)
 - MACE：[機械学習ポテンシャルの使い方](INPUT_MLIP_JP.md#1-モデルを選ぶ)
 - MBAR：[分子動力学](MOLECULAR_DYNAMICS_JP.md#7-自由エネルギーとまれな現象)
@@ -98,6 +99,7 @@
 
 ## あ行
 
+- イオン化エネルギー：[よく使う計算式と定数](FORMULAS_JP.md#イオン化エネルギーと電子親和力)
 - 圧力制御（バロスタット）：[MD の詳しい説明](MD_DETAILS_JP.md#圧力制御npt)
 - アルケミカル自由エネルギー計算（FEP）：[分子動力学](MOLECULAR_DYNAMICS_JP.md#7-自由エネルギーとまれな現象)
 - アンサンブル：[分子動力学](MOLECULAR_DYNAMICS_JP.md#アンサンブル)
@@ -138,9 +140,11 @@
 - 虚振動：[分子](MOLECULE_JP.md#4-停留点と反応)
 - 金属錯体：[金属錯体の計算](METAL_COMPLEXES_JP.md)
 - 計算水素電極：[周期系](PERIODIC_SYSTEMS_JP.md#触媒反応と電極)
+- 計算ツール：[計算ツール](CALCULATOR_JP.md#計算ツール)
 - 経路積分 MD：[MD の詳しい説明](MD_DETAILS_JP.md#10-原子核の量子効果)
 - 欠陥：[周期系](PERIODIC_SYSTEMS_JP.md#8-欠陥と乱れ)
 - 原子クラスター展開（ACE）：[機械学習ポテンシャルの詳しい説明](ML_DETAILS_JP.md#多体項の次数)
+- 原子単位（a.u.）：[よく使う計算式と定数](FORMULAS_JP.md#原子単位au)
 - 交換相関ホール：[DFT の詳しい説明](DFT_DETAILS_JP.md#交換相関ホール)
 - 高精度の組み合わせ法（HEAT、W4）：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#10-化学的精度に届くまで)
 - 格子定数：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#状態方程式)、[何がわかるか](SCOPE_JP.md#3-どれくらい合うか)
@@ -210,6 +214,7 @@
 - 多参照法：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#多参照法)
 - 多重極展開：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#1-静電相互作用)
 - ダブルハイブリッド：[DFT](DFT_JP.md#ダブルハイブリッド)
+- 単位の換算：[よく使う計算式と定数](FORMULAS_JP.md#単位の換算)
 - 断熱接続：[DFT の詳しい説明](DFT_DETAILS_JP.md#3-断熱接続とハイブリッド汎関数)
 - 短縮 GTO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#gto-を束ねる)
 - タンパク質：[生体分子の計算](BIOMOLECULES_JP.md#1-何を調べるか)
@@ -218,6 +223,7 @@
 - 超微細結合：[スペクトルの詳しい説明](SPECTRA_DETAILS_JP.md#6-epr)
 - 調和振動数：[スペクトルの詳しい説明](SPECTRA_DETAILS_JP.md#振動数)
 - 対自然軌道（PNO）：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#7-局所的な相関)
+- 定数：[よく使う計算式と定数](FORMULAS_JP.md#定数)
 - ディラック：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#方程式はわかっているが解けない)
 - 電荷移動状態：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#離れた分子の間の電荷移動)
 - 電荷の侵入：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#1-静電相互作用)
@@ -242,6 +248,7 @@
 
 - ハートリー・フォック法：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#2-ハートリーフォック法)
 - 配座：[分子](MOLECULE_JP.md#2-配座)
+- 配座の平均：[よく使う計算式と定数](FORMULAS_JP.md#3-配座の平均)
 - 配置間相互作用（CI）：[波動関数法](WAVEFUNCTION_JP.md#2-配置間相互作用と-fci)
 - ハイブリッド：[DFT](DFT_JP.md#ハイブリッド)
 - 破滅的忘却：[機械学習ポテンシャルの詳しい説明](ML_DETAILS_JP.md#10-追加学習と忘却)
@@ -271,6 +278,8 @@
 - 分極率：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#2-誘起)
 - 分散力：[分子間力と溶媒](INTERMOLECULAR_JP.md#2-分散力の補正)
 - 分配関数：[反応の詳しい説明](REACTION_DETAILS_JP.md#分配関数)
+- 分配係数：[よく使う計算式と定数](FORMULAS_JP.md#分配係数)
+- 平衡定数：[よく使う計算式と定数](FORMULAS_JP.md#平衡定数)
 - 平面波：[周期系](PERIODIC_SYSTEMS_JP.md#3-平面波とカットオフ)
 - ヘシアン：[反応の詳しい説明](REACTION_DETAILS_JP.md#ヘシアンと基準振動)
 - ホーエンベルグ・コーンの定理：[DFT](DFT_JP.md#3-ホーエンベルグコーンの定理)
@@ -285,6 +294,7 @@
 - メタダイナミクス：[分子動力学](MOLECULAR_DYNAMICS_JP.md#7-自由エネルギーとまれな現象)
 - メッセージパッシング：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#2-守るべき対称性)
 - モンテカルロ法：[分子動力学](MOLECULAR_DYNAMICS_JP.md#モンテカルロ法)
+- モル吸光係数：[よく使う計算式と定数](FORMULAS_JP.md#振動子強度とモル吸光係数)
 
 ## や行
 

@@ -20,6 +20,7 @@ Terms and the sections that explain them.
 - AlphaFold: [Biomolecules](BIOMOLECULES.md#2-obtaining-a-structure)
 - Anharmonicity: [Spectra in detail](SPECTRA_DETAILS.md#anharmonicity)
 - Atomic cluster expansion (ACE): [Machine-learning potentials in detail](ML_DETAILS.md#body-order)
+- Atomic units (a.u.): [Common formulas](FORMULAS.md#atomic-units-au)
 - Axilrod–Teller term: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#many-body-dispersion)
 
 ## B
@@ -45,6 +46,7 @@ Terms and the sections that explain them.
 
 ## C
 
+- Calculators: [Calculators](CALCULATOR.md#calculators)
 - Casida equations: [Excited states in detail](EXCITED_DETAILS.md#2-linear-response-and-td-dft)
 - CASPT2: [Wavefunction methods](WAVEFUNCTION.md#adding-dynamic-correlation)
 - CASSCF: [Electronic structure](ELECTRONIC_STRUCTURE.md#multireference-methods), [Wavefunction methods](WAVEFUNCTION.md#casscf)
@@ -65,9 +67,11 @@ Terms and the sections that explain them.
 - Computational hydrogen electrode: [Periodic systems](PERIODIC_SYSTEMS.md#catalysis-and-electrodes)
 - Complete basis set limit (CBS): [Wavefunction methods](WAVEFUNCTION.md#approaching-a-complete-basis)
 - Configuration interaction (CI): [Wavefunction methods](WAVEFUNCTION.md#2-configuration-interaction-and-fci)
+- Conformers, averages over: [Common formulas](FORMULAS.md#3-averages-over-conformers)
 - Conformers: [Molecules](MOLECULE.md#2-conformers)
 - Conical intersection: [Excited states in detail](EXCITED_DETAILS.md#9-crossings-of-states)
 - Conical intersections: [Electronic structure](ELECTRONIC_STRUCTURE.md#where-td-dft-fails)
+- Constants: [Common formulas](FORMULAS.md#constants)
 - Constraints (SHAKE, LINCS): [MD in detail](MD_DETAILS.md#2-constraints)
 - Continuum model: [Intermolecular forces](INTERMOLECULAR.md#continuum-models)
 - Contracted GTO: [Electronic structure](ELECTRONIC_STRUCTURE.md#contracting-gtos)
@@ -115,6 +119,7 @@ Terms and the sections that explain them.
 - EOM-CCSD: [Excited states in detail](EXCITED_DETAILS.md#small-molecules)
 - EPR: [Spectra in detail](SPECTRA_DETAILS.md#6-epr)
 - Equation of state: [Periodic systems: details](PERIODIC_DETAILS.md#equation-of-state)
+- Equilibrium constant: [Common formulas](FORMULAS.md#equilibrium-constant)
 - Equivariant models: [Machine-learning potentials](ML_POTENTIALS.md#2-symmetries-to-respect)
 - Ewald summation: [MD in detail](MD_DETAILS.md#ewald-summation)
 - Exchange-correlation hole: [DFT in detail](DFT_DETAILS.md#the-exchange-correlation-hole)
@@ -165,6 +170,7 @@ Terms and the sections that explain them.
 - Interaction energy: [Intermolecular forces](INTERMOLECULAR.md#3-interaction-energies-and-binding-energies)
 - Intrinsic reaction coordinate: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
 - Intruder state: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#perturbation-theory-and-intruder-states)
+- Ionization energy: [Common formulas](FORMULAS.md#ionization-energy-and-electron-affinity)
 
 ## J
 
@@ -189,6 +195,7 @@ Terms and the sections that explain them.
 - Learning curve: [Machine-learning potentials in detail](ML_DETAILS.md#learning-curves)
 - Lieb–Oxford bound: [DFT in detail](DFT_DETAILS.md#4-exact-conditions-and-the-form-of-a-gga)
 - Lipid membranes: [Biomolecules](BIOMOLECULES.md#9-nucleic-acids-membranes-and-disordered-proteins)
+- log *P*: [Common formulas](FORMULAS.md#partition-coefficient)
 - LO–TO splitting: [Periodic systems: details](PERIODIC_DETAILS.md#polar-crystals)
 
 ## M
@@ -201,6 +208,7 @@ Terms and the sections that explain them.
 - Meta-GGA: [DFT](DFT.md#meta-gga)
 - Metadynamics: [Molecular dynamics](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events)
 - MM/PBSA, MM/GBSA: [Biomolecules](BIOMOLECULES.md#7-binding-strength)
+- Molar absorption coefficient: [Common formulas](FORMULAS.md#oscillator-strength-and-molar-absorption-coefficient)
 - MoleditPy: [Using MoleditPy](INPUT_MOLEDITPY.md)
 - Monte Carlo: [Molecular dynamics](MOLECULAR_DYNAMICS.md#monte-carlo)
 - MP2: [Electronic structure](ELECTRONIC_STRUCTURE.md#perturbation-theory-mp2), [Wavefunction methods](WAVEFUNCTION.md#3-perturbation-theory-mp2)
@@ -231,6 +239,7 @@ Terms and the sections that explain them.
 - Pair natural orbitals (PNO): [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#7-local-correlation)
 - Parameters of functionals: [DFT](DFT.md#how-the-parameters-are-set)
 - Particle mesh Ewald: [Molecular dynamics](MOLECULAR_DYNAMICS.md#3-periodic-boundaries-and-long-range-forces)
+- Partition coefficient: [Common formulas](FORMULAS.md#partition-coefficient)
 - Partition function: [Reactions in detail](REACTION_DETAILS.md#the-partition-function)
 - Path integral MD: [MD in detail](MD_DETAILS.md#10-quantum-effects-of-the-nuclei)
 - PAW: [Periodic systems: details](PERIODIC_DETAILS.md#pseudopotentials-and-paw)
@@ -324,6 +333,7 @@ Terms and the sections that explain them.
 
 - UMA: [Using machine-learning potentials](INPUT_MLIP.md#1-choosing-a-model)
 - Umbrella sampling: [MD in detail](MD_DETAILS.md#9-free-energy-along-a-coordinate)
+- Units, conversion of: [Common formulas](FORMULAS.md#conversion-of-units)
 - Unseen systems: [Machine-learning potentials](ML_POTENTIALS.md#systems-the-model-has-not-seen)
 
 ## V

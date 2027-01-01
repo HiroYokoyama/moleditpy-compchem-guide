@@ -93,7 +93,7 @@ It is also possible to treat only a part of the system accurately. In QM/MM [10]
 
 ## 6. Starting from the question
 
-Functionals, basis sets and force fields for each purpose are listed in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md).
+Functionals, basis sets and force fields for each purpose are listed in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md). The formulas for comparing results with experiment are in [Common Formulas and Constants](FORMULAS.md).
 
 | Question | First calculation | If that is not enough |
 | :--- | :--- | :--- |
