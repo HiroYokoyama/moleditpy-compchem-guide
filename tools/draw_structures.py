@@ -309,22 +309,24 @@ def slab():
     step = 3.615 / 3**0.5
     a1, a2 = np.array([a, 0, 0]), np.array([a / 2, a * 3**0.5 / 2, 0])
     atoms = [("Cu", (i + layer % 3 / 3) * a1 + (j + layer % 3 / 3) * a2 + np.array([0, 0, layer * step])) for layer in range(5) for i in range(3) for j in range(3)]
-    origin = -0.3 * (a1 + a2) - np.array([0, 0, 1.3])
-    edges = box_edges(3 * a1, 3 * a2, (0, 0, 4 * step + 15), origin)
-    picture, scale = draw(atoms, (0.35, -1, 0.16), (0, 0, 1), 14, origin + (3 * a1 + 3 * a2 + np.array([0, 0, 4 * step + 15])) / 2, box=edges, style="cpk")
-    page = Image.new("RGB", (1480, 900), "white")
-    f = 860 / picture.height
-    picture = picture.resize((round(picture.width * f), 860), Image.LANCZOS)
-    left = 330
+    look, up = (0.35, -1, 0), (0, 0, 1)  # from the side, so that heights in the picture are heights in the cell
+    picture, scale = draw(atoms, look, up, 14, style="cpk")
+    radius = (picture.height / scale - 4 * step) / 2
+    high = 4 * step + 2 * radius + 15
+    corner = -0.3 * (a1 + a2) - np.array([0, 0, radius])
+    middle = corner + (3 * a1 + 3 * a2 + np.array([0, 0, high])) / 2
+    picture, scale = draw(atoms, look, up, 14, middle, box=box_edges(3 * a1, 3 * a2, (0, 0, high), corner), style="cpk")
+    f = 840 / picture.height
+    picture = picture.resize((round(picture.width * f), 840), Image.LANCZOS)
+    page, left = Image.new("RGB", (1480, 880), "white"), 400
     page.paste(picture, (left, 20))
-    pen, font, px = ImageDraw.Draw(page), ImageFont.truetype(FONT, 30), scale * f * 0.988
-    x, bottom = left + picture.width + 30, 880 - 1.0 * px
-    top = bottom - (4 * step + 1.3) * px
-    for y0, y1, text in ((40, top - 4, "vacuum\n(15 Å)"), (top + 4, bottom + 1.0 * px - 6, "slab\n(5 layers)")):
+    pen, font, x = ImageDraw.Draw(page), ImageFont.truetype(FONT, 30), left + picture.width + 30
+    surface = 860 - (4 * step + 2 * radius) * scale * f
+    for y0, y1, text in ((21, surface, "vacuum\n(15 Å)"), (surface, 859, "slab\n(5 layers)")):
         pen.line((x, y0, x, y1), fill=INK, width=3)
         for y in (y0, y1):
-            pen.line((x - 9, y, x + 9, y), fill=INK, width=3)
-        pen.multiline_text((x + 24, (y0 + y1) / 2), text, font=font, fill=INK, anchor="lm")
+            pen.line((x - 10, y, x + 10, y), fill=INK, width=3)
+        pen.multiline_text((x + 26, (y0 + y1) / 2), text, font=font, fill=INK, anchor="lm")
     page.save(OUT / "slab_model.png", optimize=True)
 
 
