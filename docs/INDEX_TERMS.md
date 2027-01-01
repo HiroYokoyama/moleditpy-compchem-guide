@@ -185,6 +185,7 @@ Terms and the sections that explain them.
 - Hybrid functionals: [DFT](DFT.md#hybrid-functionals)
 - Hydrogen bond: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#hydrogen-bonds-and-stacking)
 - Hydrogen mass repartitioning: [MD in detail](MD_DETAILS.md#hydrogen-mass-repartitioning)
+- Hyperconjugation: [Analysis of the electronic structure](ANALYSIS.md#size-of-the-delocalization)
 - Hyperfine coupling: [Spectra in detail](SPECTRA_DETAILS.md#6-epr)
 
 ## I

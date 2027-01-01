@@ -250,6 +250,7 @@
 - 短縮 GTO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#gto-を束ねる)
 - タンパク質：[生体分子の計算](BIOMOLECULES_JP.md#1-何を調べるか)
 - 力の直接予測：[機械学習ポテンシャルの詳しい説明](ML_DETAILS_JP.md#5-力とエネルギー保存)
+- 超共役：[電子状態の解析](ANALYSIS_JP.md#非局在化の大きさ)
 - 長距離補正：[DFT](DFT_JP.md#長距離補正)
 - 超微細結合：[スペクトルの詳しい説明](SPECTRA_DETAILS_JP.md#6-epr)
 - 調和振動数：[スペクトルの詳しい説明](SPECTRA_DETAILS_JP.md#振動数)

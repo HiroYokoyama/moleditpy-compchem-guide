@@ -138,16 +138,66 @@ Both descriptions are correct. They show different things.
 
 ### NBO
 
-NBO (natural bond orbitals) [10] finds the Lewis structure that fits the density best. What does not fit is described as a transfer of electrons from occupied to empty orbitals.
+NBO (natural bond orbitals) [10, 11] finds the Lewis structure that fits the density best. What does not fit is described as a transfer of electrons from occupied to empty orbitals.
+
+#### How the orbitals are made
+
+Starting from the basis functions, the orbitals are made in this order.
+
+| Step | Orbitals | Content |
+| :--- | :--- | :--- |
+| 1 | NAO (natural atomic orbitals) | Orbitals centered on one atom and orthogonal to each other. The sum of their occupations gives the NPA charge |
+| 2 | NHO (natural hybrid orbitals) | Mixtures of the NAOs of one atom, such as *sp*² and *sp*³ |
+| 3 | NBO | One NHO that stays on its atom, or NHOs of two neighboring atoms combined |
+| 4 | NLMO (natural localized molecular orbitals) | NBOs with the delocalized part added, so that the occupation is exactly 2 |
+
+In the output, the kinds of NBO are shown by symbols.
+
+| Symbol | Kind | Lewis structure |
+| :--- | :--- | :--- |
+| CR | Core | Included |
+| LP | Lone pair | Included |
+| BD | Bond | Included |
+| BD\* | Antibond | Not included |
+| RY | Rydberg (the remaining diffuse orbitals) | Not included |
+
+#### Agreement with the Lewis structure
+
+The share of the electrons in CR, LP and BD shows how good an approximation the Lewis structure is.
 
 | Molecule | Electrons described by the Lewis structure |
 | :--- | ---: |
+| Water | 99.95 % |
 | N₂ | 99.9 % |
 | Ethane | 99.7 % |
 | Ethylene | 99.6 % |
+| Formamide | 98.1 % |
 | Benzene | 97.1 % |
 
 The value for benzene is low because a structure with 3 fixed double bonds cannot describe the delocalized *π* electrons. The 3 *π* bonds have occupations of 1.66 instead of 2.
+
+#### Polarity and hybridization of bonds
+
+The NBO of a bond is a sum of the hybrids *h* of its two atoms A and B.
+
+$$
+\sigma_{\mathrm{AB}} = c_{\mathrm{A}} h_{\mathrm{A}} + c_{\mathrm{B}} h_{\mathrm{B}}, \qquad c_{\mathrm{A}}^2 + c_{\mathrm{B}}^2 = 1
+$$
+
+*c*² is the share of the bonding electrons on each atom. A hybrid is written *sp*<sup>*λ*</sup>, where *λ* is the ratio of p character to s character.
+
+| Bond A–B | *c*<sub>A</sub>² | Hybrid of A | Hybrid of B |
+| :--- | ---: | :--- | :--- |
+| C–C of ethylene (*σ*) | 50 % | *sp*<sup>1.45</sup> | *sp*<sup>1.45</sup> |
+| C–H of ethylene | 60 % | *sp*<sup>2.37</sup> | *s* |
+| C–C of benzene (*σ*) | 50 % | *sp*<sup>1.80</sup> | *sp*<sup>1.80</sup> |
+| N–C of formamide (*σ*) | 62 % | *sp*<sup>1.61</sup> | *sp*<sup>2.05</sup> |
+| O–C of formamide (*π*) | 70 % | *p* | *p* |
+| O–H of water | 73 % | *sp*<sup>3.29</sup> | *s* |
+
+The more electronegative atom has the larger share. The hybrids differ from the integers of textbooks: in ethylene, carbon puts more s character into the C–C bond and more p character into the C–H bonds. The 2 lone pairs of water are not alike. One is a pure p orbital, the other is *sp*<sup>0.87</sup>.
+
+#### Size of the delocalization
 
 The stabilization by a transfer is estimated with second-order perturbation theory.
 
@@ -155,11 +205,67 @@ $$
 E^{(2)} = -q_i\,\frac{F_{ij}^2}{\varepsilon_j-\varepsilon_i}
 $$
 
-*q*<sub>*i*</sub> is the occupation of the donor orbital, *F*<sub>*ij*</sub> the element of the Fock matrix between the 2 orbitals, and *ε* the orbital energies. In the water dimer, the transfer from the lone pair of oxygen to the O–H antibonding orbital of the other molecule gives 8.7 kcal/mol. This is the size of the stabilization (−*E*<sup>(2)</sup>). It is larger than the energy of the hydrogen bond (about 5 kcal/mol), because steric repulsion and other unfavorable terms are not included. Use *E*<sup>(2)</sup> to see the kind of interaction and to compare molecules.
+*q*<sub>*i*</sub> is the occupation of the orbital that gives the electrons (donor), close to 2. *F*<sub>*ij*</sub> is the element of the Fock matrix between the 2 orbitals, and *ε* the orbital energies. The stabilization is large when the orbitals overlap well and are close in energy. The table gives the size of the stabilization (−*E*<sup>(2)</sup>).
+
+| Molecule | Donor | Acceptor | −*E*<sup>(2)</sup> (kcal/mol) | Meaning |
+| :--- | :--- | :--- | ---: | :--- |
+| Formamide | Lone pair of N | *π*\* of C=O | 65.7 | Amide resonance |
+| Formamide | p-type lone pair of O | *σ*\* of C–N | 28.2 | Hyperconjugation |
+| Formamide | p-type lone pair of O | *σ*\* of C–H | 27.3 | Hyperconjugation |
+| Benzene | *π* of C=C | *π*\* of the next C=C | 21.5 | Delocalization of *π* electrons; 6 equal pairs |
+| Ethylene | *σ* of C–H | *σ*\* of the trans C–H | 4.7 | Hyperconjugation |
+| Water dimer | Lone pair of O | *σ*\* of O–H of the other molecule | 8.7 | Hydrogen bond |
+
+#### Example: amide resonance
+
+![Resonance of formamide and NBO](../img/nbo_formamide.png)
+
+*(a) Resonance structures. (b) Energies and occupations of the lone pair of N and the π\* orbital of C=O.*
+
+The lone pair of N in formamide is a pure p orbital, aligned with the *π*\* orbital of C=O. Its occupation is 1.75 instead of 2, and *π*\* holds 0.25 electrons. This corresponds to mixing in the resonance structure O⁻–C=N⁺. The transfer is the reason why the nitrogen of an amide is planar and its C–N bond is short and hard to rotate.
+
+#### Points to note
+
+- **Not a difference of total energies**: *E*<sup>(2)</sup> does not include steric repulsion and other unfavorable terms. The 8.7 kcal/mol of the water dimer is larger than the energy of its hydrogen bond (about 5 kcal/mol). Nor are the 65.7 kcal/mol of formamide the barrier to rotation about the C–N bond
+- **Large values are only a guide**: second-order perturbation theory describes small transfers. At tens of kcal/mol the approximation itself is rough
+- **Do not add them up**: the transfers affect each other, so their sum is not the total stabilization
+- **There is only one Lewis structure**: for benzene, one of the 2 Kekulé structures is chosen. For the weights of resonance structures, use NRT (natural resonance theory) [12]
+- **Open shells**: α and β spins are analyzed separately, and their Lewis structures may differ
+
+The values are most useful for comparing similar molecules with the same method.
+
+<details markdown="1">
+<summary>Input and how to read the output (ORCA and NBO 7)</summary>
+
+NBO is a separate program. The environment variable `NBOEXE` tells ORCA where its executable is.
+
+```text
+! PBE0 def2-TZVP TightSCF defgrid3 NBO
+* xyzfile 0 1 formamide.xyz
+```
+
+| Heading in the output | What to read |
+| :--- | :--- |
+| `Summary of Natural Population Analysis` | NPA charges |
+| `NATURAL BOND ORBITAL ANALYSIS` | Share described by the Lewis structure (`Total Lewis`), occupations, polarity, hybridization |
+| `SECOND ORDER PERTURBATION THEORY ANALYSIS` | −*E*<sup>(2)</sup> for each donor and acceptor |
+| `NATURAL BOND ORBITALS (Summary)` | List of occupations and orbital energies |
+
+Polarity and hybridization are printed like this.
+
+```text
+   7. (1.99703) BD ( 1) N  1- C  2
+               ( 61.61%)   0.7849* N  1 s( 38.12%)p 1.61( 61.53%)d 0.01(  0.32%)
+               ( 38.39%)   0.6196* C  2 s( 32.72%)p 2.05( 67.17%)d 0.00(  0.07%)
+```
+
+The number in parentheses on the first line is the occupation, those on the next lines are *c*², and `p 1.61` is the *λ* of *sp*<sup>1.61</sup>. In this example `BD ( 1) C  2- O  3` is the *π* bond and `BD ( 2)` the *σ* bond. The order of the numbers is not fixed, so tell them apart by their s and p character.
+
+</details>
 
 ## 6. ELF
 
-ELF (electron localization function) [11] shows where electron pairs are found, with values from 0 to 1.
+ELF (electron localization function) [13] shows where electron pairs are found, with values from 0 to 1.
 
 $$
 \mathrm{ELF} = \frac{1}{1+(D/D_0)^2}
@@ -178,7 +284,7 @@ $$
 
 ## 7. Electrostatic potential
 
-The electrostatic potential (ESP) is the energy of a +1 point charge at each position [12]. It depends only on the electron density and the positions of the nuclei, not on a division into atoms. It is usually shown as colors on the surface where *ρ* = 0.001 a.u.
+The electrostatic potential (ESP) is the energy of a +1 point charge at each position [14]. It depends only on the electron density and the positions of the nuclei, not on a division into atoms. It is usually shown as colors on the surface where *ρ* = 0.001 a.u.
 
 ![Electrostatic potential of benzene, water and formamide](../img/esp_surfaces.png)
 
@@ -211,13 +317,13 @@ The 2 values differ by about 2 eV. The reason is given in [DFT in detail](DFT_DE
 
 ### Fukui functions
 
-Fukui functions [13] are the changes in the electron density when 1 electron is added or removed.
+Fukui functions [15] are the changes in the electron density when 1 electron is added or removed.
 
 $$
 f^{+} = \rho_{N+1}-\rho_{N}, \qquad f^{-} = \rho_{N}-\rho_{N-1}, \qquad \Delta f = f^{+}-f^{-}
 $$
 
-All 3 densities are calculated at the structure of the neutral molecule. *f*<sup>+</sup> is large where nucleophiles attack, and *f*<sup>−</sup> where electrophiles attack. The difference Δ*f* is called the dual descriptor [14]. Positive regions are open to nucleophiles, negative regions to electrophiles.
+All 3 densities are calculated at the structure of the neutral molecule. *f*<sup>+</sup> is large where nucleophiles attack, and *f*<sup>−</sup> where electrophiles attack. The difference Δ*f* is called the dual descriptor [16]. Positive regions are open to nucleophiles, negative regions to electrophiles.
 
 ![Fukui functions of acrolein](../img/fukui_acrolein.png)
 
@@ -263,7 +369,7 @@ No single quantity measures aromaticity. Check it with 2 or more of the followin
 
 ### HOMA
 
-HOMA [15] shows how close the bond lengths of a ring are to ideal aromatic values.
+HOMA [17] shows how close the bond lengths of a ring are to ideal aromatic values.
 
 $$
 \mathrm{HOMA} = 1-\frac{1}{n}\sum_{i}\alpha_i\,(R_{\mathrm{opt},i}-R_i)^2
@@ -273,11 +379,11 @@ $$
 
 ### NICS
 
-NICS [16] is the magnetic shielding at the center of a ring, or at a point above it, with the sign reversed. In an aromatic ring, the ring current induced by the magnetic field weakens the field inside, and NICS is negative. In an antiaromatic ring it is positive.
+NICS [18] is the magnetic shielding at the center of a ring, or at a point above it, with the sign reversed. In an aromatic ring, the ring current induced by the magnetic field weakens the field inside, and NICS is negative. In an antiaromatic ring it is positive.
 
 - NICS(0): the center of the ring. The *σ* bonds also contribute
 - NICS(1): 1 Å above. This point is farther from the *σ* bonds, so their effect is smaller and that of the *π* electrons is clearer
-- NICS(1)<sub>*zz*</sub>: only the component perpendicular to the ring, 1 Å above it. The ring current of the *π* electrons appears mainly in this component. The in-plane components (*xx* and *yy*) come mainly from other effects such as the *σ* bonds, so the ring current is clearer without them [17]
+- NICS(1)<sub>*zz*</sub>: only the component perpendicular to the ring, 1 Å above it. The ring current of the *π* electrons appears mainly in this component. The in-plane components (*xx* and *yy*) come mainly from other effects such as the *σ* bonds, so the ring current is clearer without them [19]
 
 ![NICSzz above the rings of 4 molecules](../img/nics_probes.png)
 
@@ -302,8 +408,8 @@ NICS examines, at a point, the magnetic field that the current makes. Other meth
 
 | Method | What it shows | Program |
 | :--- | :--- | :--- |
-| ACID [18] | Where the electrons are delocalized, as an isosurface with arrows for the direction of the current | AICD, used together with Gaussian |
-| GIMIC [19] | The strength (nA/T) and direction of the current, integrated over a plane that cuts a bond | GIMIC, which reads the results of CFOUR, Turbomole, Gaussian, Q-Chem, LSDalton and others |
+| ACID [20] | Where the electrons are delocalized, as an isosurface with arrows for the direction of the current | AICD, used together with Gaussian |
+| GIMIC [21] | The strength (nA/T) and direction of the current, integrated over a plane that cuts a bond | GIMIC, which reads the results of CFOUR, Turbomole, Gaussian, Q-Chem, LSDalton and others |
 
 With the magnetic field pointing toward the viewer, a net clockwise (diatropic) current along the ring means an aromatic ring, and a net counterclockwise (paratropic) current an antiaromatic ring. In fused rings, these methods show which rings and bonds carry the current. For inputs and steps, see [Calculating Ring Currents](RING_CURRENT.md).
 
@@ -323,12 +429,14 @@ The stabilization by delocalization is estimated with the energy of a reaction.
 8. X. Fradera, M. A. Austen, R. F. W. Bader, *J. Phys. Chem. A* **1999**, *103*, 304–314. [doi:10.1021/jp983362q](https://doi.org/10.1021/jp983362q)
 9. J. Pipek, P. G. Mezey, *J. Chem. Phys.* **1989**, *90*, 4916–4926. [doi:10.1063/1.456588](https://doi.org/10.1063/1.456588)
 10. A. E. Reed, L. A. Curtiss, F. Weinhold, *Chem. Rev.* **1988**, *88*, 899–926. [doi:10.1021/cr00088a005](https://doi.org/10.1021/cr00088a005)
-11. A. D. Becke, K. E. Edgecombe, *J. Chem. Phys.* **1990**, *92*, 5397–5403. [doi:10.1063/1.458517](https://doi.org/10.1063/1.458517)
-12. J. S. Murray, P. Politzer, *WIREs Comput. Mol. Sci.* **2011**, *1*, 153–163. [doi:10.1002/wcms.19](https://doi.org/10.1002/wcms.19)
-13. R. G. Parr, W. Yang, *J. Am. Chem. Soc.* **1984**, *106*, 4049–4050. [doi:10.1021/ja00326a036](https://doi.org/10.1021/ja00326a036)
-14. C. Morell, A. Grand, A. Toro-Labbé, *J. Phys. Chem. A* **2005**, *109*, 205–212. [doi:10.1021/jp046577a](https://doi.org/10.1021/jp046577a)
-15. T. M. Krygowski, *J. Chem. Inf. Comput. Sci.* **1993**, *33*, 70–78. [doi:10.1021/ci00011a011](https://doi.org/10.1021/ci00011a011)
-16. P. v. R. Schleyer, C. Maerker, A. Dransfeld, H. Jiao, N. J. R. van Eikema Hommes, *J. Am. Chem. Soc.* **1996**, *118*, 6317–6318. [doi:10.1021/ja960582d](https://doi.org/10.1021/ja960582d)
-17. Z. Chen, C. S. Wannere, C. Corminboeuf, R. Puchta, P. v. R. Schleyer, *Chem. Rev.* **2005**, *105*, 3842–3888. [doi:10.1021/cr030088+](https://doi.org/10.1021/cr030088+)
-18. D. Geuenich, K. Hess, F. Köhler, R. Herges, *Chem. Rev.* **2005**, *105*, 3758–3772. [doi:10.1021/cr0300901](https://doi.org/10.1021/cr0300901)
-19. J. Jusélius, D. Sundholm, J. Gauss, *J. Chem. Phys.* **2004**, *121*, 3952–3963. [doi:10.1063/1.1773136](https://doi.org/10.1063/1.1773136)
+11. E. D. Glendening, C. R. Landis, F. Weinhold, *WIREs Comput. Mol. Sci.* **2012**, *2*, 1–42. [doi:10.1002/wcms.51](https://doi.org/10.1002/wcms.51)
+12. E. D. Glendening, F. Weinhold, *J. Comput. Chem.* **1998**, *19*, 593–609. [doi:10.1002/(SICI)1096-987X(19980430)19:6%3C593::AID-JCC3%3E3.0.CO;2-M](https://doi.org/10.1002/(SICI)1096-987X(19980430)19:6%3C593::AID-JCC3%3E3.0.CO;2-M)
+13. A. D. Becke, K. E. Edgecombe, *J. Chem. Phys.* **1990**, *92*, 5397–5403. [doi:10.1063/1.458517](https://doi.org/10.1063/1.458517)
+14. J. S. Murray, P. Politzer, *WIREs Comput. Mol. Sci.* **2011**, *1*, 153–163. [doi:10.1002/wcms.19](https://doi.org/10.1002/wcms.19)
+15. R. G. Parr, W. Yang, *J. Am. Chem. Soc.* **1984**, *106*, 4049–4050. [doi:10.1021/ja00326a036](https://doi.org/10.1021/ja00326a036)
+16. C. Morell, A. Grand, A. Toro-Labbé, *J. Phys. Chem. A* **2005**, *109*, 205–212. [doi:10.1021/jp046577a](https://doi.org/10.1021/jp046577a)
+17. T. M. Krygowski, *J. Chem. Inf. Comput. Sci.* **1993**, *33*, 70–78. [doi:10.1021/ci00011a011](https://doi.org/10.1021/ci00011a011)
+18. P. v. R. Schleyer, C. Maerker, A. Dransfeld, H. Jiao, N. J. R. van Eikema Hommes, *J. Am. Chem. Soc.* **1996**, *118*, 6317–6318. [doi:10.1021/ja960582d](https://doi.org/10.1021/ja960582d)
+19. Z. Chen, C. S. Wannere, C. Corminboeuf, R. Puchta, P. v. R. Schleyer, *Chem. Rev.* **2005**, *105*, 3842–3888. [doi:10.1021/cr030088+](https://doi.org/10.1021/cr030088+)
+20. D. Geuenich, K. Hess, F. Köhler, R. Herges, *Chem. Rev.* **2005**, *105*, 3758–3772. [doi:10.1021/cr0300901](https://doi.org/10.1021/cr0300901)
+21. J. Jusélius, D. Sundholm, J. Gauss, *J. Chem. Phys.* **2004**, *121*, 3952–3963. [doi:10.1063/1.1773136](https://doi.org/10.1063/1.1773136)
