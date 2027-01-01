@@ -87,7 +87,7 @@ Figure 1. One of the 50 structures. Balls and sticks are the QM region (acetone 
 - **MD**: GROMACS, OPLS-AA, TIP3P water, 298.15 K, 1 bar. The structure of acetone was fixed, and structures were taken every 20 ps
 - **QM/MM**: TD-DFT with *ω*B97X-D3 and electrostatic embedding. The basis set is ma-def2-TZVP for acetone and def2-SVP for water
 
-This procedure is called sequential QM/MM. QM/MM is used only for the excitation energies, and the force field moves the structures. It differs from a general QM/MM calculation in these points.
+This procedure is sequential QM/MM ([section 7](#7-choosing-structures)). QM/MM is used only for the excitation energies, and the force field moves the structures. It differs from a general QM/MM calculation in these points.
 
 - The van der Waals term between QM and MM is not calculated. For a given structure it is the same in the ground and excited states and cancels in the difference. It cannot be left out of geometry optimizations or reaction barriers
 - The boundary between QM and MM lies between molecules, so no [bonds are cut](#4-boundaries-that-cut-bonds)
@@ -129,6 +129,8 @@ The surroundings move all the time, so the result for one structure is not repre
 - **Average**: take structures from MD at sufficiently long intervals, calculate each with QM/MM, and average. Suited to light absorption and NMR
 - **Find paths**: for reactions, start from several structures and search for the transition state in each. Report the spread of the barriers
 - **Calculate free energies**: run MD with QM/MM and use [umbrella sampling](MD_DETAILS.md#9-free-energy-along-a-coordinate) or similar methods. This is expensive, so the MD is sometimes done with GFN2-xTB or DFTB and corrected with DFT
+
+Generating structures by MD with a force field and then calculating them with QM/MM is called **sequential QM/MM** (see the [example in section 5](#5-example-light-absorption-of-acetone-in-water)). When QM/MM also gives the forces of the MD, it is QM/MM MD. Sequential QM/MM is cheaper, but the distribution of structures is only as good as the force field.
 
 If hydrogen bonds far from the reaction change between reactant and product, they hide the energy difference of the reaction. Fix the distant parts and keep the same arrangement before and after the reaction.
 
