@@ -4,7 +4,7 @@
     python tools/draw_structures.py complexes  draw one of them
 
 Needs MoleditPy (pip install moleditpy) and a display. These pictures are drawn by
-plugins: formaldehyde_modes by ORCA Result Analyzer, crystals by CIF Viewer, slab by
+plugins: formaldehyde_modes by ORCA Result Analyzer, crystals and silicon by CIF Viewer, slab by
 Slab Builder, base_pairs by IGMH Analyzer, qtaim, esp, elf, nics and fukui by the analyzers of the same names. Their
 repositories are expected next to this one; only these pictures need them. qtaim, esp, elf and fukui read
 result files saved by the plugins from the folder in ANALYZER_RESULTS. The structures are read from examples/. The settings of MoleditPy are not
@@ -335,6 +335,24 @@ def crystals():
     save("crystal_cells.png", [row], 60, 1100)
 
 
+def silicon():
+    """Last structures of the simulations in examples/qe_aimd_silicon, drawn by CIF Viewer."""
+    row = []
+    for name, a, text in (("crystal", 10.80, "crystal, 300 K"), ("liquid", 10.51, "liquid, 1800 K")):
+        open_with_plugin(EXAMPLES / "qe_aimd_silicon" / f"{name}_last.cif")
+        panel = widget("CifViewerWidget")
+        panel._set_button_color(panel.color_cell_edges, "#334155")
+        panel.show_bonds.setChecked(True)
+        panel.keep_connected.setChecked(False)
+        panel.show_axes.setChecked(False)
+        panel.axis_width.setValue(5)
+        panel.set_supercell_preset(1)
+        pump(2)
+        row.append((shoot((1, 0.24, 0.16), (0, 0, 1), 8.4, np.full(3, a / 2)), text))
+    panel.parent().hide()
+    save("aimd_silicon_structures.png", [row], 48, 1300)
+
+
 def slab():
     """Made and drawn by Slab Builder."""
     face_centered = [(0, 0, 0), (0, 0.5, 0.5), (0.5, 0, 0.5), (0.5, 0.5, 0)]
@@ -645,7 +663,7 @@ def ethane():
     save("ethane_conformers.png", [row], 100, 900)
 
 
-PICTURES = {f.__name__: f for f in (complexes, sn2, hydrogen_transfer, clusters, small_molecules, formaldehyde_modes, crystals, slab, base_pairs, qtaim, esp, elf, esca, qmmm, nics, fukui, ethane)}
+PICTURES = {f.__name__: f for f in (complexes, sn2, hydrogen_transfer, clusters, small_molecules, formaldehyde_modes, crystals, silicon, slab, base_pairs, qtaim, esp, elf, esca, qmmm, nics, fukui, ethane)}
 
 if __name__ == "__main__":
     start()
