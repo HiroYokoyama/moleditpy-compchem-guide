@@ -1246,17 +1246,17 @@ def optimization_steps():
 def benzene_formation():
     """Enthalpy of formation of benzene by two routes (examples/orca_thermochemistry/results.txt)."""
     text = (EXAMPLES / "orca_thermochemistry/results.txt").read_text(encoding="utf-8")
-    atoms, iso = ([float(v) for v in re.search(rf"^{k} +(.*)$", text, re.M)[1].split()[:6]] for k in ("atomization", "isodesmic"))
-    names = ["PBE", "TPSSh", "B3LYP", "PBE0", "M06-2X", "$\\omega$B97X-D3"]
-    fig, ax = plt.subplots(figsize=(6.4, 3.2))
-    y = np.arange(6)[::-1]
+    atoms, iso = ([float(v) for v in re.search(rf"^{k} +(.*)$", text, re.M)[1].split()[:7]] for k in ("atomization", "isodesmic"))
+    names = ["PBE", "TPSSh", "B3LYP", "PBE0", "M06-2X", "$\\omega$B97X-D3", "CCSD(T)"]
+    fig, ax = plt.subplots(figsize=(6.4, 3.5))
+    y = np.arange(7)[::-1]
     ax.axvline(19.8, color=INK, lw=1, ls="--")
-    ax.text(19.0, 5.55, "Experiment", color=INK, fontsize=9.5, ha="right", va="center")
+    ax.text(19.0, 6.55, "Experiment", color=INK, fontsize=9.5, ha="right", va="center")
     ax.hlines(y, atoms, iso, color="#c9d2de", lw=1.5, zorder=1)
     ax.scatter(atoms, y, color=ORANGE, marker="s", s=42, label="From the atoms", zorder=3)
     ax.scatter(iso, y, color=BLUE, s=48, label="Isodesmic reaction", zorder=4, edgecolor="white", lw=0.8)
     ax.set_yticks(y, names)
-    ax.set_ylim(-0.6, 5.9)
+    ax.set_ylim(-0.6, 6.9)
     ax.set_xlabel("Enthalpy of formation of benzene (kcal/mol)")
     ax.legend(frameon=False, fontsize=9.5, loc="lower left")
     plain(ax)
