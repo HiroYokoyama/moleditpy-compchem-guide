@@ -9,6 +9,7 @@
 ## A–Z
 
 - 0-0 エネルギー：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#1-吸収と発光のエネルギー)
+- ADC(2)：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#小さな分子)
 - AIMD：[分子動力学](MOLECULAR_DYNAMICS_JP.md#8-aimd)
 - AIMNet2：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#4-汎用モデル)
 - AlphaFold：[生体分子の計算](BIOMOLECULES_JP.md#2-構造を手に入れる)
@@ -33,6 +34,7 @@
 - DMRG：[波動関数法](WAVEFUNCTION_JP.md#fci-に近づける方法)
 - El-Sayed 則：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#スピン軌道相互作用)
 - energetic span モデル：[反応の詳しい説明](REACTION_DETAILS_JP.md#触媒サイクル)
+- EOM-CCSD：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#小さな分子)
 - EPR：[スペクトルの詳しい説明](SPECTRA_DETAILS_JP.md#6-epr)
 - Ewald 法：[MD の詳しい説明](MD_DETAILS_JP.md#ewald-法)
 - F12 法：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#電子間距離を直接使う方法)

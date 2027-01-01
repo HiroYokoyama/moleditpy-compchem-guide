@@ -1016,14 +1016,14 @@ def md_methane():
 
 def wavelength_errors():
     states = json.loads((EXAMPLES / "orca_wavelengths" / "values.json").read_text())["states"]
-    methods = ["PBE", "B3LYP", "PBE0", "M062X", "CAM-B3LYP", "wB97X-D3", "CASSCF", "NEVPT2"]
-    fig, ax = plt.subplots(figsize=(7.2, 4))
+    methods = ["PBE", "B3LYP", "PBE0", "M062X", "CAM-B3LYP", "wB97X-D3", "CASSCF", "NEVPT2", "ADC(2)", "EOM-CCSD"]
+    fig, ax = plt.subplots(figsize=(8.8, 4.2))
     for k, (kind, c, mark, label) in enumerate((("n-pi*", BLUE, "o", "n→π*"), ("pi-pi*", ORANGE, "s", "π→π*"), ("Rydberg 3s", GREEN, "^", "Rydberg 3s"))):
         for i, m in enumerate(methods):
             e = [s["calculated_eV"][m] - s["reference_eV"] for s in states if s["type"] == kind and m in s["calculated_eV"]]
             ax.plot([i + (k - 1) * 0.23] * len(e), e, mark, color=c, ms=5.5, mec="white", mew=0.6, label=label if i == 0 else None)
     ax.axhline(0, color=INK, lw=0.9)
-    ax.set_xticks(range(len(methods)), [m.replace("M062X", "M06-2X").replace("wB97X", "ωB97X") for m in methods], fontsize=9)
+    ax.set_xticks(range(len(methods)), [m.replace("M062X", "M06-2X").replace("wB97X", "ωB97X") for m in methods], fontsize=8.5)
     ax.set_ylabel("Error (eV)")
     plain(ax)
     ax.legend(frameon=False, ncol=3, loc="upper left", fontsize=9.5)
