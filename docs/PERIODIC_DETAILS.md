@@ -301,9 +301,58 @@ A gas loses its entropy when it adsorbs: at 298 K and 1 bar, *TS* is about 0.6 e
 
 The NEB method connects structures between the initial and final states with springs and optimizes the path. In its climbing-image form [16], the highest point moves up to the transition state itself. 
 
+When NEB does not work, check the following.
+
+- The two end structures are well optimized, and their atoms are numbered in the same order
+- There is no other minimum along the path. If there is, split the path in two there
+- Atoms do not collide in the initial path. Instead of a straight line, supply intermediate structures by hand
+- The vibrations of the transition state found have exactly one imaginary frequency, along the reaction
+
+### Coverage
+
+The ratio of adsorbed molecules to surface atoms is called the coverage *θ*. Adsorbed molecules usually repel one another through electrostatics, steric repulsion and the surface itself, so the adsorption energy changes with *θ*. Distinguish the average value from that of the next molecule.
+
+$$
+\bar{E}_{\mathrm{ads}}(n) = \frac{E_{\mathrm{slab}+n} - E_{\mathrm{slab}} - nE_{\mathrm{mol}}}{n}, \qquad \Delta E_{\mathrm{ads}}(n) = E_{\mathrm{slab}+n} - E_{\mathrm{slab}+(n-1)} - E_{\mathrm{mol}}
+$$
+
+Whether more molecules adsorb is decided by the value for the next molecule, Δ*E*<sub>ads</sub>(*n*).
+
+1. Make several *θ* by changing the size of the cell and the number of molecules. One molecule gives 1/4 in p(2×2) and 1/9 in p(3×3)
+2. For each *θ*, try several sites and arrangements and take the lowest
+3. Compare the free energies per area with the chemical potential *μ*(*T*, *p*). The *θ* that is lowest under the reaction conditions represents the surface
+4. Calculate the reaction path again on the surface with that *θ*
+
+A reaction can look fast at low *θ* while the real surface is filled with CO or O and has no room for it. When there are many *θ* and arrangements, describe the energy with a cluster expansion or a machine-learning potential and average with Monte Carlo.
+
+### Catalytic cycles and rates
+
+1. Write out all elementary steps from reactants to products, including other paths, desorption and side reactions
+2. Calculate the free energies of every intermediate and transition state at the temperature and pressure of the reaction, and put them in one diagram
+3. Check that the sum around the cycle agrees with the free energy of the gas-phase reaction. If not, the gas molecules have an error or something was not counted
+4. Set up the rate equations and solve them (microkinetics) [17]
+
+In the steady state, the coverage of every intermediate is constant, and together with the empty sites they add up to 1.
+
+$$
+\frac{d\theta_i}{dt} = \sum_j \nu_{ij}\,r_j = 0, \qquad \theta_* + \sum_i \theta_i = 1
+$$
+
+*ν*<sub>*ij*</sub> is the number of intermediates *i* made or used in step *j*, *r*<sub>*j*</sub> is its rate, and *θ*<sub>\*</sub> is the fraction of empty sites. The degree of rate control [18] shows which step decides the overall rate *r*. It is the change when only the rate constant *k*<sub>*i*</sub> of step *i* is varied with its equilibrium constant fixed.
+
+$$
+X_i = \left(\frac{\partial \ln r}{\partial \ln k_i}\right)_{K_i,\,k_{j \neq i}}
+$$
+
+A step with a value near 1 is rate-determining, and the control can be shared by several steps. The highest barrier is not always the rate-determining one.
+
+To compare many catalysts, the linear relations between adsorption energies of intermediates [19] and between barriers and reaction energies express the activity with one or two adsorption energies. When adsorption is too weak, the reactants are not activated; when it is too strong, the surface fills up. The activity is highest in between, which gives a volcano plot. The linear relations scatter by about 0.1–0.3 eV, so use them to narrow down candidates, and calculate the remaining ones individually.
+
+An error in a barrier enters the rate exponentially. At 500 K, 0.1 eV changes the rate about 10 times. Change the functional and see whether the rate-determining step and the order of the catalysts are kept.
+
 ## 9. Defects and disorder
 
-An impurity or vacancy is placed once in a large supercell. The formation energy of a defect with charge *q* is [17]
+An impurity or vacancy is placed once in a large supercell. The formation energy of a defect with charge *q* is [20]
 
 $$
 E_{\mathrm{f}} = E_{\mathrm{defect}} - E_{\mathrm{bulk}} - \sum_i \Delta n_i\,\mu_i + q\,(\varepsilon_{\mathrm{VBM}} + E_{\mathrm{F}}) + E_{\mathrm{corr}}
@@ -312,7 +361,7 @@ $$
 Both energies are for supercells of the same size. Δ*n*<sub>*i*</sub> is the number of atoms of element *i* added (negative if removed), and *E*<sub>F</sub> is measured from the top of the occupied bands.
 
 - *μ*<sub>*i*</sub> depends on how the crystal is grown: rich or poor in each element
-- *E*<sub>corr</sub> removes the interaction of the charge with its images and with the uniform background. Its leading term is *α*<sub>M</sub>*q*²/(2*εL*), where *α*<sub>M</sub> = 2.84 is the Madelung constant of a cubic cell of length *L* and *ε* the permittivity [18]. For *q* = 1, *L* = 10 Å and *ε* = 12 it is 0.17 eV
+- *E*<sub>corr</sub> removes the interaction of the charge with its images and with the uniform background. Its leading term is *α*<sub>M</sub>*q*²/(2*εL*), where *α*<sub>M</sub> = 2.84 is the Madelung constant of a cubic cell of length *L* and *ε* the permittivity [21]. For *q* = 1, *L* = 10 Å and *ε* = 12 it is 0.17 eV
 - The Fermi level at which the stable charge changes is the level of the defect in the gap. A gap that is too small distorts it, so hybrid functionals are often used
 - In equilibrium, the fraction of sites with the defect is about exp(−*E*<sub>f</sub>/*k*<sub>B</sub>*T*). With 1 eV at 1000 K it is about 10<sup>−5</sup>
 
@@ -336,5 +385,8 @@ Solid solutions and amorphous materials have no single structure. Many arrangeme
 14. L. Bengtsson, *Phys. Rev. B* **1999**, *59*, 12301–12304. [doi:10.1103/PhysRevB.59.12301](https://doi.org/10.1103/PhysRevB.59.12301)
 15. P. W. Tasker, *J. Phys. C* **1979**, *12*, 4977–4984. [doi:10.1088/0022-3719/12/22/036](https://doi.org/10.1088/0022-3719/12/22/036)
 16. G. Henkelman, B. P. Uberuaga, H. Jónsson, *J. Chem. Phys.* **2000**, *113*, 9901–9904. [doi:10.1063/1.1329672](https://doi.org/10.1063/1.1329672)
-17. C. Freysoldt, B. Grabowski, T. Hickel, J. Neugebauer, G. Kresse, A. Janotti, C. G. Van de Walle, *Rev. Mod. Phys.* **2014**, *86*, 253–305. [doi:10.1103/RevModPhys.86.253](https://doi.org/10.1103/RevModPhys.86.253)
-18. G. Makov, M. C. Payne, *Phys. Rev. B* **1995**, *51*, 4014–4022. [doi:10.1103/PhysRevB.51.4014](https://doi.org/10.1103/PhysRevB.51.4014)
+17. A. H. Motagamwala, J. A. Dumesic, *Chem. Rev.* **2021**, *121*, 1049–1076. [doi:10.1021/acs.chemrev.0c00394](https://doi.org/10.1021/acs.chemrev.0c00394)
+18. C. T. Campbell, *ACS Catal.* **2017**, *7*, 2770–2779. [doi:10.1021/acscatal.7b00115](https://doi.org/10.1021/acscatal.7b00115)
+19. F. Abild-Pedersen, J. Greeley, F. Studt, J. Rossmeisl, T. R. Munter, P. G. Moses, E. Skúlason, T. Bligaard, J. K. Nørskov, *Phys. Rev. Lett.* **2007**, *99*, 016105. [doi:10.1103/PhysRevLett.99.016105](https://doi.org/10.1103/PhysRevLett.99.016105)
+20. C. Freysoldt, B. Grabowski, T. Hickel, J. Neugebauer, G. Kresse, A. Janotti, C. G. Van de Walle, *Rev. Mod. Phys.* **2014**, *86*, 253–305. [doi:10.1103/RevModPhys.86.253](https://doi.org/10.1103/RevModPhys.86.253)
+21. G. Makov, M. C. Payne, *Phys. Rev. B* **1995**, *51*, 4014–4022. [doi:10.1103/PhysRevB.51.4014](https://doi.org/10.1103/PhysRevB.51.4014)

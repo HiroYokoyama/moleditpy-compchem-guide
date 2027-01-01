@@ -223,6 +223,59 @@ The table compares DLPNO-CCSD(T) with CCSD(T) without these approximations, both
 
 The triples have 2 forms. (T0) ignores the coupling between occupied orbitals in the Fock matrix, and (T1) [16] includes it by iteration.
 
+### Settings in practice
+
+**Auxiliary basis sets**
+
+| Auxiliary basis | Used for | Examples |
+| :--- | :--- | :--- |
+| /C | Correlation in MP2 and coupled cluster | cc-pVTZ/C for cc-pVTZ, def2-TZVPP/C for def2-TZVPP |
+| /J, /JK | Integrals of HF and DFT | def2/J, cc-pVTZ/JK |
+| Generated automatically (AutoAux in ORCA) | Elements or basis sets without a dedicated one | |
+
+Use a /C of the same family as the orbital basis, of the same size or one step larger. For aug-cc-pVTZ, which has diffuse functions, use aug-cc-pVTZ/C. Errors of the auxiliary basis mostly cancel in energy differences. If in doubt, enlarge /C by one step and confirm that the difference does not change.
+
+**Errors of the PNOs and domains**
+
+Truncation errors grow with the system and become visible in interactions between large molecules.
+
+- Look at the difference between NormalPNO and TightPNO. If it is larger than the accuracy needed, TightPNO is not sufficient either
+- The limit in the number of PNOs can be estimated from 2 calculations [17]. *E*<sub>6</sub> and *E*<sub>7</sub> are the correlation energies with occupation thresholds of 10⁻⁶ and 10⁻⁷ for the PNOs, with all other settings at TightPNO
+
+$$
+E_{\mathrm{CPS}} = E_6 + 1.5\,(E_7 - E_6)
+$$
+
+- This removes only the error in the number of PNOs. The error of the domains, the range of atoms used for each electron pair, remains. If in doubt, compare with CCSD(T) on a small model
+- Use the same settings for all structures compared. When the domains change along a reaction coordinate, the energy can show small steps
+- Differences between extended and folded structures are affected by both dispersion and BSSE. Tighten both the basis set and the PNO threshold to check
+
+An ORCA input. For the calculation with 10⁻⁷, leave out the `%mdci` line.
+
+```text
+! DLPNO-CCSD(T1) cc-pVTZ cc-pVTZ/C TightPNO TightSCF
+%mdci TCutPNO 1e-6 end
+```
+
+**Open-shell molecules**
+
+Open-shell DLPNO-CCSD [18] and its triples [19] can be used when a single determinant describes the high-spin state.
+
+- ORCA makes quasi-restricted orbitals (QROs) from UHF, so the spin contamination of UHF does not enter directly. Whether the UHF converged to the intended state has to be checked separately
+- Transition metals often have several SCF solutions. Change the initial orbitals, and check for the lowest solution and the occupation of the *d* orbitals. Starting from DFT orbitals is another comparison
+- Calculations that start from a broken-symmetry solution do not necessarily give meaningful values. For antiferromagnetic coupling and singlet diradicals, use CASSCF and NEVPT2
+- For differences between spin states, use (T1) for the triples, and look at the [diagnostics](#diagnostics) in both states
+- In reactions that compare radicals with closed-shell molecules, fewer errors cancel. Use TightPNO and extrapolate to the basis-set limit
+
+**Procedure**
+
+1. Calculate the structure and vibrations with DFT
+2. Check the HF solution
+3. Calculate with TightPNO, (T1) and a triple-zeta basis set, and look at the *T*₁ diagnostic
+4. Calculate up to quadruple zeta and extrapolate to the [limit of the basis set](#6-the-limit-of-the-basis-set)
+5. Report the difference between PNO thresholds as an estimate of the error
+6. Add the thermal corrections of DFT and solvation. Their errors are often larger than that of the electronic energy
+
 ## 8. Density matrices and CASSCF
 
 The one-electron density matrix summarizes a wavefunction of any form:
@@ -231,9 +284,9 @@ $$
 D_{pq} = \langle\Psi\vert a_p^\dagger a_q\vert\Psi\rangle, \qquad \mathbf{D}\,\mathbf{u}_i = n_i\,\mathbf{u}_i
 $$
 
-Its eigenvectors are the natural orbitals [17], and the eigenvalues *n*<sub>*i*</sub> their occupation numbers. Summed over spin, these lie between 0 and 2. A single closed-shell determinant gives only 2 and 0. Natural orbitals make the CI expansion compact and show which orbitals belong in the active space.
+Its eigenvectors are the natural orbitals [20], and the eigenvalues *n*<sub>*i*</sub> their occupation numbers. Summed over spin, these lie between 0 and 2. A single closed-shell determinant gives only 2 and 0. Natural orbitals make the CI expansion compact and show which orbitals belong in the active space.
 
-CASSCF [18] minimizes the energy with respect to both the CI coefficients and the orbitals:
+CASSCF [21] minimizes the energy with respect to both the CI coefficients and the orbitals:
 
 $$
 E = \sum_{pq} h_{pq}D_{pq} + \frac{1}{2}\sum_{pqrs}(pq\vert rs)\,\Gamma_{pqrs}
@@ -266,24 +319,24 @@ $$
 
 CASPT2 uses a Fock-like operator for the energies in the denominator. Some *E*<sub>*k*</sub><sup>(0)</sup> can then come close to *E*<sub>0</sub><sup>(0)</sup> by accident. The term becomes very large, and the potential energy curve shows a spike. Such an intruder state is treated in 2 ways:
 
-- A level shift adds a constant to the denominator and corrects for it afterwards [19]
-- The IPEA shift changes the energies of the active orbitals. It corrects a tendency to favor open-shell states [20]
+- A level shift adds a constant to the denominator and corrects for it afterwards [22]
+- The IPEA shift changes the energies of the active orbitals. It corrects a tendency to favor open-shell states [23]
 
-Both change the result, so state the values used. NEVPT2 [21] uses the Dyall Hamiltonian [22], which contains the repulsion between the active electrons. The denominators then stay away from 0, and no shift is needed.
+Both change the result, so state the values used. NEVPT2 [24] uses the Dyall Hamiltonian [25], which contains the repulsion between the active electrons. The denominators then stay away from 0, and no shift is needed.
 
 ### Larger active spaces
 
 | Method | Idea | Suited for |
 | :--- | :--- | :--- |
 | MRCI | Variational singles and doubles on top of several configurations | Small molecules. A correction for size consistency (+Q) is added |
-| DMRG [23] | The orbitals are put in a row, and the wavefunction is written as a product of matrices of limited size *m* | Long, chain-like active spaces, some tens of orbitals |
-| Selected CI [24] | Determinants are added in order of their estimated importance | A few large weights and many small ones |
+| DMRG [26] | The orbitals are put in a row, and the wavefunction is written as a product of matrices of limited size *m* | Long, chain-like active spaces, some tens of orbitals |
+| Selected CI [27] | Determinants are added in order of their estimated importance | A few large weights and many small ones |
 
 DMRG and selected CI replace the FCI step, and approach it as *m* or the number of determinants grows. The value is extrapolated from several sizes. Dynamic correlation outside the active space must still be added.
 
 ## 10. Reaching chemical accuracy
 
-CCSD(T) alone is not enough to bring the error of a dissociation energy down to 1 kcal/mol. High-accuracy schemes such as HEAT [25] and W4 [26] calculate each contribution separately, with the basis set it needs, and add them up.
+CCSD(T) alone is not enough to bring the error of a dissociation energy down to 1 kcal/mol. High-accuracy schemes such as HEAT [28] and W4 [29] calculate each contribution separately, with the basis set it needs, and add them up.
 
 The dissociation energy of N₂ → 2N, put together in this way:
 
@@ -294,9 +347,9 @@ The dissociation energy of N₂ → 2N, put together in this way:
 | (T) | Extrapolated from cc-pVQZ and cc-pV5Z | 9.5 |
 | Core correlation | Extrapolated from cc-pCVTZ and cc-pCVQZ | 1.0 |
 | Relativity (DKH2) | cc-pVQZ, cc-pVQZ-DK | −0.1 |
-| Zero-point energy (experiment [27]) | | −3.4 |
+| Zero-point energy (experiment [30]) | | −3.4 |
 | Sum (0 K) | | 224.6 |
-| Experiment [28] | | 224.9 |
+| Experiment [31] | | 224.9 |
 
 HF, without correlation, gives only about half of the dissociation energy. CCSD(T) with cc-pVTZ and no extrapolation gives 216.1 instead of 227.0 kcal/mol for the terms up to (T), an error of 11 kcal/mol.
 
@@ -322,15 +375,18 @@ HF, without correlation, gives only about half of the dissociation energy. CCSD(
 14. C. Riplinger, P. Pinski, U. Becker, E. F. Valeev, F. Neese, *J. Chem. Phys.* **2016**, *144*, 024109. [doi:10.1063/1.4939030](https://doi.org/10.1063/1.4939030)
 15. D. G. Liakos, M. Sparta, M. K. Kesharwani, J. M. L. Martin, F. Neese, *J. Chem. Theory Comput.* **2015**, *11*, 1525–1539. [doi:10.1021/ct501129s](https://doi.org/10.1021/ct501129s)
 16. Y. Guo, C. Riplinger, U. Becker, D. G. Liakos, Y. Minenkov, L. Cavallo, F. Neese, *J. Chem. Phys.* **2018**, *148*, 011101. [doi:10.1063/1.5011798](https://doi.org/10.1063/1.5011798)
-17. P.-O. Löwdin, *Phys. Rev.* **1955**, *97*, 1474–1489. [doi:10.1103/PhysRev.97.1474](https://doi.org/10.1103/PhysRev.97.1474)
-18. B. O. Roos, P. R. Taylor, P. E. M. Siegbahn, *Chem. Phys.* **1980**, *48*, 157–173. [doi:10.1016/0301-0104(80)80045-0](https://doi.org/10.1016/0301-0104(80)80045-0)
-19. B. O. Roos, K. Andersson, *Chem. Phys. Lett.* **1995**, *245*, 215–223. [doi:10.1016/0009-2614(95)01010-7](https://doi.org/10.1016/0009-2614(95)01010-7)
-20. G. Ghigo, B. O. Roos, P.-Å. Malmqvist, *Chem. Phys. Lett.* **2004**, *396*, 142–149. [doi:10.1016/j.cplett.2004.08.032](https://doi.org/10.1016/j.cplett.2004.08.032)
-21. C. Angeli, R. Cimiraglia, S. Evangelisti, T. Leininger, J.-P. Malrieu, *J. Chem. Phys.* **2001**, *114*, 10252–10264. [doi:10.1063/1.1361246](https://doi.org/10.1063/1.1361246)
-22. K. G. Dyall, *J. Chem. Phys.* **1995**, *102*, 4909–4918. [doi:10.1063/1.469539](https://doi.org/10.1063/1.469539)
-23. S. R. White, *Phys. Rev. Lett.* **1992**, *69*, 2863–2866. [doi:10.1103/PhysRevLett.69.2863](https://doi.org/10.1103/PhysRevLett.69.2863)
-24. B. Huron, J.-P. Malrieu, P. Rancurel, *J. Chem. Phys.* **1973**, *58*, 5745–5759. [doi:10.1063/1.1679199](https://doi.org/10.1063/1.1679199)
-25. A. Tajti, P. G. Szalay, A. G. Császár, M. Kállay, J. Gauss, E. F. Valeev, B. A. Flowers, J. Vázquez, J. F. Stanton, *J. Chem. Phys.* **2004**, *121*, 11599–11613. [doi:10.1063/1.1811608](https://doi.org/10.1063/1.1811608)
-26. A. Karton, E. Rabinovich, J. M. L. Martin, B. Ruscic, *J. Chem. Phys.* **2006**, *125*, 144108. [doi:10.1063/1.2348881](https://doi.org/10.1063/1.2348881)
-27. K. K. Irikura, *J. Phys. Chem. Ref. Data* **2007**, *36*, 389–397. [doi:10.1063/1.2436891](https://doi.org/10.1063/1.2436891)
-28. X. Tang, Y. Hou, C. Y. Ng, B. Ruscic, *J. Chem. Phys.* **2005**, *123*, 074330. [doi:10.1063/1.1995699](https://doi.org/10.1063/1.1995699)
+17. A. Altun, F. Neese, G. Bistoni, *J. Chem. Theory Comput.* **2020**, *16*, 6142–6149. [doi:10.1021/acs.jctc.0c00344](https://doi.org/10.1021/acs.jctc.0c00344)
+18. M. Saitow, U. Becker, C. Riplinger, E. F. Valeev, F. Neese, *J. Chem. Phys.* **2017**, *146*, 164105. [doi:10.1063/1.4981521](https://doi.org/10.1063/1.4981521)
+19. Y. Guo, C. Riplinger, D. G. Liakos, U. Becker, M. Saitow, F. Neese, *J. Chem. Phys.* **2020**, *152*, 024116. [doi:10.1063/1.5127550](https://doi.org/10.1063/1.5127550)
+20. P.-O. Löwdin, *Phys. Rev.* **1955**, *97*, 1474–1489. [doi:10.1103/PhysRev.97.1474](https://doi.org/10.1103/PhysRev.97.1474)
+21. B. O. Roos, P. R. Taylor, P. E. M. Siegbahn, *Chem. Phys.* **1980**, *48*, 157–173. [doi:10.1016/0301-0104(80)80045-0](https://doi.org/10.1016/0301-0104(80)80045-0)
+22. B. O. Roos, K. Andersson, *Chem. Phys. Lett.* **1995**, *245*, 215–223. [doi:10.1016/0009-2614(95)01010-7](https://doi.org/10.1016/0009-2614(95)01010-7)
+23. G. Ghigo, B. O. Roos, P.-Å. Malmqvist, *Chem. Phys. Lett.* **2004**, *396*, 142–149. [doi:10.1016/j.cplett.2004.08.032](https://doi.org/10.1016/j.cplett.2004.08.032)
+24. C. Angeli, R. Cimiraglia, S. Evangelisti, T. Leininger, J.-P. Malrieu, *J. Chem. Phys.* **2001**, *114*, 10252–10264. [doi:10.1063/1.1361246](https://doi.org/10.1063/1.1361246)
+25. K. G. Dyall, *J. Chem. Phys.* **1995**, *102*, 4909–4918. [doi:10.1063/1.469539](https://doi.org/10.1063/1.469539)
+26. S. R. White, *Phys. Rev. Lett.* **1992**, *69*, 2863–2866. [doi:10.1103/PhysRevLett.69.2863](https://doi.org/10.1103/PhysRevLett.69.2863)
+27. B. Huron, J.-P. Malrieu, P. Rancurel, *J. Chem. Phys.* **1973**, *58*, 5745–5759. [doi:10.1063/1.1679199](https://doi.org/10.1063/1.1679199)
+28. A. Tajti, P. G. Szalay, A. G. Császár, M. Kállay, J. Gauss, E. F. Valeev, B. A. Flowers, J. Vázquez, J. F. Stanton, *J. Chem. Phys.* **2004**, *121*, 11599–11613. [doi:10.1063/1.1811608](https://doi.org/10.1063/1.1811608)
+29. A. Karton, E. Rabinovich, J. M. L. Martin, B. Ruscic, *J. Chem. Phys.* **2006**, *125*, 144108. [doi:10.1063/1.2348881](https://doi.org/10.1063/1.2348881)
+30. K. K. Irikura, *J. Phys. Chem. Ref. Data* **2007**, *36*, 389–397. [doi:10.1063/1.2436891](https://doi.org/10.1063/1.2436891)
+31. X. Tang, Y. Hou, C. Y. Ng, B. Ruscic, *J. Chem. Phys.* **2005**, *123*, 074330. [doi:10.1063/1.1995699](https://doi.org/10.1063/1.1995699)

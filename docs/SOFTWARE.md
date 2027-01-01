@@ -120,7 +120,7 @@ For how to run them, see [Using Machine-Learning Potentials](INPUT_MLIP.md).
 | [ChimeraX](https://www.cgl.ucsf.edu/chimerax/) | Free for non-commercial use | Showing proteins and density maps; strong with large complexes | Fewer tools for analyzing MD than VMD |
 | [VESTA](https://jp-minerals.org/vesta/en/) | Free for non-commercial use | Showing crystal structures and volumetric data | Not suited to analyzing calculations on molecules |
 | [Multiwfn](http://sobereva.com/multiwfn/) | Open source | Wavefunction analysis | Driven by numbered menus with many entries, which take practice |
-| [AICD](https://hergipedia.oc.uni-kiel.de/mediawiki/index.php/AICD-Distribution) | See the distribution page | Showing electron delocalization with ACID plots ([steps](RING_CURRENT.md)) | Needs a Gaussian calculation, PovChem and POV-Ray |
+| [AICD](https://www.otto-diels-institut.de/herges/pages_en/projects_acid.html) | Ask the developers | Showing electron delocalization with ACID plots ([steps](RING_CURRENT.md)) | Needs a Gaussian calculation, PovChem and POV-Ray |
 | [GIMIC](https://github.com/qmcurrents/gimic) | Open source | Strength of ring currents and the current density ([steps](RING_CURRENT.md)) | Results of another program must be converted first. Plots are drawn with ParaView or similar |
 | [ASE](https://ase-lib.org/) | Open source | Runs many programs from Python | Requires some Python, and the programs themselves |
 | [RDKit](https://www.rdkit.org/) | Open source | Handling SMILES, generating conformers | Requires some Python. Weak with metal complexes |

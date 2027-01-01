@@ -49,6 +49,7 @@ Which calculation answers which question, from single atoms to biomolecules and 
 | [DFT in Detail](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/DFT_DETAILS.html) | [DFT の詳しい説明](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/DFT_DETAILS_JP.html) |
 | [Comparing DFT Functionals](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/DFT_COMPARISON.html) | [DFT の汎関数を比べる](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/DFT_COMPARISON_JP.html) |
 | [Analysis of the Electronic Structure](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/ANALYSIS.html) | [電子状態の解析](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/ANALYSIS_JP.html) |
+| [Calculating Ring Currents (AICD and GIMIC)](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/RING_CURRENT.html) | [環電流の計算（AICD、GIMIC）](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/RING_CURRENT_JP.html) |
 | [Reactions and Transition States in Detail](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/REACTION_DETAILS.html) | [反応と遷移状態の詳しい説明](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/REACTION_DETAILS_JP.html) |
 | [Excited States in Detail](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/EXCITED_DETAILS.html) | [励起状態の詳しい説明](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/EXCITED_DETAILS_JP.html) |
 | [Spectra in Detail](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/SPECTRA_DETAILS.html) | [スペクトルの詳しい説明](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/SPECTRA_DETAILS_JP.html) |
@@ -59,7 +60,6 @@ Which calculation answers which question, from single atoms to biomolecules and 
 | English | 日本語 |
 | :--- | :--- |
 | [Using ORCA, Gaussian and xTB](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_MOLECULE.html) | [ORCA、Gaussian、xTB の使い方](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_MOLECULE_JP.html) |
-| [Calculating Ring Currents (AICD and GIMIC)](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/RING_CURRENT.html) | [環電流の計算（AICD、GIMIC）](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/RING_CURRENT_JP.html) |
 | [Using Quantum ESPRESSO and VASP](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_PERIODIC.html) | [Quantum ESPRESSO と VASP の使い方](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_PERIODIC_JP.html) |
 | [Using GROMACS, LAMMPS and OpenMM](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_MD.html) | [GROMACS、LAMMPS、OpenMM の使い方](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_MD_JP.html) |
 | [Using Machine-Learning Potentials](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_MLIP.html) | [機械学習ポテンシャルの使い方](https://hiroyokoyama.github.io/moleditpy-compchem-guide/docs/INPUT_MLIP_JP.html) |

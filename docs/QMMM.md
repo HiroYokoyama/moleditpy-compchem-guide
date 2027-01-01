@@ -14,6 +14,7 @@ QM/MM treats the part involved in a reaction or in light absorption with quantum
 - [6. Size of the QM region](#6-size-of-the-qm-region)
 - [7. Choosing structures](#7-choosing-structures)
 - [8. Procedure](#8-procedure)
+- [9. Common problems](#9-common-problems)
 - [References](#references)
 
 ## 1. When to use QM/MM
@@ -76,9 +77,19 @@ With any of them, the place of the cut matters.
 - Keep the cut at least three bonds away from the reacting atoms
 - MM charges right next to a link atom would polarize the electrons strongly. Many programs delete these charges or move them to neighboring atoms
 
+Charges near the boundary are treated in these ways.
+
+| Treatment | What is done | Watch out for |
+| :--- | :--- | :--- |
+| Delete | The charge of the boundary MM atom is set to 0 | The total charge is no longer an integer, which can act over long distances |
+| Shift | It is divided among the neighboring MM atoms, which keeps the total. Some schemes also keep the bond dipoles [4] | The standard choice |
+| Smear | The point charge is spread out like a Gaussian | The width has to be chosen |
+
+When charges are deleted, delete them in groups of atoms whose charges add up to an integer.
+
 ## 5. Example: light absorption of acetone in water
 
-The lowest absorption of acetone (n→π\*) moves to higher energy in water. The measured shift from the gas phase to water is +0.22 eV (1785 cm⁻¹) [4]. Here 50 structures are taken from MD with a force field, the excitation energy of each is calculated with a QM/MM single point, and the results are averaged.
+The lowest absorption of acetone (n→π\*) moves to higher energy in water. The measured shift from the gas phase to water is +0.22 eV (1785 cm⁻¹) [5]. Here 50 structures are taken from MD with a force field, the excitation energy of each is calculated with a QM/MM single point, and the results are averaged.
 
 ![QM and MM regions of acetone in water](../img/qmmm_acetone.png)
 
@@ -102,7 +113,7 @@ This procedure is sequential QM/MM ([section 7](#7-choosing-structures)). QM/MM 
 | Cluster | 5 molecules QM, the rest left out | 50 | 4.56 | +0.08 |
 | Continuum | CPCM | 1 | 4.67 | +0.19 |
 | Continuum | SMD | 1 | 4.76 | +0.28 |
-| Experiment [4] | | | | +0.22 |
+| Experiment [5] | | | | +0.22 |
 
 The cluster and continuum rows are not QM/MM and serve as comparisons. The statistical error of the averages over MD structures is about 0.01 eV.
 
@@ -117,8 +128,8 @@ In a difference such as the shift from the gas phase, part of the error of the f
 
 Results converge slowly with the size of the QM region. Two examples from enzymes:
 
-- In catechol *O*-methyltransferase, the barrier needed 500 to 600 atoms to converge when residues were chosen only by distance from the substrate. Choosing them by analyzing charge transfer reduced this to 200 to 300 atoms [5]
-- In acetylene hydratase, relative energies converged to within 1 to 2 kcal/mol with 408 atoms [6]
+- In catechol *O*-methyltransferase, the barrier needed 500 to 600 atoms to converge when residues were chosen only by distance from the substrate. Choosing them by analyzing charge transfer reduced this to 200 to 300 atoms [6]
+- In acetylene hydratase, relative energies converged to within 1 to 2 kcal/mol with 408 atoms [7]
 
 Calculate with at least two sizes of the QM region and report the difference. To find the residues that matter, delete the MM charges one residue at a time and look at the change in energy.
 
@@ -143,11 +154,28 @@ If hydrogen bonds far from the reaction change between reactant and product, the
 5. Calculate several structures and obtain the mean and the spread
 6. Compare with a continuum model or a cluster model
 
+## 9. Common problems
+
+| Symptom | Cause and remedy |
+| :--- | :--- |
+| The SCF does not converge, or orbital energies are extremely low | Electrons gather near a positive point charge. Review the charges at the boundary and compare without diffuse functions. Move nearby water or ions into the QM region |
+| Charge and spin multiplicity of the QM region do not match | Count the cut bonds, protonation and oxidation states again. Count the hydrogen of a link atom as neutral |
+| The energy jumps during optimization | Distant water or side chains moved to another arrangement. Fix atoms far from the reacting part |
+| The optimization does not finish | Too many MM atoms move. Optimize the MM part first, and use a scheme that relaxes the MM part after every QM step |
+| The energy difference between reactant and product is too large | The hydrogen bonds are arranged differently on the two sides. Also follow the path back from the product and see whether it returns to the same structure |
+| The barrier changes every time the QM region is enlarged | Charged residues or parts of a hydrogen-bond network are split at the boundary. Add whole residues and whole groups of hydrogen bonds |
+| QM and MM water exchange during MD | Common in solution. Restrain the QM water to stay near, or use a method that switches between QM and MM by distance |
+| Bonds near a link atom stretch or shrink unnaturally | Cut farther from the reacting part |
+| Barriers differ by several kcal/mol between structures | Often not a mistake but the fluctuation of the surroundings. Use more structures and show the distribution |
+
+When the cause is unclear, calculate the QM region alone in the gas phase, then add the point charges, and finally the whole MM part. This shows at which step the value changes.
+
 ## References
 
 1. A. Warshel, M. Levitt, *J. Mol. Biol.* **1976**, *103*, 227–249. [doi:10.1016/0022-2836(76)90311-9](https://doi.org/10.1016/0022-2836%2876%2990311-9)
 2. M. J. Field, P. A. Bash, M. Karplus, *J. Comput. Chem.* **1990**, *11*, 700–733. [doi:10.1002/jcc.540110605](https://doi.org/10.1002/jcc.540110605)
 3. S. Dapprich, I. Komáromi, K. S. Byun, K. Morokuma, M. J. Frisch, *J. Mol. Struct. THEOCHEM* **1999**, *461–462*, 1–21. [doi:10.1016/S0166-1280(98)00475-8](https://doi.org/10.1016/S0166-1280%2898%2900475-8)
-4. I. Renge, *J. Phys. Chem. A* **2009**, *113*, 10678–10686. [doi:10.1021/jp9033886](https://doi.org/10.1021/jp9033886)
-5. H. J. Kulik, J. Zhang, J. P. Klinman, T. J. Martínez, *J. Phys. Chem. B* **2016**, *120*, 11381–11394. [doi:10.1021/acs.jpcb.6b07814](https://doi.org/10.1021/acs.jpcb.6b07814)
-6. R.-Z. Liao, W. Thiel, *J. Comput. Chem.* **2013**, *34*, 2389–2397. [doi:10.1002/jcc.23403](https://doi.org/10.1002/jcc.23403)
+4. H. Lin, D. G. Truhlar, *J. Phys. Chem. A* **2005**, *109*, 3991–4004. [doi:10.1021/jp0446332](https://doi.org/10.1021/jp0446332)
+5. I. Renge, *J. Phys. Chem. A* **2009**, *113*, 10678–10686. [doi:10.1021/jp9033886](https://doi.org/10.1021/jp9033886)
+6. H. J. Kulik, J. Zhang, J. P. Klinman, T. J. Martínez, *J. Phys. Chem. B* **2016**, *120*, 11381–11394. [doi:10.1021/acs.jpcb.6b07814](https://doi.org/10.1021/acs.jpcb.6b07814)
+7. R.-Z. Liao, W. Thiel, *J. Comput. Chem.* **2013**, *34*, 2389–2397. [doi:10.1002/jcc.23403](https://doi.org/10.1002/jcc.23403)
