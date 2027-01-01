@@ -394,18 +394,17 @@ def base_pairs():
     window.state_manager.has_unsaved_changes = False
     dialog.load_file(str(saved or ROOT.parent / "moleditpy_igmh_analyzer/examples/adenine_thymine_stack.wfn"))
     if not saved:
+        dialog.spacing_spin.setValue(0.15)
         dialog.start_calculation()
         while dialog.is_busy():
             pump(1)
     dialog.opacity_spin.setValue(1)
+    dialog.bar_check.setChecked(False)
+    soft(dialog, 0.45, 0.6)
     view = window.view_3d_manager
     view.set_3d_style("stick")
     dialog.draw()
     pump(0.5)
-    p = view.plotter
-    for name in list(p.scalar_bars.keys()):
-        p.remove_scalar_bar(name)
-    dialog._actor.prop.ambient, dialog._actor.prop.diffuse, dialog._actor.prop.specular = 0.45, 0.6, 0
     x = window.current_mol.GetConformer().GetPositions()
     axes = np.linalg.svd(x[:36] - x[:36].mean(0))[2]
     up = axes[2] * np.sign((x[36:].mean(0) - x[:36].mean(0)) @ axes[2])
@@ -452,6 +451,13 @@ def face(normal, axis, tilt=0.0):
     return normal + tilt * up / norm(up), up
 
 
+def soft(dialog, ambient, diffuse):
+    """The Soft shading option of the analyzers, with these values."""
+    dialog.soft_check.setChecked(True)
+    dialog.soft_check.spins["ambient"].setValue(ambient)
+    dialog.soft_check.spins["diffuse"].setValue(diffuse)
+
+
 def qtaim():
     """Critical points and bond paths of benzene and the water dimer by QTAIM Analyzer."""
     row = []
@@ -476,10 +482,9 @@ def esp():
         dialog.max_spin.setValue(limit)
         dialog.show_extrema_check.setChecked(False)
         dialog.opacity_spin.setValue(0.6)
+        dialog.bar_check.setChecked(False)
+        dialog.soft_check.setChecked(True)
         pump(0.3)
-        p = window.view_3d_manager.plotter
-        for bar in list(p.scalar_bars.keys()):
-            p.remove_scalar_bar(bar)
         normal, axis, center = plane_of()
         row.append((shoot(*face(normal, axis, 0), half, center), text))
     colors = matplotlib.colormaps[dialog.cmap_combo.currentText()]
@@ -504,8 +509,8 @@ def elf():
         dialog = open_results("ELF Analyzer", "ElfDialog", name)
         window.view_3d_manager.set_3d_style("stick")
         dialog.settings.update(isovalue=0.85, opacity=0.6, surface_color="#3b82f6")
+        soft(dialog, 0.5, 0.55)
         dialog.draw()
-        dialog._actor.prop.ambient, dialog._actor.prop.diffuse, dialog._actor.prop.specular = 0.5, 0.55, 0
         pump(0.2)
         normal, axis, center = plane_of()
         row.append((shoot(*face(normal, axis, 0.45), 3.0, center), text))
@@ -619,9 +624,8 @@ def fukui():
     row = []
     for key, text in (("f_plus", "f⁺"), ("f_minus", "f⁻"), ("dual", "dual descriptor f⁺ − f⁻")):
         dialog.settings.update(quantity=key, isovalue=0.01, opacity=0.55, color_positive="#3b82f6", color_negative="#f97316")
+        soft(dialog, 0.5, 0.55)
         dialog.draw()
-        for actor in dialog._overlay_actors.values():
-            actor.prop.ambient, actor.prop.diffuse, actor.prop.specular = 0.5, 0.55, 0
         pump(0.3)
         out = np.cross(axis, up) / norm(np.cross(axis, up))
         row.append((shoot(out + 0.3 * up / norm(up) - 0.25 * axis / norm(axis), up, 3.6, center), text))
