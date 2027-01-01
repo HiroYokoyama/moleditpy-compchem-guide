@@ -258,12 +258,13 @@ Figure 5. The ten molecules of this comparison.
 | *ω*B97X-D3 | 0.06 (+0.05) | 0.32 (−0.02) | 0.16 (+0.05) |
 | CASSCF | 0.26 (+0.14) | 0.71 (+0.67) | — |
 | FIC-NEVPT2 | 0.14 (+0.14) | 0.19 (+0.07) | — |
+| EOM-CCSD | 0.14 (+0.14) | 0.13 (+0.13) | 0.06 (+0.06) |
 
 The values are mean absolute errors, with the mean signed errors in parentheses (eV).
 
 ![Errors of the excitation energies for each method](../img/wavelength_errors.png)
 
-Figure 6. The errors, state by state. Each point is one state. ADC(2) and EOM-CCSD have points only for the states in the table below.
+Figure 6. The errors, state by state. Each point is one state. ADC(2) has points only for the states with a value in the table below.
 
 - Rydberg states come out 1 eV too low with the GGA functional PBE. The error shrinks with more HF exchange, and *ω*B97X-D3, which reaches 100% at long range, agrees best
 - n→π\* states agree within 0.1 eV on average with the range-separated functionals
@@ -291,6 +292,8 @@ The ADC(2) and EOM-CCSD values, for the same structures and basis set, are as fo
 | Pyridine | π→π\* | 6.63 | 6.42 | 6.48 | — | 6.71 |
 | Benzene | π→π\* | 5.04 | 5.50 | 5.19 | — | 5.20 |
 | Benzene | π→π\* | 6.43 | 6.20 | 6.13 | — | 6.50 |
+| Thiophene | π→π\* | 5.62 | 5.93 | 5.85 | — | 5.78 |
+| Thiophene | π→π\* | 5.95 | 5.80 | 5.93 | — | 6.12 |
 | Formaldehyde | Rydberg 3s | 7.22 | 7.10 | — | 6.50 | 7.23 |
 | Acetone | Rydberg 3s | 6.48 | 6.72 | — | 5.87 | 6.59 |
 | Ethylene | Rydberg 3s | 7.37 | 7.17 | — | 7.34 | 7.42 |
@@ -302,7 +305,7 @@ A dash marks a state that was not calculated.
 
 </details>
 
-- EOM-CCSD is 0.01–0.24 eV too high for every state, so its errors all have the same sign. The mean error is 0.10 eV. Even for the π→π\* states, which are difficult for TD-DFT, it is 0.07–0.16 eV
+- EOM-CCSD is 0.01–0.24 eV too high for every state, so its errors all have the same sign. The mean error is 0.11 eV. Even for the π→π\* states, which are difficult for TD-DFT, it is 0.07–0.18 eV. *ω*B97X-D3 puts the two π→π\* states of thiophene in the wrong order, and EOM-CCSD gives the order of the theoretical values
 - ADC(2) is too low for every state: by 0.04–0.20 eV for the n→π\* and π→π\* states, and by 0.03–0.06 eV for the Rydberg states of the hydrocarbons
 - For the Rydberg states of formaldehyde and acetone, ADC(2) is 0.6–0.7 eV too low. These are excitations from the lone pair of oxygen to 3s, and EOM-CCSD agrees within about 0.1 eV
 
