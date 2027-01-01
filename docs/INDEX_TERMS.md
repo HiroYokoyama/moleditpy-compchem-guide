@@ -78,6 +78,7 @@ Terms and the sections that explain them.
 - Constraints (SHAKE, LINCS): [MD in detail](MD_DETAILS.md#2-constraints)
 - Continuum model: [Intermolecular forces](INTERMOLECULAR.md#continuum-models)
 - Contracted GTO: [Electronic structure](ELECTRONIC_STRUCTURE.md#contracting-gtos)
+- Core binding energy: [Spectra in detail](SPECTRA_DETAILS.md#8-xps)
 - Core correlation: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#core-electrons)
 - Correlation energy: [Electronic structure](ELECTRONIC_STRUCTURE.md#2-hartreefock)
 - Counterpoise method: [Intermolecular forces](INTERMOLECULAR.md#basis-set-superposition-error-bsse)
@@ -114,6 +115,7 @@ Terms and the sections that explain them.
 
 - Effective core potential: [Electronic structure](ELECTRONIC_STRUCTURE.md#how-to-include-them)
 - El-Sayed's rule: [Excited states in detail](EXCITED_DETAILS.md#spinorbit-coupling)
+- Electron transfer: [Reactions in detail](REACTION_DETAILS.md#6-electron-transfer-and-marcus-theory)
 - Electrostatic potential: [Analysis of the electronic structure](ANALYSIS.md#7-electrostatic-potential)
 - ELF: [Analysis of the electronic structure](ANALYSIS.md#6-elf)
 - Energetic span: [Reactions in detail](REACTION_DETAILS.md#catalytic-cycles)
@@ -210,6 +212,7 @@ Terms and the sections that explain them.
 ## M
 
 - MACE: [Using machine-learning potentials](INPUT_MLIP.md#1-choosing-a-model)
+- Marcus theory: [Reactions in detail](REACTION_DETAILS.md#6-electron-transfer-and-marcus-theory)
 - MBAR: [Molecular dynamics](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events)
 - mBJ potential: [Recommended methods](RECOMMENDED_METHODS.md#5-crystals-and-surfaces)
 - Message passing: [Machine-learning potentials](ML_POTENTIALS.md#2-symmetries-to-respect)
@@ -287,6 +290,7 @@ Terms and the sections that explain them.
 - Recommended methods: [Recommended methods](RECOMMENDED_METHODS.md#recommended-methods-by-purpose)
 - Redox potential: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#acidity-and-redox-potentials), [Metal complexes](METAL_COMPLEXES.md#6-redox-potentials)
 - Relativistic effects: [Electronic structure](ELECTRONIC_STRUCTURE.md#9-relativistic-effects)
+- Reorganization energy: [Reactions in detail](REACTION_DETAILS.md#calculating-the-reorganization-energy)
 - Replica exchange: [MD in detail](MD_DETAILS.md#9-free-energy-along-a-coordinate)
 - RMSD, RMSF: [Biomolecules](BIOMOLECULES.md#reading-the-results)
 - Roothaan–Hall equation: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#2-the-hartreefock-equations)
@@ -365,6 +369,7 @@ Terms and the sections that explain them.
 
 ## X
 
+- XPS: [Spectra in detail](SPECTRA_DETAILS.md#8-xps)
 - xTB: [ORCA, Gaussian and xTB](INPUT_MOLECULE.md#4-xtb-and-crest)
 
 ## Z

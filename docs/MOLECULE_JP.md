@@ -156,7 +156,7 @@
 | 酸化還元電位、p*K*<sub>a</sub> | 溶媒中の自由エネルギー差 | 溶媒和の誤差が大きい。似た化合物の実験値で補正する |
 | 電荷、結合の性質 | 波動関数解析 | 電子の分け方で値が変わる |
 
-赤外、ラマン、NMR、EPR の計算と補正のしかたは、[スペクトルの詳しい説明](SPECTRA_DETAILS_JP.md)にあります。
+赤外、ラマン、NMR、EPR、XPS の計算と補正のしかたは、[スペクトルの詳しい説明](SPECTRA_DETAILS_JP.md)にあります。
 
 波動関数解析は、別のサイトの[波動関数の読み方](https://hiroyokoyama.github.io/moleditpy_qtaim_analyzer/docs/WAVEFUNCTION_ANALYSIS_JP.html)で説明しています。
 

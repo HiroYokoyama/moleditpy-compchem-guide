@@ -2,7 +2,7 @@
 
 [日本語](SPECTRA_DETAILS_JP.md) · [Home](../index.html)
 
-This page explains how to calculate infrared, Raman, NMR and EPR spectra and compare them with experiment. The files of the calculated examples are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_spectra). The standard method for each spectrum is in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md#3-molecules-spectra-and-excited-states).
+This page explains how to calculate infrared, Raman, NMR, EPR and XPS spectra and compare them with experiment. The files of the calculated examples are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_spectra). The standard method for each spectrum is in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md#3-molecules-spectra-and-excited-states).
 
 ## Contents
 
@@ -13,7 +13,8 @@ This page explains how to calculate infrared, Raman, NMR and EPR spectra and com
 - [5. Spin–spin coupling](#5-spinspin-coupling)
 - [6. EPR](#6-epr)
 - [7. UV/Vis spectra](#7-uvvis-spectra)
-- [8. Comparing with experiment](#8-comparing-with-experiment)
+- [8. XPS](#8-xps)
+- [9. Comparing with experiment](#9-comparing-with-experiment)
 - [References](#references)
 
 ## 1. What is calculated
@@ -298,7 +299,42 @@ The line width, the line shape and the microwave frequency are chosen, not calcu
 
 TD-DFT and related methods give excitation energies and oscillator strengths. The errors of the methods and calculated absorption wavelengths of dyes are in [Excited States in Detail](EXCITED_DETAILS.md#11-differences-between-methods).
 
-## 8. Comparing with experiment
+## 8. XPS
+
+XPS removes core electrons with X-rays and measures their ionization energies (binding energies). Atoms of the same element give different values depending on their neighbors, which is called the chemical shift. The C 1s value is larger for a carbon bonded to atoms that attract electrons. There are two main ways to calculate it.
+
+- **Orbital energies**: the energy of the core orbital with the sign changed. One calculation gives the values of all atoms. The response of the remaining electrons after the ionization (relaxation) is not included
+- **ΔSCF**: an SCF calculation of the state with one core electron removed, and the difference of its total energy from that of the neutral molecule. Relaxation is included. Each atom needs its own calculation
+
+The example is the four carbons of ethyl trifluoroacetate. The structure was optimized with r²SCAN-3c. The experimental values are vertical ionization energies measured in the gas phase [15, 16].
+
+![C 1s of ethyl trifluoroacetate](../img/esca.png)
+
+Figure 8. C 1s spectrum of ethyl trifluoroacetate. Blue is ΔSCF (PBE0), and the dashed orange lines are the experimental positions. The carbons are in the same order from the left as in the picture of the molecule. The line width (0.7 eV) is chosen.
+
+| Method | CH₃ (eV) | OCH₂, shift | C=O, shift | CF₃, shift |
+| :--- | ---: | ---: | ---: | ---: |
+| Orbital energies, HF | 305.84 | 1.96 | 4.88 | 7.79 |
+| Orbital energies, PBE0 | 278.52 | 1.81 | 4.02 | 6.86 |
+| Orbital energies, B3LYP | 277.11 | 1.80 | 4.06 | 6.92 |
+| ΔSCF, PBE0 | 290.75 | 1.66 | 4.20 | 7.27 |
+| Experiment [15, 16] | 291.47 | 1.72 | 4.33 | 7.46 |
+
+The shifts are differences from the CH₃ carbon in eV.
+
+- The orbital energies themselves are more than 10 eV from experiment: too large with HF, too small with PBE0 and B3LYP. The differences between the carbons agree with experiment within 0.6 eV for every method
+- With ΔSCF, the values themselves agree with experiment within 1 eV
+- In a ΔSCF calculation, check that the core hole is on the intended atom, for example from the spin density. With equivalent atoms, the hole can spread over several of them
+- Core orbitals contract when an electron is removed, so use a basis set that lets the core change freely. For ΔSCF in the table, def2-TZVP was decontracted. The orbital energies in the table are from def2-TZVP as it is
+- Include relativistic effects for the core levels of heavy elements
+
+Values measured on solids are usually given relative to the Fermi level. They differ from values calculated for molecules, which are relative to the vacuum level, by the work function. Charging of the sample adds a further shift, so compare the differences within one sample, not the values themselves.
+
+X-ray absorption (XAS) measures the energy that lifts a core electron to an empty orbital. TD-DFT for excitations from the core gives energies that are much too low with common functionals. Shift the whole spectrum by a constant to match experiment, then compare the spacing and the intensities of the peaks. ΔSCF values are not systematically too low [17].
+
+The files of this example are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_xps).
+
+## 9. Comparing with experiment
 
 1. Search for conformers and keep all that contribute more than a few percent
 2. Optimize the structures and check that there are no imaginary frequencies
@@ -315,8 +351,9 @@ If there are several candidate structures, calculate all of them with the same m
 | ¹H and ¹³C shifts | PBE0/pcSseg-2, GIAO, CPCM, corrected with a straight line |
 | Spin–spin coupling | PBE0/pcJ-2 |
 | EPR | B3LYP/EPR-III |
+| XPS | ΔSCF, PBE0/def2-TZVP (decontracted) |
 
-In ORCA, frequencies are requested with `Freq`, shieldings with `NMR`, and couplings and EPR with `%eprnmr`. All inputs are in the example folder.
+In ORCA, frequencies are requested with `Freq`, shieldings with `NMR`, couplings and EPR with `%eprnmr`, and core ionization with `DeltaSCF` and `%scf IonizeAlpha`. All inputs are in the example folder.
 
 ## References
 
@@ -334,3 +371,6 @@ In ORCA, frequencies are requested with `Freq`, shieldings with `NMR`, and coupl
 12. M. Karplus, *J. Chem. Phys.* **1959**, *30*, 11–15. [doi:10.1063/1.1729860](https://doi.org/10.1063/1.1729860)
 13. F. Neese, *J. Chem. Phys.* **2001**, *115*, 11080–11096. [doi:10.1063/1.1419058](https://doi.org/10.1063/1.1419058)
 14. A. Y. Adam, A. Yachmenev, S. N. Yurchenko, P. Jensen, *J. Chem. Phys.* **2015**, *143*, 244306. [doi:10.1063/1.4938253](https://doi.org/10.1063/1.4938253)
+15. O. Travnikova, K. J. Børve, M. Patanen, J. Söderström, C. Miron, L. J. Sæthre, N. Mårtensson, S. Svensson, *J. Electron Spectrosc. Relat. Phenom.* **2012**, *185*, 191–197. [doi:10.1016/j.elspec.2012.05.009](https://doi.org/10.1016/j.elspec.2012.05.009)
+16. O. Travnikova *et al.*, *J. Phys. Chem. A* **2019**, *123*, 7619–7636. [doi:10.1021/acs.jpca.9b05063](https://doi.org/10.1021/acs.jpca.9b05063)
+17. N. A. Besley, A. T. B. Gilbert, P. M. W. Gill, *J. Chem. Phys.* **2009**, *130*, 124308. [doi:10.1063/1.3092928](https://doi.org/10.1063/1.3092928)

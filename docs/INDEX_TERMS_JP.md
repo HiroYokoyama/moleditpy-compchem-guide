@@ -101,6 +101,7 @@
 - VASP：[QE と VASP](INPUT_PERIODIC_JP.md#3-vasp)
 - VPT2：[スペクトルの詳しい説明](SPECTRA_DETAILS_JP.md#非調和性)
 - WTMAD-2：[汎関数の比較](DFT_COMPARISON_JP.md#1-ベンチマークの見方)
+- XPS：[スペクトルの詳しい説明](SPECTRA_DETAILS_JP.md#8-xps)
 - xTB：[ORCA、Gaussian、xTB](INPUT_MOLECULE_JP.md#4-xtb-と-crest)
 
 ## あ行
@@ -166,6 +167,7 @@
 
 ## さ行
 
+- 再配列エネルギー：[反応の詳しい説明](REACTION_DETAILS_JP.md#再配列エネルギーの計算)
 - サイズ示量性：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#サイズ無矛盾性とサイズ示量性)
 - サイズ無矛盾性：[波動関数法](WAVEFUNCTION_JP.md#途中で打ち切ると)
 - 避けたい組み合わせ：[目的別のおすすめ手法](RECOMMENDED_METHODS_JP.md#7-避けたい組み合わせ)
@@ -240,6 +242,7 @@
 - 電荷の侵入：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#1-静電相互作用)
 - 電荷平衡法：[機械学習ポテンシャルの詳しい説明](ML_DETAILS_JP.md#静電相互作用を加える)
 - Δ 学習：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#7-δ-学習)
+- 電子移動：[反応の詳しい説明](REACTION_DETAILS_JP.md#6-電子移動とマーカス理論)
 - テンソル積：[機械学習ポテンシャルの詳しい説明](ML_DETAILS_JP.md#同変な特徴)
 - 統計誤差：[分子動力学](MOLECULAR_DYNAMICS_JP.md#統計誤差)
 - 動径分布関数：[分子動力学](MOLECULAR_DYNAMICS_JP.md#6-何が求まるか)
@@ -249,6 +252,7 @@
 
 ## な行
 
+- 内殻の結合エネルギー：[スペクトルの詳しい説明](SPECTRA_DETAILS_JP.md#8-xps)
 - 内殻の相関：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#内殻電子)
 - 熱力学サイクル：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#酸性度と酸化還元電位)
 - 熱力学的積分：[MD の詳しい説明](MD_DETAILS_JP.md#熱力学的積分)
@@ -302,6 +306,7 @@
 
 ## ま行
 
+- マーカス理論：[反応の詳しい説明](REACTION_DETAILS_JP.md#6-電子移動とマーカス理論)
 - 密度行列：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#8-密度行列と-casscf)
 - 密度フィッティング（RI）：[DFT の詳しい説明](DFT_DETAILS_JP.md#密度フィッティング)
 - メタダイナミクス：[分子動力学](MOLECULAR_DYNAMICS_JP.md#7-自由エネルギーとまれな現象)

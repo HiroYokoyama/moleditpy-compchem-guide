@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES, OUT = ROOT / "examples", ROOT / "img"
 FONT = str(Path(matplotlib.get_data_path()) / "fonts" / "ttf" / "DejaVuSans.ttf")
 INK = (15, 23, 42)
-RADII = {"H": 0.31, "C": 0.76, "N": 0.71, "O": 0.66, "S": 1.05, "Cl": 1.02, "Si": 1.15, "Fe": 1.5, "Co": 1.5, "Cu": 0.1}
+RADII = {"H": 0.31, "C": 0.76, "N": 0.71, "F": 0.57, "O": 0.66, "S": 1.05, "Cl": 1.02, "Si": 1.15, "Fe": 1.5, "Co": 1.5, "Cu": 0.1}
 PLUGINS = ("moleditpy_orca_result_analyzer_plugin/orca_result_analyzer", "moleditpy_cif_viewer/cif_viewer", "moleditpy_slab_builder/slab_builder", "moleditpy_igmh_analyzer/igmh_analyzer", *(f"moleditpy_{p}_analyzer/{p}_analyzer" for p in ("qtaim", "fukui", "esp", "elf")), "moleditpy_orca_nics_analyzer/orca_nics_analyzer")
 norm = np.linalg.norm
 app = window = None
@@ -512,6 +512,22 @@ def elf():
     save("elf_surfaces.png", [row], 60)
 
 
+def esca():
+    """Ethyl trifluoroacetate with its four carbons marked; the spectrum below is drawn by figures.xps()."""
+    atoms = read_xyz("orca_xps/structure.xyz")
+    x = np.array([a[1] for a in atoms])
+    axis = x[5] - x[0]
+    normal = np.linalg.svd(x[[0, 1, 2, 3, 5]] - x[[0, 1, 2, 3, 5]].mean(0))[2][2]
+    center = (x.max(0) + x.min(0)) / 2
+    up = np.cross(normal, axis)
+    up *= np.sign(up @ (x[4] - x[3])) / norm(up)
+    right = axis / norm(axis)
+    view = np.cross(right, up)
+    image, s = draw(atoms, -view, up, 3.0, center=center, style="ball_and_stick")
+    image.save(OUT / "esca_molecule.png", optimize=True)
+    print("esca_molecule.png", image.size, s)
+
+
 def nics():
     """NICSzz above four rings by ORCA NICS Analyzer, from examples/orca_analysis/nics_*.out."""
     limit, scale, font = 60, 62, ImageFont.truetype(FONT, 21)
@@ -597,7 +613,7 @@ def ethane():
     save("ethane_conformers.png", [row], 100, 900)
 
 
-PICTURES = {f.__name__: f for f in (complexes, sn2, hydrogen_transfer, clusters, small_molecules, formaldehyde_modes, crystals, slab, base_pairs, qtaim, esp, elf, nics, fukui, ethane)}
+PICTURES = {f.__name__: f for f in (complexes, sn2, hydrogen_transfer, clusters, small_molecules, formaldehyde_modes, crystals, slab, base_pairs, qtaim, esp, elf, esca, nics, fukui, ethane)}
 
 if __name__ == "__main__":
     start()
