@@ -288,6 +288,9 @@ The ADC(2) and EOM-CCSD values, for the same structures and basis set, are as fo
 | Butadiene | π→π\* | 6.22 | 5.83 | 6.63 | 6.12 | 6.35 |
 | Cyclopentadiene | π→π\* | 5.54 | 5.18 | 5.56 | 5.49 | 5.67 |
 | Pyridine | π→π\* | 5.13 | 5.58 | 5.37 | — | 5.29 |
+| Pyridine | π→π\* | 6.63 | 6.42 | 6.48 | — | 6.71 |
+| Benzene | π→π\* | 5.04 | 5.50 | 5.19 | — | 5.20 |
+| Benzene | π→π\* | 6.43 | 6.20 | 6.13 | — | 6.50 |
 | Formaldehyde | Rydberg 3s | 7.22 | 7.10 | — | 6.50 | 7.23 |
 | Acetone | Rydberg 3s | 6.48 | 6.72 | — | 5.87 | 6.59 |
 | Ethylene | Rydberg 3s | 7.37 | 7.17 | — | 7.34 | 7.42 |
@@ -299,7 +302,7 @@ A dash marks a state that was not calculated.
 
 </details>
 
-- EOM-CCSD is 0.01–0.24 eV too high for every state, so its errors all have the same sign. The mean error is 0.10 eV
+- EOM-CCSD is 0.01–0.24 eV too high for every state, so its errors all have the same sign. The mean error is 0.10 eV. Even for the π→π\* states, which are difficult for TD-DFT, it is 0.07–0.16 eV
 - ADC(2) is too low for every state: by 0.04–0.20 eV for the n→π\* and π→π\* states, and by 0.03–0.06 eV for the Rydberg states of the hydrocarbons
 - For the Rydberg states of formaldehyde and acetone, ADC(2) is 0.6–0.7 eV too low. These are excitations from the lone pair of oxygen to 3s, and EOM-CCSD agrees within about 0.1 eV
 
