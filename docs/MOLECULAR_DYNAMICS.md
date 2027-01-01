@@ -177,7 +177,9 @@ $$
 \Delta G = -k_{\mathrm{B}}T \ln \left\langle e^{-(U_1-U_0)/k_{\mathrm{B}}T} \right\rangle_0
 $$
 
-It does not converge if the two states overlap little. Intermediate states are therefore placed between them and analyzed together, for example with MBAR [9].
+It does not converge if the two states overlap little. Intermediate states are therefore placed between them and analyzed together, often with MBAR (multistate Bennett acceptance ratio) [9]. It combines the results of all the states to give the free-energy differences with the smallest statistical error.
+
+Binding free energies, for example of a drug molecule, can be calculated with the alchemical method. The interactions between the molecule and its surroundings are switched off step by step in the calculation. Doing this both in the protein and in water, and taking the difference of the free energies, gives the strength of binding. The name comes from alchemy, because the method uses changes that do not occur in reality, such as turning one atom into another.
 
 Ordinary MD cannot wait for processes that cross a barrier. At room temperature, crossing a barrier of 10 kcal/mol once takes µs.
 

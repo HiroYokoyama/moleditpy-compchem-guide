@@ -97,6 +97,7 @@
 ## あ行
 
 - 圧力制御（バロスタット）：[MD の詳しい説明](MD_DETAILS_JP.md#圧力制御npt)
+- アルケミカル法：[分子動力学](MOLECULAR_DYNAMICS_JP.md#7-自由エネルギーとまれな現象)
 - アンサンブル：[分子動力学](MOLECULAR_DYNAMICS_JP.md#アンサンブル)
 - アンブレラサンプリング：[MD の詳しい説明](MD_DETAILS_JP.md#9-座標に沿った自由エネルギー)
 - 一般化 Born モデル：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#分子の形の空洞)
