@@ -51,7 +51,7 @@ A harmonic frequency is not the same quantity as a measured fundamental *ν*. Th
 
 ![The six normal modes of formaldehyde](../img/formaldehyde_modes.png)
 
-Figure 1. Normal modes and harmonic frequencies of formaldehyde (B3LYP). The arrows are the displacements of the atoms, scaled so that the largest is 1. Arrows of small displacements are left out.
+Figure 1. Normal modes and harmonic frequencies of formaldehyde (B3LYP). The arrows are the displacements of the atoms, drawn so that the largest has the same length in every mode. Small displacements are hidden inside the atoms.
 
 PBE comes close to experiment because two errors cancel: its harmonic frequencies are too low, and anharmonicity is neglected.
 

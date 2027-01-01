@@ -3,14 +3,16 @@
     python tools/draw_structures.py            draw all pictures
     python tools/draw_structures.py complexes  draw one of them
 
-Needs MoleditPy (pip install moleditpy) and a display. The structures are read
-from examples/. The settings of MoleditPy are not changed: the program runs with
-an empty temporary home folder.
+Needs MoleditPy (pip install moleditpy) and a display. Three pictures are drawn by
+plugins: formaldehyde_modes by ORCA Result Analyzer, crystals by CIF Viewer, slab by
+Slab Builder. Their repositories are expected next to this one; only these pictures
+need them. The structures are read from examples/. The settings of MoleditPy are not
+changed: the program runs with a temporary home folder.
 """
 
 import json
 import os
-import re
+import shutil
 import sys
 import tempfile
 import time
@@ -26,7 +28,7 @@ import numpy as np
 import pyvista as pv
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QApplication, QSplitter
+from PySide6.QtWidgets import QApplication, QMessageBox, QSplitter
 from rdkit import Chem
 from rdkit.Chem import rdDetermineBonds
 from rdkit.Geometry import Point3D
@@ -36,12 +38,18 @@ EXAMPLES, OUT = ROOT / "examples", ROOT / "img"
 FONT = str(Path(matplotlib.get_data_path()) / "fonts" / "ttf" / "DejaVuSans.ttf")
 INK = (15, 23, 42)
 RADII = {"H": 0.31, "C": 0.76, "N": 0.71, "O": 0.66, "S": 1.05, "Cl": 1.02, "Si": 1.15, "Fe": 1.5, "Co": 1.5, "Cu": 0.1}
+PLUGINS = ("moleditpy_orca_result_analyzer_plugin/orca_result_analyzer", "moleditpy_cif_viewer/cif_viewer", "moleditpy_slab_builder/slab_builder")
 norm = np.linalg.norm
 app = window = None
 
 
 def start():
     global app, window
+    for path in PLUGINS:
+        if (ROOT.parent / path).is_dir():
+            shutil.copytree(ROOT.parent / path, HOME / ".moleditpy" / "plugins" / Path(path).name, ignore=shutil.ignore_patterns("settings.json", "__pycache__"))
+    for name in ("warning", "critical", "information", "question"):
+        setattr(QMessageBox, name, staticmethod(lambda *a, **k: QMessageBox.StandardButton.Yes))
     app = QApplication(["moleditpy"])
     from moleditpy.ui.main_window import MainWindow
 
@@ -85,22 +93,6 @@ def read_output(name):
     return atoms_from(block[: next(i for i, line in enumerate(block) if not line.strip())]), text
 
 
-def read_modes(text, n):
-    """Wavenumbers and displacements (modes, atoms, xyz) from an ORCA output."""
-    part = text[text.rindex("VIBRATIONAL FREQUENCIES") :]
-    wavenumbers = [float(x) for x in re.findall(r"^\s+\d+:\s+(-?[\d.]+) cm", part, re.MULTILINE)][: 3 * n]
-    table, columns = np.zeros((3 * n, 3 * n)), []
-    for line in text[text.rindex("NORMAL MODES") :].split("\n")[4:]:
-        f = line.split()
-        if f and all(x.isdigit() for x in f):
-            columns = [int(x) for x in f]
-        elif len(f) > 1 and f[0].isdigit():
-            table[int(f[0]), columns] = [float(x) for x in f[1:]]
-            if int(f[0]) == columns[-1] == 3 * n - 1:
-                break
-    return wavenumbers, table.T.reshape(3 * n, n, 3)
-
-
 def molecule(atoms, partial=()):
     """Single bonds from the distances, without the pairs in `partial`."""
     mol, conf = Chem.RWMol(), Chem.Conformer(len(atoms))
@@ -124,7 +116,7 @@ def molecule(atoms, partial=()):
 
 
 # ---- drawing
-def draw(atoms, direction, up, half_height, center=None, partial=(), mol=None, arrows=None, box=(), style="ball_and_stick"):
+def draw(atoms, direction, up, half_height, center=None, partial=(), mol=None, style="ball_and_stick"):
     """One picture, cropped; `partial` pairs are dashed. Returns (image, pixels per angstrom)."""
     view = window.view_3d_manager
     view.set_3d_style(style)
@@ -138,13 +130,13 @@ def draw(atoms, direction, up, half_height, center=None, partial=(), mol=None, a
         a, b = atoms[i][1], atoms[j][1]
         for k in range(0, 14, 2):
             p.add_mesh(pv.Cylinder(center=a + (b - a) * (k + 0.5) / 14, direction=b - a, radius=0.055, height=norm(b - a) / 14), color="#808080", name=f"dash{i}_{j}_{k}")
-    for i, v in enumerate([] if arrows is None else arrows):
-        size = norm(v)
-        if size > 0.25:  # in front of the atoms, so that arrows pointing inward stay visible
-            p.add_mesh(pv.Arrow(start=atoms[i][1] + 1.2 * direction, direction=v, scale=size, shaft_radius=0.045 / size, tip_radius=0.12 / size, tip_length=min(0.5, 0.3 / size)), color="#E07B1F", name=f"arrow{i}")
-    for i, (a, b) in enumerate(box):
-        p.add_mesh(pv.Line(a, b), color="#334155", line_width=3, name=f"edge{i}")
-    camera = p.camera
+    return shoot(direction, up, half_height, center)
+
+
+def shoot(direction, up, half_height, center, crop=True):
+    """A picture of what the 3D view shows. Returns (image, pixels per angstrom)."""
+    p = window.view_3d_manager.plotter
+    camera, direction = p.camera, np.array(direction, float) / norm(direction)
     camera.parallel_projection = True
     camera.focal_point, camera.position, camera.up, camera.parallel_scale = center, center + 60 * direction, up, half_height
     p.renderer.ResetCameraClippingRange()
@@ -152,7 +144,28 @@ def draw(atoms, direction, up, half_height, center=None, partial=(), mol=None, a
     pump(0.2)
     image = Image.fromarray(p.screenshot(return_img=True, scale=2)).convert("RGB")
     scale = image.height / (2 * half_height)
-    return image.crop(ImageChops.difference(image, Image.new("RGB", image.size, "white")).getbbox()), scale
+    return image.crop(ImageChops.difference(image, Image.new("RGB", image.size, "white")).getbbox()) if crop else image, scale
+
+
+# ---- plugins
+def open_with_plugin(path):
+    """Open the file as File > Open does, with the plugin that handles its type."""
+    window.state_manager.has_unsaved_changes = False
+    window.view_3d_manager.set_3d_style("ball_and_stick")
+    window.plugin_manager.file_openers[Path(path).suffix][0]["callback"](str(path))
+    pump(1.5)
+
+
+def widget(name):
+    return [w for w in app.allWidgets() if type(w).__name__ == name][-1]
+
+
+def write_cif(element, a, sites):
+    path = HOME / f"{element}.cif"
+    cell = "".join(f"_cell_length_{x} {a}\n" for x in "abc") + "".join(f"_cell_angle_{x} 90\n" for x in ("alpha", "beta", "gamma"))
+    loop = "loop_\n_atom_site_label\n_atom_site_type_symbol\n" + "".join(f"_atom_site_fract_{x}\n" for x in "xyz")
+    path.write_text(f"data_{element}\n_symmetry_space_group_name_H-M 'P 1'\n{cell}{loop}" + "".join(f"{element}{i} {element} {x} {y} {z}\n" for i, (x, y, z) in enumerate(sites, 1)))
+    return path
 
 
 def save(name, rows, scale, width=1480, gap=26, size=28):
@@ -268,66 +281,102 @@ def small_molecules():
 
 
 def formaldehyde_modes():
-    atoms, text = read_output("orca_spectra/ir/formaldehyde_B3LYP.out")
-    wavenumbers, modes = read_modes(text, len(atoms))
-    c, o = (next(i for i, a in enumerate(atoms) if a[0] == e) for e in "CO")
-    h = [i for i, a in enumerate(atoms) if a[0] == "H"]
-    up = (atoms[o][1] - atoms[c][1]) / norm(atoms[o][1] - atoms[c][1])
-    across = atoms[h[0]][1] - atoms[h[1]][1]
-    across /= norm(across)
+    """The arrows are drawn by ORCA Result Analyzer."""
+    open_with_plugin(EXAMPLES / "orca_spectra/ir/formaldehyde_B3LYP.out")
+    analyzer = widget("OrcaResultAnalyzerDialog")
+    analyzer.show_freq()
+    dialog, settings = analyzer.freq_dlg, window.init_manager.settings
+    before = dict(settings)
+    settings.update(ball_stick_atom_scale=0.6, ball_stick_bond_radius=0.03)  # room for the arrows
+    dialog.chk_vector.setChecked(True)
+    mol = window.current_mol
+    x, elements = mol.GetConformer().GetPositions(), [a.GetSymbol() for a in mol.GetAtoms()]
+    c, o = x[elements.index("C")], x[elements.index("O")]
+    h = x[[i for i, e in enumerate(elements) if e == "H"]]
+    up, across = (o - c) / norm(o - c), (h[0] - h[1]) / norm(h[0] - h[1])
     front = np.cross(up, across)
-    mol = Chem.RWMol(molecule(atoms))
-    mol.GetBondBetweenAtoms(c, o).SetBondType(Chem.BondType.DOUBLE)
     row = []
-    for k, text in zip(range(6, 12), ("CH₂ out of plane", "CH₂ rock", "CH₂ scissors", "C=O stretch", "CH symmetric\nstretch", "CH antisymmetric\nstretch")):
-        v = modes[k] / norm(modes[k], axis=1).max()
-        if sum(v[i] @ (atoms[c][1] - atoms[i][1]) for i in h) > 0:
-            v = -v
-        direction = front + 1.3 * across + 0.3 * up if k == 6 else front + 0.3 * up
-        row.append((draw(atoms, direction, up, 2.6, mol=mol.GetMol(), arrows=v), f"{text}\n{wavenumbers[k]:.0f} cm⁻¹"))
-    save("formaldehyde_modes.png", [row[:3], row[3:]], 84, size=26)
-
-
-def box_edges(a, b, c, origin=0):
-    corners = [(i, origin + i[0] * np.array(a) + i[1] * np.array(b) + i[2] * np.array(c)) for i in np.ndindex(2, 2, 2)]
-    return [(p, q) for i, p in corners for j, q in corners if i < j and sum(abs(x - y) for x, y in zip(i, j)) == 1]
+    for k, text in enumerate(("CH₂ out of plane", "CH₂ rock", "CH₂ scissors", "C=O stretch", "CH symmetric\nstretch", "CH antisymmetric\nstretch")):
+        item = dialog.tree.topLevelItem(k)
+        mode = dialog.frequencies[int(item.text(0))]
+        dialog.spin_vec_scale.setValue(0.85 / norm(mode["vector"], axis=1).max())
+        dialog.tree.setCurrentItem(item)
+        pump(0.3)
+        direction = front + 1.3 * across + 0.3 * up if k == 0 else front + 0.3 * up
+        row.append((shoot(direction, up, 2.6, (x.max(0) + x.min(0)) / 2), f"{text}\n{float(item.text(1)):.0f} cm⁻¹"))
+    dialog.close()
+    analyzer.close()
+    settings.clear()
+    settings.update(before)
+    save("formaldehyde_modes.png", [row[:3], row[3:]], 100, size=26)
 
 
 def crystals():
+    """Drawn by CIF Viewer. 1.01 cells per axis, so that the atoms on all faces are shown."""
     face_centered = [(0, 0, 0), (0, 0.5, 0.5), (0.5, 0, 0.5), (0.5, 0.5, 0)]
     diamond = face_centered + [tuple((np.array(p) + 0.25) % 1) for p in face_centered]
     row = []
     for element, a, basis, text in (("Si", 5.47, diamond, "silicon (diamond structure)"), ("Cu", 3.615, face_centered, "copper (fcc)")):
-        sites = [np.array(p) + s for p in basis for s in np.ndindex(2, 2, 2)]
-        atoms = [(element, p * a) for p in sites if p.max() < 1.001]
-        row.append((draw(atoms, (1, 0.42, 0.3), (0, 0, 1), 4.8, box=box_edges(*(np.eye(3) * a))), text))
+        open_with_plugin(write_cif(element, a, basis))
+        panel = widget("CifViewerWidget")
+        panel._set_button_color(panel.color_cell_edges, "#334155")
+        panel.show_bonds.setChecked(element == "Si")
+        panel.keep_connected.setChecked(False)
+        panel.show_axes.setChecked(False)
+        panel.axis_width.setValue(5)
+        panel.set_supercell_preset(1.01)
+        pump(2)
+        row.append((shoot((1, 0.42, 0.3), (0, 0, 1), 4.8, np.full(3, a / 2)), text))
+    panel.parent().hide()
     save("crystal_cells.png", [row], 60, 1100)
 
 
 def slab():
-    a = 3.615 / 2**0.5
-    step = 3.615 / 3**0.5
-    a1, a2 = np.array([a, 0, 0]), np.array([a / 2, a * 3**0.5 / 2, 0])
-    atoms = [("Cu", (i + layer % 3 / 3) * a1 + (j + layer % 3 / 3) * a2 + np.array([0, 0, layer * step])) for layer in range(5) for i in range(3) for j in range(3)]
-    look, up = (0.35, -1, 0), (0, 0, 1)  # from the side, so that heights in the picture are heights in the cell
-    picture, scale = draw(atoms, look, up, 14, style="cpk")
-    radius = (picture.height / scale - 4 * step) / 2
-    high = 4 * step + 2 * radius + 15
-    corner = -0.3 * (a1 + a2) - np.array([0, 0, radius])
-    middle = corner + (3 * a1 + 3 * a2 + np.array([0, 0, high])) / 2
-    picture, scale = draw(atoms, look, up, 14, middle, box=box_edges(3 * a1, 3 * a2, (0, 0, high), corner), style="cpk")
-    f = 840 / picture.height
-    picture = picture.resize((round(picture.width * f), 840), Image.LANCZOS)
-    page, left = Image.new("RGB", (1480, 880), "white"), 400
-    page.paste(picture, (left, 20))
+    """Made and drawn by Slab Builder."""
+    face_centered = [(0, 0, 0), (0, 0.5, 0.5), (0.5, 0, 0.5), (0.5, 0.5, 0)]
+    window.view_3d_manager.set_3d_style("cpk")
+    next(m for m in list(sys.modules.values()) if getattr(m, "PLUGIN_NAME", "") == "Slab Builder" and hasattr(m, "run")).run(window)
+    builder = widget("SlabBuilderDialog")
+    builder.load_cif_path(str(write_cif("Cu", 3.615, face_centered)))
+    builder.primitive_check.setChecked(True)
+    for spin, value in zip([*builder.miller_spins, builder.layers_spin, *builder.repeat_spins], (1, 1, 1, 5, 3, 3, 1)):
+        spin.setValue(value)
+    step, vacuum = 3.615 / 3**0.5, 15
+    for _ in range(2):
+        builder.vacuum_spin.setValue(vacuum)
+        builder.preview_in_3d()
+        pump(0.5)
+        plotter = window.view_3d_manager.plotter
+        for name, actor in list(plotter.actors.items()):
+            if "cell" in name and "label" in name.lower():
+                plotter.remove_actor(name)
+            elif "cell" in name:
+                actor.prop.color = "#334155"
+        cell = np.array(builder.build_slab().lattice)
+        up, along, height = cell[2] / norm(cell[2]), cell[0] / norm(cell[0]), norm(cell[2])
+        # from the side, so that heights in the picture are heights in the cell
+        picture, scale = shoot(0.35 * along - np.cross(up, along), up, 15, cell.sum(0) / 2, crop=False)
+        red, _, blue = (np.array(band, int) for band in picture.split())
+        half = (picture.height / 2 - np.nonzero(((red > 60) & (red > 2 * blue)).sum(1) > 40)[0][0]) / scale
+        vacuum = 15 + 2 * (half - 2 * step) - step  # 15 angstrom between the surfaces of the atoms
+    builder.close()
+    left, _, right, _ = ImageChops.difference(picture, Image.new("RGB", picture.size, "white")).getbbox()
+    margin = 24
+    middle, top = picture.height / 2, height / 2 * scale
+    picture = picture.crop((left, round(middle - top) - margin, right, round(middle + top) + margin))
+    f = 900 / picture.height
+    picture = picture.resize((round(picture.width * f), 900), Image.LANCZOS)
+    page, left = Image.new("RGB", (1480, 900), "white"), 400
+    page.paste(picture, (left, 0))
     pen, font, x = ImageDraw.Draw(page), ImageFont.truetype(FONT, 30), left + picture.width + 30
-    surface = 860 - (4 * step + 2 * radius) * scale * f
-    for y0, y1, text in ((21, surface, "vacuum\n(15 Å)"), (surface, 859, "slab\n(5 layers)")):
+    marks = [450 + y * f for y in (-top, -half * scale, half * scale, top)]
+    for y0, y1, text in zip(marks, marks[1:], ("vacuum\n(7.5 Å)", "slab\n(5 layers)", "vacuum\n(7.5 Å)")):
         pen.line((x, y0, x, y1), fill=INK, width=3)
         for y in (y0, y1):
             pen.line((x - 10, y, x + 10, y), fill=INK, width=3)
         pen.multiline_text((x + 26, (y0 + y1) / 2), text, font=font, fill=INK, anchor="lm")
     page.save(OUT / "slab_model.png", optimize=True)
+    print("slab_model.png", f"cell {height:.2f}, slab {2 * half:.2f}")
 
 
 def ethane():
