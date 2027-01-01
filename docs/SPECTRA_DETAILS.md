@@ -112,7 +112,28 @@ Figure 2. Infrared spectrum of ethyl acetate, calculated with r²SCAN-3c. The ba
 
 ### Isotopes
 
-The Hessian does not depend on the atomic masses. The frequencies of another isotope follow from the same Hessian with different masses. In a diatomic molecule *ω* is inversely proportional to the square root of the reduced mass, so replacing O–H by O–D multiplies the stretching frequency by 0.73. This helps to confirm an assignment. Effects on other quantities are listed in [What an isotope changes](REACTION_DETAILS.md#what-an-isotope-changes).
+The Hessian does not depend on the atomic masses. The frequencies of another isotope follow from the same Hessian with different masses. In a diatomic molecule *ω* is inversely proportional to the square root of the reduced mass, so replacing O–H by O–D multiplies the stretching frequency by 0.73. This helps to confirm an assignment.
+
+![Infrared spectra of methane isotopologues](../img/methane_isotopes_ir.png)
+
+Figure 3. Infrared spectra of methane as H is replaced by D step by step (*ω*B97X-D3/def2-TZVPD, harmonic). All five come from the same Hessian and dipole derivatives. The width was added for display.
+
+| Vibration of methane | CH₄ calc. | CD₄ calc. | Ratio | CH₄ exp. | CD₄ exp. | Ratio |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Stretch (infrared active) | 3176 | 2352 | 0.741 | 3019 | 2259 | 0.748 |
+| Bend (infrared active) | 1340 | 1013 | 0.756 | 1306 | 996 | 0.763 |
+| Totally symmetric stretch (Raman) | 3055 | 2161 | 0.707 | 2917 | 2109 | 0.723 |
+
+Values are in cm⁻¹. The experimental ones are from NIST ([CH₄](https://webbook.nist.gov/cgi/cbook.cgi?ID=C74828&Mask=800), [CD₄](https://webbook.nist.gov/cgi/cbook.cgi?ID=C558203&Mask=800)).
+
+- **Only vibrations that move the replaced atom shift much**: in CH₃D the C–H stretch stays at 3176 cm⁻¹, and a C–D stretch appears at 2300 cm⁻¹. Few other bands lie in this region, so it is a useful marker
+- **Ratios agree better than values**: much of the harmonic error is common to H and D. The measured ratio is slightly larger because C–H vibrates with a larger amplitude and is lowered more by anharmonicity
+- **Intensities change too**: the stretch of CD₄ has 0.43 times the intensity of CH₄. The dipole derivatives are the same, but heavier atoms move less
+- **Lower symmetry gives more bands**: the totally symmetric stretch of CH₄ is absent in the infrared, but the corresponding mode of CH₃D appears at 3090 cm⁻¹
+
+For ¹³C, ¹⁵N and ¹⁸O the ratio of masses is close to 1, and the shifts are small. The stretch of methane falls by about 10 cm⁻¹ with ¹³C. This is smaller than the error of the method, so compare the size of the shift with experiment and not the frequency itself.
+
+The values in the figure can be calculated with [`ir_isotopes.py`](https://github.com/HiroYokoyama/moleditpy-compchem-guide/blob/main/examples/orca_ch4_oh/ir_isotopes.py). Effects on other quantities are listed in [What an isotope changes](REACTION_DETAILS.md#what-an-isotope-changes).
 
 ## 3. Raman spectra
 
@@ -197,7 +218,7 @@ The mean absolute error falls from 7.4 to 1.1 ppm.
 
 ![Differences between calculated and measured chemical shifts](../img/nmr_errors.png)
 
-Figure 3. Errors of the ¹³C chemical shifts with PBE0/pcSseg-2. Circles are referenced to TMS, and squares are corrected with the straight line.
+Figure 4. Errors of the ¹³C chemical shifts with PBE0/pcSseg-2. Circles are referenced to TMS, and squares are corrected with the straight line.
 
 The line has to be determined for each combination of method, basis set, optimization and solvent.
 
@@ -219,7 +240,7 @@ $$
 
 ![Coupling constant of ethane against the dihedral angle](../img/karplus.png)
 
-Figure 4. ³*J*<sub>HH</sub> of ethane (B3LYP/pcJ-2). The points are calculated, and the line is the equation with *A* = 16.5, *B* = −0.9 and *C* = 0.5 Hz.
+Figure 5. ³*J*<sub>HH</sub> of ethane (B3LYP/pcJ-2). The points are calculated, and the line is the equation with *A* = 16.5, *B* = −0.9 and *C* = 0.5 Hz.
 
 It is below 1 Hz near 90° and largest at 180°. *J* therefore reveals conformation and stereochemistry. Substituents change *A*, *B* and *C*.
 
@@ -235,7 +256,7 @@ Ethyl acetate calculated with PBE0/pcJ-2 gives:
 
 ![Calculated 1H NMR spectrum of ethyl acetate](../img/ethyl_acetate_nmr.png)
 
-Figure 5. ¹H NMR spectrum of ethyl acetate drawn from the calculated *δ* and *J* (400 MHz). Drawn with [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer).
+Figure 6. ¹H NMR spectrum of ethyl acetate drawn from the calculated *δ* and *J* (400 MHz). Drawn with [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer).
 
 ## 6. EPR
 
@@ -287,11 +308,11 @@ Figures 6 and 7 show spectra drawn from the calculated *g* and *a*. Three equiva
 
 ![Window with the EPR spectrum of the methyl radical](../img/epr_methyl.png)
 
-Figure 6. EPR spectrum of the methyl radical (B3LYP/EPR-III, 9.5 GHz), shown by opening the output in [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer). The red lines are the positions and relative intensities from the calculated values, and the blue curve gives them a width.
+Figure 7. EPR spectrum of the methyl radical (B3LYP/EPR-III, 9.5 GHz), shown by opening the output in [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer). The red lines are the positions and relative intensities from the calculated values, and the blue curve gives them a width.
 
 ![EPR spectrum of the semiquinone](../img/epr_semiquinone.png)
 
-Figure 7. EPR spectrum of the *p*-benzosemiquinone anion, calculated and drawn as in Figure 6.
+Figure 8. EPR spectrum of the *p*-benzosemiquinone anion, calculated and drawn as in Figure 7.
 
 The line width, the line shape and the microwave frequency are chosen, not calculated.
 
@@ -310,7 +331,7 @@ The example is the four carbons of ethyl trifluoroacetate. The structure was opt
 
 ![C 1s of ethyl trifluoroacetate](../img/esca.png)
 
-Figure 8. C 1s spectrum of ethyl trifluoroacetate. Blue is ΔSCF (PBE0), and the dashed orange lines are the experimental positions. The carbons are in the same order from the left as in the picture of the molecule. The line width (0.7 eV) is chosen.
+Figure 9. C 1s spectrum of ethyl trifluoroacetate. Blue is ΔSCF (PBE0), and the dashed orange lines are the experimental positions. The carbons are in the same order from the left as in the picture of the molecule. The line width (0.7 eV) is chosen.
 
 | Method | CH₃ (eV) | OCH₂, shift | C=O, shift | CF₃, shift |
 | :--- | ---: | ---: | ---: | ---: |

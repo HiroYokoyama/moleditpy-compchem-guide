@@ -1116,6 +1116,29 @@ def ring_current():
     plt.close(fig)
 
 
+def isotope_ir():
+    """Infrared lines of methane isotopologues from one Hessian (examples/orca_ch4_oh/ir_isotopes.txt)."""
+    table = [l.split(maxsplit=1) for l in open(EXAMPLES / "orca_ch4_oh/ir_isotopes.txt", encoding="utf-8")]
+    label = {"CH4": "CH$_4$", "CH3D": "CH$_3$D", "CH2D2": "CH$_2$D$_2$", "CHD3": "CHD$_3$", "CD4": "CD$_4$"}
+    x = np.linspace(850, 3400, 5101)
+    fig, axes = plt.subplots(5, 1, figsize=(6.4, 5.6), sharex=True, sharey=True)
+    for ax, (name, text) in zip(axes, table):
+        lines = np.array(re.findall(r"(\d+) \(([\d.]+)\)", text), float)
+        ax.fill_between(x, sum(i / (1 + ((x - f) / 12) ** 2) for f, i in lines), color=BLUE, alpha=0.18, lw=0)
+        ax.plot(x, sum(i / (1 + ((x - f) / 12) ** 2) for f, i in lines), color=BLUE, lw=1.3)
+        ax.text(0.5, 0.62, label[name], transform=ax.transAxes, color=INK, fontsize=11, ha="center")
+        ax.set_yticks([])
+        ax.spines[["top", "right", "left"]].set_visible(False)
+    axes[0].text(3176, 72, "C\u2013H stretch", ha="center", color=INK, fontsize=9.5)
+    axes[0].text(2352, 72, "C\u2013D stretch", ha="center", color=INK, fontsize=9.5)
+    axes[0].set_ylim(0, 70)
+    axes[0].set_xlim(3400, 850)
+    axes[-1].set_xlabel("Harmonic wavenumber (cm$^{-1}$)")
+    fig.supylabel("Infrared absorption", fontsize=10, color=INK)
+    fig.tight_layout()
+    fig.savefig(OUT / "methane_isotopes_ir.png", dpi=130)
+
+
 def nmr_errors():
     text = (EXAMPLES / "orca_spectra" / "values.txt").read_text().split("linear_fit")[0]
     rows = [line.split() for line in text.splitlines()[2:] if line.strip()]
@@ -1347,6 +1370,7 @@ if __name__ == "__main__":
     md_methane()
     wavelength_errors()
     ring_current()
+    isotope_ir()
     nmr_errors()
     karplus()
     dye_structures()
