@@ -112,7 +112,7 @@ Figure 2. Infrared spectrum of ethyl acetate, calculated with r²SCAN-3c. The ba
 
 ### Isotopes
 
-The Hessian does not depend on the atomic masses. The frequencies of another isotope follow from the same Hessian with different masses. In a diatomic molecule *ω* is inversely proportional to the square root of the reduced mass, so replacing O–H by O–D multiplies the stretching frequency by 0.73. This helps to confirm an assignment.
+The Hessian does not depend on the atomic masses. The frequencies of another isotope follow from the same Hessian with different masses. In a diatomic molecule *ω* is inversely proportional to the square root of the reduced mass, so replacing O–H by O–D multiplies the stretching frequency by 0.73. This helps to confirm an assignment. Effects on other quantities are listed in [What an isotope changes](REACTION_DETAILS.md#what-an-isotope-changes).
 
 ## 3. Raman spectra
 

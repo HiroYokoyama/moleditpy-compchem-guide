@@ -377,6 +377,57 @@ $$
 
 For HCN → HNC with 1124i cm⁻¹ it is 2.2 at 298.15 K and 1.4 at 500 K. The formula is meant for small corrections. When *κ* is well above 2, the shape of the whole barrier matters, and methods that tunnel along the path are needed.
 
+### What an isotope changes
+
+Isotopes have the same nuclear charge and differ in mass and nuclear spin. In the Born–Oppenheimer approximation the nuclear masses do not enter the electronic Hamiltonian, so every result of the electronic calculation is the same. Differences first appear when the motion of the nuclei is treated.
+
+| Quantity | Changed by an isotope? | Reason |
+| :--- | :--- | :--- |
+| Electronic energy, orbitals, electron density, charges | No | Set only by the nuclear charges and positions |
+| Equilibrium structure, transition state, Hessian | No | They lie on the same energy surface |
+| Frequencies, shapes of the normal modes, zero-point energy | Yes | The Hessian is divided by the masses and diagonalized |
+| Rotational constants, rotational and translational entropy | Yes | Moments of inertia and the molecular mass enter |
+| Equilibrium constants, rates, tunneling | Yes | They depend on the quantities above and on how easily the barrier is penetrated |
+| Bond lengths averaged over vibrations | Slightly | Because of anharmonicity, the average is shorter for a heavier isotope |
+| Coupling constants of NMR and EPR | Yes | Proportional to the gyromagnetic ratio of the nucleus. Replacing H by D divides *J* at the same position by 6.5 |
+| Chemical shift | Slightly | The shielding is set by the structure alone, but the vibrationally averaged structure changes |
+| Structural averages of classical MD | No | In classical statistical mechanics, masses do not enter the distribution of positions |
+| Diffusion and vibrations in classical MD | Yes | Masses enter the equations of motion |
+
+The table puts different masses into the same Hessian of methane (*ω*B97X-D3/def2-TZVPD, 298.15 K, harmonic).
+
+| | CH₄ | ¹³CH₄ | CH₃D | CD₄ |
+| :--- | ---: | ---: | ---: | ---: |
+| Difference in electronic energy (kcal/mol) | 0 | 0 | 0 | 0 |
+| Zero-point energy (kcal/mol) | 28.20 | 28.11 | 26.36 | 20.68 |
+| Totally symmetric stretch (cm⁻¹) | 3055 | 3055 | | 2161 |
+| Entropy (cal mol⁻¹ K⁻¹) | 44.5 | 44.6 | 48.0 | 47.5 |
+
+- The carbon does not move in the totally symmetric stretch, so ¹³C leaves its frequency unchanged. The modes that shift show which atoms move in them
+- Replacing one H by D lowers the zero-point energy by about 1.9 kcal/mol. From ¹²C to ¹³C it is 0.1 kcal/mol: the smaller the ratio of masses, the smaller the effect
+- CH₃D has a larger entropy than CD₄ because its [symmetry number](#the-symmetry-number) falls from 12 to 3
+
+Some differences, such as that between the structures of liquid D₂O and H₂O, do not appear in classical MD. They are quantum effects of the nuclei and are treated with [path-integral MD](MD_DETAILS.md#10-quantum-effects-of-the-nuclei).
+
+That the electronic energy is exactly the same is an approximation. The correction for the motion of the nuclei (diagonal Born–Oppenheimer correction) is largest for hydrogen and is usually around 0.1 kcal/mol or less in relative energies.
+
+**How to calculate**
+
+The electronic calculation does not have to be repeated. Optimize and calculate the Hessian once, then change the masses and redo only the vibrations and thermochemistry.
+
+| Program | Specifying masses |
+| :--- | :--- |
+| ORCA | Write the mass at the end of the coordinate line. After the calculation, edit the masses under `$atoms` in the `.hess` file and read it with `orca_vib` |
+| Gaussian | Write, for example, `H(Iso=2)`. After the calculation, read the checkpoint with `freq=(readfc,readiso)` |
+
+```text
+H   0.000   0.000   1.089   M 2.0141
+```
+
+The default masses differ between programs. ORCA 6.1 uses atomic weights averaged over natural isotopes (C 12.011, Cl 35.453), and Gaussian the mass of the most abundant isotope (¹²C 12.000, ³⁵Cl 34.969). For isotope effects, specify isotopic masses for both species compared.
+
+The table can be calculated with [`isotopologues.py`](https://github.com/HiroYokoyama/moleditpy-compchem-guide/blob/main/examples/orca_ch4_oh/isotopologues.py).
+
 ### Kinetic isotope effect
 
 The electronic energy, and so the Hessian, does not depend on the masses. The effect of deuterium follows from the same calculation with other masses. What remains is a product of ratios of partition functions, as Bigeleisen and Mayer showed for equilibria [15]. An example is CH₄ + OH → CH₃ + H₂O against CD₄ + OH (*ω*B97X-D3/def2-TZVPD, 298.15 K):
