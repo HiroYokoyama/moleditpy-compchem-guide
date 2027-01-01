@@ -117,6 +117,8 @@ Here ⟨*u*²⟩ is the mean square displacement of an atom from its average pos
 
 Several independent runs show the spread better than one long run. The frequency of a change seen only once cannot be determined.
 
+Programs for viewing structures and trajectories are compared on the [software page](SOFTWARE.md#viewing-proteins-and-md).
+
 ### Example: ubiquitin
 
 Ubiquitin (76 residues, PDB 1UBQ [5]) was placed in water with 0.15 mol/L NaCl by the steps above, and run 3 times for 50 ns with different initial velocities.
