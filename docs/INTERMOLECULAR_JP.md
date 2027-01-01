@@ -113,9 +113,7 @@ $$
 
 ![積み重なった塩基対の IGMH](../img/igmh_base_pairs.png)
 
-図 2. 積み重なった 2 組のアデニン・チミン塩基対の相互作用。面の色は sign(*λ*₂)*ρ* です。塩基対の中の、中央が青い円盤が水素結合、上下の塩基の間に広がる緑の面がスタッキングです。
-
-これらの等値面は、MoleditPy のプラグイン [NCI Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NCI%20Analyzer) と [IGMH Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=IGMH%20Analyzer) で `.wfn` や `.wfx` ファイルから計算して表示できます。
+図 2. 積み重なった 2 組のアデニン・チミン塩基対の相互作用。[IGMH Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=IGMH%20Analyzer) で描画（NCI は [NCI Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NCI%20Analyzer)）。面の色は sign(*λ*₂)*ρ* です。塩基対の中の、中央が青い円盤が水素結合、上下の塩基の間に広がる緑の面がスタッキングです。
 
 ## 参考文献
 

@@ -113,9 +113,7 @@ Isosurfaces of NCI and IGMH show where the interactions are. [Reading a Wavefunc
 
 ![IGMH of stacked base pairs](../img/igmh_base_pairs.png)
 
-Figure 2. Interactions in two stacked adenine–thymine base pairs. The color of the surfaces is sign(*λ*₂)*ρ*. The discs between the two bases of a pair, blue in the middle, are hydrogen bonds, and the green surfaces between the upper and lower bases show stacking.
-
-The MoleditPy plugins [NCI Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NCI%20Analyzer) and [IGMH Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=IGMH%20Analyzer) calculate and show these isosurfaces from `.wfn` and `.wfx` files.
+Figure 2. Interactions in two stacked adenine–thymine base pairs, drawn with [IGMH Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=IGMH%20Analyzer) (for NCI: [NCI Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=NCI%20Analyzer)). The color of the surfaces is sign(*λ*₂)*ρ*. The discs between the two bases of a pair, blue in the middle, are hydrogen bonds, and the green surfaces between the upper and lower bases show stacking.
 
 ## References
 

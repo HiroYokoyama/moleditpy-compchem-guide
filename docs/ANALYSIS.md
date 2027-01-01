@@ -103,7 +103,7 @@ QTAIM (atoms in molecules) [5] looks for the points where the gradient of the el
 
 ![Critical points and bond paths of benzene and the water dimer](../img/qtaim_points.png)
 
-*Green: bond critical points. Red: ring critical point. Orange: bond paths. The dashed line of the water dimer is the path of the hydrogen bond, where the density is low.*
+*Green: bond critical points. Red: ring critical point. Orange: bond paths. The dashed line of the water dimer is the path of the hydrogen bond, where the density is low. Drawn with [QTAIM Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=QTAIM%20Analyzer).*
 
 The values at the BCP show the type of bond. All are in atomic units (a.u.).
 
@@ -124,8 +124,6 @@ The values at the BCP show the type of bond. All are in atomic units (a.u.).
 - Ellipticity *ε*: how far the density around the bond leans to one direction. It is large in double bonds because of the *π* electrons, and 0 in single and triple bonds that are symmetric around the axis
 
 A bond path alone does not prove that there is an attraction. Judge it together with energies and distances. Ways to show weak interactions as regions in space are in [Intermolecular forces and solvents](INTERMOLECULAR.md).
-
-The MoleditPy plugin [QTAIM Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=QTAIM%20Analyzer) calculates critical points, bond paths and QTAIM charges from `.wfn` and `.wfx` files.
 
 ## 5. Orbitals: localized orbitals and NBO
 
