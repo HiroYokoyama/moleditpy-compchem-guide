@@ -140,6 +140,7 @@ Terms and the sections that explain them.
 - GGA: [DFT](DFT.md#gga)
 - GIAO: [Spectra in detail](SPECTRA_DETAILS.md#shielding-and-chemical-shift)
 - GMTKN55: [Comparing functionals](DFT_COMPARISON.md#1-what-a-benchmark-measures)
+- GoodVibes: [Reactions in detail](REACTION_DETAILS.md#low-frequencies)
 - Green–Kubo relations: [MD in detail](MD_DETAILS.md#time-correlation-functions)
 - GROMACS: [GROMACS, LAMMPS and OpenMM](INPUT_MD.md#2-gromacs-input)
 - g tensor: [Spectra in detail](SPECTRA_DETAILS.md#6-epr)
@@ -230,7 +231,7 @@ Terms and the sections that explain them.
 - Pair natural orbitals (PNO): [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#7-local-correlation)
 - Parameters of functionals: [DFT](DFT.md#how-the-parameters-are-set)
 - Particle mesh Ewald: [Molecular dynamics](MOLECULAR_DYNAMICS.md#3-periodic-boundaries-and-long-range-forces)
-- Partition function: [Reactions in detail](REACTION_DETAILS.md#3-from-vibrations-to-free-energy)
+- Partition function: [Reactions in detail](REACTION_DETAILS.md#the-partition-function)
 - Path integral MD: [MD in detail](MD_DETAILS.md#10-quantum-effects-of-the-nuclei)
 - PAW: [Periodic systems: details](PERIODIC_DETAILS.md#pseudopotentials-and-paw)
 - PBEsol: [Recommended methods](RECOMMENDED_METHODS.md#5-crystals-and-surfaces)
@@ -253,7 +254,7 @@ Terms and the sections that explain them.
 
 - QM/MM: [Molecular dynamics](MOLECULAR_DYNAMICS.md#9-qmmm), [Biomolecules](BIOMOLECULES.md#8-enzyme-reactions)
 - Quantum ESPRESSO: [QE and VASP](INPUT_PERIODIC.md#2-quantum-espresso)
-- quasi-RRHO: [Molecules](MOLECULE.md#5-kinds-of-energy)
+- quasi-RRHO: [Reactions in detail](REACTION_DETAILS.md#low-frequencies)
 
 ## R
 
@@ -294,14 +295,14 @@ Terms and the sections that explain them.
 - Spin–spin coupling: [Spectra in detail](SPECTRA_DETAILS.md#5-spinspin-coupling)
 - Spin states: [Metal complexes](METAL_COMPLEXES.md#5-energies-of-spin-states)
 - Stacking: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#hydrogen-bonds-and-stacking)
-- Standard state: [Molecules](MOLECULE.md#5-kinds-of-energy)
+- Standard state: [Reactions in detail](REACTION_DETAILS.md#standard-state)
 - Static correlation: [Electronic structure](ELECTRONIC_STRUCTURE.md#2-hartreefock)
 - Statistical error: [Molecular dynamics](MOLECULAR_DYNAMICS.md#statistical-error)
 - STO: [Electronic structure](ELECTRONIC_STRUCTURE.md#sto-and-gto)
 - Structure factor: [MD in detail](MD_DETAILS.md#structure)
 - Surfaces: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
 - Symmetry functions: [Machine-learning potentials in detail](ML_DETAILS.md#symmetry-functions)
-- Symmetry number: [Reactions in detail](REACTION_DETAILS.md#3-from-vibrations-to-free-energy)
+- Symmetry number: [Reactions in detail](REACTION_DETAILS.md#the-symmetry-number)
 
 ## T
 

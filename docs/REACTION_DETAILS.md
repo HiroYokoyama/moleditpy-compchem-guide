@@ -76,37 +76,105 @@ In the gas phase, this S<sub>N</sub>2 reaction first forms a complex, 10.4 kcal/
 
 ## 3. From vibrations to free energy
 
-Statistical mechanics gives the free energy from the partition function *q* of 1 molecule, which counts the states that can be reached at the temperature *T*:
+The energy *E* of a quantum chemical calculation belongs to nuclei at rest. The free energy *G*, which is compared with experiment, also contains the zero-point vibration and the motion of the molecules at the temperature *T*.
+
+Statistical mechanics gives the free energy from the partition function *q* of 1 molecule, which counts the states that can be reached at the temperature *T*. The more states, the lower *G*:
 
 $$
 G = E + E_{\mathrm{ZPE}} - RT\,\ln\frac{q_{\mathrm{trans}}\,q_{\mathrm{rot}}\,q_{\mathrm{vib}}\,q_{\mathrm{el}}}{N_{\mathrm{A}}}, \qquad E_{\mathrm{ZPE}} = \frac{1}{2}\sum_k hc\,\tilde{\nu}_k
 $$
 
-The parts come from an ideal gas, a rigid rotor and harmonic oscillators (RRHO):
+The division by *N*<sub>A</sub> is there because the equal molecules of 1 mol cannot be told apart. *G* from this formula is the same as *H* − *TS*.
+
+### The partition function
+
+The 4 parts are taken as independent, and come from an ideal gas, a rigid rotor and harmonic oscillators (RRHO):
 
 $$
 q_{\mathrm{trans}} = \left(\frac{2\pi m k_{\mathrm{B}}T}{h^2}\right)^{3/2}V_{\mathrm{m}}, \qquad q_{\mathrm{rot}} = \frac{\sqrt{\pi}}{\sigma}\left(\frac{8\pi^2 k_{\mathrm{B}}T}{h^2}\right)^{3/2}\sqrt{I_A I_B I_C}, \qquad q_{\mathrm{vib}} = \prod_k\frac{1}{1-e^{-hc\tilde{\nu}_k/k_{\mathrm{B}}T}}
 $$
 
-*V*<sub>m</sub> is the molar volume of the standard state, *I* the moments of inertia and *σ* the symmetry number. *q*<sub>el</sub> is the number of electronic states of the lowest energy, for example 2 for a doublet.
+*V*<sub>m</sub> is the molar volume of the standard state, *m* the mass of the molecule, *I* the moments of inertia and *σ* the symmetry number. This *q*<sub>rot</sub> is for molecules that are not linear. *q*<sub>vib</sub> counts from the lowest vibrational state. The zero-point energy is added separately as *E*<sub>ZPE</sub> and is not part of it.
 
-- The mode with the imaginary frequency of a transition state is left out
-- *σ* counts the rotations that exchange equal atoms: 3 for CH₃Cl, 12 for CH₄. A wrong value changes *G* by *RT* ln of the factor, which is 0.41 kcal/mol for a factor of 2
+| Part | What it needs | *TS* of CH₃Cl (kcal/mol) |
+| :--- | :--- | ---: |
+| Translation | Mass, standard state | 11.23 |
+| Rotation | Structure (moments of inertia), symmetry number | 5.30 |
+| Vibration | Frequencies | 0.13 |
+| Electrons | Number of electronic states of the lowest energy | 0 |
 
-| Relative to Cl⁻ + CH₃Cl (298.15 K, kcal/mol) | Δ*E* | Δ*H* | −*T*Δ*S* | Δ*G* (1 atm) | Δ*G* (1 mol/L) |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| Complex | −10.4 | −10.3 | +6.0 | −4.3 | −6.2 |
-| Transition state | +4.7 | +3.9 | +7.3 | +11.1 | +9.2 |
+The values are for 298.15 K and 1 atm. In a small molecule, most of the entropy comes from translation and rotation. The lowest vibration of CH₃Cl, 762 cm⁻¹, is hardly excited at this temperature.
 
-When 2 molecules become 1, translation and rotation of a free molecule are lost. This costs 6 to 7 kcal/mol here, and often 10 kcal/mol or more for larger molecules at 1 atm. The transition state was counted with *σ* = 3, because the entering and the leaving chlorine are different atoms.
+- *q*<sub>el</sub> is 1 for a closed-shell molecule and 2 for a doublet without orbital degeneracy. The factor of 2 lowers *G* by *RT* ln 2 = 0.41 kcal/mol
+- The mode with the imaginary frequency of a transition state is left out. Along it the energy has a maximum, so the motion is the reaction and not a vibration
+
+### The symmetry number
+
+*σ* counts the ways to rotate a molecule into a position that looks the same as before, including no rotation at all. CH₃Cl can be turned by 120° about the C–Cl axis, which gives 3. CH₄ has 12. Reflections do not count, because they are not rotations.
+
+The rotational entropy contains −*R* ln *σ*, so *G* contains +*RT* ln *σ*:
+
+| *σ* | 2 | 3 | 6 | 12 |
+| :--- | ---: | ---: | ---: | ---: |
+| *RT* ln *σ* (298.15 K, kcal/mol) | 0.41 | 0.65 | 1.06 | 1.47 |
+
+Programs take *σ* from the point group, so check the value in the output. In the ORCA outputs of the S<sub>N</sub>2 reaction, 2 values differ from those needed for the rate:
+
+- Complex: the structure is slightly distorted, so the point group was found as C<sub>s</sub> with *σ* = 1. It is C<sub>3v</sub> in practice, and *σ* is 3 as in CH₃Cl
+- Transition state: the point group was found as D<sub>3h</sub> with *σ* = 6. Half of these rotations exchange the 2 chlorines. The entering and the leaving chlorine are different atoms, so these are left out and *σ* is 3. With 6, Δ*G*<sup>‡</sup> would be 0.41 kcal/mol higher and the rate half as large
+
+### Example: the parts for the S<sub>N</sub>2 reaction
+
+Values relative to Cl⁻ + CH₃Cl (298.15 K, kcal/mol). The entropy of the vibrations was calculated with quasi-RRHO, which is explained next.
+
+| Term | Complex | Transition state |
+| :--- | ---: | ---: |
+| Electronic energy Δ*E* | −10.42 | +4.73 |
+| Zero-point energy | +0.16 | −0.36 |
+| Thermal energy of the vibrations | +1.48 | +1.00 |
+| Thermal energy of translation, and *pV* | −1.48 | −1.48 |
+| Δ*H* | **−10.26** | **+3.89** |
+| −*T*Δ*S*: translation | +10.45 | +10.45 |
+| −*T*Δ*S*: rotation | −1.47 | −1.39 |
+| −*T*Δ*S*: vibration | −3.00 | −1.80 |
+| Δ*G* (1 atm) | **−4.27** | **+11.14** |
+| Change of the standard state to 1 mol/L | −1.89 | −1.89 |
+| Δ*G* (1 mol/L) | **−6.17** | **+9.25** |
+
+Because of rounding, the last digit of a sum can differ.
+
+- Translation: 2 molecules become 1, and the translation of 1 molecule is lost. This is the largest term, 10.45 kcal/mol
+- Rotation: Cl⁻ is a single atom and has no rotation to lose. The complex is longer than CH₃Cl and has larger moments of inertia, so the rotational entropy rises
+- Vibration: in place of the lost translation, the complex has low vibrations between the molecules (67, 69 and 107 cm⁻¹), which give back part of the entropy. In the transition state the lowest vibration is at 206 cm⁻¹, and less comes back
+
+The net loss of entropy is 6 to 7 kcal/mol. When both molecules are large, rotation is lost too, and the cost is often 10 kcal/mol or more at 1 atm. A reaction that splits 1 molecule into 2 gains about as much.
+
+[`thermochemistry.py`](https://github.com/HiroYokoyama/moleditpy-compchem-guide/blob/main/examples/orca_sn2/thermochemistry.py) calculates this table from the masses, rotational constants and frequencies in the ORCA outputs.
 
 ### Low frequencies
+
+The entropy of 1 harmonic vibration is
+
+$$
+S_{\mathrm{vib}} = R\left[\frac{u}{e^{u}-1} - \ln\left(1-e^{-u}\right)\right], \qquad u = \frac{hc\,\tilde{\nu}}{k_{\mathrm{B}}T}
+$$
+
+*k*<sub>B</sub>*T*/*hc* is 207 cm⁻¹ at 298.15 K. For frequencies far below this value,
+
+$$
+TS_{\mathrm{vib}} \approx RT\left(1 + \ln\frac{k_{\mathrm{B}}T}{hc\,\tilde{\nu}}\right)
+$$
+
+This grows without limit as the frequency goes to 0. At 20 cm⁻¹, *TS* is 1.98 kcal/mol, and every halving of the frequency adds *RT* ln 2 = 0.41.
 
 ![Entropy of one vibration against its wavenumber](../img/quasi_rrho.png)
 
 Figure 5. The contribution *TS* of 1 vibration at 298.15 K. The quasi-RRHO curve changes from a free rotor to the harmonic oscillator around 100 cm⁻¹.
 
-The entropy of a harmonic oscillator grows without limit as the frequency goes to 0. At 20 cm⁻¹, *TS* is 1.98 kcal/mol, and halving the frequency adds 0.41. Such modes are twists and motions of whole fragments, which are not harmonic, and their frequencies carry large relative errors.
+Low frequencies are a problem for 2 reasons:
+
+- They are twists about single bonds and motions of whole molecules against each other, which are not harmonic
+- Small differences in the settings or the structure can turn 20 cm⁻¹ into 10 cm⁻¹. This alone changes *G* by 0.41 kcal/mol, and the errors of several low modes add up
 
 Grimme's quasi-RRHO treatment mixes the entropy of the oscillator with that of a free rotor [7]:
 
@@ -114,21 +182,64 @@ $$
 S = w\,S_{\mathrm{vib}} + (1-w)\,S_{\mathrm{rot}}, \qquad w = \frac{1}{1+(\tilde{\nu}_0/\tilde{\nu})^4}, \qquad \tilde{\nu}_0 = 100\ \mathrm{cm^{-1}}
 $$
 
-A simpler way raises all frequencies below 100 cm⁻¹ to 100 cm⁻¹ [8]. In the complex above, with modes at 67, 69 and 107 cm⁻¹, the harmonic formula gives Δ*G* = −4.8 instead of −4.3 kcal/mol. Use the same treatment for all structures of a study.
+The free rotor has the moment of inertia *μ* that belongs to the same frequency:
+
+$$
+S_{\mathrm{rot}} = R\left[\frac{1}{2} + \ln\sqrt{\frac{8\pi^3\mu' k_{\mathrm{B}}T}{h^2}}\right], \qquad \mu' = \frac{\mu B_{\mathrm{av}}}{\mu + B_{\mathrm{av}}}, \qquad \mu = \frac{h}{8\pi^2 c\,\tilde{\nu}}
+$$
+
+*B*<sub>av</sub> = 10⁻⁴⁴ kg m² keeps *μ* from becoming too large at very low frequencies.
+
+A simpler way raises all frequencies below 100 cm⁻¹ to 100 cm⁻¹ [8]. *TS* of 1 vibration (298.15 K, kcal/mol) is then
+
+| Wavenumber (cm⁻¹) | Harmonic | Free rotor | *w* | quasi-RRHO | Raised to 100 cm⁻¹ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 2.39 | 1.53 | 0.00 | 1.53 | 1.03 |
+| 20 | 1.98 | 1.33 | 0.00 | 1.33 | 1.03 |
+| 50 | 1.44 | 1.06 | 0.06 | 1.08 | 1.03 |
+| 100 | 1.03 | 0.85 | 0.50 | 0.94 | 1.03 |
+| 200 | 0.64 | 0.65 | 0.94 | 0.64 | 0.64 |
+
+Between 10 and 20 cm⁻¹ the values differ by 0.41 for the harmonic formula, by 0.20 for quasi-RRHO and not at all for the raised frequencies. From 200 cm⁻¹ on, all of them are nearly the same.
+
+For the complex above, Δ*G* (1 atm) is −4.8 kcal/mol with the harmonic formula, −4.3 with quasi-RRHO and −4.4 with the raised frequencies. The transition state has no low frequencies, and the 3 ways agree within 0.01 kcal/mol. Use the same treatment and the same reference wavenumber for all structures of a study.
+
+The correction is usually applied to the entropy only. The thermal energy of a harmonic vibration never exceeds *RT* (0.59 kcal/mol) and does not diverge. Some programs correct both, so report which was corrected.
+
+GoodVibes [9] is often used for large sets of structures. It reads many outputs of Gaussian, ORCA and other programs and calculates *G* with the same treatment, temperature and standard state for all, which suits automated work:
+
+```
+goodvibes *.out --qs grimme -f 100 --conc 1
+```
+
+`--qs` is the treatment of low frequencies, `-f` the reference wavenumber (cm⁻¹) and `--conc` the concentration of the standard state (mol/L). The symmetry numbers are taken from the outputs, so correct them in cases like the example above.
+
+Sometimes a low frequency comes out as a small imaginary one, such as 20i cm⁻¹. Most programs then leave it out, and 1 to 2 kcal/mol of *TS* is missing. Optimize the structure again with a finer grid and tighter convergence.
 
 ### Standard state
 
-*V*<sub>m</sub> is 24.5 L/mol for an ideal gas at 1 atm and 298.15 K, and 1 L/mol at 1 mol/L. The change adds the same amount to *G* of every species:
+In a smaller volume, a molecule has less translational entropy, and *G* rises. *V*<sub>m</sub> is *RT*/*p* = 24.5 L/mol for an ideal gas at 1 atm and 298.15 K, and 1 L/mol at 1 mol/L. The change adds the same amount to *G* of every species:
 
 $$
 \Delta G^{1\,\mathrm{atm}\to 1\,\mathrm{M}} = RT\,\ln 24.5 = 1.89\ \mathrm{kcal/mol}
 $$
 
-For A + B → C, Δ*G* therefore falls by 1.89 kcal/mol. For A → B nothing changes. A solvent that takes part as a reactant has its own concentration: 55 mol/L for water, which is another *RT* ln 55 = 2.4 kcal/mol.
+Δ*G* of a reaction changes only if the number of molecules changes:
+
+| Reaction | Change of Δ*G* from 1 atm to 1 mol/L (298.15 K) |
+| :--- | ---: |
+| A → B | 0 |
+| A + B → C | −1.89 kcal/mol |
+| A + B + C → D | −3.79 kcal/mol |
+| A → B + C | +1.89 kcal/mol |
+
+Reactions in solution refer to 1 mol/L. A solvent that takes part as a reactant has its own concentration: 55 mol/L for water, which is another *RT* ln 55 = 2.4 kcal/mol.
+
+The correction only changes the reference concentration. In solution, molecules are surrounded by solvent and do not move as in a gas. The solvation free energy of a solvent model contains this effect only roughly, so the error is larger for reactions that change the number of molecules.
 
 ## 4. From free energy to the rate
 
-Transition state theory assumes that the transition state is in equilibrium with the reactants, and that every molecule crossing it goes on to the product [9]:
+Transition state theory assumes that the transition state is in equilibrium with the reactants, and that every molecule crossing it goes on to the product [10]:
 
 $$
 k = \kappa\,\frac{k_{\mathrm{B}}T}{h}\,(c^\circ)^{1-n}\,e^{-\Delta G^\ddagger/RT}
@@ -137,7 +248,7 @@ $$
 *n* is the number of reacting molecules, *c*° the standard concentration and *κ* the correction of section 5. For *n* = 2, Δ*G*<sup>‡</sup> must refer to 1 mol/L to give *k* in L/(mol s). The S<sub>N</sub>2 reaction above, counted from the separated reactants of a dilute gas, gives 1 × 10⁶ L/(mol s).
 
 - Δ*G*<sup>‡</sup> starts from the most stable state before the transition state. If a complex or another resting state lies lower than the reactants at the concentrations of the experiment, count from there
-- Molecules can turn back after the pass. Variational theory moves the dividing surface along the path to the point where Δ*G* is highest, which matters when the barrier is low or absent [10]
+- Molecules can turn back after the pass. Variational theory moves the dividing surface along the path to the point where Δ*G* is highest, which matters when the barrier is low or absent [11]
 - Diffusion limits reactions in solution to about 10⁹ to 10¹⁰ L/(mol s)
 
 ### Selectivity and errors
@@ -157,11 +268,11 @@ $$
 
 The same table shows what an error in 1 barrier does to a rate: 2 kcal/mol is a factor of 29. Predicting a high selectivity needs differences to about 0.5 kcal/mol. This is possible only because most of the error is common to both transition states.
 
-The Curtin–Hammett principle extends this to reactants with several conformers [11]. If the conformers interconvert much faster than they react, the ratio of the products depends only on the energies of the transition states, not on the populations of the conformers. The main product can come from a rare conformer. Search the conformers of the transition states as carefully as those of the reactants.
+The Curtin–Hammett principle extends this to reactants with several conformers [12]. If the conformers interconvert much faster than they react, the ratio of the products depends only on the energies of the transition states, not on the populations of the conformers. The main product can come from a rare conformer. Search the conformers of the transition states as carefully as those of the reactants.
 
 ### Catalytic cycles
 
-In a cycle, no single step sets the rate. In the energetic span model [12], the turnover frequency depends on 1 intermediate and 1 transition state:
+In a cycle, no single step sets the rate. In the energetic span model [13], the turnover frequency depends on 1 intermediate and 1 transition state:
 
 $$
 \mathrm{TOF} \approx \frac{k_{\mathrm{B}}T}{h}\,e^{-\delta E/RT}
@@ -171,7 +282,7 @@ $$
 
 ## 5. Tunneling and isotope effects
 
-Light nuclei can pass through a barrier. The simplest correction uses only the imaginary frequency [13]:
+Light nuclei can pass through a barrier. The simplest correction uses only the imaginary frequency [14]:
 
 $$
 \kappa = 1 + \frac{1}{24}\left(\frac{hc\,|\tilde{\nu}^\ddagger|}{k_{\mathrm{B}}T}\right)^2
@@ -181,7 +292,7 @@ For HCN → HNC with 1124i cm⁻¹ it is 2.2 at 298.15 K and 1.4 at 500 K. The f
 
 ### Kinetic isotope effect
 
-The electronic energy, and so the Hessian, does not depend on the masses. The effect of deuterium follows from the same calculation with other masses. What remains is a product of ratios of partition functions, as Bigeleisen and Mayer showed for equilibria [14]. An example is CH₄ + OH → CH₃ + H₂O against CD₄ + OH (*ω*B97X-D3/def2-TZVPD, 298.15 K):
+The electronic energy, and so the Hessian, does not depend on the masses. The effect of deuterium follows from the same calculation with other masses. What remains is a product of ratios of partition functions, as Bigeleisen and Mayer showed for equilibria [15]. An example is CH₄ + OH → CH₃ + H₂O against CD₄ + OH (*ω*B97X-D3/def2-TZVPD, 298.15 K):
 
 ![Transition state of CH4 + OH](../img/ch4_oh_ts.png)
 
@@ -196,7 +307,7 @@ Figure 6. Transition state of CH₄ + OH. The moving hydrogen is 1.21 Å from th
 | Tunneling (Wigner), 2.40 / 1.79 | 1.35 |
 | With tunneling | 10.5 |
 
-The rate expressions of Gierczak et al. [15] give 7.3 at this temperature. The zero-point energy is the largest part: a C–H bond has more of it than a C–D bond, and the bond that breaks has lost most of it at the transition state.
+The rate expressions of Gierczak et al. [16] give 7.3 at this temperature. The zero-point energy is the largest part: a C–H bond has more of it than a C–D bond, and the bond that breaks has lost most of it at the transition state.
 
 - A large value (about 3 to 7 or more at room temperature) shows that a bond to hydrogen breaks in the step that decides the rate
 - A small effect between 0.8 and 1.4 comes from hydrogens near the reaction center (secondary effect)
@@ -212,10 +323,11 @@ The rate expressions of Gierczak et al. [15] give 7.3 at this temperature. The z
 6. Y.-S. Lin, G.-D. Li, S.-P. Mao, J.-D. Chai, *J. Chem. Theory Comput.* **2013**, *9*, 263–272. [doi:10.1021/ct300715s](https://doi.org/10.1021/ct300715s)
 7. S. Grimme, *Chem. Eur. J.* **2012**, *18*, 9955–9964. [doi:10.1002/chem.201200497](https://doi.org/10.1002/chem.201200497)
 8. R. F. Ribeiro, A. V. Marenich, C. J. Cramer, D. G. Truhlar, *J. Phys. Chem. B* **2011**, *115*, 14556–14562. [doi:10.1021/jp205508z](https://doi.org/10.1021/jp205508z)
-9. H. Eyring, *J. Chem. Phys.* **1935**, *3*, 107–115. [doi:10.1063/1.1749604](https://doi.org/10.1063/1.1749604)
-10. D. G. Truhlar, B. C. Garrett, *Annu. Rev. Phys. Chem.* **1984**, *35*, 159–189. [doi:10.1146/annurev.pc.35.100184.001111](https://doi.org/10.1146/annurev.pc.35.100184.001111)
-11. J. I. Seeman, *Chem. Rev.* **1983**, *83*, 83–134. [doi:10.1021/cr00054a001](https://doi.org/10.1021/cr00054a001)
-12. S. Kozuch, S. Shaik, *Acc. Chem. Res.* **2011**, *44*, 101–110. [doi:10.1021/ar1000956](https://doi.org/10.1021/ar1000956)
-13. E. Wigner, *Z. Phys. Chem. B* **1932**, *19*, 203–216. [doi:10.1515/zpch-1932-1920](https://doi.org/10.1515/zpch-1932-1920)
-14. J. Bigeleisen, M. Goeppert Mayer, *J. Chem. Phys.* **1947**, *15*, 261–267. [doi:10.1063/1.1746492](https://doi.org/10.1063/1.1746492)
-15. T. Gierczak, R. K. Talukdar, S. C. Herndon, G. L. Vaghjiani, A. R. Ravishankara, *J. Phys. Chem. A* **1997**, *101*, 3125–3134. [doi:10.1021/jp963892r](https://doi.org/10.1021/jp963892r)
+9. G. Luchini, J. V. Alegre-Requena, I. Funes-Ardoiz, R. S. Paton, *F1000Research* **2020**, *9*, 291. [doi:10.12688/f1000research.22758.1](https://doi.org/10.12688/f1000research.22758.1)
+10. H. Eyring, *J. Chem. Phys.* **1935**, *3*, 107–115. [doi:10.1063/1.1749604](https://doi.org/10.1063/1.1749604)
+11. D. G. Truhlar, B. C. Garrett, *Annu. Rev. Phys. Chem.* **1984**, *35*, 159–189. [doi:10.1146/annurev.pc.35.100184.001111](https://doi.org/10.1146/annurev.pc.35.100184.001111)
+12. J. I. Seeman, *Chem. Rev.* **1983**, *83*, 83–134. [doi:10.1021/cr00054a001](https://doi.org/10.1021/cr00054a001)
+13. S. Kozuch, S. Shaik, *Acc. Chem. Res.* **2011**, *44*, 101–110. [doi:10.1021/ar1000956](https://doi.org/10.1021/ar1000956)
+14. E. Wigner, *Z. Phys. Chem. B* **1932**, *19*, 203–216. [doi:10.1515/zpch-1932-1920](https://doi.org/10.1515/zpch-1932-1920)
+15. J. Bigeleisen, M. Goeppert Mayer, *J. Chem. Phys.* **1947**, *15*, 261–267. [doi:10.1063/1.1746492](https://doi.org/10.1063/1.1746492)
+16. T. Gierczak, R. K. Talukdar, S. C. Herndon, G. L. Vaghjiani, A. R. Ravishankara, *J. Phys. Chem. A* **1997**, *101*, 3125–3134. [doi:10.1021/jp963892r](https://doi.org/10.1021/jp963892r)
