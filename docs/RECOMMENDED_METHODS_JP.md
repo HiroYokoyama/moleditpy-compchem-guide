@@ -101,7 +101,7 @@
 | 核酸、脂質 | AMBER の OL15（DNA）、OL3（RNA）、Lipid21 | 組み合わせは [AMBER の推奨](https://ambermd.org/AmberModels.php)に従う |
 | 液体の水 | TIP4P/2005 | TIP3P は拡散が速すぎる |
 | [結合の自由エネルギー](MOLECULAR_DYNAMICS_JP.md#7-自由エネルギーとまれな現象) | アルケミカル自由エネルギー計算（FEP）と MBAR | 独立な計算を 3 回以上行い、ばらつきを見る |
-| 反応、電荷の移動 | [AIMD](MOLECULAR_DYNAMICS_JP.md#8-aimd)（GGA と D3） | 時間は数十 ps まで。GGA は障壁を低く見積もる |
+| 反応、電荷の移動 | [AIMD](AIMD_JP.md)（GGA と D3） | 時間は数十 ps まで。GGA は障壁を低く見積もる |
 | 酵素の反応 | [QM/MM](QMMM_JP.md) | QM 領域を広げて、結果が変わらないか確かめる |
 | DFT に近い精度で長い時間 | [機械学習ポテンシャル](ML_POTENTIALS_JP.md) | 対象の系の DFT の値と比べてから使う |
 

@@ -16,7 +16,7 @@ Terms and the sections that explain them.
 - Adiabatic connection: [DFT in detail](DFT_DETAILS.md#3-the-adiabatic-connection-and-hybrid-functionals)
 - Adsorption: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
 - AICD (program): [Calculating ring currents](RING_CURRENT.md#3-aicd-the-gaussian-calculation)
-- AIMD: [Molecular dynamics](MOLECULAR_DYNAMICS.md#8-aimd)
+- AIMD: [AIMD](AIMD.md), [Molecular dynamics](MOLECULAR_DYNAMICS.md#8-aimd)
 - AIMNet2: [Machine-learning potentials](ML_POTENTIALS.md#4-general-purpose-models)
 - Alchemical free-energy calculation (FEP): [Molecular dynamics](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events)
 - AlphaFold: [Biomolecules](BIOMOLECULES.md#2-obtaining-a-structure)
