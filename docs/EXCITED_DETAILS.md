@@ -261,7 +261,7 @@ The values are mean absolute errors, with the mean signed errors in parentheses 
 
 ![Errors of the excitation energies for each method](../img/wavelength_errors.png)
 
-Figure 5. The errors in the table for each state. Every point is one state.
+Figure 5. The errors, state by state. Each point is one state. ADC(2) and EOM-CCSD have points only for the states in the table below.
 
 - Rydberg states come out 1 eV too low with the GGA functional PBE. The error shrinks with more HF exchange, and *ω*B97X-D3, which reaches 100% at long range, agrees best
 - n→π\* states agree within 0.1 eV on average with the range-separated functionals
@@ -269,6 +269,32 @@ Figure 5. The errors in the table for each state. Every point is one state.
 - CASSCF alone lacks dynamic correlation and puts π→π\* states up to 1.4 eV too high. With NEVPT2 the mean error falls to 0.2 eV
 
 The NEVPT2 result depends on the active space. The strong band of butadiene (theoretical value 6.22 eV) lies at 5.68 eV with only the 4 π orbitals in the active space, and at 6.63 eV with 8 π orbitals.
+
+The ADC(2) and EOM-CCSD values, for the same structures and basis set, are as follows (eV).
+
+| Molecule | State | Theory [18] | *ω*B97X-D3 | NEVPT2 | ADC(2) | EOM-CCSD |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| Formaldehyde | n→π\* | 3.97 | 3.95 | 4.17 | 3.92 | 4.01 |
+| Acetone | n→π\* | 4.47 | 4.49 | 4.71 | 4.37 | 4.54 |
+| Acrolein | n→π\* | 3.72 | 3.81 | 3.82 | 3.68 | 3.91 |
+| Formamide | n→π\* | 5.64 | 5.63 | 5.79 | 5.45 | 5.69 |
+| Pyridine | n→π\* | 4.96 | 5.09 | 5.08 | — | 5.17 |
+| Pyridine | n→π\* | 5.40 | 5.51 | 5.43 | — | 5.64 |
+| Butadiene | π→π\* | 6.22 | 5.83 | 6.63 | 6.12 | 6.35 |
+| Cyclopentadiene | π→π\* | 5.54 | 5.18 | 5.56 | 5.49 | 5.67 |
+| Pyridine | π→π\* | 5.13 | 5.58 | 5.37 | — | 5.29 |
+| Formaldehyde | Rydberg 3s | 7.22 | 7.10 | — | 6.50 | 7.23 |
+| Acetone | Rydberg 3s | 6.48 | 6.72 | — | 5.87 | 6.59 |
+| Ethylene | Rydberg 3s | 7.37 | 7.17 | — | 7.34 | 7.42 |
+| Butadiene | Rydberg 3s | 6.35 | 6.33 | — | 6.31 | 6.40 |
+| Cyclopentadiene | Rydberg 3s | 5.78 | 5.87 | — | 5.71 | 5.83 |
+| Benzene | Rydberg 3s | 6.52 | 6.81 | — | — | 6.58 |
+
+A dash marks a state that was not calculated.
+
+- EOM-CCSD is 0.01–0.24 eV too high for every state, so its errors all have the same sign. The mean error is 0.10 eV
+- ADC(2) is too low for every state: by 0.04–0.20 eV for the n→π\* and π→π\* states, and by 0.03–0.06 eV for the Rydberg states of the hydrocarbons
+- For the Rydberg states of formaldehyde and acetone, ADC(2) is 0.6–0.7 eV too low. These are excitations from the lone pair of oxygen to 3s, and EOM-CCSD agrees within about 0.1 eV
 
 ### Absorption wavelengths of dyes
 
