@@ -183,6 +183,9 @@ $$
 S = w\,S_{\mathrm{vib}} + (1-w)\,S_{\mathrm{rot}}, \qquad w = \frac{1}{1+(\tilde{\nu}_0/\tilde{\nu})^4}, \qquad \tilde{\nu}_0 = 100\ \mathrm{cm^{-1}}
 $$
 
+<details markdown="1">
+<summary>Formula for the entropy of free rotation</summary>
+
 The free rotor has the moment of inertia *μ* that belongs to the same frequency:
 
 $$
@@ -190,6 +193,8 @@ S_{\mathrm{rot}} = R\left[\frac{1}{2} + \ln\sqrt{\frac{8\pi^3\mu' k_{\mathrm{B}}
 $$
 
 *B*<sub>av</sub> = 10⁻⁴⁴ kg m² keeps *μ* from becoming too large at very low frequencies.
+
+</details>
 
 A simpler way raises all frequencies below 100 cm⁻¹ to 100 cm⁻¹ [8]. *TS* of 1 vibration (298.15 K, kcal/mol) is then
 
@@ -207,6 +212,9 @@ For the complex above, Δ*G* (1 atm) is −4.8 kcal/mol with the harmonic formul
 
 The correction is usually applied to the entropy only. The thermal energy of a harmonic vibration never exceeds *RT* (0.59 kcal/mol) and does not diverge. Some programs correct both, so report which was corrected.
 
+<details markdown="1">
+<summary>Processing many structures (GoodVibes)</summary>
+
 GoodVibes [9] is often used for large sets of structures. It reads many outputs of Gaussian, ORCA and other programs and calculates *G* with the same treatment, temperature and standard state for all, which suits automated work:
 
 ```
@@ -214,6 +222,8 @@ goodvibes *.out --qs grimme -f 100 --conc 1
 ```
 
 `--qs` is the treatment of low frequencies, `-f` the reference wavenumber (cm⁻¹) and `--conc` the concentration of the standard state (mol/L). The symmetry numbers are taken from the outputs, so correct them in cases like the example above.
+
+</details>
 
 Sometimes a low frequency comes out as a small imaginary one, such as 20i cm⁻¹. Most programs then leave it out, and 1 to 2 kcal/mol of *TS* is missing. Optimize the structure again with a finer grid and tighter convergence.
 
@@ -241,6 +251,9 @@ The correction only changes the reference concentration. In solution, molecules 
 ### What the output contains
 
 For each molecule, every term of the table of parts is in the output of the frequency calculation. Reaction energies are not. Subtract the values of the 2 reactants from those of the complex or the transition state. In ORCA 6 the lines are:
+
+<details markdown="1">
+<summary>Where each term is in the output (ORCA, Gaussian)</summary>
 
 | Term | Line of the output | In the printed *G* |
 | :--- | :--- | :--- |
@@ -270,6 +283,8 @@ If the values of `Final Gibbs free energy` are subtracted as they are, only *σ*
 - `Sum of electronic and thermal Free Energies` in Gaussian is also *G* at 1 atm, but low frequencies are treated as harmonic. Use a program such as GoodVibes to change to quasi-RRHO
 - `G-E(el)` is *G* minus the electronic energy. Add it to an *E* recalculated at a higher level
 
+</details>
+
 ### The proton and monatomic ions
 
 A single atom has no rotation and no vibration, so it needs neither an optimization nor a frequency calculation. Only the translation is added.
@@ -284,6 +299,9 @@ The proton has no electrons, so there is no electronic structure to calculate ei
 | *TS* (translation) | 7.76 | 10.92 |
 | *G* − *E* | −6.27 | −9.44 |
 | *G* − *E* (1 mol/L) | −4.38 | −7.54 |
+
+<details markdown="1">
+<summary>How the values are calculated</summary>
 
 The values come from these formulas. *H* − *E* is the sum of (3/2)*RT* for the translation and *RT* for *pV*:
 
@@ -310,7 +328,10 @@ $$
 
 For 1 mol/L, add *RT* ln 24.5 = 1.89.
 
-The ORCA input for Cl⁻ is
+</details>
+
+<details markdown="1">
+<summary>Input (ORCA, Cl⁻)</summary>
 
 ```
 ! wB97X-D3 def2-TZVPD TightSCF
@@ -318,6 +339,8 @@ The ORCA input for Cl⁻ is
 Cl 0 0 0
 *
 ```
+
+</details>
 
 - The electrons of an anion are spread out, so use a basis set with diffuse functions
 - A radical such as the chlorine atom has a multiplicity of 2, and spin–orbit coupling lowers its energy further, by about 0.8 kcal/mol for chlorine. Closed-shell ions such as Cl⁻ do not need this
@@ -394,6 +417,9 @@ Isotopes have the same nuclear charge and differ in mass and nuclear spin. In th
 | Structural averages of classical MD | No | In classical statistical mechanics, masses do not enter the distribution of positions |
 | Diffusion and vibrations in classical MD | Yes | Masses enter the equations of motion |
 
+<details markdown="1">
+<summary>Example: thermochemistry of the isotopes of methane</summary>
+
 The table puts different masses into the same Hessian of methane (*ω*B97X-D3/def2-TZVPD, 298.15 K, harmonic).
 
 | | CH₄ | ¹³CH₄ | CH₃D | CD₄ |
@@ -406,6 +432,8 @@ The table puts different masses into the same Hessian of methane (*ω*B97X-D3/de
 - The carbon does not move in the totally symmetric stretch, so ¹³C leaves its frequency unchanged. The modes that shift show which atoms move in them
 - Replacing one H by D lowers the zero-point energy by about 1.8 kcal/mol. From ¹²C to ¹³C it is 0.1 kcal/mol: the smaller the ratio of masses, the smaller the effect
 - CH₃D has a larger entropy than CD₄ because its [symmetry number](#the-symmetry-number) falls from 12 to 3
+
+</details>
 
 Some differences, such as that between the structures of liquid D₂O and H₂O, do not appear in classical MD. They are quantum effects of the nuclei and are treated with [path-integral MD](MD_DETAILS.md#10-quantum-effects-of-the-nuclei).
 

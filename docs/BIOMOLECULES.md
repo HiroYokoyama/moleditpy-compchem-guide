@@ -92,6 +92,9 @@ With a simple model of only a charge and a radius, a metal ion may have the wron
 
 ## 5. Running MD
 
+<details markdown="1">
+<summary>Example of the steps (GROMACS)</summary>
+
 Example with GROMACS. Choose the force field from those installed.
 
 ```bash
@@ -101,6 +104,8 @@ gmx solvate -cp box.gro -cs spc216.gro -p topol.top -o solv.gro
 gmx grompp -f em.mdp -c solv.gro -p topol.top -o ions.tpr
 gmx genion -s ions.tpr -p topol.top -o start.gro -neutral -conc 0.15
 ```
+
+</details>
 
 Then run the following steps.
 

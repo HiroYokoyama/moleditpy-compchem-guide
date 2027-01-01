@@ -214,6 +214,9 @@ mpirun -np 16 vasp_std > vasp.out
 
 `conv_thr = 1.0d-12` のような厳しい条件で SCF を計算してから、3 つのプログラムを順に実行します。それぞれの意味は[フォノンの説明](PERIODIC_DETAILS_JP.md#7-フォノン)にあります。
 
+<details markdown="1">
+<summary>入力例（ph.x、q2r.x、matdyn.x）</summary>
+
 `ph.in`：格子状の *q* 点での線形応答。1 行目は題名です。
 
 ```text
@@ -258,6 +261,8 @@ mpirun -np 16 ph.x -in ph.in > ph.out
 q2r.x < q2r.in > q2r.out
 matdyn.x < matdyn.in > matdyn.out
 ```
+
+</details>
 
 - *q* 点の格子は、*k* 点の格子を割り切る大きさにする。4 × 4 × 4 なら、*k* 点は 8 × 8 × 8 など
 - 状態密度を求めるには、`matdyn.in` で `dos = .true.` と `nk1`、`nk2`、`nk3` を指定する

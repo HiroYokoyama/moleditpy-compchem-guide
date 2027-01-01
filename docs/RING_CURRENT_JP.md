@@ -40,6 +40,9 @@ PovChem は AICD に含まれません。配布元から取得し、`povchem.cfg
 
 `nmr=csgt` に `iop(10/93=1)` を付けると、電流のデータがファイルに書き出されます。
 
+<details markdown="1">
+<summary>入力例（Gaussian）</summary>
+
 ```text
 %nproc=4
 %mem=8gb
@@ -54,6 +57,8 @@ C  0.783146  0.664093  0.000001
 cyclobutadiene_current.txt
 
 ```
+
+</details>
 
 - 座標のあとに空行を置き、**書き出すファイルの名前**を書きます。さらに空行で終えます。名前がないと、計算はエラーで止まります
 - `nosymm` は付けません。AICD は出力の "Standard orientation" を読みます
@@ -99,12 +104,17 @@ AICD -m 2 -s -b 0 0 1 --scale 0.72 --rotate 0 -50 0 --runpovray -c cyclobutadien
 
 ## 5. GIMIC：Gaussian の計算と変換
 
+<details markdown="1">
+<summary>入力例（Gaussian）</summary>
+
 ```text
 %chk=benzene_gimic.chk
 %nproc=4
 %mem=8gb
 #p PBE1PBE/Def2TZVP scf=tight int=(ultrafine,NoBasisTransform) nosymm nmr=giao iop(10/33=2)
 ```
+
+</details>
 
 - `iop(10/33=2)`：磁場による密度行列の変化を書き出す
 - `NoBasisTransform`：基底関数を変形せずに使う
@@ -122,6 +132,9 @@ python Gaussian2gimic.py -i benzene_gimic.fchk
 ## 6. GIMIC：電流の強さ
 
 結合を横切る面を置き、面を通る電流を積分します。長さの単位は bohr です。
+
+<details markdown="1">
+<summary>入力例（GIMIC、電流の強さ）</summary>
 
 ```text
 calc=integral
@@ -154,11 +167,16 @@ Grid(bond) {
 
 残りの `Advanced` と `Essential` の部分は、[入力例](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/ring_current)にあります。
 
+</details>
+
 ```bash
 gimic benzene_integral.inp > benzene_integral.out
 ```
 
 強さは、出力の最後の `Induced current (nA/T)` です。
+
+<details markdown="1">
+<summary>出力の例（GIMIC）</summary>
 
 ```text
     Induced current (au)    :     0.430831
@@ -167,6 +185,8 @@ gimic benzene_integral.inp > benzene_integral.out
 
     Induced current (nA/T)  :    12.140574
 ```
+
+</details>
 
 表 1. 環電流の強さ（PBE0/def2-TZVP）。時計回りを正とする。
 
@@ -186,6 +206,9 @@ gimic benzene_integral.inp > benzene_integral.out
 
 `calc=cdens` にすると、格子点での電流密度のベクトルを書き出します。
 
+<details markdown="1">
+<summary>入力例（GIMIC、電流の図）</summary>
+
 ```text
 calc=cdens
 …
@@ -198,6 +221,8 @@ Grid(base) {
  grid_points=[65, 65, 33]
 }
 ```
+
+</details>
 
 `jvec.vti`（電流密度のベクトル）、`jmod.vti`（大きさ）、`acid.vti`（ACID）ができます。ParaView で開き、流線や矢印で描けます。Python の PyVista でも読めます。
 
