@@ -32,11 +32,11 @@ The third term is the difficult one. It ties the motion of all electrons togethe
 
 ### The equation is known but cannot be solved
 
-In 1929 Dirac wrote that the laws needed for the whole of chemistry were already completely known [1]. The only difficulty left, he said, was this:
+In 1929 Dirac wrote [1]:
 
-> “exact application of these laws leads to equations much too complicated to be soluble”
+> “The underlying physical laws necessary for the mathematical theory of a large part of physics and the whole of chemistry are thus completely known, and the difficulty is only that the exact application of these laws leads to equations much too complicated to be soluble. It therefore becomes desirable that approximate practical methods of applying quantum mechanics should be developed, which can lead to an explanation of the main features of complex atomic systems without too much computation.”
 
-He went on to ask for approximate methods that explain the main features without too much computation. Computational chemistry still works in this situation.
+Computational chemistry still works in this situation.
 
 A numerically exact method exists: full configuration interaction (FCI) mixes all ways of placing the electrons in the orbitals of a basis set. But their number explodes. With all electrons and the cc-pVDZ basis set (*z* component of the spin 0):
 

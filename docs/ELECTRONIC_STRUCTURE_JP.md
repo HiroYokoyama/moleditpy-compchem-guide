@@ -32,13 +32,13 @@ $$
 
 ### 方程式はわかっているが、解けない
 
-1929 年にディラックは、化学の全体に必要な法則はすでに完全にわかっている、と書きました [1]。残る困難は次の点だけだと言います。
+1929 年にディラックは、次のように書きました [1]。
 
-> “exact application of these laws leads to equations much too complicated to be soluble”
+> “The underlying physical laws necessary for the mathematical theory of a large part of physics and the whole of chemistry are thus completely known, and the difficulty is only that the exact application of these laws leads to equations much too complicated to be soluble. It therefore becomes desirable that approximate practical methods of applying quantum mechanics should be developed, which can lead to an explanation of the main features of complex atomic systems without too much computation.”
 >
-> （これらの法則を厳密に当てはめると、複雑すぎて解けない方程式になる）
+> （物理学の大部分と化学の全体を数学的に扱うために必要な基本法則は、こうして完全にわかった。難しいのは、これらの法則を厳密に当てはめると、複雑すぎて解けない方程式になることだけである。したがって、量子力学を応用するための実用的な近似法を開発し、複雑な原子系の主な特徴を、計算しすぎることなく説明できるようにすることが望まれる。）
 
-そして、計算しすぎずに要点を説明できる近似法が必要だと続けています。この状況は、今の計算化学でも変わっていません。
+この状況は、今の計算化学でも変わっていません。
 
 数値的に厳密に解く方法はあります。選んだ基底関数の中で、電子の配置をすべて混ぜる完全配置間相互作用（FCI）です。ただし、配置の数が爆発的に増えます。cc-pVDZ 基底で全電子を扱うと、次のようになります（スピンの *z* 成分が 0 の場合）。
 
