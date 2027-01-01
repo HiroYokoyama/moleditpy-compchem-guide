@@ -1317,6 +1317,35 @@ def aimd_water():
     fig.savefig(OUT / "aimd_water.png", dpi=130)
 
 
+def aimd_silicon():
+    here = EXAMPLES / "qe_aimd_silicon"
+    fig, (a, b) = plt.subplots(1, 2, figsize=(8.8, 3.7))
+    d = np.loadtxt(here / "rdf.txt")
+    a.plot(d[:, 0], d[:, 1], color=BLUE, lw=1.4)
+    a.plot(d[:, 0], d[:, 2], color=ORANGE, lw=1.8)
+    a.axhline(1, color="#999999", lw=0.8, ls="--", zorder=0)
+    a.text(2.5, 7.4, "Crystal, 300 K", color=BLUE, fontsize=10)
+    a.text(2.62, 1.75, "Liquid, 1800 K", color=ORANGE, fontsize=10)
+    a.set_xlim(1.5, 5.2)
+    a.set_ylim(0, 9)
+    a.set_xlabel("Distance (\u00c5)")
+    a.set_ylabel("g(r)")
+    d = np.loadtxt(here / "msd.txt")
+    b.plot(d[:, 0], d[:, 1], color=BLUE, lw=1.8)
+    b.plot(d[:, 0], d[:, 2], color=ORANGE, lw=1.8)
+    b.text(0.34, 0.45, "Crystal", color=BLUE, fontsize=10, va="bottom")
+    b.text(0.55, 10.2, "Liquid", color=ORANGE, fontsize=10, ha="right")
+    b.set_xlim(0, 1)
+    b.set_ylim(0, 16)
+    b.set_xlabel("Time (ps)")
+    b.set_ylabel("Mean square displacement (\u00c5$^2$)")
+    for ax, t in ((a, "(a)"), (b, "(b)")):
+        ax.set_title(t, fontsize=11, color=INK)
+        plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "aimd_silicon.png", dpi=130)
+
+
 def nmr_errors():
     text = (EXAMPLES / "orca_spectra" / "values.txt").read_text().split("linear_fit")[0]
     rows = [line.split() for line in text.splitlines()[2:] if line.strip()]
@@ -1555,6 +1584,7 @@ if __name__ == "__main__":
     range_separation()
     nbo_formamide()
     aimd_water()
+    aimd_silicon()
     nmr_errors()
     karplus()
     dye_structures()

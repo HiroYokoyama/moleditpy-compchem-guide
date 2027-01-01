@@ -11,9 +11,10 @@ This page explains when to use molecular dynamics with forces from DFT (AIMD), h
 - [3. Settings](#3-settings)
 - [4. Example: time step and energy conservation](#4-example-time-step-and-energy-conservation)
 - [5. Example: vibrational spectrum](#5-example-vibrational-spectrum)
-- [6. Limits of length and size](#6-limits-of-length-and-size)
-- [7. Example inputs](#7-example-inputs)
-- [8. Procedure](#8-procedure)
+- [6. Example: crystalline and liquid silicon](#6-example-crystalline-and-liquid-silicon)
+- [7. Limits of length and size](#7-limits-of-length-and-size)
+- [8. Example inputs](#8-example-inputs)
+- [9. Procedure](#9-procedure)
 - [References](#references)
 
 ## 1. When to use AIMD
@@ -105,7 +106,27 @@ A vibration at 3700 cm⁻¹ comes out about 20 cm⁻¹ too high at 0.5 fs and ab
 
 AIMD is useful for the spectra of molecules that keep changing their structure, or that are in a solvent. The length of the simulation sets the resolution, about 7 cm⁻¹ for 5 ps.
 
-## 6. Limits of length and size
+## 6. Example: crystalline and liquid silicon
+
+Silicon with 64 atoms was simulated as a crystal (300 K) and as a liquid (1800 K) with LDA, the Γ point and a time step of 1.9 fs. For the liquid, the crystal was melted at 4000 K for 1 ps and then run at 1800 K for 3 ps. The density was fixed at 2.37 g/cm³ for the crystal and 2.57 g/cm³ for the liquid. The first third of each run is left out as equilibration.
+
+![Radial distribution function and mean square displacement of crystalline and liquid silicon](../img/aimd_silicon.png)
+
+Figure 2. (a) Radial distribution function. (b) Mean square displacement.
+
+| Quantity | Crystal | Liquid |
+| :--- | ---: | ---: |
+| Mean temperature (K) | 297 | 1840 |
+| First peak (Å) | 2.33 | 2.43 |
+| Atoms within 3.1 Å | 4.0 | 6.3 |
+| Self-diffusion coefficient (10⁻⁴ cm²/s) | 0 | 2.5–2.7 |
+| Mean HOMO–LUMO gap (eV) | 0.50 | 0.07 |
+
+- **Bonds rearrange**: in the crystal, every atom stays bonded to the same 4 atoms. In the liquid, the number of neighbors spreads over 4–8, and the partners change: after 1 ps, only about 20% of them are still within 3.1 Å. A force field with fixed bonds cannot describe this
+- **From semiconductor to metal**: the gap almost disappears in the liquid. The electronic structure is calculated at every step, so this change comes from the same simulation. A published AIMD study of silicon [6] also reports that the liquid is a metal, in which bonds keep breaking and forming
+- **Limits of accuracy**: the range of the diffusion coefficient is the difference between the first and second halves of the run. This is a single run of 2 ps, so the true error may be larger. The size of the cell also shifts the value
+
+## 7. Limits of length and size
 
 AIMD reaches a few hundred atoms for a few tens of ps. Keep the following in mind.
 
@@ -116,7 +137,7 @@ AIMD reaches a few hundred atoms for a few tens of ps. Keep the following in min
 
 If longer simulations are needed, train a [machine-learning potential](ML_POTENTIALS.md) on the structures and forces from AIMD, and run MD with it.
 
-## 7. Example inputs
+## 8. Example inputs
 
 The ORCA input for Figure 1:
 
@@ -132,7 +153,37 @@ end
 * xyzfile 0 1 opt.xyz
 ```
 
-## 8. Procedure
+<details markdown="1">
+<summary>Input (Quantum ESPRESSO)</summary>
+
+The input for the liquid in Figure 2. `dt` is in Rydberg atomic units, and 40 is 1.94 fs. `svr` is velocity rescaling [2].
+
+```text
+&CONTROL
+  calculation = 'md', dt = 40, nstep = 1500, pseudo_dir = './pseudo'
+/
+&SYSTEM
+  ibrav = 1, A = 10.51, nat = 64, ntyp = 1, ecutwfc = 14, nosym = .true.
+  occupations = 'smearing', smearing = 'gaussian', degauss = 0.01
+/
+&ELECTRONS
+  conv_thr = 1.0d-6
+/
+&IONS
+  ion_dynamics = 'verlet', ion_temperature = 'svr', tempw = 1800, nraise = 50
+  pot_extrapolation = 'second_order', wfc_extrapolation = 'second_order'
+/
+ATOMIC_SPECIES
+Si 28.085 Si.pz-vbc.UPF
+K_POINTS gamma
+ATOMIC_POSITIONS crystal
+Si 0.0 0.0 0.0
+...
+```
+
+</details>
+
+## 9. Procedure
 
 1. Equilibrate the starting structure with a force field or a machine-learning potential
 2. For one structure, vary the cutoff, basis set and *k* points to find settings at which the forces no longer change
@@ -149,3 +200,4 @@ end
 3. M. J. Gillan, D. Alfè, A. Michaelides, *J. Chem. Phys.* **2016**, *144*, 130901. [doi:10.1063/1.4944633](https://doi.org/10.1063/1.4944633)
 4. J. VandeVondele, F. Mohamed, M. Krack, J. Hutter, M. Sprik, M. Parrinello, *J. Chem. Phys.* **2005**, *122*, 014515. [doi:10.1063/1.1828433](https://doi.org/10.1063/1.1828433)
 5. M. Thomas, M. Brehm, R. Fligg, P. Vöhringer, B. Kirchner, *Phys. Chem. Chem. Phys.* **2013**, *15*, 6608–6622. [doi:10.1039/C3CP44302G](https://doi.org/10.1039/C3CP44302G)
+6. I. Štich, R. Car, M. Parrinello, *Phys. Rev. B* **1991**, *44*, 4262–4274. [doi:10.1103/PhysRevB.44.4262](https://doi.org/10.1103/PhysRevB.44.4262)
