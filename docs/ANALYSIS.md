@@ -287,7 +287,7 @@ For benzene, pyridine and pyrrole, the value at 1 Å is the most negative of the
 | Pyrrole | 0.90 | −13.8 | −10.4 | −32.7 |
 | Cyclobutadiene | −3.56 | +28.9 | +18.8 | +58.9 |
 
-NICS values are in ppm and were calculated with GIAO. NICS(0) of pyrrole is more negative than that of benzene because the center of a 5-membered ring is closer to the *σ* bonds. The difference is in the in-plane components. The mean of *xx* and *yy* at the center of the ring is −4.0 for benzene and −13.5 for pyrrole, but 1 Å above it is close to 0 for both (−0.1 and +0.8). The difference is therefore small for NICS(1). Do not compare rings of different sizes with NICS(0) alone.
+NICS values are in ppm and were calculated with GIAO. NICS(0) of pyrrole is more negative than that of benzene because the center of a 5-membered ring is closer to the *σ* bonds. The difference is in the in-plane components. The mean of *xx* and *yy* at the center of the ring is −4.0 for benzene and −13.5 for pyrrole, but 1 Å above it is close to 0 for both (−0.1 and +0.7). The difference is therefore small for NICS(1). Do not compare rings of different sizes with NICS(0) alone.
 
 In fused rings, the ring currents of the neighboring rings also contribute to NICS.
 
