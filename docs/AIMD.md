@@ -112,7 +112,7 @@ Silicon with 64 atoms was simulated as a crystal (300 K) and as a liquid (1800 K
 
 ![Structures of crystalline and liquid silicon](../img/aimd_silicon_structures.png)
 
-Figure 2. Last structures of the simulations, drawn with [CIF Viewer](https://github.com/HiroYokoyama/moleditpy_cif_viewer) in MoleditPy. Atoms within 2.67 Å are connected. Bonds across the cell boundary are not drawn.
+Figure 2. Last structures of the simulations, drawn with [CIF Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CIF%20Viewer) in MoleditPy. Atoms within 2.67 Å are connected. Bonds across the cell boundary are not drawn.
 
 ![Radial distribution function and mean square displacement of crystalline and liquid silicon](../img/aimd_silicon.png)
 
