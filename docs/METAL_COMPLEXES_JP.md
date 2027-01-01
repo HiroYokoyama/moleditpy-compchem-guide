@@ -176,6 +176,50 @@ BP86 と TPSS がここで合うのは、この 2 組の錯体での結果です
 
 CASSCF と NEVPT2 では、まず 5 つの d 軌道を活性空間に入れます。共有結合性が強いときは、金属と混ざる配位子の軌道も加えます（[波動関数法](WAVEFUNCTION_JP.md#casscf)）。金属が 2 つ以上あるときは、[broken symmetry 解](DFT_DETAILS_JP.md#6-静的相関と-broken-symmetry)で、スピンが逆向きに並んだ状態を近似します。
 
+### 例：2 つの銅の間の磁気的な結合
+
+酢酸銅 [Cu₂(CH₃COO)₄(H₂O)₂] では、2 つの Cu²⁺（d⁹）が不対電子を 1 つずつもちます。2 つのスピンが同じ向きの三重項と、逆向きの一重項のエネルギー差を、交換結合定数 *J* で表します。
+
+$$
+\hat{H} = -2J\,\hat{\mathbf{S}}_{\mathrm{A}} \cdot \hat{\mathbf{S}}_{\mathrm{B}}, \qquad E_{\mathrm{T}} - E_{\mathrm{S}} = -2J
+$$
+
+*J* が負なら、逆向きが安定です（反強磁性）。*J* は、三重項（HS）と broken symmetry 解（BS）のエネルギーから求めます [6, 7]。
+
+$$
+J = -\frac{E_{\mathrm{HS}} - E_{\mathrm{BS}}}{\langle S^2 \rangle_{\mathrm{HS}} - \langle S^2 \rangle_{\mathrm{BS}}}
+$$
+
+表 4. 酢酸銅の *J*（def2-TZVP、構造は r²SCAN-3c の三重項）。
+
+| 汎関数 | ⟨*S*²⟩<sub>BS</sub> | *J*（cm⁻¹） | −2*J*（cm⁻¹） |
+| :--- | ---: | ---: | ---: |
+| PBE | 0.87 | −522 | 1045 |
+| B3LYP | 0.99 | −228 | 456 |
+| PBE0 | 1.00 | −193 | 386 |
+| 実測 [8] | | −149 | 298 |
+
+- どの汎関数でも、反強磁性という結論は同じ
+- 大きさは汎関数で大きく変わる。不対電子が配位子へ広がりすぎる GGA では、*J* が大きく出すぎる。HF 交換を増やすと小さくなる
+- *J* は、電子エネルギー全体に比べるとごく小さい差。数値より、似た錯体の間の順序に使う
+- *J* の定義には、−2*J*、−*J*、*J* を使う 3 種類の書き方がある。文献の値と比べる前に、式を確かめる
+
+<details markdown="1">
+<summary>入力例（ORCA）</summary>
+
+```text
+! UKS PBE0 def2-TZVP TightSCF SlowConv
+%scf
+ FlipSpin 0
+ FinalMs 0
+end
+* xyzfile 0 3 opt.xyz
+```
+
+三重項を計算してから、原子 0（Cu）のスピンを反対にして、broken symmetry 解を求めます。*J* は出力の最後にあり、上の式の値は `J(3)` です。ファイルは [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_exchange) にあります。
+
+</details>
+
 ## 8. d–d 遷移
 
 d 軌道の間の励起を d–d 遷移といい、錯体の色のもとになります。多くは 400〜1200 nm に現れます。八面体の錯体では対称性で禁じられるため、電荷移動の吸収よりずっと弱くなります。
@@ -186,11 +230,11 @@ d–d 遷移のエネルギーから、分裂の幅 *Δ*<sub>o</sub> がわか�
 
 配位子場の分野では、*Δ*<sub>o</sub> や遷移エネルギーを波数（cm⁻¹）で表す習慣があります。波数は波長の逆数で、エネルギーに比例します。10000 cm⁻¹ は、波長では 1000 nm、エネルギーでは 1.24 eV です。
 
-表 4. スピン多重度が変わらない d–d 遷移のエネルギー（cm⁻¹）。CASSCF と SC-NEVPT2/def2-TZVPP、CPCM（水）。構造は r²SCAN-D4/def2-TZVP、CPCM（水）。実測は吸収の極大 [6]。
+表 5. スピン多重度が変わらない d–d 遷移のエネルギー（cm⁻¹）。CASSCF と SC-NEVPT2/def2-TZVPP、CPCM（水）。構造は r²SCAN-D4/def2-TZVP、CPCM（水）。実測は吸収の極大 [9]。
 
 | 錯体 | 遷移 | CASSCF | NEVPT2 | 実測 |
 | :--- | :--- | ---: | ---: | ---: |
-| [Ti(H₂O)₆]³⁺ | <sup>2</sup>*T*<sub>2g</sub> → <sup>2</sup>*E*<sub>g</sub> | 18900 | 20500 | 20000 [7] |
+| [Ti(H₂O)₆]³⁺ | <sup>2</sup>*T*<sub>2g</sub> → <sup>2</sup>*E*<sub>g</sub> | 18900 | 20500 | 20000 [10] |
 | [V(H₂O)₆]³⁺ | <sup>3</sup>*T*<sub>1g</sub> → <sup>3</sup>*T*<sub>2g</sub> | 16400 | 18600 | 17200 |
 |  | <sup>3</sup>*T*<sub>1g</sub> → <sup>3</sup>*T*<sub>1g</sub>(P) | 29700 | 28800 | 25600 |
 | [Cr(H₂O)₆]³⁺ | <sup>4</sup>*A*<sub>2g</sub> → <sup>4</sup>*T*<sub>2g</sub> | 16100 | 18600 | 17400 |
@@ -206,7 +250,7 @@ d–d 遷移のエネルギーから、分裂の幅 *Δ*<sub>o</sub> がわか�
 - CASSCF は、(P) の付いた遷移を 1500〜4100 cm⁻¹ 高く見積もる。電子どうしの反発を大きく見積もるためで、NEVPT2 で動的相関を加えると、V と Ni では差が縮まる
 - NEVPT2 は、どの遷移でも 500〜3200 cm⁻¹（0.06〜0.40 eV）高い。遷移の順番は正しい
 
-この計算では、水は金属に結合した 6 分子だけです。外側の水は、連続体モデルで近似しています。外側の水分子も加えて調べた研究では、溶媒の効果は励起エネルギーで最大 0.5 eV と報告されています [8]。同じ研究では、活性空間と基底関数も十分に大きくして、NEVPT2 の平均絶対誤差は 0.13 eV でした。
+この計算では、水は金属に結合した 6 分子だけです。外側の水は、連続体モデルで近似しています。外側の水分子も加えて調べた研究では、溶媒の効果は励起エネルギーで最大 0.5 eV と報告されています [11]。同じ研究では、活性空間と基底関数も十分に大きくして、NEVPT2 の平均絶対誤差は 0.13 eV でした。
 
 [Ni(H₂O)₆]²⁺ では、2 番目の遷移の近くに一重項の状態があります（NEVPT2 で 16400 cm⁻¹）。両者は[スピン軌道相互作用](EXCITED_DETAILS_JP.md#スピン軌道相互作用)で混ざるので、実測の形と比べるときは、これも計算に入れます。
 
@@ -284,6 +328,9 @@ end
 3. M. Reiher, O. Salomon, B. A. Hess, *Theor. Chem. Acc.* **2001**, *107*, 48–55. [doi:10.1007/s00214-001-0300-3](https://doi.org/10.1007/s00214-001-0300-3)
 4. B. M. Flöser, Y. Guo, C. Riplinger, F. Tuczek, F. Neese, *J. Chem. Theory Comput.* **2020**, *16*, 2224–2235. [doi:10.1021/acs.jctc.9b01109](https://doi.org/10.1021/acs.jctc.9b01109)
 5. N. G. Connelly, W. E. Geiger, *Chem. Rev.* **1996**, *96*, 877–910. [doi:10.1021/cr940053x](https://doi.org/10.1021/cr940053x)
-6. Interpretation of Electronic Absorption Spectra: Tanabe-Sugano Diagrams, LibreTexts Chemistry. [chem.libretexts.org](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_%28Housecroft%29/20%3A_d-Block_Metal_Chemistry_-_Coordination_Complexes/20.07%3A_Electronic_Spectra_-_Absorption/20.7F%3A_Interpretation_of_Electronic_Absorption_Spectra_-_Tanabe-Sugano_Diagrams)
-7. Ti(H2O)6, LibreTexts Chemistry. [chem.libretexts.org](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_%28Rioux%29/06%3A_Group_Theory_with_Mathcad/6.07%3A_Ti%28H2O%296_3)
-8. M. Radoń, G. Drabik, *J. Chem. Theory Comput.* **2018**, *14*, 4010–4027. [doi:10.1021/acs.jctc.8b00200](https://doi.org/10.1021/acs.jctc.8b00200)
+6. L. Noodleman, *J. Chem. Phys.* **1981**, *74*, 5737–5743. [doi:10.1063/1.440939](https://doi.org/10.1063/1.440939)
+7. T. Soda, Y. Kitagawa, T. Onishi, Y. Takano, Y. Shigeta, H. Nagao, Y. Yoshioka, K. Yamaguchi, *Chem. Phys. Lett.* **2000**, *319*, 223–230. [doi:10.1016/S0009-2614(00)00166-4](https://doi.org/10.1016/S0009-2614(00)00166-4)
+8. H. U. Güdel, A. Stebler, A. Furrer, *J. Phys. C: Solid State Phys.* **1980**, *13*, 3817–3822. [doi:10.1088/0022-3719/13/20/005](https://doi.org/10.1088/0022-3719/13/20/005)
+9. Interpretation of Electronic Absorption Spectra: Tanabe-Sugano Diagrams, LibreTexts Chemistry. [chem.libretexts.org](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_%28Housecroft%29/20%3A_d-Block_Metal_Chemistry_-_Coordination_Complexes/20.07%3A_Electronic_Spectra_-_Absorption/20.7F%3A_Interpretation_of_Electronic_Absorption_Spectra_-_Tanabe-Sugano_Diagrams)
+10. Ti(H2O)6, LibreTexts Chemistry. [chem.libretexts.org](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_%28Rioux%29/06%3A_Group_Theory_with_Mathcad/6.07%3A_Ti%28H2O%296_3)
+11. M. Radoń, G. Drabik, *J. Chem. Theory Comput.* **2018**, *14*, 4010–4027. [doi:10.1021/acs.jctc.8b00200](https://doi.org/10.1021/acs.jctc.8b00200)

@@ -320,6 +320,51 @@ The line width, the line shape and the microwave frequency are chosen, not calcu
 
 TD-DFT and related methods give excitation energies and oscillator strengths. The errors of the methods and calculated absorption wavelengths of dyes are in [Excited States in Detail](EXCITED_DETAILS.md#11-differences-between-methods).
 
+### Circular dichroism (ECD)
+
+A chiral molecule absorbs left and right circularly polarized light differently. The ECD spectrum plots this difference Δ*ε* against the wavelength. Comparing it with a calculation gives the absolute configuration [15].
+
+The electric transition dipole moment ***μ*** sets the strength of an absorption. The sign and strength in ECD follow from the rotatory strength *R*, which depends on both ***μ*** and the magnetic transition dipole moment ***m***.
+
+$$
+R_{0n} = \mathrm{Im}\left(\langle 0|\boldsymbol{\mu}|n\rangle \cdot \langle n|\mathbf{m}|0\rangle\right)
+$$
+
+For the mirror image, only the sign of *R* changes.
+
+![ECD spectrum of camphor](../img/camphor_ecd.png)
+
+Figure 9. ECD spectrum of camphor (CAM-B3LYP/def2-TZVPD, gas phase). Gaussians with a standard deviation of 0.2 eV are placed on the rotatory strengths (vertical bars). The line of (1*S*,4*S*) is the calculated (1*R*,4*R*) with the opposite sign.
+
+| n→π\* absorption | Wavelength (nm) | Δ*ε* (M⁻¹ cm⁻¹) |
+| :--- | ---: | ---: |
+| (1*R*,4*R*), calculated | 284 | +1.3 |
+| (1*S*,4*S*), calculated | 284 | −1.3 |
+| *S* form, measured in ethanol [16] | 290 | −1.5 |
+
+The calculated sign agrees with experiment. The size of Δ*ε* also depends on the chosen line width.
+
+- **Average over conformers**: the sign can differ between conformers. Camphor has only one. For a flexible molecule, take the [Boltzmann average](#averages) of the spectra of the conformers
+- **Do not decide from a single line**: compare the sequence of signs over the whole measured range with both mirror images. The sign of a weak line changes with the functional and basis set
+- **Watch the number of states**: below the wavelength of the last calculated state, the spectrum is cut off
+- **Compare the two values of *R***: ORCA prints the length and velocity forms. A large difference means that the basis set is too small. Here they are 3.33 and 3.24 (10⁻⁴⁰ cgs) for n→π\*
+
+<details markdown="1">
+<summary>Input (ORCA)</summary>
+
+```text
+! CAM-B3LYP def2-TZVPD TightSCF
+%tddft
+ nroots 15
+ tda false
+end
+* xyzfile 0 1 camphor.xyz
+```
+
+*R* is in the table `CD SPECTRUM VIA TRANSITION ELECTRIC DIPOLE MOMENTS` of the output. The files are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_ecd_camphor).
+
+</details>
+
 ## 8. XPS
 
 XPS removes core electrons with X-rays and measures their ionization energies (binding energies). Atoms of the same element give different values depending on their neighbors, which is called the chemical shift. The C 1s value is larger for a carbon bonded to atoms that attract electrons. There are two main ways to calculate it.
@@ -327,11 +372,11 @@ XPS removes core electrons with X-rays and measures their ionization energies (b
 - **Orbital energies**: the energy of the core orbital with the sign changed. One calculation gives the values of all atoms. The response of the remaining electrons after the ionization (relaxation) is not included
 - **ΔSCF**: an SCF calculation of the state with one core electron removed, and the difference of its total energy from that of the neutral molecule. Relaxation is included. Each atom needs its own calculation
 
-The example is the four carbons of ethyl trifluoroacetate. The structure was optimized with r²SCAN-3c. The experimental values are vertical ionization energies measured in the gas phase [15, 16].
+The example is the four carbons of ethyl trifluoroacetate. The structure was optimized with r²SCAN-3c. The experimental values are vertical ionization energies measured in the gas phase [17, 18].
 
 ![C 1s of ethyl trifluoroacetate](../img/esca.png)
 
-Figure 9. C 1s spectrum of ethyl trifluoroacetate. Blue is ΔSCF (PBE0), and the dashed orange lines are the experimental positions. The carbons are in the same order from the left as in the picture of the molecule. The line width (0.7 eV) is chosen.
+Figure 10. C 1s spectrum of ethyl trifluoroacetate. Blue is ΔSCF (PBE0), and the dashed orange lines are the experimental positions. The carbons are in the same order from the left as in the picture of the molecule. The line width (0.7 eV) is chosen.
 
 | Method | CH₃ (eV) | OCH₂, shift | C=O, shift | CF₃, shift |
 | :--- | ---: | ---: | ---: | ---: |
@@ -339,7 +384,7 @@ Figure 9. C 1s spectrum of ethyl trifluoroacetate. Blue is ΔSCF (PBE0), and the
 | Orbital energies, PBE0 | 278.52 | 1.81 | 4.02 | 6.86 |
 | Orbital energies, B3LYP | 277.11 | 1.80 | 4.06 | 6.92 |
 | ΔSCF, PBE0 | 290.75 | 1.66 | 4.20 | 7.27 |
-| Experiment [15, 16] | 291.47 | 1.72 | 4.33 | 7.46 |
+| Experiment [17, 18] | 291.47 | 1.72 | 4.33 | 7.46 |
 
 The shifts are differences from the CH₃ carbon in eV.
 
@@ -374,7 +419,7 @@ The number on the left is the one used in the ΔSCF input to choose the orbital 
 
 Values measured on solids are usually given relative to the Fermi level. They differ from values calculated for molecules, which are relative to the vacuum level, by the work function. Charging of the sample adds a further shift, so compare the differences within one sample, not the values themselves.
 
-X-ray absorption (XAS) measures the energy that lifts a core electron to an empty orbital. TD-DFT for excitations from the core gives energies that are much too low with common functionals. Shift the whole spectrum by a constant to match experiment, then compare the spacing and the intensities of the peaks. ΔSCF values are not systematically too low [17].
+X-ray absorption (XAS) measures the energy that lifts a core electron to an empty orbital. TD-DFT for excitations from the core gives energies that are much too low with common functionals. Shift the whole spectrum by a constant to match experiment, then compare the spacing and the intensities of the peaks. ΔSCF values are not systematically too low [19].
 
 The files of this example are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_xps).
 
@@ -415,6 +460,8 @@ In ORCA, frequencies are requested with `Freq`, shieldings with `NMR`, couplings
 12. M. Karplus, *J. Chem. Phys.* **1959**, *30*, 11–15. [doi:10.1063/1.1729860](https://doi.org/10.1063/1.1729860)
 13. F. Neese, *J. Chem. Phys.* **2001**, *115*, 11080–11096. [doi:10.1063/1.1419058](https://doi.org/10.1063/1.1419058)
 14. A. Y. Adam, A. Yachmenev, S. N. Yurchenko, P. Jensen, *J. Chem. Phys.* **2015**, *143*, 244306. [doi:10.1063/1.4938253](https://doi.org/10.1063/1.4938253)
-15. O. Travnikova, K. J. Børve, M. Patanen, J. Söderström, C. Miron, L. J. Sæthre, N. Mårtensson, S. Svensson, *J. Electron Spectrosc. Relat. Phenom.* **2012**, *185*, 191–197. [doi:10.1016/j.elspec.2012.05.009](https://doi.org/10.1016/j.elspec.2012.05.009)
-16. O. Travnikova *et al.*, *J. Phys. Chem. A* **2019**, *123*, 7619–7636. [doi:10.1021/acs.jpca.9b05063](https://doi.org/10.1021/acs.jpca.9b05063)
-17. N. A. Besley, A. T. B. Gilbert, P. M. W. Gill, *J. Chem. Phys.* **2009**, *130*, 124308. [doi:10.1063/1.3092928](https://doi.org/10.1063/1.3092928)
+15. I. Warnke, F. Furche, *WIREs Comput. Mol. Sci.* **2012**, *2*, 150–166. [doi:10.1002/wcms.55](https://doi.org/10.1002/wcms.55)
+16. I. da L. Sousa, G. Heerdt, V. F. Ximenes, A. R. de Souza, N. H. Morgon, *J. Braz. Chem. Soc.* **2020**, *31*, 613–618. [doi:10.21577/0103-5053.20190226](https://doi.org/10.21577/0103-5053.20190226)
+17. O. Travnikova, K. J. Børve, M. Patanen, J. Söderström, C. Miron, L. J. Sæthre, N. Mårtensson, S. Svensson, *J. Electron Spectrosc. Relat. Phenom.* **2012**, *185*, 191–197. [doi:10.1016/j.elspec.2012.05.009](https://doi.org/10.1016/j.elspec.2012.05.009)
+18. O. Travnikova *et al.*, *J. Phys. Chem. A* **2019**, *123*, 7619–7636. [doi:10.1021/acs.jpca.9b05063](https://doi.org/10.1021/acs.jpca.9b05063)
+19. N. A. Besley, A. T. B. Gilbert, P. M. W. Gill, *J. Chem. Phys.* **2009**, *130*, 124308. [doi:10.1063/1.3092928](https://doi.org/10.1063/1.3092928)
