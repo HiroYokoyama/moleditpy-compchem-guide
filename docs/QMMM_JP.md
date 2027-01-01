@@ -154,6 +154,41 @@ QM 領域を 2 つ以上の大きさで計算し、差を示します。結果�
 5. 複数の構造で計算し、平均とばらつきを求める
 6. 連続体モデルやクラスターモデルの結果と比べる
 
+<details markdown="1">
+<summary>入力例（ORCA の QM/MM 最適化）</summary>
+
+[5 節](#5-例水中のアセトンの光吸収)の構造の 1 つから半径 14 Å の水滴を切り出し、水の中でアセトンを最適化する入力です。
+
+```text
+! QMMM r2SCAN-3c Opt
+%pal nprocs 2 end
+%maxcore 2500
+%qmmm
+ QMAtoms {0:24} end
+ ActiveAtoms {0:9} end
+ ORCAFFFilename "s07_w384.prms"
+end
+* xyzfile 0 1 s07_drop.xyz
+```
+
+| 項目 | 意味 |
+| :--- | :--- |
+| `QMAtoms` | QM 領域の原子。番号は 0 から数える。ここではアセトン（0〜9）と、カルボニル酸素に近い水 5 分子（10〜24） |
+| `ActiveAtoms` | 動かす原子。残りは MD の位置に固定する |
+| `ORCAFFFilename` | 力場のファイル。全原子の電荷とファンデルワールス項、結合などを書く |
+| `0 1` | 電荷とスピン多重度。QM 領域だけで数える |
+| `s07_drop.xyz` | QM と MM の全原子の座標 |
+
+- 電荷の入れ方は、書かなければ静電埋め込みになる
+- QM と MM の境界で結合が切れるときは、リンク原子が自動で加わる
+- 力場のファイルは、CHARMM、AMBER、OpenMM 用のファイルから `orca_mm -convff` で変換できる。小さい分子なら、`orca_mm -makeff` で簡単なものを作れる
+- 力場の MD の構造は、QM のエネルギーが低い構造とは少し違う。この例では、C=O の長さが 1.214 Å から 1.229 Å に伸びる
+- 水も動かすと、水素結合の組み替えが起きて収束が遅くなる。結果がどの並びに落ち着くかにもよるので、動かす範囲を決めてから構造どうしを比べる
+
+入力、力場、出力のファイルは [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_qmmm_acetone) にあります（`s07_*`）。
+
+</details>
+
 ## 9. よくある問題
 
 | 症状 | 原因と対処 |
