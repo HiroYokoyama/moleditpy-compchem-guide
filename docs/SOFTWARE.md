@@ -111,7 +111,7 @@ For how to run them, see [Using Machine-Learning Potentials](INPUT_MLIP.md).
 
 | Program | Terms | Known for | Watch out for |
 | :--- | :--- | :--- | :--- |
-| [MoleditPy](https://hiroyokoyama.github.io/python_molecular_editor/) | Open source | Building molecules, writing input, showing results | New, so there are few published examples and tutorials. Fewer features than dedicated programs for showing proteins and analyzing MD |
+| [MoleditPy](https://hiroyokoyama.github.io/python_molecular_editor/) | Open source | Building molecules, writing input and showing results, mainly for DFT | New, so there are few published examples and tutorials. Fewer features than dedicated programs for showing proteins and analyzing MD |
 | [Avogadro](https://avogadro.cc/) | Open source | Building molecules and writing input | Limited tools for analyzing results |
 | [Chemcraft](https://www.chemcraftprog.com/) | Paid | Showing results of many quantum chemistry programs, writing input | The free version has fewer features and is for Windows only |
 | [GaussView](https://gaussian.com/gaussview6/) | Paid | Writing input for Gaussian and showing its results | Not suited to other programs |

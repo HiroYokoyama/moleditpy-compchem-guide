@@ -111,7 +111,7 @@ MD では、プログラムとは別に力場を選びます。同じ力場を�
 
 | プログラム | 利用条件 | 得意なこと | 注意する点 |
 | :--- | :--- | :--- | :--- |
-| [MoleditPy](https://hiroyokoyama.github.io/python_molecular_editor/) | 公開 | 分子の作成、入力の作成、結果の表示 | 新しいソフトなので、使用例と解説が少ない。タンパク質の表示と MD の解析は、専用のソフトより機能が少ない |
+| [MoleditPy](https://hiroyokoyama.github.io/python_molecular_editor/) | 公開 | 分子の作成、入力の作成、結果の表示。特に DFT 計算向け | 新しいソフトなので、使用例と解説が少ない。タンパク質の表示と MD の解析は、専用のソフトより機能が少ない |
 | [Avogadro](https://avogadro.cc/) | 公開 | 分子の作成と入力の作成 | 計算結果の解析機能は限られる |
 | [Chemcraft](https://www.chemcraftprog.com/) | 有償 | 多くの量子化学プログラムの結果の表示と、入力の作成 | 機能を絞った無料版は Windows 用だけ |
 | [GaussView](https://gaussian.com/gaussview6/) | 有償 | Gaussian の入力の作成と結果の表示 | Gaussian 以外のプログラムには向かない |
