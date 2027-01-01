@@ -176,6 +176,50 @@ The following signs help to detect it.
 
 For CASSCF and NEVPT2, start with the five d orbitals in the active space. With strongly covalent bonds, add the ligand orbitals that mix with the metal ([wavefunction methods](WAVEFUNCTION.md#casscf)). With two or more metals, a [broken-symmetry solution](DFT_DETAILS.md#6-static-correlation-and-broken-symmetry) approximates the state in which the spins point in opposite directions.
 
+### Example: magnetic coupling between two copper ions
+
+In copper acetate, [Cu₂(CH₃COO)₄(H₂O)₂], each of the two Cu²⁺ ions (d⁹) has one unpaired electron. The exchange coupling constant *J* describes the energy difference between the triplet, with parallel spins, and the singlet, with opposite spins.
+
+$$
+\hat{H} = -2J\,\hat{\mathbf{S}}_{\mathrm{A}} \cdot \hat{\mathbf{S}}_{\mathrm{B}}, \qquad E_{\mathrm{T}} - E_{\mathrm{S}} = -2J
+$$
+
+With a negative *J*, opposite spins are more stable (antiferromagnetic). *J* follows from the energies of the triplet (HS) and the broken-symmetry solution (BS) [6, 7].
+
+$$
+J = -\frac{E_{\mathrm{HS}} - E_{\mathrm{BS}}}{\langle S^2 \rangle_{\mathrm{HS}} - \langle S^2 \rangle_{\mathrm{BS}}}
+$$
+
+Table 4. *J* of copper acetate (def2-TZVP, structure of the triplet with r²SCAN-3c).
+
+| Functional | ⟨*S*²⟩<sub>BS</sub> | *J* (cm⁻¹) | −2*J* (cm⁻¹) |
+| :--- | ---: | ---: | ---: |
+| PBE | 0.87 | −522 | 1045 |
+| B3LYP | 0.99 | −228 | 456 |
+| PBE0 | 1.00 | −193 | 386 |
+| Experiment [8] | | −149 | 298 |
+
+- Every functional gives the same conclusion, antiferromagnetic coupling
+- The size depends strongly on the functional. With a GGA, the unpaired electrons spread too far onto the ligands and *J* is much too large. More HF exchange makes it smaller
+- *J* is a tiny difference compared with the total electronic energy. Use it for the order within similar complexes rather than for the number itself
+- *J* is defined in three ways, with −2*J*, −*J* or *J* in the formula. Check the formula before comparing with the literature
+
+<details markdown="1">
+<summary>Input (ORCA)</summary>
+
+```text
+! UKS PBE0 def2-TZVP TightSCF SlowConv
+%scf
+ FlipSpin 0
+ FinalMs 0
+end
+* xyzfile 0 3 opt.xyz
+```
+
+This calculates the triplet, then flips the spin on atom 0 (Cu) and finds the broken-symmetry solution. *J* is at the end of the output, and `J(3)` is the value of the formula above. The files are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_exchange).
+
+</details>
+
 ## 8. d–d transitions
 
 Excitations between d orbitals are called d–d transitions, and they give many complexes their color. Most of them appear at 400–1200 nm. In octahedral complexes they are forbidden by symmetry, so they are much weaker than charge-transfer bands.
@@ -186,11 +230,11 @@ Many of the excited states are mixtures of several electron configurations. TD-D
 
 In ligand-field chemistry, *Δ*<sub>o</sub> and transition energies are customarily given as wavenumbers (cm⁻¹). A wavenumber is the inverse of a wavelength and is proportional to the energy. 10000 cm⁻¹ corresponds to a wavelength of 1000 nm and an energy of 1.24 eV.
 
-Table 4. Energies of d–d transitions without a change of spin multiplicity (cm⁻¹). CASSCF and SC-NEVPT2/def2-TZVPP, CPCM (water). Structures: r²SCAN-D4/def2-TZVP, CPCM (water). The measured values are absorption maxima [6].
+Table 5. Energies of d–d transitions without a change of spin multiplicity (cm⁻¹). CASSCF and SC-NEVPT2/def2-TZVPP, CPCM (water). Structures: r²SCAN-D4/def2-TZVP, CPCM (water). The measured values are absorption maxima [9].
 
 | Complex | Transition | CASSCF | NEVPT2 | Measured |
 | :--- | :--- | ---: | ---: | ---: |
-| [Ti(H₂O)₆]³⁺ | <sup>2</sup>*T*<sub>2g</sub> → <sup>2</sup>*E*<sub>g</sub> | 18900 | 20500 | 20000 [7] |
+| [Ti(H₂O)₆]³⁺ | <sup>2</sup>*T*<sub>2g</sub> → <sup>2</sup>*E*<sub>g</sub> | 18900 | 20500 | 20000 [10] |
 | [V(H₂O)₆]³⁺ | <sup>3</sup>*T*<sub>1g</sub> → <sup>3</sup>*T*<sub>2g</sub> | 16400 | 18600 | 17200 |
 |  | <sup>3</sup>*T*<sub>1g</sub> → <sup>3</sup>*T*<sub>1g</sub>(P) | 29700 | 28800 | 25600 |
 | [Cr(H₂O)₆]³⁺ | <sup>4</sup>*A*<sub>2g</sub> → <sup>4</sup>*T*<sub>2g</sub> | 16100 | 18600 | 17400 |
@@ -206,7 +250,7 @@ The calculated values are averages over the split components.
 - CASSCF puts the transitions marked (P) 1500–4100 cm⁻¹ too high, because it overestimates the repulsion between electrons. Adding dynamic correlation with NEVPT2 reduces the difference for V and Ni
 - NEVPT2 is 500–3200 cm⁻¹ (0.06–0.40 eV) too high for every transition. The order of the transitions is correct
 
-These calculations include only the six water molecules bound to the metal. The water outside them is approximated by a continuum model. A study that also added outer water molecules reported solvent effects of up to 0.5 eV on the excitation energies [8]. With a sufficiently large active space and basis set as well, the mean absolute error of NEVPT2 in that study was 0.13 eV.
+These calculations include only the six water molecules bound to the metal. The water outside them is approximated by a continuum model. A study that also added outer water molecules reported solvent effects of up to 0.5 eV on the excitation energies [11]. With a sufficiently large active space and basis set as well, the mean absolute error of NEVPT2 in that study was 0.13 eV.
 
 In [Ni(H₂O)₆]²⁺, a singlet state lies close to the second transition (16400 cm⁻¹ with NEVPT2). [Spin–orbit coupling](EXCITED_DETAILS.md#spinorbit-coupling) mixes the two, so include it when comparing with the shape of the measured band.
 
@@ -284,6 +328,9 @@ end
 3. M. Reiher, O. Salomon, B. A. Hess, *Theor. Chem. Acc.* **2001**, *107*, 48–55. [doi:10.1007/s00214-001-0300-3](https://doi.org/10.1007/s00214-001-0300-3)
 4. B. M. Flöser, Y. Guo, C. Riplinger, F. Tuczek, F. Neese, *J. Chem. Theory Comput.* **2020**, *16*, 2224–2235. [doi:10.1021/acs.jctc.9b01109](https://doi.org/10.1021/acs.jctc.9b01109)
 5. N. G. Connelly, W. E. Geiger, *Chem. Rev.* **1996**, *96*, 877–910. [doi:10.1021/cr940053x](https://doi.org/10.1021/cr940053x)
-6. Interpretation of Electronic Absorption Spectra: Tanabe-Sugano Diagrams, LibreTexts Chemistry. [chem.libretexts.org](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_%28Housecroft%29/20%3A_d-Block_Metal_Chemistry_-_Coordination_Complexes/20.07%3A_Electronic_Spectra_-_Absorption/20.7F%3A_Interpretation_of_Electronic_Absorption_Spectra_-_Tanabe-Sugano_Diagrams)
-7. Ti(H2O)6, LibreTexts Chemistry. [chem.libretexts.org](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_%28Rioux%29/06%3A_Group_Theory_with_Mathcad/6.07%3A_Ti%28H2O%296_3)
-8. M. Radoń, G. Drabik, *J. Chem. Theory Comput.* **2018**, *14*, 4010–4027. [doi:10.1021/acs.jctc.8b00200](https://doi.org/10.1021/acs.jctc.8b00200)
+6. L. Noodleman, *J. Chem. Phys.* **1981**, *74*, 5737–5743. [doi:10.1063/1.440939](https://doi.org/10.1063/1.440939)
+7. T. Soda, Y. Kitagawa, T. Onishi, Y. Takano, Y. Shigeta, H. Nagao, Y. Yoshioka, K. Yamaguchi, *Chem. Phys. Lett.* **2000**, *319*, 223–230. [doi:10.1016/S0009-2614(00)00166-4](https://doi.org/10.1016/S0009-2614(00)00166-4)
+8. H. U. Güdel, A. Stebler, A. Furrer, *J. Phys. C: Solid State Phys.* **1980**, *13*, 3817–3822. [doi:10.1088/0022-3719/13/20/005](https://doi.org/10.1088/0022-3719/13/20/005)
+9. Interpretation of Electronic Absorption Spectra: Tanabe-Sugano Diagrams, LibreTexts Chemistry. [chem.libretexts.org](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_%28Housecroft%29/20%3A_d-Block_Metal_Chemistry_-_Coordination_Complexes/20.07%3A_Electronic_Spectra_-_Absorption/20.7F%3A_Interpretation_of_Electronic_Absorption_Spectra_-_Tanabe-Sugano_Diagrams)
+10. Ti(H2O)6, LibreTexts Chemistry. [chem.libretexts.org](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_%28Rioux%29/06%3A_Group_Theory_with_Mathcad/6.07%3A_Ti%28H2O%296_3)
+11. M. Radoń, G. Drabik, *J. Chem. Theory Comput.* **2018**, *14*, 4010–4027. [doi:10.1021/acs.jctc.8b00200](https://doi.org/10.1021/acs.jctc.8b00200)

@@ -65,6 +65,7 @@ Terms and the sections that explain them.
 - Charge-transfer state: [Excited states in detail](EXCITED_DETAILS.md#charge-transfer-at-long-distance)
 - Chemical accuracy: [What it can tell you](SCOPE.md#3-how-well-results-agree)
 - Chemical shift: [Spectra in detail](SPECTRA_DETAILS.md#4-nmr-chemical-shifts)
+- Circular dichroism (ECD): [Spectra in detail](SPECTRA_DETAILS.md#circular-dichroism-ecd)
 - Cluster model of enzymes: [Biomolecules](BIOMOLECULES.md#8-enzyme-reactions)
 - Coarse-grained models: [A map of the field](MAP.md#2-how-to-get-the-energy)
 - Combinations to avoid: [Recommended methods](RECOMMENDED_METHODS.md#7-combinations-to-avoid)
@@ -138,6 +139,7 @@ Terms and the sections that explain them.
 - Equilibrium constant: [Common formulas](FORMULAS.md#equilibrium-constant)
 - Equivariant models: [Machine-learning potentials](ML_POTENTIALS.md#2-symmetries-to-respect)
 - Ewald summation: [MD in detail](MD_DETAILS.md#ewald-summation)
+- Exchange coupling constant *J*: [Metal complexes](METAL_COMPLEXES.md#example-magnetic-coupling-between-two-copper-ions)
 - Exchange-correlation hole: [DFT in detail](DFT_DETAILS.md#the-exchange-correlation-hole)
 - Excited states: [Electronic structure](ELECTRONIC_STRUCTURE.md#8-excited-states)
 

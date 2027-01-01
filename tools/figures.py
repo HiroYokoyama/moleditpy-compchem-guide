@@ -1178,6 +1178,29 @@ def benzene_formation():
     fig.savefig(OUT / "benzene_formation.png", dpi=150)
 
 
+def camphor_ecd():
+    """ECD spectrum of camphor from the rotatory strengths (examples/orca_ecd_camphor/ecd.out)."""
+    text = (EXAMPLES / "orca_ecd_camphor/ecd.out").read_text(encoding="utf-8", errors="replace").split("CD SPECTRUM VIA TRANSITION ELECTRIC")[1]
+    ev, rot = np.array(re.findall(r"->\s+\d+-1A\s+([\d.]+)\s+[\d.]+\s+[\d.]+\s+(-?[\d.]+)", text)[:15], float).T
+    nm = np.linspace(175, 340, 1651)
+    sigma = 0.2  # eV, standard deviation of the Gaussians
+    curve = sum(r * e * np.exp(-((1239.842 / nm - e) ** 2) / (2 * sigma**2)) for e, r in zip(ev, rot)) / (22.97 * np.sqrt(2 * np.pi) * sigma)
+    fig, ax = plt.subplots(figsize=(6.4, 3.4))
+    ax.axhline(0, color="#9aa7b8", lw=0.8)
+    ax.plot(nm, curve, color=BLUE, lw=2, label="(1R,4R)")
+    ax.plot(nm, -curve, color=ORANGE, lw=1.6, ls="--", label="(1S,4S)")
+    ax.vlines(1239.842 / ev[:2], 0, rot[:2] / 3, color=BLUE, lw=1.2)
+    ax.text(284, 1.45, "n\u2192\u03c0*", color=INK, ha="center", fontsize=10.5)
+    ax.set_xlim(175, 340)
+    ax.set_xlabel("Wavelength (nm)")
+    ax.set_ylabel("\u0394\u03b5 (M$^{-1}$ cm$^{-1}$)")
+    ax.legend(frameon=False, fontsize=10, loc="upper right")
+    plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "camphor_ecd.png", dpi=150)
+    return ev, rot, nm[np.argmax(curve * (nm > 250))], max(curve[nm > 250])
+
+
 def nmr_errors():
     text = (EXAMPLES / "orca_spectra" / "values.txt").read_text().split("linear_fit")[0]
     rows = [line.split() for line in text.splitlines()[2:] if line.strip()]
@@ -1412,6 +1435,7 @@ if __name__ == "__main__":
     isotope_ir()
     optimization_steps()
     benzene_formation()
+    camphor_ecd()
     nmr_errors()
     karplus()
     dye_structures()
