@@ -1139,6 +1139,45 @@ def isotope_ir():
     fig.savefig(OUT / "methane_isotopes_ir.png", dpi=130)
 
 
+def optimization_steps():
+    """Energy at each optimization step of aspirin (examples/orca_optimization/energies.txt)."""
+    data = {l.split()[0]: np.array(l.split()[1:], float) for l in open(EXAMPLES / "orca_optimization/energies.txt") if l[0] != "#"}
+    fig, ax = plt.subplots(figsize=(6.4, 3.7))
+    for key, label, color, style in (("cart", "Cartesian coordinates", ORANGE, "-"), ("unit", "Internal, unit Hessian", GREEN, "--"), ("normal", "Internal, model Hessian", BLUE, "-")):
+        e = data[key]
+        e = e[:np.argmax(e < 2e-3) + 1] if (e < 2e-3).any() else e
+        ax.plot(range(len(e)), e, color=color, ls=style, lw=1.8, marker="o", ms=3.5, label=label)
+    ax.set_yscale("log")
+    ax.set_xlim(0, 63)
+    ax.set_xlabel("Optimization step")
+    ax.set_ylabel("Energy above the minimum (kcal/mol)")
+    ax.legend(frameon=False, fontsize=9.5)
+    plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "optimization_steps.png", dpi=150)
+
+
+def benzene_formation():
+    """Enthalpy of formation of benzene by two routes (examples/orca_thermochemistry/results.txt)."""
+    text = (EXAMPLES / "orca_thermochemistry/results.txt").read_text(encoding="utf-8")
+    atoms, iso = ([float(v) for v in re.search(rf"^{k} +(.*)$", text, re.M)[1].split()[:6]] for k in ("atomization", "isodesmic"))
+    names = ["PBE", "TPSSh", "B3LYP", "PBE0", "M06-2X", "$\\omega$B97X-D3"]
+    fig, ax = plt.subplots(figsize=(6.4, 3.2))
+    y = np.arange(6)[::-1]
+    ax.axvline(19.8, color=INK, lw=1, ls="--")
+    ax.text(19.0, 5.55, "Experiment", color=INK, fontsize=9.5, ha="right", va="center")
+    ax.hlines(y, atoms, iso, color="#c9d2de", lw=1.5, zorder=1)
+    ax.scatter(atoms, y, color=ORANGE, marker="s", s=42, label="From the atoms", zorder=3)
+    ax.scatter(iso, y, color=BLUE, s=48, label="Isodesmic reaction", zorder=4, edgecolor="white", lw=0.8)
+    ax.set_yticks(y, names)
+    ax.set_ylim(-0.6, 5.9)
+    ax.set_xlabel("Enthalpy of formation of benzene (kcal/mol)")
+    ax.legend(frameon=False, fontsize=9.5, loc="lower left")
+    plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "benzene_formation.png", dpi=150)
+
+
 def nmr_errors():
     text = (EXAMPLES / "orca_spectra" / "values.txt").read_text().split("linear_fit")[0]
     rows = [line.split() for line in text.splitlines()[2:] if line.strip()]
@@ -1371,6 +1410,8 @@ if __name__ == "__main__":
     wavelength_errors()
     ring_current()
     isotope_ir()
+    optimization_steps()
+    benzene_formation()
     nmr_errors()
     karplus()
     dye_structures()
