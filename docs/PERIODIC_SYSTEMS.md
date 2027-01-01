@@ -123,6 +123,10 @@ For the equation of state, the density of states and [phonons](PERIODIC_DETAILS.
 
 A surface is calculated with a slab model, in which layers of atoms alternate with vacuum.
 
+![Slab model of the copper (111) surface](../img/slab_model.png)
+
+Figure 3. Example of a slab model: five layers of the copper (111) surface with vacuum above. The lines are the unit cell, which repeats in all directions.
+
 - Use about 15 Å of vacuum, so that neighboring slabs do not interact
 - Add layers until the surface energy no longer changes
 - The lowest layers are often fixed at their positions in the crystal

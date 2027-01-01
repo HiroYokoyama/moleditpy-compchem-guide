@@ -49,6 +49,10 @@ A harmonic frequency is not the same quantity as a measured fundamental *ν*. Th
 | CH symmetric stretch | 2783 | 3086 | 2790 | 2878 | 2900 |
 | CH antisymmetric stretch | 2843 | 3155 | 2836 | 2934 | 2961 |
 
+![The six normal modes of formaldehyde](../img/formaldehyde_modes.png)
+
+Figure 1. Normal modes and harmonic frequencies of formaldehyde (B3LYP). The arrows are the displacements of the atoms, scaled so that the largest is 1. Arrows of small displacements are left out.
+
 PBE comes close to experiment because two errors cancel: its harmonic frequencies are too low, and anharmonicity is neglected.
 
 ### Scaling factors
@@ -103,7 +107,7 @@ The calculation gives only positions and intensities. To resemble a measured spe
 
 ![Calculated infrared spectrum of ethyl acetate](../img/ethyl_acetate_ir.png)
 
-Figure 1. Infrared spectrum of ethyl acetate, calculated with r²SCAN-3c. The bars are the calculated lines, and the curve includes the width.
+Figure 2. Infrared spectrum of ethyl acetate, calculated with r²SCAN-3c. The bars are the calculated lines, and the curve includes the width.
 
 ### Isotopes
 
@@ -192,7 +196,7 @@ The mean absolute error falls from 7.4 to 1.1 ppm.
 
 ![Differences between calculated and measured chemical shifts](../img/nmr_errors.png)
 
-Figure 2. Errors of the ¹³C chemical shifts with PBE0/pcSseg-2. Circles are referenced to TMS, and squares are corrected with the straight line.
+Figure 3. Errors of the ¹³C chemical shifts with PBE0/pcSseg-2. Circles are referenced to TMS, and squares are corrected with the straight line.
 
 The line has to be determined for each combination of method, basis set, optimization and solvent.
 
@@ -214,7 +218,7 @@ $$
 
 ![Coupling constant of ethane against the dihedral angle](../img/karplus.png)
 
-Figure 3. ³*J*<sub>HH</sub> of ethane (B3LYP/pcJ-2). The points are calculated, and the line is the equation with *A* = 16.5, *B* = −0.9 and *C* = 0.5 Hz.
+Figure 4. ³*J*<sub>HH</sub> of ethane (B3LYP/pcJ-2). The points are calculated, and the line is the equation with *A* = 16.5, *B* = −0.9 and *C* = 0.5 Hz.
 
 It is below 1 Hz near 90° and largest at 180°. *J* therefore reveals conformation and stereochemistry. Substituents change *A*, *B* and *C*.
 
@@ -230,7 +234,7 @@ Ethyl acetate calculated with PBE0/pcJ-2 gives:
 
 ![Calculated 1H NMR spectrum of ethyl acetate](../img/ethyl_acetate_nmr.png)
 
-Figure 4. ¹H NMR spectrum of ethyl acetate drawn from the calculated *δ* and *J* (400 MHz).
+Figure 5. ¹H NMR spectrum of ethyl acetate drawn from the calculated *δ* and *J* (400 MHz).
 
 ## 6. EPR
 
@@ -278,15 +282,15 @@ The g values were also calculated with B3LYP/EPR-III.
 
 The semiquinone has larger g values because much of the spin density is on oxygen, whose spin–orbit coupling is stronger than that of carbon.
 
-Figures 5 and 6 show spectra drawn from the calculated *g* and *a*. Three equivalent hydrogens split the line of the methyl radical into 4 (1:3:3:1). The 4 hydrogens of the semiquinone have nearly the same *a* (−6.40 and −6.41 MHz), so 5 lines are seen (1:4:6:4:1).
+Figures 6 and 7 show spectra drawn from the calculated *g* and *a*. Three equivalent hydrogens split the line of the methyl radical into 4 (1:3:3:1). The 4 hydrogens of the semiquinone have nearly the same *a* (−6.40 and −6.41 MHz), so 5 lines are seen (1:4:6:4:1).
 
 ![Window with the EPR spectrum of the methyl radical](../img/epr_methyl.png)
 
-Figure 5. EPR spectrum of the methyl radical (B3LYP/EPR-III, 9.5 GHz), shown by opening the output in [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer). The red lines are the positions and relative intensities from the calculated values, and the blue curve gives them a width.
+Figure 6. EPR spectrum of the methyl radical (B3LYP/EPR-III, 9.5 GHz), shown by opening the output in [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer). The red lines are the positions and relative intensities from the calculated values, and the blue curve gives them a width.
 
 ![EPR spectrum of the semiquinone](../img/epr_semiquinone.png)
 
-Figure 6. EPR spectrum of the *p*-benzosemiquinone anion, calculated and drawn as in Figure 5.
+Figure 7. EPR spectrum of the *p*-benzosemiquinone anion, calculated and drawn as in Figure 6.
 
 The line width, the line shape and the microwave frequency are chosen, not calculated.
 

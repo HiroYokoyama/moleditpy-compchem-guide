@@ -70,6 +70,10 @@ With an intermediate *Δ*<sub>o</sub>, the two states are close in energy. In so
 
 High spin puts electrons into the *e*<sub>g</sub> orbitals. These are antibonding toward the ligands, so the bonds become longer.
 
+![Structures of the metal complexes](../img/metal_structures.png)
+
+Figure 2. Examples of the complexes. Optimized structures of [Fe(H₂O)₆]²⁺ and [Fe(NH₃)₆]²⁺ (high spin), and of [Co(NH₃)₆]³⁺ and ferrocene Fe(C₅H₅)₂ (low spin), with r²SCAN-D4/def2-TZVP.
+
 Table 2. Mean distance between the metal and the coordinating atoms (Å). r²SCAN-D4/def2-TZVP, CPCM (water).
 
 | Complex | High spin | Low spin | Measured |
@@ -89,7 +93,7 @@ The distance changes by 0.13 to 0.19 Å between the spin states. Two points foll
 
 ![Energy difference between spin states for each functional](../img/metal_spin.png)
 
-Figure 2. Energy difference between low spin and high spin. A positive value means that high spin is stable. The number next to each functional is its share of HF exchange. Electronic energies in the gas phase with def2-TZVPP, without a dispersion correction, at the structures of Table 2.
+Figure 3. Energy difference between low spin and high spin. A positive value means that high spin is stable. The number next to each functional is its share of HF exchange. Electronic energies in the gas phase with def2-TZVPP, without a dispersion correction, at the structures of Table 2.
 
 | | TPSS | PBE | r²SCAN | TPSSh | B3LYP | PBE0 | M06-2X | HF |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -108,7 +112,7 @@ The energy difference changes almost linearly with the share of HF exchange. Low
 
 ### Comparison with higher-level calculations
 
-Extrapolated DLPNO-CCSD(T) gives 33.3 kcal/mol for [Fe(H₂O)₆]²⁺ and 11.3 for [Fe(NH₃)₆]²⁺ [4]. In Figure 2, r²SCAN, M06-L, B3LYP and *ω*B97X-V are within 4 kcal/mol of these values for both complexes. Note that the DLPNO-CCSD(T) values include relativistic effects and those in Figure 2 do not.
+Extrapolated DLPNO-CCSD(T) gives 33.3 kcal/mol for [Fe(H₂O)₆]²⁺ and 11.3 for [Fe(NH₃)₆]²⁺ [4]. In Figure 3, r²SCAN, M06-L, B3LYP and *ω*B97X-V are within 4 kcal/mol of these values for both complexes. Note that the DLPNO-CCSD(T) values include relativistic effects and those in Figure 3 do not.
 
 Higher-level methods do not agree with each other either. Reported diffusion Monte Carlo values are 41.0 and 60.0 kcal/mol for [Fe(H₂O)₆]²⁺, and 28.4 and 35.7 for [Fe(NH₃)₆]²⁺ (collected in [4]). No measured values exist for the gas phase, so which is right remains open.
 

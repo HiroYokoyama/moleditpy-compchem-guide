@@ -127,9 +127,13 @@ The average potential in a crystal is also arbitrary. Orbital energies of differ
 
 ## 4. An example of convergence
 
+![Unit cells of silicon and copper](../img/crystal_cells.png)
+
+Figure 2. Cubic unit cells of silicon (diamond structure) and copper (fcc). The calculations use the primitive cell, which has a quarter of this volume and contains two atoms for silicon and one for copper.
+
 ![Convergence with the cutoff and the k points](../img/convergence.png)
 
-Figure 2. Convergence with PBE. (a) Error for silicon against the cutoff: the total energy, and the energy difference between lattice constants of 5.36 and 5.47 Å. (b) Error of the total energy against the number *N* of the *N* × *N* × *N* grid including Γ, for silicon and copper (cold smearing, 0.02 Ry). References: 80 Ry in (a), *N* = 14 for silicon and *N* = 20 for copper in (b).
+Figure 3. Convergence with PBE. (a) Error for silicon against the cutoff: the total energy, and the energy difference between lattice constants of 5.36 and 5.47 Å. (b) Error of the total energy against the number *N* of the *N* × *N* × *N* grid including Γ, for silicon and copper (cold smearing, 0.02 Ry). References: 80 Ry in (a), *N* = 14 for silicon and *N* = 20 for copper in (b).
 
 - At 30 Ry, the total energy of silicon is still 2.3 meV per atom too high, but the energy difference is already within 0.3 meV
 - The total energy falls steadily with the cutoff. With the *k* points it can also go up: a sum over a grid is not an upper bound
@@ -180,7 +184,7 @@ $$
 
 ![Bands and density of states of copper](../img/cu_bands_dos.png)
 
-Figure 3. Bands and density of states (DOS) of copper with PBE. The zero is the Fermi level. Occupied states are filled.
+Figure 4. Bands and density of states (DOS) of copper with PBE. The zero is the Fermi level. Occupied states are filled.
 
 Unlike [silicon](PERIODIC_SYSTEMS.md#why-band-gaps-are-too-small) with its gap, copper has a band that crosses the Fermi level, so it is a metal. The flat bands from −5 to −1.5 eV come from the 3d orbitals. Many of their states share nearly the same energy, which gives a large peak in the density of states. Projection onto atomic orbitals (PDOS) shows which atoms and orbitals contribute. The sizes of the shares depend on the method of projection.
 
@@ -218,7 +222,7 @@ The eigenvalues of the dynamical matrix ***D***(***q***) are the squared frequen
 
 ![Phonons of silicon](../img/si_phonon.png)
 
-Figure 4. Phonon dispersion and density of states of silicon with PBE, by linear response on a 4 × 4 × 4 grid of *q* points. The optical modes at Γ are at 496 cm<sup>−1</sup>; the Raman experiment gives 520 cm<sup>−1</sup> [11]. The difference comes mostly from the PBE bond, which is too long and soft.
+Figure 5. Phonon dispersion and density of states of silicon with PBE, by linear response on a 4 × 4 × 4 grid of *q* points. The optical modes at Γ are at 496 cm<sup>−1</sup>; the Raman experiment gives 520 cm<sup>−1</sup> [11]. The difference comes mostly from the PBE bond, which is too long and soft.
 
 ### Two ways to calculate
 
@@ -248,7 +252,7 @@ $$
 F_{\mathrm{vib}}(T) = \sum_{\mathbf{q}\nu}\left[\frac{\hbar\omega_{\mathbf{q}\nu}}{2} + k_{\mathrm{B}}T\ln\left(1-e^{-\hbar\omega_{\mathbf{q}\nu}/k_{\mathrm{B}}T}\right)\right]
 $$
 
-The heat capacity and the entropy follow from it. The density of states in Figure 4 gives a zero-point energy of 60 meV per atom and a heat capacity of 20.1 J/(mol K) at 298 K; the measured value is about 20 J/(mol K).
+The heat capacity and the entropy follow from it. The density of states in Figure 5 gives a zero-point energy of 60 meV per atom and a heat capacity of 20.1 J/(mol K) at 298 K; the measured value is about 20 J/(mol K).
 
 - Quasi-harmonic approximation: phonons at several volumes give the thermal expansion and the Gibbs energy
 - Thermal conductivity, and strongly anharmonic crystals, need third and higher derivatives or MD

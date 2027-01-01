@@ -68,6 +68,10 @@ $$
 
 Figure 3. The IRC of Cl⁻ + CH₃Cl → ClCH₃ + Cl⁻ in the gas phase (*ω*B97X-D3 [6]/def2-TZVPD). One half was calculated; the other is its mirror image. The dashed line is the energy of the separated reactants.
 
+![Structures of the complexes and the transition state](../img/sn2_structures.png)
+
+Figure 4. The complexes at the two ends of the path and the transition state. Chlorine is green. In the transition state, both C–Cl distances are 2.32 Å.
+
 In the gas phase, this S<sub>N</sub>2 reaction first forms a complex, 10.4 kcal/mol below the reactants. The transition state lies 15.1 kcal/mol above the complex, but only 4.7 kcal/mol above the separated reactants. A solvent such as water stabilizes the small chloride ion most, so the well almost disappears and the barrier becomes much higher.
 
 ## 3. From vibrations to free energy
@@ -100,7 +104,7 @@ When 2 molecules become 1, translation and rotation of a free molecule are lost.
 
 ![Entropy of one vibration against its wavenumber](../img/quasi_rrho.png)
 
-Figure 4. The contribution *TS* of 1 vibration at 298.15 K. The quasi-RRHO curve changes from a free rotor to the harmonic oscillator around 100 cm⁻¹.
+Figure 5. The contribution *TS* of 1 vibration at 298.15 K. The quasi-RRHO curve changes from a free rotor to the harmonic oscillator around 100 cm⁻¹.
 
 The entropy of a harmonic oscillator grows without limit as the frequency goes to 0. At 20 cm⁻¹, *TS* is 1.98 kcal/mol, and halving the frequency adds 0.41. Such modes are twists and motions of whole fragments, which are not harmonic, and their frequencies carry large relative errors.
 
@@ -178,6 +182,10 @@ For HCN → HNC with 1124i cm⁻¹ it is 2.2 at 298.15 K and 1.4 at 500 K. The f
 ### Kinetic isotope effect
 
 The electronic energy, and so the Hessian, does not depend on the masses. The effect of deuterium follows from the same calculation with other masses. What remains is a product of ratios of partition functions, as Bigeleisen and Mayer showed for equilibria [14]. An example is CH₄ + OH → CH₃ + H₂O against CD₄ + OH (*ω*B97X-D3/def2-TZVPD, 298.15 K):
+
+![Transition state of CH4 + OH](../img/ch4_oh_ts.png)
+
+Figure 6. Transition state of CH₄ + OH. The moving hydrogen is 1.21 Å from the carbon and 1.31 Å from the oxygen.
 
 | Factor in *k*<sub>H</sub>/*k*<sub>D</sub> | Value |
 | :--- | ---: |

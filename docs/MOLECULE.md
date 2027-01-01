@@ -40,9 +40,13 @@ Structures come out well even at a fairly low level, while energies depend stron
 
 The number of conformers grows quickly with the number of rotatable bonds. Optimizing one structure only leads to the nearest minimum, which need not be the most stable one. An automatic search such as CREST [1] collects candidates, and those of low energy are recalculated with DFT.
 
+![Staggered and eclipsed ethane](../img/ethane_conformers.png)
+
+Figure 2. Staggered and eclipsed ethane, seen nearly along the C–C bond.
+
 ![Energy of ethane against the rotation about the C–C bond](../img/ethane_rotation.png)
 
-Figure 2. Rotation about the C–C bond of ethane (r²SCAN-3c). At each angle, everything else was optimized. The curve is a cosine that repeats every 120°. The barrier of 2.8 kcal/mol is low, so the bond rotates freely at room temperature.
+Figure 3. Rotation about the C–C bond of ethane (r²SCAN-3c). At each angle, everything else was optimized. The curve is a cosine that repeats every 120°. The barrier of 2.8 kcal/mol is low, so the bond rotates freely at room temperature.
 
 The difference in free energy, Δ*G* = *G*₂ − *G*₁, sets the ratio of two conformers:
 
@@ -101,7 +105,7 @@ For a transition state, check that the imaginary mode moves along the reaction i
 
 ![Energy along the reaction path from HCN to HNC](../img/irc_hcn.png)
 
-Figure 3. The IRC of the isomerization of HCN to HNC (PBE0/def2-TZVP). From the transition state, the path runs down to HCN on one side and to HNC on the other. The barrier from HCN is 46.7 kcal/mol, and HNC lies 14.0 kcal/mol above HCN (electronic energies).
+Figure 4. The IRC of the isomerization of HCN to HNC (PBE0/def2-TZVP). From the transition state, the path runs down to HCN on one side and to HNC on the other. The barrier from HCN is 46.7 kcal/mol, and HNC lies 14.0 kcal/mol above HCN (electronic energies).
 
 How to find a transition state is explained in [Reactions in Detail](REACTION_DETAILS.md#2-finding-a-transition-state).
 
