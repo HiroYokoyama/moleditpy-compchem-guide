@@ -120,7 +120,7 @@ MD では、プログラムとは別に力場を選びます。同じ力場を�
 | [ChimeraX](https://www.cgl.ucsf.edu/chimerax/) | 非商用無料 | タンパク質と密度マップの表示。大きな複合体に強い | MD の解析機能は VMD より少ない |
 | [VESTA](https://jp-minerals.org/vesta/en/) | 非商用無料 | 結晶構造と体積データの表示 | 分子の計算結果の解析には向かない |
 | [Multiwfn](http://sobereva.com/multiwfn/) | 公開 | 波動関数の解析 | 番号で選ぶ対話式で、項目が多く、慣れが必要 |
-| [AICD](https://hergipedia.oc.uni-kiel.de/mediawiki/index.php/AICD-Distribution) | 配布ページで確認 | ACID の図で電子の非局在化を見る（[手順](RING_CURRENT_JP.md)） | Gaussian の計算と、PovChem、POV-Ray が必要 |
+| [AICD](https://www.otto-diels-institut.de/herges/pages_en/projects_acid.html) | 開発者に問い合わせ | ACID の図で電子の非局在化を見る（[手順](RING_CURRENT_JP.md)） | Gaussian の計算と、PovChem、POV-Ray が必要 |
 | [GIMIC](https://github.com/qmcurrents/gimic) | 公開 | 環電流の強さと電流密度を求める（[手順](RING_CURRENT_JP.md)） | ほかのプログラムの計算結果を変換して使う。図は ParaView などで描く |
 | [ASE](https://ase-lib.org/) | 公開 | Python から多くの計算プログラムを動かす | Python の知識が必要。計算プログラムは別に用意する |
 | [RDKit](https://www.rdkit.org/) | 公開 | SMILES の処理、配座の生成 | Python の知識が必要。金属錯体は苦手 |

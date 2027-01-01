@@ -25,6 +25,7 @@ Terms and the sections that explain them.
 - Atomic cluster expansion (ACE): [Machine-learning potentials in detail](ML_DETAILS.md#body-order)
 - Atomic charges: [Analysis of the electronic structure](ANALYSIS.md#2-atomic-charges)
 - Atomic units (a.u.): [Common formulas](FORMULAS.md#atomic-units-au)
+- Auxiliary basis set: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#settings-in-practice)
 - Axilrod–Teller term: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#many-body-dispersion)
 
 ## B
@@ -84,6 +85,7 @@ Terms and the sections that explain them.
 - Core correlation: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#core-electrons)
 - Correlation energy: [Electronic structure](ELECTRONIC_STRUCTURE.md#2-hartreefock)
 - Counterpoise method: [Intermolecular forces](INTERMOLECULAR.md#basis-set-superposition-error-bsse)
+- Coverage (adsorption): [Periodic systems in detail](PERIODIC_DETAILS.md#coverage)
 - CREST: [ORCA, Gaussian and xTB](INPUT_MOLECULE.md#4-xtb-and-crest)
 - Curtin–Hammett principle: [Reactions in detail](REACTION_DETAILS.md#selectivity-and-errors)
 - Cusp: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#the-cusp)
@@ -91,6 +93,7 @@ Terms and the sections that explain them.
 
 ## D
 
+- Degree of rate control: [Periodic systems in detail](PERIODIC_DETAILS.md#catalytic-cycles-and-rates)
 - d–d transitions: [Metal complexes](METAL_COMPLEXES.md#8-dd-transitions)
 - Defects: [Periodic systems](PERIODIC_SYSTEMS.md#8-defects-and-disorder)
 - Delocalization error: [DFT in detail](DFT_DETAILS.md#5-fractional-electrons-and-delocalization)

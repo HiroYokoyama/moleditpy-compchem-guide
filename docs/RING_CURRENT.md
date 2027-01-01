@@ -221,7 +221,7 @@ Above the ring, the current is clockwise in benzene and counterclockwise in cycl
 
 ## Official manuals
 
-- [AICD distribution page](https://hergipedia.oc.uni-kiel.de/mediawiki/index.php/AICD-Distribution)
+- [ACID and AICD (page of the developing group, with how to obtain it)](https://www.otto-diels-institut.de/herges/pages_en/projects_acid.html)
 - [PovChem](https://www.chemicalgraphics.com/paul/Distribution.html)
 - [POV-Ray](https://www.povray.org/)
 - [GIMIC manual](https://gimic.readthedocs.io/), [GIMIC source code](https://github.com/qmcurrents/gimic)

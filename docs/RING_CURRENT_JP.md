@@ -221,7 +221,7 @@ Grid(base) {
 
 ## 公式の説明書
 
-- [AICD の配布ページ](https://hergipedia.oc.uni-kiel.de/mediawiki/index.php/AICD-Distribution)
+- [ACID と AICD（開発した研究室のページ。入手方法の案内がある）](https://www.otto-diels-institut.de/herges/pages_en/projects_acid.html)
 - [PovChem](https://www.chemicalgraphics.com/paul/Distribution.html)
 - [POV-Ray](https://www.povray.org/)
 - [GIMIC の説明書](https://gimic.readthedocs.io/)、[GIMIC のソースコード](https://github.com/qmcurrents/gimic)
