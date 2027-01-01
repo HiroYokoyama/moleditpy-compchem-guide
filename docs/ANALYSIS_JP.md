@@ -291,7 +291,20 @@ NICS の単位は ppm、方法は GIAO です。ピロールの NICS(0) がベ�
 
 縮環した分子では、隣の環の環電流も NICS に入ります。
 
-エネルギーでは、反応のエネルギーから非局在化による安定化を見積もります。
+### 電流そのものを調べる方法
+
+NICS は、電流が作る磁場を点で調べる方法です。電流そのものを計算する方法もあります。次の 2 つは、量子化学計算のプログラムのほかに、専用の外部プログラムが必要です。
+
+| 方法 | わかること | 必要なプログラム |
+| :--- | :--- | :--- |
+| ACID [18] | 電子が非局在化している範囲。等値面で示し、電流の向きを矢印で重ねる | AICD。Gaussian と組み合わせて使う |
+| GIMIC [19] | 電流の強さ（nA/T）と向き。結合を横切る面で電流を積分する | GIMIC。CFOUR、Turbomole、Gaussian、Q-Chem、LSDalton などの計算結果を読む |
+
+磁場が手前に向くように見て、環に沿った電流が差し引きで時計回り（diatropic）なら芳香族、反時計回り（paratropic）なら反芳香族です。縮環した分子では、どの環、どの結合に電流が流れているかを調べられます。
+
+### エネルギー
+
+反応のエネルギーから非局在化による安定化を見積もります。
 
 ## 参考文献
 
@@ -312,3 +325,5 @@ NICS の単位は ppm、方法は GIAO です。ピロールの NICS(0) がベ�
 15. T. M. Krygowski, *J. Chem. Inf. Comput. Sci.* **1993**, *33*, 70–78. [doi:10.1021/ci00011a011](https://doi.org/10.1021/ci00011a011)
 16. P. v. R. Schleyer, C. Maerker, A. Dransfeld, H. Jiao, N. J. R. van Eikema Hommes, *J. Am. Chem. Soc.* **1996**, *118*, 6317–6318. [doi:10.1021/ja960582d](https://doi.org/10.1021/ja960582d)
 17. Z. Chen, C. S. Wannere, C. Corminboeuf, R. Puchta, P. v. R. Schleyer, *Chem. Rev.* **2005**, *105*, 3842–3888. [doi:10.1021/cr030088+](https://doi.org/10.1021/cr030088+)
+18. D. Geuenich, K. Hess, F. Köhler, R. Herges, *Chem. Rev.* **2005**, *105*, 3758–3772. [doi:10.1021/cr0300901](https://doi.org/10.1021/cr0300901)
+19. J. Jusélius, D. Sundholm, J. Gauss, *J. Chem. Phys.* **2004**, *121*, 3952–3963. [doi:10.1063/1.1773136](https://doi.org/10.1063/1.1773136)

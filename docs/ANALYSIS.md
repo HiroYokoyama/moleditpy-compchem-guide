@@ -291,7 +291,20 @@ NICS values are in ppm and were calculated with GIAO. NICS(0) of pyrrole is more
 
 In fused rings, the ring currents of the neighboring rings also contribute to NICS.
 
-From the energy, the stabilization by delocalization is estimated with the energy of a reaction.
+### Methods for the current itself
+
+NICS examines, at a point, the magnetic field that the current makes. Other methods calculate the current itself. The 2 methods below need a separate external program in addition to the quantum chemistry program.
+
+| Method | What it shows | Program |
+| :--- | :--- | :--- |
+| ACID [18] | Where the electrons are delocalized, as an isosurface with arrows for the direction of the current | AICD, used together with Gaussian |
+| GIMIC [19] | The strength (nA/T) and direction of the current, integrated over a plane that cuts a bond | GIMIC, which reads the results of CFOUR, Turbomole, Gaussian, Q-Chem, LSDalton and others |
+
+With the magnetic field pointing toward the viewer, a net clockwise (diatropic) current along the ring means an aromatic ring, and a net counterclockwise (paratropic) current an antiaromatic ring. In fused rings, these methods show which rings and bonds carry the current.
+
+### Energy
+
+The stabilization by delocalization is estimated with the energy of a reaction.
 
 ## References
 
@@ -312,3 +325,5 @@ From the energy, the stabilization by delocalization is estimated with the energ
 15. T. M. Krygowski, *J. Chem. Inf. Comput. Sci.* **1993**, *33*, 70–78. [doi:10.1021/ci00011a011](https://doi.org/10.1021/ci00011a011)
 16. P. v. R. Schleyer, C. Maerker, A. Dransfeld, H. Jiao, N. J. R. van Eikema Hommes, *J. Am. Chem. Soc.* **1996**, *118*, 6317–6318. [doi:10.1021/ja960582d](https://doi.org/10.1021/ja960582d)
 17. Z. Chen, C. S. Wannere, C. Corminboeuf, R. Puchta, P. v. R. Schleyer, *Chem. Rev.* **2005**, *105*, 3842–3888. [doi:10.1021/cr030088+](https://doi.org/10.1021/cr030088+)
+18. D. Geuenich, K. Hess, F. Köhler, R. Herges, *Chem. Rev.* **2005**, *105*, 3758–3772. [doi:10.1021/cr0300901](https://doi.org/10.1021/cr0300901)
+19. J. Jusélius, D. Sundholm, J. Gauss, *J. Chem. Phys.* **2004**, *121*, 3952–3963. [doi:10.1063/1.1773136](https://doi.org/10.1063/1.1773136)
