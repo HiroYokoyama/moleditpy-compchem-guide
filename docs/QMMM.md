@@ -154,6 +154,41 @@ If hydrogen bonds far from the reaction change between reactant and product, the
 5. Calculate several structures and obtain the mean and the spread
 6. Compare with a continuum model or a cluster model
 
+<details markdown="1">
+<summary>Input (QM/MM optimization with ORCA)</summary>
+
+This input takes a droplet of water with a radius of 14 Å from one of the structures of [Section 5](#5-example-light-absorption-of-acetone-in-water) and optimizes the acetone in it.
+
+```text
+! QMMM r2SCAN-3c Opt
+%pal nprocs 2 end
+%maxcore 2500
+%qmmm
+ QMAtoms {0:24} end
+ ActiveAtoms {0:9} end
+ ORCAFFFilename "s07_w384.prms"
+end
+* xyzfile 0 1 s07_drop.xyz
+```
+
+| Item | Meaning |
+| :--- | :--- |
+| `QMAtoms` | Atoms of the QM region, counted from 0. Here the acetone (0–9) and the five water molecules nearest to the carbonyl oxygen (10–24) |
+| `ActiveAtoms` | Atoms that move. The others stay where the MD put them |
+| `ORCAFFFilename` | Force field file with the charges, the van der Waals terms, the bonds and so on of all atoms |
+| `0 1` | Charge and spin multiplicity of the QM region alone |
+| `s07_drop.xyz` | Coordinates of all QM and MM atoms |
+
+- Electrostatic embedding is used unless another scheme is set
+- If the boundary cuts a bond, link atoms are added automatically
+- `orca_mm -convff` converts CHARMM, AMBER and OpenMM files to the force field file. `orca_mm -makeff` makes a simple one for a small molecule
+- A structure from force-field MD differs a little from one with a low QM energy. Here C=O lengthens from 1.214 Å to 1.229 Å
+- If the water moves too, the hydrogen bonds rearrange and convergence is slow. The result also depends on the arrangement reached, so decide what moves before comparing structures
+
+The input, force field and output are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_qmmm_acetone) (`s07_*`).
+
+</details>
+
 ## 9. Common problems
 
 | Symptom | Cause and remedy |
