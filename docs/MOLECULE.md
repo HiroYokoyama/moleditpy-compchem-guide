@@ -34,7 +34,7 @@ Not every study needs all the steps. The basic ones are the optimization and the
 
 Benzene and other rigid molecules have only one conformer, so step 1 is not needed. Include the solvent from step 2 for ions and other molecules whose structure changes in solution.
 
-Structures come out well even at a fairly low level, while energies depend strongly on the method. This is why step 4 uses a higher level than step 2. It is not needed when only the structure or the vibrations are of interest, or when step 2 already used a method that is accurate enough, such as a suitable functional with a triple-zeta basis set. Frequencies have no meaning unless they use the same method as the optimization.
+Structures come out well even at a fairly low level, while energies depend strongly on the method. This is why step 4 uses a higher level than step 2. It is not needed when only the structure or the vibrations are of interest, or when step 2 already used a method that is accurate enough, such as a suitable functional with a triple-zeta basis set. Frequencies have no meaning unless they use the same method as the optimization. How an optimization proceeds and when it converges is in [the details](MOLECULE_DETAILS.md).
 
 ## 2. Conformers
 
@@ -144,7 +144,7 @@ Two points are easy to get wrong:
 - Standard state: gas-phase calculations refer to 1 atm. To convert to 1 mol/L in solution, add +1.89 kcal/mol per molecule at 298 K. A reaction that joins two molecules into one becomes 1.89 kcal/mol more favorable.
 - Low frequencies: vibrations below 100 cm⁻¹ are not harmonic, which leads to large errors in the entropy. The quasi-RRHO correction [5], which treats them more like free rotations, is often used.
 
-The formulas behind *G*, with an example, are in [Reactions in Detail](REACTION_DETAILS.md#3-from-vibrations-to-free-energy).
+The formulas behind *G*, with an example, are in [Reactions in Detail](REACTION_DETAILS.md#3-from-vibrations-to-free-energy). Examples of bond energies and enthalpies of formation are in [Optimization and Thermochemistry](MOLECULE_DETAILS.md#5-bond-dissociation-enthalpies).
 
 ## 6. Properties
 

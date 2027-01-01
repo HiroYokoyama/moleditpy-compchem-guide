@@ -40,9 +40,11 @@ Terms and the sections that explain them.
 - Bennett acceptance ratio (BAR): [MD in detail](MD_DETAILS.md#perturbation-and-bar)
 - B factor: [Biomolecules](BIOMOLECULES.md#reading-the-results)
 - Binding energy: [Intermolecular forces](INTERMOLECULAR.md#3-interaction-energies-and-binding-energies)
+- BFGS: [Optimization and thermochemistry](MOLECULE_DETAILS.md#1-how-an-optimization-proceeds)
 - Bloch's theorem: [Periodic systems](PERIODIC_SYSTEMS.md#2-blochs-theorem-and-k-points)
 - Block averaging: [MD in detail](MD_DETAILS.md#7-statistical-error)
 - Bond order: [Analysis of the electronic structure](ANALYSIS.md#3-bond-orders)
+- Bond dissociation enthalpy: [Optimization and thermochemistry](MOLECULE_DETAILS.md#5-bond-dissociation-enthalpies)
 - Born effective charge: [Periodic systems: details](PERIODIC_DETAILS.md#polar-crystals)
 - Born model: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#born-and-onsager)
 - Born–Oppenheimer approximation: [Electronic structure](ELECTRONIC_STRUCTURE.md#1-starting-point-the-schrödinger-equation)
@@ -127,6 +129,7 @@ Terms and the sections that explain them.
 - Energetic span: [Reactions in detail](REACTION_DETAILS.md#catalytic-cycles)
 - Energy decomposition: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#5-energy-decomposition)
 - Ensembles: [Molecular dynamics](MOLECULAR_DYNAMICS.md#ensembles)
+- Enthalpy of formation: [Optimization and thermochemistry](MOLECULE_DETAILS.md#6-enthalpies-of-formation)
 - Entropy: [Intermolecular forces](INTERMOLECULAR.md#free-energy)
 - Enzyme reactions: [Biomolecules](BIOMOLECULES.md#8-enzyme-reactions)
 - EOM-CCSD: [Excited states in detail](EXCITED_DETAILS.md#small-molecules)
@@ -154,6 +157,7 @@ Terms and the sections that explain them.
 - GAMESS: [Using MoleditPy](INPUT_MOLEDITPY.md#8-other-programs)
 - Gaussian (program): [ORCA, Gaussian and xTB](INPUT_MOLECULE.md#3-gaussian)
 - Generalized Born model: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#cavities-in-the-shape-of-the-molecule)
+- Geometry optimization: [Optimization and thermochemistry](MOLECULE_DETAILS.md#1-how-an-optimization-proceeds)
 - GFN-FF: [Electronic structure](ELECTRONIC_STRUCTURE.md#choosing-a-gfn-method)
 - GFN2-xTB: [Electronic structure](ELECTRONIC_STRUCTURE.md#choosing-a-gfn-method)
 - GGA: [DFT](DFT.md#gga)
@@ -188,6 +192,7 @@ Terms and the sections that explain them.
 - Intrinsic reaction coordinate: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
 - Intruder state: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#perturbation-theory-and-intruder-states)
 - Ionization energy: [Common formulas](FORMULAS.md#ionization-energy-and-electron-affinity)
+- Isodesmic reaction: [Optimization and thermochemistry](MOLECULE_DETAILS.md#6-enthalpies-of-formation)
 - Isotopes: [Reactions in detail](REACTION_DETAILS.md#what-an-isotope-changes)
 
 ## J
@@ -289,6 +294,7 @@ Terms and the sections that explain them.
 - QM/MM: [QM/MM](QMMM.md), [Molecular dynamics](MOLECULAR_DYNAMICS.md#9-qmmm), [Biomolecules](BIOMOLECULES.md#8-enzyme-reactions)
 - QTAIM: [Analysis of the electronic structure](ANALYSIS.md#4-the-shape-of-the-density-qtaim)
 - Quantum ESPRESSO: [QE and VASP](INPUT_PERIODIC.md#2-quantum-espresso)
+- Quasi-Newton method: [Optimization and thermochemistry](MOLECULE_DETAILS.md#1-how-an-optimization-proceeds)
 - quasi-RRHO: [Reactions in detail](REACTION_DETAILS.md#low-frequencies)
 
 ## R
@@ -298,6 +304,7 @@ Terms and the sections that explain them.
 - Range-separated functionals: [DFT](DFT.md#range-separated-functionals)
 - Recommended methods: [Recommended methods](RECOMMENDED_METHODS.md#recommended-methods-by-purpose)
 - Redox potential: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#acidity-and-redox-potentials), [Metal complexes](METAL_COMPLEXES.md#6-redox-potentials)
+- Redundant internal coordinates: [Optimization and thermochemistry](MOLECULE_DETAILS.md#2-coordinates-and-the-first-hessian)
 - Relativistic effects: [Electronic structure](ELECTRONIC_STRUCTURE.md#9-relativistic-effects)
 - Reorganization energy: [Reactions in detail](REACTION_DETAILS.md#calculating-the-reorganization-energy)
 - Replica exchange: [MD in detail](MD_DETAILS.md#9-free-energy-along-a-coordinate)
