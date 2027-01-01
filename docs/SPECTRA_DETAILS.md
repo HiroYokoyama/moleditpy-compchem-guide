@@ -133,7 +133,7 @@ Values are in cm⁻¹. The experimental ones are from NIST ([CH₄](https://webb
 
 For ¹³C, ¹⁵N and ¹⁸O the ratio of masses is close to 1, and the shifts are small. The stretch of methane falls by about 10 cm⁻¹ with ¹³C. This is smaller than the error of the method, so compare the size of the shift with experiment and not the frequency itself.
 
-The values in the figure can be calculated with [`ir_isotopes.py`](https://github.com/HiroYokoyama/moleditpy-compchem-guide/blob/main/examples/orca_ch4_oh/ir_isotopes.py). Effects on other quantities are listed in [What an isotope changes](REACTION_DETAILS.md#what-an-isotope-changes).
+The values in the figure can be calculated with [`ir_isotopes.py`](https://github.com/HiroYokoyama/moleditpy-compchem-guide/blob/main/examples/orca_ch4_oh/ir_isotopes.py). See [Input for isotopes](REACTION_DETAILS.md#input-for-isotopes) for how to write the input. Effects on other quantities are listed in [What an isotope changes](REACTION_DETAILS.md#what-an-isotope-changes).
 
 ## 3. Raman spectra
 

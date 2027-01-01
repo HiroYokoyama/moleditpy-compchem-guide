@@ -129,6 +129,7 @@ Table 2. How to ask for the same thing.
 | Vibrations | `Freq` | `Freq` | `--hess` |
 | Transition state | `OptTS` with `%geom Calc_Hess true end` | `Opt=(TS,CalcFC,NoEigenTest)` | |
 | Reaction path (IRC) | `IRC` | `IRC=CalcFC` | |
+| [Isotopes](REACTION_DETAILS.md#input-for-isotopes) (deuterium) | `M 2.0141` after the coordinates | `H(Iso=2)` | |
 | Excited states | `%tddft nroots 10 end` | `TD=(NStates=10)` | |
 | PBE0 | `PBE0` | `PBE1PBE` | |
 | D3(BJ) | `D3BJ` | `EmpiricalDispersion=GD3BJ` | Built in |

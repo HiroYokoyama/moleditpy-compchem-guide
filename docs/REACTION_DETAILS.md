@@ -411,17 +411,63 @@ Some differences, such as that between the structures of liquid D₂O and H₂O,
 
 That the electronic energy is exactly the same is an approximation. The correction for the motion of the nuclei (diagonal Born–Oppenheimer correction) is largest for hydrogen and is usually around 0.1 kcal/mol or less in relative energies.
 
-**How to calculate**
+### Input for isotopes
 
-The electronic calculation does not have to be repeated. Optimize and calculate the Hessian once, then change the masses and redo only the vibrations and thermochemistry.
+The electronic calculation does not have to be repeated. Optimize and calculate the Hessian once, then change only the masses. The example is CD₄.
 
-| Program | Specifying masses |
-| :--- | :--- |
-| ORCA | Write the mass at the end of the coordinate line. After the calculation, edit the masses under `$atoms` in the `.hess` file and read it with `orca_vib` |
-| Gaussian | Write, for example, `H(Iso=2)`. After the calculation, read the checkpoint with `freq=(readfc,readiso)` |
+**ORCA**: write `M` and the mass (u) at the end of the coordinate line. Use the structure optimized for CH₄ as it is, without `Opt`.
 
 ```text
-H   0.000   0.000   1.089   M 2.0141
+! RKS wB97X-D3 def2-TZVPD TightSCF defgrid3 Freq
+%pal nprocs 2 end
+* xyz 0 1
+C   0.00000   0.00000   0.00000   M 12.0
+H   0.62869   0.62869   0.62869   M 2.0141
+H  -0.62869  -0.62869   0.62869   M 2.0141
+H  -0.62869   0.62869  -0.62869   M 2.0141
+H   0.62869  -0.62869  -0.62869   M 2.0141
+*
+```
+
+If the calculation of CH₄ is finished, the Hessian can be reused too. Copy `ch4.hess` to `cd4.hess`, edit the masses in the second column of `$atoms`, and read the file with `orca_vib`.
+
+```text
+$atoms
+5
+ C     12.00000   ...
+ H      2.01410   ...
+```
+
+```text
+orca_vib cd4.hess > cd4_vib.out
+```
+
+Both ways give 1013, 1104, 2161 and 2352 cm⁻¹. `orca_vib` prints frequencies and normal modes. If the edited `.hess` is read with `PrintThermoChem`, the old frequencies kept in the file are used, and the thermochemistry remains that of CH₄. For free energies, run `Freq` with the input above that contains `M`.
+
+**Gaussian**: read the checkpoint left by `Opt Freq` of CH₄. After a line with the temperature (K) and the pressure (atm), write the mass numbers in the order of the atoms, one per line.
+
+```text
+%Chk=ch4.chk
+#P B3LYP/6-31G(d) Freq=(ReadFC,ReadIso) Geom=AllCheck Guess=Read
+
+298.15 1.0
+12
+2
+2
+2
+2
+
+```
+
+- `ReadFC`: uses the Hessian in the checkpoint. The job takes seconds
+- `ReadIso`: reads the temperature, the pressure and the isotopes from the input. The thermochemistry uses the new masses as well
+- Blank line: one is needed at the end of the file
+
+To calculate from the start, add the mass number to the element symbols.
+
+```text
+C(Iso=12)   0.00000   0.00000   0.00000
+H(Iso=2)    0.63120   0.63120   0.63120
 ```
 
 The default masses differ between programs. ORCA 6.1 uses atomic weights averaged over natural isotopes (C 12.011, Cl 35.453), and Gaussian the mass of the most abundant isotope (¹²C 12.000, ³⁵Cl 34.969). For isotope effects, specify isotopic masses for both species compared.
