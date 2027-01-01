@@ -55,6 +55,7 @@ Terms and the sections that explain them.
 ## C
 
 - Calculators: [Calculators](CALCULATOR.md#calculators)
+- CAM-B3LYP, HSE06: [DFT](DFT.md#range-separated-functionals)
 - Casida equations: [Excited states in detail](EXCITED_DETAILS.md#2-linear-response-and-td-dft)
 - CASPT2: [Wavefunction methods](WAVEFUNCTION.md#adding-dynamic-correlation)
 - CASSCF: [Electronic structure](ELECTRONIC_STRUCTURE.md#multireference-methods), [Wavefunction methods](WAVEFUNCTION.md#casscf)
