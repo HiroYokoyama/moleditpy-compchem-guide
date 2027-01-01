@@ -179,6 +179,7 @@ Terms and the sections that explain them.
 - Hessian: [Reactions in detail](REACTION_DETAILS.md#the-hessian-and-normal-modes)
 - Hohenberg–Kohn theorems: [DFT](DFT.md#3-the-hohenbergkohn-theorems)
 - HOMA: [Analysis of the electronic structure](ANALYSIS.md#homa)
+- Homodesmotic reaction: [Optimization and thermochemistry](MOLECULE_DETAILS.md#6-enthalpies-of-formation)
 - HOMO and LUMO: [Analysis of the electronic structure](ANALYSIS.md#homo-and-lumo)
 - Hybrid functionals: [DFT](DFT.md#hybrid-functionals)
 - Hydrogen bond: [Intermolecular forces in detail](INTERMOLECULAR_DETAILS.md#hydrogen-bonds-and-stacking)

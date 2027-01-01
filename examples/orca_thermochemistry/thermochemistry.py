@@ -4,8 +4,8 @@ from pathlib import Path
 
 HARTREE, RT = 627.509474, 0.5924847  # kcal/mol; RT at 298.15 K
 METHODS = "PBE TPSSh B3LYP PBE0 M062X wB97X-D3 CCSDT".split()
-# experimental enthalpies of formation at 298.15 K (kJ/mol), NIST Chemistry WebBook
-EXP = dict(H=218.00, C=716.68, O=249.18, ch3=147.0, c2h5=119.0, oh=38.99, h2=0.0, ch4=-74.6, c2h6=-84.0, c2h4=52.4, c6h6=82.9, h2o=-241.83, ch3oh=-201.49)
+# experimental enthalpies of formation at 298.15 K (kJ/mol), NIST Chemistry WebBook; butadiene from ATcT 1.220
+EXP = dict(H=218.00, C=716.68, O=249.18, ch3=147.0, c2h5=119.0, oh=38.99, h2=0.0, ch4=-74.6, c2h6=-84.0, c2h4=52.4, c6h6=82.9, c4h6=111.15, h2o=-241.83, ch3oh=-201.49)
 BONDS = {"CH3-H": ("ch4", ("ch3", "H")), "C2H5-H": ("c2h6", ("c2h5", "H")), "CH3-CH3": ("c2h6", ("ch3", "ch3")), "HO-H": ("h2o", ("oh", "H")), "CH3-OH": ("ch3oh", ("ch3", "oh")), "H-H": ("h2", ("H", "H"))}
 
 
@@ -46,8 +46,10 @@ if __name__ == "__main__":
     iso = [(3 * EXP["c2h6"] + 3 * EXP["c2h4"] - 6 * EXP["ch4"]) / 4.184 - (3 * enthalpy("c2h6", m) + 3 * enthalpy("c2h4", m) - 6 * enthalpy("ch4", m) - enthalpy("c6h6", m)) for m in METHODS]
     row("atomization", atoms, EXP["c6h6"] / 4.184)
     row("isodesmic", iso, EXP["c6h6"] / 4.184)
+    homo = [(3 * EXP["c4h6"] - 3 * EXP["c2h4"]) / 4.184 + enthalpy("c6h6", m) + 3 * enthalpy("c2h4", m) - 3 * enthalpy("c4h6", m) for m in METHODS]
+    row("homodesmotic", homo, EXP["c6h6"] / 4.184)
     print("\n3 C4H6 -> C6H6 + 3 C2H4, enthalpy (kcal/mol)")
-    row("", [enthalpy("c6h6", m) + 3 * enthalpy("c2h4", m) - 3 * enthalpy("c4h6", m) for m in METHODS])
+    row("", [enthalpy("c6h6", m) + 3 * enthalpy("c2h4", m) - 3 * enthalpy("c4h6", m) for m in METHODS], (EXP["c6h6"] + 3 * EXP["c2h4"] - 3 * EXP["c4h6"]) / 4.184)
     print("\nCH4 -> CH3 + H with CCSD(T) (kcal/mol)")
     e = energy("ch3_CCSDT") + energy("H_CCSDT") - energy("ch4_CCSDT")
     zpe = [float(re.findall(r"Zero point energy\s+\.\.\.\s+([\d.]+)", Path(__file__).with_name(m + "_freq.out").read_text(encoding="utf-8", errors="replace"))[-1]) * HARTREE for m in ("ch4", "ch3")]
