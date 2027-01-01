@@ -439,6 +439,20 @@ $$
 | B3LYP-D3(BJ)/def2-SVP | 89 | 90 | 179 |
 | B3LYP/def2-TZVP | 104 | 74 | 177 |
 
+<details markdown="1">
+<summary>From the output to the values (ORCA)</summary>
+
+*λ*<sub>i</sub> is not printed. It comes from `FINAL SINGLE POINT ENERGY` in four outputs. In the output of an optimization, use the last one. This is the example of the def2-SVP row.
+
+| Energy (Eh) | Structure of the neutral molecule | Structure of the cation | Difference (meV) |
+| :--- | ---: | ---: | ---: |
+| Neutral molecule | −385.405694 | −385.402406 | 89 |
+| Cation | −385.118181 | −385.121481 | 90 |
+
+1 Eh is 27211.4 meV. The sum of the two differences is 179 meV.
+
+</details>
+
 The two separate terms are biased when the structures and the energies are calculated with different basis sets. In the sum, the bias nearly cancels. To use the separate terms, calculate structures and energies with the same method.
 
 For the transfer of an electron, the anion takes the place of the cation. Anions need a basis set with diffuse functions, such as ma-def2-TZVP. In flexible molecules, *λ*<sub>i</sub> becomes larger when the conformation of the ion differs from that of the neutral molecule, so compare the same conformer.
@@ -463,6 +477,22 @@ For two molecules of the same kind in a symmetric arrangement, *V* for a hole ca
 
 - The HOMO and HOMO−1 of the dimer are not always the pair formed from the HOMO of the single molecule. At 3.4 Å above, the HOMO−1 belongs to a pair formed from another orbital, and the partner is the HOMO−2. Check the shape or the symmetry of the orbitals
 - When the two molecules differ in orientation or environment, the splitting also contains the difference of their orbital energies, and half of it is not *V*
+
+<details markdown="1">
+<summary>From the output to the values (ORCA)</summary>
+
+*V* is not printed. Choose the two orbitals of the pair under `ORBITAL ENERGIES` in the output of the dimer. This is the example at 3.4 Å.
+
+```text
+  NO   OCC          E(Eh)            E(eV)    Irrep
+  65   2.0000      -0.227897        -6.2014    7-B1g
+  66   2.0000      -0.224207        -6.1010   11-B1u
+  67   2.0000      -0.196658        -5.3513    7-Au
+```
+
+The pair formed from the HOMO of naphthalene is numbers 67 and 65: (6.2014 − 5.3513) ÷ 2 = 0.425 eV. Number 66 comes from the HOMO−1. The symmetry labels on the right appear when `UseSym` is in the input.
+
+</details>
 
 The rate formula above holds when *V* is much smaller than *λ*/4. When *V* reaches *λ*/2, the barrier disappears and the charge spreads over both molecules. Counting *λ*<sub>i</sub> alone, *λ*/2 of naphthalene is 90 meV, so this is the case for all arrangements in the table. For *V* = 10 meV, *λ* = 179 meV and Δ*G*° = 0, *k* at 298.15 K is 7.0 × 10¹¹ s⁻¹.
 
