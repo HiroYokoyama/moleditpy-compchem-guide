@@ -149,7 +149,7 @@ Cl⁻ + CH₃Cl を基準とした値です（298.15 K、kcal/mol）。振動の
 
 エントロピーの損は、差し引き 6〜7 kcal/mol です。2 つの分子がどちらも大きいと、回転も失われるので、1 atm で 10 kcal/mol 以上になることもよくあります。逆に、1 分子が 2 つに分かれる反応では、同じくらいの得になります。
 
-この表は、[`thermochemistry.py`](https://github.com/HiroYokoyama/moleditpy-compchem-guide/blob/main/examples/orca_sn2/thermochemistry.py) で、ORCA の出力にある質量、回転定数、振動数から計算できます。
+この表は、[`thermochemistry.py`](https://github.com/HiroYokoyama/moleditpy-compchem-guide/blob/main/examples/orca_sn2/thermochemistry.py) で、ORCA の出力にある質量、回転定数、振動数から計算できます。出力のどの行にどの値があるかは、[出力に書かれている値](#出力に書かれている値)にまとめました。
 
 ### 低い振動数
 
@@ -236,6 +236,38 @@ $$
 溶液中の反応では、1 mol/L を基準にします。溶媒が反応物になるときは、溶媒の濃度を使います。水は 55 mol/L なので、さらに *RT* ln 55 = 2.4 kcal/mol の補正が入ります。
 
 この補正は、濃度の基準を変えるだけです。溶液中の分子は、周りの溶媒に囲まれていて、気体のようには動けません。その影響は、溶媒モデルの溶媒和自由エネルギーにおおまかに含まれるだけなので、分子の数が変わる反応では誤差が大きくなります。
+
+### 出力に書かれている値
+
+内訳の表の項は、分子ごとの値なら、どれも振動計算の出力にあります。反応のエネルギーは出力にないので、錯体や遷移状態の値から、2 つの反応物の値を引きます。ORCA 6 では次の行です。
+
+| 項 | 出力の行 | 出力の *G* に |
+| :--- | :--- | :--- |
+| 電子エネルギー *E* | `Electronic energy` | 入る |
+| ゼロ点エネルギー | `Zero point energy` | 入る |
+| 振動、回転、並進の熱エネルギー | `Thermal vibrational / rotational / translational correction` | 入る |
+| *pV* = *RT* | `Thermal Enthalpy correction` | 入る |
+| *TS* の振動、回転、並進 | `Vibrational / Rotational / Translational entropy` | 入る |
+| 低い振動の補正（quasi-RRHO） | `Vibrational entropy` の値に含まれる | 入る |
+| *H* | `Total Enthalpy` | – |
+| *G*（1 atm） | `Final Gibbs free energy` | – |
+| 標準状態を 1 mol/L に変える | なし | 入らない |
+| *σ* の直し | `sn=` の一覧に、*σ* ごとの回転の *TS* がある | 自動で決めた *σ* の値が入る |
+| ほかの配座 | なし | 入らない |
+
+出力の `Final Gibbs free energy` をそのまま引くと、表の値との差は *σ* と標準状態だけになります。
+
+| Δ*G*（kcal/mol） | 錯体 | 遷移状態 |
+| :--- | ---: | ---: |
+| 出力の *G* の差（1 atm） | −4.92 | +11.55 |
+| *σ* を 3 に直す | +0.65 | −0.41 |
+| 1 mol/L に変える | −1.89 | −1.89 |
+| 合計 | **−6.17** | **+9.25** |
+
+- Cl⁻ のような 1 原子のイオンは、振動計算をしないので *G* が出力されない。次の項の式で求める
+- 連続体モデル（CPCM、SMD）を使った計算では、溶媒和の寄与が電子エネルギーに入っている。Δ*G*<sub>solv</sub> を重ねて加えない
+- Gaussian の `Sum of electronic and thermal Free Energies` も 1 atm の *G* だが、低い振動も調和振動のまま計算する。quasi-RRHO にするには、GoodVibes などで計算し直す
+- `G-E(el)` は、*G* から電子エネルギーを引いた値。高いレベルで計算し直した *E* に足すときに使う
 
 ### プロトンと 1 原子のイオン
 

@@ -232,6 +232,7 @@ Terms and the sections that explain them.
 - Orbital energies: [DFT in detail](DFT_DETAILS.md#7-what-orbital-energies-mean)
 - ORCA: [ORCA, Gaussian and xTB](INPUT_MOLECULE.md#2-orca)
 - Oscillator strength: [Excited states in detail](EXCITED_DETAILS.md#3-the-shape-and-strength-of-a-band)
+- Output, free energy in the: [Reactions in detail](REACTION_DETAILS.md#what-the-output-contains)
 - Overfitting: [DFT](DFT.md#how-the-parameters-are-set)
 
 ## P
