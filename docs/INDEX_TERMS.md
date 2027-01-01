@@ -188,6 +188,7 @@ Terms and the sections that explain them.
 - Intrinsic reaction coordinate: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
 - Intruder state: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#perturbation-theory-and-intruder-states)
 - Ionization energy: [Common formulas](FORMULAS.md#ionization-energy-and-electron-affinity)
+- Isotopes: [Reactions in detail](REACTION_DETAILS.md#what-an-isotope-changes)
 
 ## J
 

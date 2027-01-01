@@ -254,6 +254,7 @@
 - テンソル積：[機械学習ポテンシャルの詳しい説明](ML_DETAILS_JP.md#同変な特徴)
 - 統計誤差：[分子動力学](MOLECULAR_DYNAMICS_JP.md#統計誤差)
 - 動径分布関数：[分子動力学](MOLECULAR_DYNAMICS_JP.md#6-何が求まるか)
+- 同位体：[反応の詳しい説明](REACTION_DETAILS_JP.md#同位体で変わるもの)
 - 同変モデル：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#2-守るべき対称性)
 - ドッキング：[生体分子の計算](BIOMOLECULES_JP.md#6-ドッキング)
 - トンネル効果：[反応の詳しい説明](REACTION_DETAILS_JP.md#5-トンネル効果と同位体効果)
