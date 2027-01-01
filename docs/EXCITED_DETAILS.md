@@ -287,9 +287,13 @@ The measured absorption maxima [19] are compared with the first strong band from
 | β-Carotene | hexane | 451 | 708 | 614 | 595 | 521 | 520 | 493 |
 | Mean absolute error (eV) | | | 0.53 | 0.35 | 0.32 | 0.25 | 0.28 | 0.31 |
 
+![Structures of the nine dyes](../img/dye_structures.png)
+
+Figure 6. Structures of the dyes in the table. Crystal violet is a cation, drawn as one of its resonance forms.
+
 ![Calculated and measured absorption wavelengths of dyes](../img/dye_wavelengths.png)
 
-Figure 6. The values of the table on a wavelength axis. The vertical bars are the measured absorption maxima.
+Figure 7. The values of the table on a wavelength axis. The vertical bars are the measured absorption maxima.
 
 DANS is 4-dimethylamino-4′-nitrostilbene.
 

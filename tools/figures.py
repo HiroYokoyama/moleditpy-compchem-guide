@@ -1,4 +1,4 @@
-"""Draw the figures of the guide into img/. Needs matplotlib and scipy."""
+"""Draw the figures of the guide into img/. Needs matplotlib, scipy and RDKit."""
 import json
 import re
 from math import factorial
@@ -1072,9 +1072,61 @@ def karplus():
     fig.savefig(OUT / "karplus.png", dpi=130)
 
 
+DYES = {
+    "stilbene": ("trans-Stilbene", "c1ccccc1/C=C/c1ccccc1"),
+    "azobenzene": ("Azobenzene", "c1ccccc1/N=N/c1ccccc1"),
+    "anthracene": ("Anthracene", "c1ccc2cc3ccccc3cc2c1"),
+    "perylene": ("Perylene", "c1cc2cccc3c4cccc5cccc(c(c1)c23)c45"),
+    "coumarin1": ("Coumarin 1", "CCN(CC)c1ccc2c(C)cc(=O)oc2c1"),
+    "dans": ("DANS", "CN(C)c1ccc(/C=C/c2ccc([N+](=O)[O-])cc2)cc1"),
+    "nilered": ("Nile red", "CCN(CC)c1ccc2nc3c4ccccc4c(=O)cc-3oc2c1"),
+    "crystalviolet": ("Crystal violet", "CN(C)c1ccc(cc1)C(=C1C=CC(=[N+](C)C)C=C1)c1ccc(cc1)N(C)C"),
+    "carotene": ("β-Carotene", r"CC1=C(C(CCC1)(C)C)/C=C/C(=C/C=C/C(=C/C=C/C=C(/C=C/C=C(/C=C/C2=C(CCCC2(C)C)C)\C)\C)/C)/C"),
+}
+
+
+def dye_structures():
+    import io
+
+    from PIL import Image
+    from rdkit import Chem
+    from rdkit.Chem import rdDepictor
+    from rdkit.Chem.Draw import rdMolDraw2D
+
+    rdDepictor.SetPreferCoordGen(True)
+    rows = (("stilbene", "azobenzene", "anthracene", "perylene"), ("coumarin1", "dans", "nilered"), ("crystalviolet", "carotene"))
+    width, label = 1480, 46
+    images = {}
+    for n, (_, smiles) in DYES.items():
+        mol = Chem.MolFromSmiles(smiles)
+        rdDepictor.Compute2DCoords(mol)
+        rdDepictor.StraightenDepiction(mol)
+        d = rdMolDraw2D.MolDraw2DCairo(-1, -1)
+        o = d.drawOptions()
+        o.useBWAtomPalette()
+        o.scalingFactor, o.bondLineWidth, o.fixedFontSize, o.padding, o.rotate = 29, 2.4, 25, 0.02, -30 if n == "dans" else 0
+        d.DrawMolecule(rdMolDraw2D.PrepareMolForDrawing(mol))
+        d.FinishDrawing()
+        images[n] = Image.open(io.BytesIO(d.GetDrawingText())).convert("RGB")
+    heights = [max(images[n].height for n in r) for r in rows]
+    total = sum(heights) + len(rows) * label + (len(rows) - 1) * 24
+    fig = plt.figure(figsize=(width / 200, total / 200), dpi=200)
+    y = 0
+    for r, h in zip(rows, heights):
+        gap = (width - sum(images[n].width for n in r)) / (len(r) + 1)
+        x = gap
+        for n in r:
+            im = images[n]
+            fig.figimage(np.asarray(im), x, total - y - (h + im.height) / 2)
+            fig.text((x + im.width / 2) / width, 1 - (y + h + label / 2) / total, DYES[n][0], ha="center", va="center", fontsize=8.5, color=INK)
+            x += im.width + gap
+        y += h + label + 24
+    fig.savefig(OUT / "dye_structures.png", dpi=200, facecolor="white")
+
+
 def dye_wavelengths():
     dyes = json.loads((EXAMPLES / "orca_wavelengths" / "values.json").read_text())["dyes"]
-    names = {"stilbene": "trans-Stilbene", "azobenzene": "Azobenzene", "anthracene": "Anthracene", "perylene": "Perylene", "coumarin1": "Coumarin 1", "dans": "DANS", "nilered": "Nile red", "crystalviolet": "Crystal violet", "carotene": "β-Carotene"}
+    names = {n: v[0] for n, v in DYES.items()}
     style = (("PBE", ORANGE, "o"), ("B3LYP", "#e0a030", "s"), ("PBE0", GREEN, "D"), ("M062X", "#8a5fb0", "v"), ("CAM-B3LYP", "#5fa3dd", "^"), ("wB97X-D3", BLUE, "h"))
     order = sorted(names, key=lambda n: dyes[n]["measured_nm"])
     fig, ax = plt.subplots(figsize=(7.2, 5.9))
@@ -1161,5 +1213,6 @@ if __name__ == "__main__":
     wavelength_errors()
     nmr_errors()
     karplus()
+    dye_structures()
     dye_wavelengths()
     ubiquitin()
