@@ -49,6 +49,7 @@
 - GGA：[DFT](DFT_JP.md#gga)
 - GIAO：[スペクトルの詳しい説明](SPECTRA_DETAILS_JP.md#遮蔽定数と化学シフト)
 - GMTKN55：[汎関数の比較](DFT_COMPARISON_JP.md#1-ベンチマークの見方)
+- GoodVibes：[反応の詳しい説明](REACTION_DETAILS_JP.md#低い振動数)
 - Green–Kubo の式：[MD の詳しい説明](MD_DETAILS_JP.md#時間相関関数)
 - GROMACS：[GROMACS、LAMMPS、OpenMM](INPUT_MD_JP.md#2-gromacs-の入力)
 - GTO：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#sto-と-gto)
@@ -80,7 +81,7 @@
 - PM7：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#2-つの系統)
 - QM/MM：[分子動力学](MOLECULAR_DYNAMICS_JP.md#9-qmmm)、[生体分子の計算](BIOMOLECULES_JP.md#8-酵素反応)
 - Quantum ESPRESSO：[QE と VASP](INPUT_PERIODIC_JP.md#2-quantum-espresso)
-- quasi-RRHO：[分子](MOLECULE_JP.md#5-エネルギーの種類)
+- quasi-RRHO：[反応の詳しい説明](REACTION_DETAILS_JP.md#低い振動数)
 - RMSD、RMSF：[生体分子の計算](BIOMOLECULES_JP.md#結果の見方)
 - SAPT：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#5-エネルギー分割)
 - SMD：[分子間力と溶媒](INTERMOLECULAR_JP.md#連続体モデル)、[何がわかるか](SCOPE_JP.md#3-どれくらい合うか)
@@ -203,7 +204,7 @@
 
 ## た行
 
-- 対称数：[反応の詳しい説明](REACTION_DETAILS_JP.md#3-振動から自由エネルギーへ)
+- 対称数：[反応の詳しい説明](REACTION_DETAILS_JP.md#対称数)
 - 対称性関数：[機械学習ポテンシャルの詳しい説明](ML_DETAILS_JP.md#対称性関数)
 - 第二量子化：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#1-演算子と行列要素)
 - 多参照法：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#多参照法)
@@ -249,7 +250,7 @@
 - バンドギャップ：[周期系](PERIODIC_SYSTEMS_JP.md#バンドギャップが小さく出る理由)
 - バンド構造：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#バンドのでき方)
 - 非調和性：[スペクトルの詳しい説明](SPECTRA_DETAILS_JP.md#非調和性)
-- 標準状態：[分子](MOLECULE_JP.md#5-エネルギーの種類)
+- 標準状態：[反応の詳しい説明](REACTION_DETAILS_JP.md#標準状態)
 - 表面：[周期系](PERIODIC_SYSTEMS_JP.md#7-表面)
 - 非局在化誤差：[DFT の詳しい説明](DFT_DETAILS_JP.md#5-整数でない電子数と非局在化)
 - ビリアル：[MD の詳しい説明](MD_DETAILS_JP.md#圧力)
@@ -268,7 +269,7 @@
 - 分極力場：[MD の詳しい説明](MD_DETAILS_JP.md#水と分極)
 - 分極率：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#2-誘起)
 - 分散力：[分子間力と溶媒](INTERMOLECULAR_JP.md#2-分散力の補正)
-- 分配関数：[反応の詳しい説明](REACTION_DETAILS_JP.md#3-振動から自由エネルギーへ)
+- 分配関数：[反応の詳しい説明](REACTION_DETAILS_JP.md#分配関数)
 - 平面波：[周期系](PERIODIC_SYSTEMS_JP.md#3-平面波とカットオフ)
 - ヘシアン：[反応の詳しい説明](REACTION_DETAILS_JP.md#ヘシアンと基準振動)
 - ホーエンベルグ・コーンの定理：[DFT](DFT_JP.md#3-ホーエンベルグコーンの定理)
