@@ -140,7 +140,7 @@ Points to check for radicals:
 
 ## 6. Enthalpies of formation
 
-To calculate an enthalpy of formation, use a reaction with substances whose values are known. Two kinds of reaction are common.
+To calculate an enthalpy of formation, use a reaction with substances whose values are known. Three kinds of reaction are common.
 
 **From the atoms**: calculate Δ*H* for taking the molecule apart into atoms, and subtract it from the measured enthalpies of formation of the atoms.
 
@@ -152,24 +152,29 @@ $$
 
 > C₆H₆ + 6 CH₄ → 3 C₂H₆ + 3 C₂H₄
 
-![Enthalpy of formation of benzene by two routes](../img/benzene_formation.png)
+**With matching neighbors**: a homodesmotic reaction [5] also matches the hybridization of the carbon atoms of each bond and the number of hydrogen atoms on them. For benzene it uses butadiene.
 
-Figure 2. Enthalpy of formation of benzene. Squares are from the atoms, circles from the isodesmic reaction.
+> C₆H₆ + 3 C₂H₄ → 3 C₄H₆
 
-| 298.15 K, kcal/mol | PBE | TPSSh | B3LYP | PBE0 | M06-2X | *ω*B97X-D3 | Experiment |
+In the isodesmic reaction, the C–C bonds of benzene (*sp*²–*sp*²) become those of ethane (*sp*³–*sp*³). Here both sides have three *sp*²–*sp*² C–C bonds, six C=C bonds, six CH and six CH₂ groups.
+
+![Enthalpy of formation of benzene by three routes](../img/benzene_formation.png)
+
+Figure 2. Enthalpy of formation of benzene. Squares are from the atoms, circles from the isodesmic reaction, diamonds from the homodesmotic reaction.
+
+| 298.15 K, kcal/mol | PBE | TPSSh | B3LYP | PBE0 | M06-2X | *ω*B97X-D3 | Mean absolute error |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| From the atoms | −27.3 | 12.6 | 19.1 | −2.4 | 21.2 | 22.2 | 19.8 |
-| Isodesmic reaction | 15.1 | 16.2 | 17.1 | 16.2 | 19.8 | 20.2 | 19.8 |
+| From the atoms | −27.3 | 12.6 | 19.1 | −2.4 | 21.2 | 22.2 | 13.5 |
+| Isodesmic reaction | 15.1 | 16.2 | 17.1 | 16.2 | 19.8 | 20.2 | 2.5 |
+| Homodesmotic reaction | 21.3 | 19.2 | 20.3 | 19.5 | 19.2 | 17.8 | 0.9 |
+
+The experimental value is 19.8 kcal/mol. The reference enthalpies of formation are from NIST, except butadiene, which is 111.15 kJ/mol from [ATcT](https://atct.anl.gov/).
 
 - **Errors add up from the atoms**: all 12 bonds are broken, and the error of each is added. PBE is off by 47 kcal/mol
-- **Errors cancel with matching bonds**: the spread between functionals falls from 50 to 5 kcal/mol
-- **Agreement can be luck**: B3LYP is closer to experiment from the atoms. Its error for C–C bonds shows that this cannot be expected for other molecules
+- **The closer the match, the more the errors cancel**: the spread between functionals falls from 50 to 5 and then 4 kcal/mol. Even PBE is within 1.5 kcal/mol with the homodesmotic reaction
+- **Agreement can be luck**: B3LYP is close to experiment even from the atoms. Its error for C–C bonds shows that this cannot be expected for other molecules
 
-Matching the bonds of the neighboring atoms as well reduces the error further (homodesmotic reactions [5]). Δ*H* of the next reaction, which uses butadiene, is a measure of the aromatic stabilization of benzene without the effect of conjugation.
-
-> 3 C₄H₆ → C₆H₆ + 3 C₂H₄
-
-The six functionals give −21 to −24 kcal/mol. The measured enthalpies of formation give −20.6 or −22.8 kcal/mol, because there are two values for butadiene (108.8 and 111.9 kJ/mol).
+Δ*H* of the homodesmotic reaction is also a measure of the aromatic stabilization of benzene. The bonds and hybridization match on both sides, so the effect of the cyclic conjugation remains. The six functionals give 21 to 24 kcal/mol, and the measured values give 22.3 kcal/mol.
 
 The error of a reference value enters the result multiplied by its coefficient. Choose small molecules with reliable measured values.
 
