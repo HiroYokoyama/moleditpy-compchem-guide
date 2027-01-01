@@ -11,7 +11,8 @@ Which questions a calculation can answer, how accurate the answers are, and whic
 - [3. How well results agree](#3-how-well-results-agree)
 - [4. Questions that are hard to answer](#4-questions-that-are-hard-to-answer)
 - [5. What limits the range of a method](#5-what-limits-the-range-of-a-method)
-- [6. Before you trust a result](#6-before-you-trust-a-result)
+- [6. Can the calculation lead to that conclusion?](#6-can-the-calculation-lead-to-that-conclusion)
+- [7. Before you trust a result](#7-before-you-trust-a-result)
 - [References](#references)
 
 ## 1. What calculations are good at
@@ -87,14 +88,55 @@ Every method rests on assumptions. Outside them a calculation can finish normall
 | Machine-learning potentials | Structures resemble the training data | Elements or bonds absent from the data, bond breaking, high temperature and pressure |
 | Continuum solvent | The solvent is an averaged dielectric | Strong hydrogen bonds, ion pairs |
 
-## 6. Before you trust a result
+## 6. Can the calculation lead to that conclusion?
 
-1. Is the calculation converged: optimization, SCF, frequencies, sampling?
-2. Does the conclusion stay the same with other settings: functional, basis set, *k* points, starting structure?
-3. Does the method reproduce experiments on similar systems?
-4. Is the error of the method smaller than the accuracy you need?
+**There is no point in using a calculation to argue about something its theory and assumptions cannot produce.** A calculation can answer only the questions that lie within them.
 
-The fourth question matters most. If two paths differ by 1 kcal/mol and the error is 3 kcal/mol, the calculation cannot tell which one is preferred.
+What the theory leaves out does not appear however accurate the calculation is, and no warning is given. "The calculation did not show it" is not evidence that it does not exist.
+
+Before the discussion, ask one question. If the truth were the opposite, could this calculation give a different answer? If not, the conclusion was not obtained from the calculation. It was assumed before the calculation began.
+
+**Not contained in the equations**
+
+| Conclusion | Calculation | Why it does not follow | What is needed |
+| :--- | :--- | :--- | :--- |
+| Nonpolar molecules do not attract each other | Hartree–Fock | Dispersion comes from electron correlation, which the method leaves out | [A method with dispersion](DFT_DETAILS.md#8-dispersion) |
+| No low excited state is a double excitation | Ordinary TD-DFT | Only single excitations are treated | [Multireference and other methods](EXCITED_DETAILS.md#10-other-methods) |
+| Intersystem crossing does not occur | No spin–orbit coupling | No term connects singlets and triplets | [Spin–orbit coupling](EXCITED_DETAILS.md#spinorbit-coupling) |
+| H and D give the same liquid structure | Classical MD | Masses do not enter the distribution of positions | [Path-integral MD](MD_DETAILS.md#10-quantum-effects-of-the-nuclei) |
+| The molecule does not decompose | MD with a classical force field of fixed bonds | The equations do not let bonds break | A method that can treat reactions |
+
+**Excluded by the settings or the input**
+
+| Conclusion | Calculation | Why it does not follow | What is needed |
+| :--- | :--- | :--- | :--- |
+| The material is not magnetic | No spin polarization | Up and down electrons are forced to be the same | Spin polarization with several initial moments |
+| The structure is symmetric | Optimization with fixed symmetry | It cannot move to a less symmetric structure | Optimization without symmetry, and frequencies |
+| There is no structure with a long period | A small unit cell | Periods longer than the cell do not fit | A larger cell, [phonons](PERIODIC_DETAILS.md#imaginary-frequencies) |
+| The reaction follows this path | One path only | There is nothing to compare it with | Competing paths |
+
+**A gap between the calculated quantity and the conclusion**
+
+| Calculated quantity | What it does not show by itself | Reason |
+| :--- | :--- | :--- |
+| Reaction energy | That the reaction is fast | The barrier decides the rate |
+| Difference in total energy | That steric repulsion is the cause | The energy is not divided by cause. Compare other substituents, or use [energy decomposition](INTERMOLECULAR_DETAILS.md) |
+| A property of one conformer | The average property in solution | Measurements average over many conformers |
+| An event seen once in MD | How likely it is | A frequency needs a run long enough for many events |
+
+Agreement with experiment does not prove the mechanism either, because separate errors can cancel. Calculate several similar systems and check that the trend agrees as well.
+
+With a method whose parameters were fitted to experiment, reproducing the fitted quantity is not a prediction. If the *U* of DFT+*U* was chosen to match the measured gap, the correct gap is not a conclusion. Test a quantity that was not fitted.
+
+## 7. Before you trust a result
+
+1. [Can the conclusion follow](#6-can-the-calculation-lead-to-that-conclusion) from the theory and the settings?
+2. Is the calculation converged: optimization, SCF, frequencies, sampling?
+3. Does the conclusion stay the same with other settings: functional, basis set, *k* points, starting structure?
+4. Does the method reproduce experiments on similar systems?
+5. Is the error of the method smaller than the accuracy you need?
+
+Answer the last question with numbers. If two paths differ by 1 kcal/mol and the error is 3 kcal/mol, the calculation cannot tell which one is preferred.
 
 In a paper, give the program and its version, the method, basis set, solvent model, temperature and standard state, and the coordinates, so that others can repeat the calculation.
 
