@@ -1082,6 +1082,40 @@ def marcus():
     fig.savefig(OUT / "marcus.png", dpi=145)
 
 
+def ring_current():
+    d = np.load(EXAMPLES / "ring_current" / "current_2bohr.npz")
+    bohr = 0.529177
+    x = d["axis"] * bohr
+    fig, axes = plt.subplots(1, 2, figsize=(9.2, 4.3), sharey=True)
+    for ax, name, text in zip(axes, ("benzene", "cyclobutadiene"), ("+12 nA/T", "−21 nA/T")):
+        v = d[name] * 28.1794 / bohr**2
+        size = np.hypot(v[..., 0], v[..., 1])
+        im = ax.pcolormesh(x, x, size, cmap="Blues", vmin=0, vmax=5, shading="gouraud")
+        ax.streamplot(x, x, v[..., 0], v[..., 1], color=INK, density=1.3, linewidth=np.minimum(0.25 + size / 5, 1.6), arrowsize=0.9)
+        lines = (EXAMPLES / "ring_current" / f"{name}_gimic.com").read_text().splitlines()
+        atoms = [(s.split()[0], *map(float, s.split()[1:3])) for s in lines if re.match("[CH] ", s)]
+        for i, (e, *p) in enumerate(atoms):
+            for f, *q in atoms[:i]:
+                if np.hypot(p[0] - q[0], p[1] - q[1]) < (1.65 if e == f == "C" else 1.25 if e != f else 0):
+                    ax.plot((p[0], q[0]), (p[1], q[1]), color=ORANGE, lw=3, zorder=5, solid_capstyle="round")
+        middle = (np.array(atoms[0][1:]) + atoms[1][1:]) / 2
+        end = middle / np.hypot(*middle) * 3.4
+        ax.plot((0, end[0]), (0, end[1]), color=GREEN, lw=2, ls="--", zorder=6)
+        ax.set_title(f"{name}, {text}", fontsize=11, color=INK)
+        ax.set_aspect("equal")
+        ax.set_xlim(-3.6, 3.6)
+        ax.set_ylim(-3.6, 3.6)
+        ax.plot(-3.25, 3.25, "o", ms=13, mfc="white", mec=BLUE, mew=1.5, zorder=7)
+        ax.plot(-3.25, 3.25, "o", ms=4, color=BLUE, zorder=8)
+        ax.text(-2.95, 3.25, "$B_0$", color=BLUE, fontsize=11, va="center", zorder=8, bbox={"fc": "white", "ec": "none", "pad": 1})
+        ax.set_xlabel("$x$ (Å)")
+    axes[0].set_ylabel("$y$ (Å)")
+    fig.tight_layout()
+    fig.colorbar(im, ax=axes, label="Current density (nA/T/Å$^2$)", fraction=0.025, pad=0.02)
+    fig.savefig(OUT / "gimic_rings.png", dpi=150, bbox_inches="tight")
+    plt.close(fig)
+
+
 def nmr_errors():
     text = (EXAMPLES / "orca_spectra" / "values.txt").read_text().split("linear_fit")[0]
     rows = [line.split() for line in text.splitlines()[2:] if line.strip()]
@@ -1312,6 +1346,7 @@ if __name__ == "__main__":
     md_blocks()
     md_methane()
     wavelength_errors()
+    ring_current()
     nmr_errors()
     karplus()
     dye_structures()
