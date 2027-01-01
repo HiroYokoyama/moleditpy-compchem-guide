@@ -415,7 +415,10 @@ That the electronic energy is exactly the same is an approximation. The correcti
 
 The electronic calculation does not have to be repeated. Optimize and calculate the Hessian once, then change only the masses. The example is CD₄.
 
-**ORCA**: write `M` and the mass (u) at the end of the coordinate line. Use the structure optimized for CH₄ as it is, without `Opt`.
+<details markdown="1">
+<summary>Input (ORCA)</summary>
+
+Write `M` and the mass (u) at the end of the coordinate line. Use the structure optimized for CH₄ as it is, without `Opt`.
 
 ```text
 ! RKS wB97X-D3 def2-TZVPD TightSCF defgrid3 Freq
@@ -444,7 +447,12 @@ orca_vib cd4.hess > cd4_vib.out
 
 Both ways give 1013, 1104, 2161 and 2352 cm⁻¹. `orca_vib` prints frequencies and normal modes. If the edited `.hess` is read with `PrintThermoChem`, the old frequencies kept in the file are used, and the thermochemistry remains that of CH₄. For free energies, run `Freq` with the input above that contains `M`.
 
-**Gaussian**: read the checkpoint left by `Opt Freq` of CH₄. After a line with the temperature (K) and the pressure (atm), write the mass numbers in the order of the atoms, one per line.
+</details>
+
+<details markdown="1">
+<summary>Input (Gaussian)</summary>
+
+Read the checkpoint left by `Opt Freq` of CH₄. After a line with the temperature (K) and the pressure (atm), write the mass numbers in the order of the atoms, one per line.
 
 ```text
 %Chk=ch4.chk
@@ -469,6 +477,8 @@ To calculate from the start, add the mass number to the element symbols.
 C(Iso=12)   0.00000   0.00000   0.00000
 H(Iso=2)    0.63120   0.63120   0.63120
 ```
+
+</details>
 
 The default masses differ between programs. ORCA 6.1 uses atomic weights averaged over natural isotopes (C 12.011, Cl 35.453), and Gaussian the mass of the most abundant isotope (¹²C 12.000, ³⁵Cl 34.969). For isotope effects, specify isotopic masses for both species compared.
 
