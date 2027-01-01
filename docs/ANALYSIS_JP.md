@@ -103,7 +103,7 @@ QTAIM（atoms in molecules）[5] は、電子密度 *ρ* の傾きが 0 にな�
 
 ![ベンゼンと水の二量体の臨界点とボンドパス](../img/qtaim_points.png)
 
-*緑が結合臨界点、赤が環臨界点、橙がボンドパスです。水の二量体の破線は、密度の低い水素結合のパスです。*
+*緑が結合臨界点、赤が環臨界点、橙がボンドパスです。水の二量体の破線は、密度の低い水素結合のパスです。[QTAIM Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=QTAIM%20Analyzer) で描画。*
 
 BCP での値から、結合の種類を読みます。単位はすべて原子単位（a.u.）です。
 
@@ -124,8 +124,6 @@ BCP での値から、結合の種類を読みます。単位はすべて原子�
 - 楕円率 *ε*：結合のまわりの密度が、どれだけ一方向に偏っているか。二重結合では *π* 電子のために大きく、軸のまわりに対称な単結合と三重結合では 0 になる
 
 ボンドパスがあることだけでは、引力が働く証拠になりません。エネルギーや距離と合わせて判断します。弱い相互作用を空間の広がりで見る方法は、[分子間力と溶媒](INTERMOLECULAR_JP.md)で説明しています。
-
-臨界点、ボンドパス、QTAIM の電荷は、MoleditPy のプラグイン [QTAIM Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=QTAIM%20Analyzer) で `.wfn` や `.wfx` ファイルから計算できます。
 
 ## 5. 軌道で見る：局在化軌道と NBO
 
