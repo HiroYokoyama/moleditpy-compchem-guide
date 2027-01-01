@@ -68,6 +68,7 @@ Which calculation answers which question, from single atoms to biomolecules and 
 | [`examples/`](examples/) | Sample inputs and outputs |
 | `tools/figures.py` | Draws the plots |
 | `tools/draw_structures.py` | Draws molecular structures in the 3D view of MoleditPy |
+| `tools/draw_movies.py` | Draws the two animated pictures with MoleditPy and Large System Viewer |
 | `tools/orca_calculations.py` | Writes the ORCA inputs behind the tables on basis sets and wavefunction methods, and reads the outputs |
 
 Corrections and suggestions are welcome as [issues](https://github.com/HiroYokoyama/moleditpy-compchem-guide/issues).

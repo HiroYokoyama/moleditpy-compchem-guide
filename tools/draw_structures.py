@@ -312,12 +312,13 @@ def slab():
     origin = -0.3 * (a1 + a2) - np.array([0, 0, 1.3])
     edges = box_edges(3 * a1, 3 * a2, (0, 0, 4 * step + 15), origin)
     picture, scale = draw(atoms, (0.35, -1, 0.16), (0, 0, 1), 14, origin + (3 * a1 + 3 * a2 + np.array([0, 0, 4 * step + 15])) / 2, box=edges, style="cpk")
-    page = Image.new("RGB", (880, 900), "white")
+    page = Image.new("RGB", (1480, 900), "white")
     f = 860 / picture.height
     picture = picture.resize((round(picture.width * f), 860), Image.LANCZOS)
-    page.paste(picture, (60, 20))
+    left = 330
+    page.paste(picture, (left, 20))
     pen, font, px = ImageDraw.Draw(page), ImageFont.truetype(FONT, 30), scale * f * 0.988
-    x, bottom = 60 + picture.width + 30, 880 - 1.0 * px
+    x, bottom = left + picture.width + 30, 880 - 1.0 * px
     top = bottom - (4 * step + 1.3) * px
     for y0, y1, text in ((40, top - 4, "vacuum\n(15 Å)"), (top + 4, bottom + 1.0 * px - 6, "slab\n(5 layers)")):
         pen.line((x, y0, x, y1), fill=INK, width=3)
