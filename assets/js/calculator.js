@@ -60,10 +60,11 @@
     s = s.normalize("NFKC").replace(/[−–]/g, "-").trim();
     return s === "" ? NaN : Number(s);
   }
-  function show(x) {
+  function show(x, digits) {
+    if (digits && isFinite(x)) x = Number(x.toPrecision(digits));
     if (!isFinite(x)) return "–";
     if (x === 0) return "0";
-    var a = Math.abs(x), s = a >= 1e7 || a < 1e-4 ? x.toExponential(5) : String(Number(x.toPrecision(7)));
+    var a = Math.abs(x), s = a >= 1e7 || a < 1e-4 ? x.toExponential(digits ? digits - 1 : 5) : String(Number(x.toPrecision(7)));
     var m = s.split("e");
     return (m[0].replace("-", "−")) + (m[1] ? " × 10<sup>" + m[1].replace("+", "").replace("-", "−") + "</sup>" : "");
   }
@@ -122,7 +123,7 @@
       var x = num(value.value), t0 = num(T.value);
       if (isNaN(x) || !(t0 > 0) || (from.value === "K" && x <= 0)) return "";
       var G = from.value === "K" ? fromK(x, t0) : from.value === "J" ? x / 4.184 : x;
-      return table([["Δ<em>G</em>°", fix(G, 2) + " kcal/mol = " + fix(G * 4.184, 2) + " kJ/mol"], ["<em>K</em>", show(equilibrium(G, t0))],
+      return table([["Δ<em>G</em>°", fix(G, 2) + " kcal/mol = " + fix(G * 4.184, 2) + " kJ/mol"], ["<em>K</em>", show(equilibrium(G, t0), 3)],
         ["log<sub>10</sub> <em>K</em>", fix(-G / (R * t0 * Math.LN10), 2)]]);
     };
   });
@@ -134,8 +135,8 @@
       if (isNaN(x) || !(t0 > 0) || ((f === "k" || f === "t") && x <= 0)) return "";
       var G = f === "k" ? barrier(x, t0) : f === "t" ? barrier(Math.LN2 / x, t0) : f === "J" ? x / 4.184 : x;
       var k = rate(G, t0), s = Math.LN2 / k;
-      return table([["Δ<em>G</em><sup>‡</sup>", fix(G, 2) + " kcal/mol = " + fix(G * 4.184, 2) + " kJ/mol"], ["<em>k</em>", show(k) + " s⁻¹"],
-        [t("半減期", "Half-life"), show(s) + t(" 秒", " s") + (s >= 60 && s < 3.15576e9 ? " = " + (s < 3600 ? show(Number((s / 60).toPrecision(3))) + t(" 分", " min")
+      return table([["Δ<em>G</em><sup>‡</sup>", fix(G, 2) + " kcal/mol = " + fix(G * 4.184, 2) + " kJ/mol"], ["<em>k</em>", show(k, 3) + " s⁻¹"],
+        [t("半減期", "Half-life"), show(s, 3) + t(" 秒", " s") + (s >= 60 && s < 3.15576e9 ? " = " + (s < 3600 ? show(Number((s / 60).toPrecision(3))) + t(" 分", " min")
           : s < 86400 ? show(Number((s / 3600).toPrecision(3))) + t(" 時間", " h") : show(Number((s / 86400).toPrecision(3))) + t(" 日", " days")) : "")]]);
     };
   });
@@ -159,7 +160,7 @@
       if (!G.length || G.some(isNaN) || !(t0 > 0)) return "";
       var r = conformers(G, t0), min = Math.min.apply(null, G);
       return "<table><thead><tr><th>" + t("配座", "Conformer") + "</th><th>" + t("相対 <em>G</em>（kcal/mol）", "Relative <em>G</em> (kcal/mol)") + "</th><th>" + t("存在比", "Population") + "</th></tr></thead><tbody>" +
-        G.map(function (g, i) { return "<tr><td>" + (i + 1) + "</td><td>" + fix(g - min, 2) + "</td><td>" + fix(100 * r.p[i], 1) + " %</td></tr>"; }).join("") + "</tbody></table><p>" +
+        G.map(function (g, i) { return "<tr><td>" + (i + 1) + "</td><td>" + fix(g - min, 2) + "</td><td>" + fix(100 * r.p[i], 1) + "&nbsp;%</td></tr>"; }).join("") + "</tbody></table><p>" +
         t("配座全体の <em>G</em> は、最も安定な配座より " + fix(min - r.G, 2) + " kcal/mol 低くなります。", "The <em>G</em> of the whole set is " + fix(min - r.G, 2) + " kcal/mol below the most stable conformer.") + "</p>";
     };
   });
