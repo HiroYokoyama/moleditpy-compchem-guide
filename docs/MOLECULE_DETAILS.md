@@ -156,18 +156,19 @@ $$
 
 Figure 2. Enthalpy of formation of benzene. Squares are from the atoms, circles from the isodesmic reaction.
 
-| 298.15 K, kcal/mol | PBE | TPSSh | B3LYP | PBE0 | M06-2X | *ω*B97X-D3 | Experiment |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| From the atoms | −27.3 | 12.6 | 19.1 | −2.4 | 21.2 | 22.2 | 19.8 |
-| Isodesmic reaction | 15.1 | 16.2 | 17.1 | 16.2 | 19.8 | 20.2 | 19.8 |
+| 298.15 K, kcal/mol | PBE | TPSSh | B3LYP | PBE0 | M06-2X | *ω*B97X-D3 | CCSD(T) | Experiment |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| From the atoms | −27.3 | 12.6 | 19.1 | −2.4 | 21.2 | 22.2 | 27.0 | 19.8 |
+| Isodesmic reaction | 15.1 | 16.2 | 17.1 | 16.2 | 19.8 | 20.2 | 20.9 | 19.8 |
 
 - **Errors add up from the atoms**: all 12 bonds are broken, and the error of each is added. PBE is off by 47 kcal/mol
 - **Errors cancel with matching bonds**: the spread between functionals falls from 50 to 5 kcal/mol
+- **CCSD(T) with ordinary settings is not enough either**: from the atoms it is 7.2 kcal/mol too high. As usual, this calculation leaves out the [correlation of the core electrons](WAVEFUNCTION_DETAILS.md#core-electrons). In a more complete calculation, its contribution for benzene is 7.1 kcal/mol [5]. In the isodesmic reaction it almost cancels between the two sides, and the difference is 1.1 kcal/mol
 - **Agreement can be luck**: B3LYP is closer to experiment from the atoms. Its error for C–C bonds shows that this cannot be expected for other molecules
 
 ### Classes of reactions
 
-Reactions fall into five classes, according to what is matched on both sides [5]. Each class has stricter conditions than the one above it and also meets all of its conditions.
+Reactions fall into five classes, according to what is matched on both sides [6]. Each class has stricter conditions than the one above it and also meets all of its conditions.
 
 | Class | Matched in number on both sides | Example for benzene |
 | :--- | :--- | :--- |
@@ -184,7 +185,7 @@ The C–C single bonds of benzene join two *sp*² carbon atoms. What becomes of 
 - **Homodesmotic**: they become the *sp*²–*sp*² bond of butadiene, and the kinds of bonds match. The main difference left between the two sides is the cyclic conjugation. The energy of such a reaction is therefore used as a measure of aromatic stabilization or ring strain
 - **Hyperhomodesmotic**: the HC=CH bonds of benzene are also matched, by the central bond of hexatriene
 
-In a study of 38 hydrocarbons with five or six carbon atoms, the errors of homodesmotic and hyperhomodesmotic reactions were below 0.4 kcal/mol with every method tested [5].
+In a study of 38 hydrocarbons with five or six carbon atoms, the errors of homodesmotic and hyperhomodesmotic reactions were below 0.4 kcal/mol with every method tested [6].
 
 Stricter conditions need larger reference molecules. The error does not fall unless their measured values are reliable. For an enthalpy of formation, choose the strictest class for which reliable measured values exist.
 
@@ -209,4 +210,5 @@ The inputs, outputs and the script for the tables are on GitHub in [`orca_optimi
 2. R. Lindh, A. Bernhardsson, G. Karlström, P.-Å. Malmqvist, *Chem. Phys. Lett.* **1995**, *241*, 423–428. [doi:10.1016/0009-2614(95)00646-L](https://doi.org/10.1016/0009-2614(95)00646-L)
 3. V. Bakken, T. Helgaker, *J. Chem. Phys.* **2002**, *117*, 9160–9174. [doi:10.1063/1.1515483](https://doi.org/10.1063/1.1515483)
 4. W. J. Hehre, R. Ditchfield, L. Radom, J. A. Pople, *J. Am. Chem. Soc.* **1970**, *92*, 4796–4801. [doi:10.1021/ja00719a006](https://doi.org/10.1021/ja00719a006)
-5. S. E. Wheeler, K. N. Houk, P. v. R. Schleyer, W. D. Allen, *J. Am. Chem. Soc.* **2009**, *131*, 2547–2560. [doi:10.1021/ja805843n](https://doi.org/10.1021/ja805843n)
+5. S. Parthiban, J. M. L. Martin, *J. Chem. Phys.* **2001**, *115*, 2051–2054. [doi:10.1063/1.1385363](https://doi.org/10.1063/1.1385363)
+6. S. E. Wheeler, K. N. Houk, P. v. R. Schleyer, W. D. Allen, *J. Am. Chem. Soc.* **2009**, *131*, 2547–2560. [doi:10.1021/ja805843n](https://doi.org/10.1021/ja805843n)
