@@ -182,6 +182,8 @@ $$
 
 ![ベンゼン、水、ホルムアミドの静電ポテンシャル](../img/esp_surfaces.png)
 
+*[ESP Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ESP%20Analyzer) で描画。*
+
 | 分子 | 最小（kcal/mol） | 最大（kcal/mol） |
 | :--- | ---: | ---: |
 | ベンゼン | −17.6（環の上） | +14.7（C–H の先） |

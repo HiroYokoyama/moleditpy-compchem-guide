@@ -182,6 +182,8 @@ The electrostatic potential (ESP) is the energy of a +1 point charge at each pos
 
 ![Electrostatic potential of benzene, water and formamide](../img/esp_surfaces.png)
 
+*Drawn with [ESP Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ESP%20Analyzer).*
+
 | Molecule | Minimum (kcal/mol) | Maximum (kcal/mol) |
 | :--- | ---: | ---: |
 | Benzene | −17.6 (above the ring) | +14.7 (end of C–H) |
