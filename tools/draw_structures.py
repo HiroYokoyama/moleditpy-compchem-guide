@@ -5,8 +5,8 @@
 
 Needs MoleditPy (pip install moleditpy) and a display. These pictures are drawn by
 plugins: formaldehyde_modes by ORCA Result Analyzer, crystals by CIF Viewer, slab by
-Slab Builder, base_pairs by IGMH Analyzer, qtaim, esp, elf and fukui by the analyzers of the same names. Their
-repositories are expected next to this one; only these pictures need them. The last four read
+Slab Builder, base_pairs by IGMH Analyzer, qtaim, esp, elf, nics and fukui by the analyzers of the same names. Their
+repositories are expected next to this one; only these pictures need them. qtaim, esp, elf and fukui read
 result files saved by the plugins from the folder in ANALYZER_RESULTS. The structures are read from examples/. The settings of MoleditPy are not
 changed: the program runs with a temporary home folder.
 """
@@ -39,7 +39,7 @@ EXAMPLES, OUT = ROOT / "examples", ROOT / "img"
 FONT = str(Path(matplotlib.get_data_path()) / "fonts" / "ttf" / "DejaVuSans.ttf")
 INK = (15, 23, 42)
 RADII = {"H": 0.31, "C": 0.76, "N": 0.71, "O": 0.66, "S": 1.05, "Cl": 1.02, "Si": 1.15, "Fe": 1.5, "Co": 1.5, "Cu": 0.1}
-PLUGINS = ("moleditpy_orca_result_analyzer_plugin/orca_result_analyzer", "moleditpy_cif_viewer/cif_viewer", "moleditpy_slab_builder/slab_builder", "moleditpy_igmh_analyzer/igmh_analyzer", *(f"moleditpy_{p}_analyzer/{p}_analyzer" for p in ("qtaim", "fukui", "esp", "elf")))
+PLUGINS = ("moleditpy_orca_result_analyzer_plugin/orca_result_analyzer", "moleditpy_cif_viewer/cif_viewer", "moleditpy_slab_builder/slab_builder", "moleditpy_igmh_analyzer/igmh_analyzer", *(f"moleditpy_{p}_analyzer/{p}_analyzer" for p in ("qtaim", "fukui", "esp", "elf")), "moleditpy_orca_nics_analyzer/orca_nics_analyzer")
 norm = np.linalg.norm
 app = window = None
 
@@ -512,6 +512,56 @@ def elf():
     save("elf_surfaces.png", [row], 60)
 
 
+def nics():
+    """NICSzz above four rings by ORCA NICS Analyzer, from examples/orca_analysis/nics_*.out."""
+    limit, scale, font = 60, 62, ImageFont.truetype(FONT, 21)
+    names = ("benzene", "pyridine", "pyrrole", "cyclobutadiene")
+    view, up = np.array((0.25, -1, 0.3)), np.array((0, 0, 1.0))
+    view /= norm(view)
+    right = np.cross(up, view) / norm(np.cross(up, view))
+    high = np.cross(view, right)
+    page = Image.new("RGB", (1480, 425), "white")
+    pen = ImageDraw.Draw(page)
+    for k, name in enumerate(names):
+        window.state_manager.has_unsaved_changes = False
+        next(a["callback"] for a in window.plugin_manager.menu_actions if a["path"].endswith("ORCA NICS Analyzer..."))()
+        dialog = next(w for w in app.topLevelWidgets() if type(w).__name__ == "NicsAnalyzerDialog" and w.isVisible())
+        dialog.load_file(str(EXAMPLES / "orca_analysis" / f"nics_{name}.out"))
+        dialog._load_molecule(False)
+        window.view_3d_manager.set_3d_style("stick")
+        tab = dialog.probe_tab
+        tab.sphere_component_combo.setCurrentIndex(tab.sphere_component_combo.findData("zz"))
+        tab.sphere_cmap.setCurrentText("RdBu_r")
+        tab.sphere_auto_range.setChecked(False)
+        tab.sphere_range.setValue(limit)
+        tab.sphere_opacity.setValue(100)
+        tab.sphere_radius.setValue(0.17)
+        tab.draw_spheres(force=True)
+        p = window.view_3d_manager.plotter
+        for bar in list(p.scalar_bars.keys()):
+            p.remove_scalar_bar(bar)
+        p.actors["nics_probe_spheres"].prop.lighting = False
+        center = np.array((0, 0, 1.0))
+        picture, s = shoot(view, up, 3.1, center, crop=False)
+        picture = picture.resize((round(picture.width * scale / s), round(picture.height * scale / s)), Image.LANCZOS)
+        picture = picture.crop((picture.width // 2 - 180, 0, picture.width // 2 + 180, picture.height))
+        x0, y0 = 370 * k + 5, -40
+        page.paste(picture, (x0, y0))
+        for point, value in zip(np.asarray(dialog.field.probe_coords), tab.sphere_values()):
+            x, y = (point - center) @ right, (point - center) @ high
+            pen.text((x0 + 180 + scale * (x + 0.28), y0 + picture.height / 2 - scale * y), f"{value:+.0f}".replace("-", "−"), font=font, fill=INK, anchor="lm", stroke_width=3, stroke_fill="white")
+        pen.rectangle((x0, 285, x0 + 365, 360), fill="white")
+        pen.text((x0 + 180, 300), name, font=ImageFont.truetype(FONT, 26), fill=INK, anchor="ma")
+        dialog.close()
+    colors, y = matplotlib.colormaps["RdBu_r"], 375
+    for i in range(400):
+        pen.line((540 + i, y, 540 + i, y + 20), fill=tuple(int(255 * c) for c in colors(i / 399)[:3]))
+    pen.text((530, y + 10), f"−{limit}", font=font, fill=INK, anchor="rm")
+    pen.text((950, y + 10), f"+{limit} ppm", font=font, fill=INK, anchor="lm")
+    page.save(OUT / "nics_probes.png", optimize=True)
+    print("nics_probes.png", page.size)
+
+
 def fukui():
     """Fukui functions of acrolein by Fukui Function Analyzer."""
     dialog = open_results("Fukui Function Analyzer", "FukuiDialog", "fm_acrolein.npz")
@@ -547,7 +597,7 @@ def ethane():
     save("ethane_conformers.png", [row], 100, 900)
 
 
-PICTURES = {f.__name__: f for f in (complexes, sn2, hydrogen_transfer, clusters, small_molecules, formaldehyde_modes, crystals, slab, base_pairs, qtaim, esp, elf, fukui, ethane)}
+PICTURES = {f.__name__: f for f in (complexes, sn2, hydrogen_transfer, clusters, small_molecules, formaldehyde_modes, crystals, slab, base_pairs, qtaim, esp, elf, nics, fukui, ethane)}
 
 if __name__ == "__main__":
     start()
