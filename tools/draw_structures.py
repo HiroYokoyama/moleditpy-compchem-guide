@@ -3,9 +3,9 @@
     python tools/draw_structures.py            draw all pictures
     python tools/draw_structures.py complexes  draw one of them
 
-Needs MoleditPy (pip install moleditpy) and a display. Three pictures are drawn by
+Needs MoleditPy (pip install moleditpy) and a display. Four pictures are drawn by
 plugins: formaldehyde_modes by ORCA Result Analyzer, crystals by CIF Viewer, slab by
-Slab Builder. Their repositories are expected next to this one; only these pictures
+Slab Builder, base_pairs by IGMH Analyzer. Their repositories are expected next to this one; only these pictures
 need them. The structures are read from examples/. The settings of MoleditPy are not
 changed: the program runs with a temporary home folder.
 """
@@ -38,7 +38,7 @@ EXAMPLES, OUT = ROOT / "examples", ROOT / "img"
 FONT = str(Path(matplotlib.get_data_path()) / "fonts" / "ttf" / "DejaVuSans.ttf")
 INK = (15, 23, 42)
 RADII = {"H": 0.31, "C": 0.76, "N": 0.71, "O": 0.66, "S": 1.05, "Cl": 1.02, "Si": 1.15, "Fe": 1.5, "Co": 1.5, "Cu": 0.1}
-PLUGINS = ("moleditpy_orca_result_analyzer_plugin/orca_result_analyzer", "moleditpy_cif_viewer/cif_viewer", "moleditpy_slab_builder/slab_builder")
+PLUGINS = ("moleditpy_orca_result_analyzer_plugin/orca_result_analyzer", "moleditpy_cif_viewer/cif_viewer", "moleditpy_slab_builder/slab_builder", "moleditpy_igmh_analyzer/igmh_analyzer")
 norm = np.linalg.norm
 app = window = None
 
@@ -379,6 +379,51 @@ def slab():
     print("slab_model.png", f"cell {height:.2f}, slab {2 * half:.2f}")
 
 
+def base_pairs():
+    """IGMH of examples/adenine_thymine_stack.wfn of IGMH Analyzer. Set IGMH_RESULTS to a saved
+    result file of the plugin, otherwise it calculates the grid (a few minutes)."""
+    saved = os.environ.get("IGMH_RESULTS")
+    settings = window.init_manager.settings
+    settings.update(stick_bond_radius=0.11)
+    next(a["callback"] for a in window.plugin_manager.menu_actions if a["path"].endswith("IGMH Analyzer..."))()
+    dialog = widget("IgmhDialog")
+    window.state_manager.has_unsaved_changes = False
+    dialog.load_file(str(saved or ROOT.parent / "moleditpy_igmh_analyzer/examples/adenine_thymine_stack.wfn"))
+    if not saved:
+        dialog.start_calculation()
+        while dialog.is_busy():
+            pump(1)
+    dialog.opacity_spin.setValue(1)
+    view = window.view_3d_manager
+    view.set_3d_style("stick")
+    dialog.draw()
+    pump(0.5)
+    p = view.plotter
+    for name in list(p.scalar_bars.keys()):
+        p.remove_scalar_bar(name)
+    dialog._actor.prop.ambient, dialog._actor.prop.diffuse, dialog._actor.prop.specular = 0.45, 0.6, 0
+    x = window.current_mol.GetConformer().GetPositions()
+    axes = np.linalg.svd(x[:36] - x[:36].mean(0))[2]
+    up = axes[2] * np.sign((x[36:].mean(0) - x[:36].mean(0)) @ axes[2])
+    picture, _ = shoot(np.cross(axes[0], up) + 0.15 * up, up, 4.5, (x.max(0) + x.min(0)) / 2)
+    dialog.close()
+    picture = picture.resize((1160, round(picture.height * 1160 / picture.width)), Image.LANCZOS)
+    page = Image.new("RGB", (1240, picture.height + 170), "white")
+    page.paste(picture, (40, 10))
+    low, high, name = dialog.settings["color_min"], dialog.settings["color_max"], dialog.settings["colormap"]
+    colors = sys.modules[type(dialog).__module__].settings.colormap(name)
+    colors = matplotlib.colormaps[colors] if isinstance(colors, str) else colors
+    pen, font, y = ImageDraw.Draw(page), ImageFont.truetype(FONT, 26), picture.height + 50
+    for i in range(700):
+        pen.line((270 + i, y, 270 + i, y + 24), fill=tuple(int(255 * c) for c in colors(i / 699)[:3]))
+    for i, text in ((0, "strong attraction"), (350, "weak (van der Waals)"), (700, "repulsion")):
+        pen.text((270 + i, y + 32), f"{low + (high - low) * i / 700:+.2f}".replace("-", "−").replace("+0.00", "0"), font=font, fill=INK, anchor="ma")
+        pen.text((270 + i, y + 66), text, font=font, fill=INK, anchor="ma")
+    pen.text((620, y - 10), "sign(λ₂)ρ (a.u.)", font=font, fill=INK, anchor="mb")
+    page.save(OUT / "igmh_base_pairs.png", optimize=True)
+    print("igmh_base_pairs.png", page.size)
+
+
 def ethane():
     """Idealized tetrahedral geometry; only the rotation about the C-C bond differs."""
     row, angle = [], np.radians(70.5)
@@ -392,7 +437,7 @@ def ethane():
     save("ethane_conformers.png", [row], 100, 900)
 
 
-PICTURES = {f.__name__: f for f in (complexes, sn2, hydrogen_transfer, clusters, small_molecules, formaldehyde_modes, crystals, slab, ethane)}
+PICTURES = {f.__name__: f for f in (complexes, sn2, hydrogen_transfer, clusters, small_molecules, formaldehyde_modes, crystals, slab, base_pairs, ethane)}
 
 if __name__ == "__main__":
     start()
