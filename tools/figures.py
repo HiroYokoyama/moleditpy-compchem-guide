@@ -1174,6 +1174,57 @@ def ubiquitin():
     fig.savefig(OUT / "ubiquitin.png", dpi=130)
 
 
+def d_orbitals():
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.5), sharey=True)
+    for ax, name, gap, t2g, eg in ((axes[0], "High spin, S = 2", 1.0, (2, 1, 1), (1, 1)), (axes[1], "Low spin, S = 0", 2.1, (2, 2, 2), (0, 0))):
+        low, high = -0.4 * gap, 0.6 * gap
+        for level, xs, filling in ((low, (0, 1, 2), t2g), (high, (0.5, 1.5), eg)):
+            for x, n in zip(xs, filling):
+                ax.plot([x - 0.36, x + 0.36], [level] * 2, color=INK, lw=2.2, solid_capstyle="butt")
+                for k in range(n):
+                    dx = (-0.11, 0.11)[k] if n == 2 else 0
+                    tip, tail = (level + 0.25, level - 0.25) if k == 0 else (level - 0.25, level + 0.25)
+                    ax.annotate("", (x + dx, tip), (x + dx, tail), arrowprops={"arrowstyle": "->", "color": BLUE if k == 0 else ORANGE, "lw": 1.7, "shrinkA": 0, "shrinkB": 0})
+        ax.text(2.55, low, "$t_{2g}$", va="center", fontsize=12, color=INK)
+        ax.text(2.55, high, "$e_g$", va="center", fontsize=12, color=INK)
+        ax.annotate("", (-0.68, high), (-0.68, low), arrowprops={"arrowstyle": "<->", "color": INK, "lw": 1, "shrinkA": 0, "shrinkB": 0})
+        ax.text(-0.8, (low + high) / 2, "$\\Delta_o$", ha="right", va="center", fontsize=12, color=INK)
+        ax.set_title(name, fontsize=11, color=INK)
+        ax.set_xlim(-1.35, 3.1)
+        ax.set_ylim(-1.3, 1.75)
+        ax.axis("off")
+    fig.tight_layout()
+    fig.savefig(OUT / "d_orbitals.png", dpi=130)
+
+
+METAL_NAMES = {"M06L": "M06-L", "M062X": "M06-2X", "r2SCAN": "r²SCAN", "wB97X-V": "ωB97X-V"}
+
+
+def metal_spin():
+    gaps = json.loads((EXAMPLES / "orca_metal" / "values.json").read_text())["spin_gap_kcal"]
+    order = ["TPSS", "PBE", "BP86", "r2SCAN", "M06L", "TPSSh", "B3LYP", "PBE0", "wB97X-V", "M062X", "HF"]
+    share = {"TPSSh": "10%", "B3LYP": "20%", "PBE0": "25%", "wB97X-V": "17–100%", "M062X": "54%", "HF": "100%"}
+    fig, ax = plt.subplots(figsize=(7.2, 4.9))
+    ax.axvspan(0, 100, color=BLUE, alpha=0.05, lw=0)
+    ax.axvline(0, color=INK, lw=1)
+    for key, name, color, mark in (("coam", "[Co(NH$_3$)$_6$]$^{3+}$", GREEN, "s"), ("feam", "[Fe(NH$_3$)$_6$]$^{2+}$", ORANGE, "o"), ("feaq", "[Fe(H$_2$O)$_6$]$^{2+}$", BLUE, "D")):
+        ax.plot([gaps[key][m] for m in order], range(len(order)), mark, color=color, ms=8, mec="white", mew=0.8, label=name)
+    for y, m in enumerate(order):
+        ax.axhline(y, color="#d5dbe3", lw=0.8, zorder=0)
+    ax.set_yticks(range(len(order)), [METAL_NAMES.get(m, m) + "  " + share.get(m, "0%") for m in order])
+    ax.set_ylim(len(order) - 0.5, -1.1)
+    ax.set_xlim(-60, 100)
+    ax.text(-3, -0.75, "low spin is stable", ha="right", va="center", fontsize=9.5, color=INK)
+    ax.text(3, -0.75, "high spin is stable", ha="left", va="center", fontsize=9.5, color=INK)
+    ax.set_xlabel("E(low spin) − E(high spin) (kcal/mol)")
+    plain(ax)
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    fig.legend(*ax.get_legend_handles_labels(), frameon=False, ncol=3, loc="upper center", fontsize=10)
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.savefig(OUT / "metal_spin.png", dpi=130)
+
+
 if __name__ == "__main__":
     scales()
     ladder()
@@ -1215,4 +1266,6 @@ if __name__ == "__main__":
     karplus()
     dye_structures()
     dye_wavelengths()
+    d_orbitals()
+    metal_spin()
     ubiquitin()

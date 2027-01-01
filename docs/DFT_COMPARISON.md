@@ -51,7 +51,7 @@ Newer functionals of the same kind can be more accurate. The meta-GGA r²SCAN wi
 
 The ranking for organic molecules does not carry over to transition metals. For 41 reactions of closed-shell metal complexes, the mean absolute errors are 2.3 kcal/mol for PBE0-D4, 3.3 for r²SCAN-D4 and 3.5 for PBE-D4 [2]. The step from GGA to hybrid is much smaller here than for barriers of organic reactions.
 
-Much HF exchange does harm. M06-2X, strong in Table 1, is a poor choice for metals; about half the share that suits organic molecules works better [3]. Open-shell complexes are harder still, and these numbers do not cover them.
+Much HF exchange does harm. M06-2X, strong in Table 1, is a poor choice for metals; about half the share that suits organic molecules works better [3]. Open-shell complexes are harder still, and these numbers do not cover them. A comparison for spin states is in [Calculations on Metal Complexes](METAL_COMPLEXES.md#5-energies-of-spin-states).
 
 ## 5. Choosing by purpose
 
