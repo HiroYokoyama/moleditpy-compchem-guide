@@ -124,5 +124,3 @@ MD では、プログラムとは別に力場を選びます。同じ力場を�
 | [RDKit](https://www.rdkit.org/) | 公開 | SMILES の処理、配座の生成 | Python の知識が必要。金属錯体は苦手 |
 | [Open Babel](https://openbabel.org/) | 公開 | ファイル形式の変換 | 作った 3D 構造は粗いので、計算の前に最適化する |
 | [MDAnalysis](https://www.mdanalysis.org/) | 公開 | Python での MD の解析 | Python の知識が必要。画面には表示しない |
-
-タンパク質の図には PyMOL か ChimeraX、MD のトラジェクトリを調べるには VMD が向いています。MD の構造の一部を切り出して量子化学計算をするなら、MoleditPy でも扱えます。タンパク質の表示にはプラグインの [Large System Viewer](https://hiroyokoyama.github.io/moleditpy_large_system_viewer/)、XTC、TRR、DCD の読み込みには [MD Trajectory Viewer](https://github.com/HiroYokoyama/moleditpy_md_trajectory_viewer) を使います。
