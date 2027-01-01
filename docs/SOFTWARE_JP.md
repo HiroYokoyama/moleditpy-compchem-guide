@@ -113,9 +113,27 @@ MD では、プログラムとは別に力場を選びます。同じ力場を�
 | [Avogadro](https://avogadro.cc/) | 公開 | 分子の作成と入力の作成 |
 | [VMD](https://www.tcbg.illinois.edu/Research/vmd/) | 非商用無料 | MD のトラジェクトリの表示と解析 |
 | [PyMOL](https://pymol.org/) | 公開版と有償版 | タンパク質の描画 |
+| [ChimeraX](https://www.cgl.ucsf.edu/chimerax/) | 非商用無料 | タンパク質と密度マップの表示 |
 | [VESTA](https://jp-minerals.org/vesta/en/) | 非商用無料 | 結晶構造と体積データの表示 |
 | [Multiwfn](http://sobereva.com/multiwfn/) | 公開 | 波動関数の解析 |
 | [ASE](https://ase-lib.org/) | 公開 | Python から多くの計算プログラムを動かす |
 | [RDKit](https://www.rdkit.org/) | 公開 | SMILES の処理、配座の生成 |
 | [Open Babel](https://openbabel.org/) | 公開 | ファイル形式の変換 |
 | [MDAnalysis](https://www.mdanalysis.org/) | 公開 | Python での MD の解析 |
+
+### タンパク質と MD の表示
+
+| プログラム | 得意なこと | 苦手なこと |
+| :--- | :--- | :--- |
+| PyMOL | 論文用の図。リボン、表面、影の描画と、原子を選ぶ書き方が充実している。解説も多い | 長いトラジェクトリの解析。量子化学の入力と結果 |
+| ChimeraX | 大きな複合体と、クライオ電子顕微鏡の密度。画質も高い | MD の解析機能は VMD より少ない |
+| VMD | トラジェクトリの再生と解析。読める形式とプラグインが多い | 操作画面が古く、慣れが必要。きれいな図には設定の手間がかかる |
+| MoleditPy | 構造の編集から量子化学の入力と結果までを、1 つの画面で扱える | 表面などの表現、原子の選び方、解析の種類は、上の 3 つより少ない。新しいソフトなので、使用例と解説も少ない |
+
+- 論文に載せるタンパク質の図：PyMOL か ChimeraX
+- MD のトラジェクトリを調べる：VMD。決まった解析をくり返すなら MDAnalysis や cpptraj（AmberTools）
+- MD の構造の一部を切り出して量子化学計算をする：MoleditPy
+
+MoleditPy でタンパク質とトラジェクトリを表示するには、プラグインの [Large System Viewer](https://hiroyokoyama.github.io/moleditpy_large_system_viewer/) を使います。XTC、TRR、DCD を読むには [MD Trajectory Viewer](https://github.com/HiroYokoyama/moleditpy_md_trajectory_viewer) も入れます。
+
+このサイトは MoleditPy の開発者が作っています。上の比較は機能と使い方をもとにしたもので、速さや画質を測って比べたものではありません。
