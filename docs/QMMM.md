@@ -24,7 +24,7 @@ QM/MM treats the part involved in a reaction or in light absorption with quantum
 | Mechanism and barrier of an enzyme reaction | QM/MM, cluster model of the active site |
 | Light absorption in solution or in a protein | QM/MM |
 | Molecules without strong hydrogen bonds to the solvent | A [continuum model](INTERMOLECULAR_DETAILS.md) is often enough |
-| Solvent molecules take part in the reaction and exchange | [AIMD](MOLECULAR_DYNAMICS.md#8-aimd) |
+| Solvent molecules take part in the reaction and exchange | [AIMD](AIMD.md) |
 | Motion of a protein, binding strength of a drug | Classical MD |
 
 ## 2. Energy expressions

@@ -12,7 +12,7 @@
 - ACID：[環電流の計算](RING_CURRENT_JP.md#4-aicd図を描く)
 - ADC(2)：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#小さな分子)
 - AICD（プログラム）：[環電流の計算](RING_CURRENT_JP.md#3-aicdgaussian-の計算)
-- AIMD：[分子動力学](MOLECULAR_DYNAMICS_JP.md#8-aimd)
+- AIMD：[AIMD](AIMD_JP.md)、[分子動力学](MOLECULAR_DYNAMICS_JP.md#8-aimd)
 - AIMNet2：[機械学習ポテンシャル](ML_POTENTIALS_JP.md#4-汎用モデル)
 - AlphaFold：[生体分子の計算](BIOMOLECULES_JP.md#2-構造を手に入れる)
 - Axilrod–Teller の項：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#多体の分散力)

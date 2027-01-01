@@ -200,6 +200,8 @@ AIMD takes the forces from DFT. Car and Parrinello showed how to move the orbita
 - Strengths: bond rearrangement, polarization and charge transfer are included naturally; no force field is needed
 - Weaknesses: limited to about tens of ps with hundreds of atoms; the errors of the functional remain
 
+How to choose the time step and the SCF settings, with examples, is on the [AIMD page](AIMD.md).
+
 In all these kinds of MD the nuclei move classically. Path integral MD includes the zero-point motion and tunneling of hydrogen.
 
 Path integral MD is explained in [Molecular Dynamics in Detail](MD_DETAILS.md#10-quantum-effects-of-the-nuclei).

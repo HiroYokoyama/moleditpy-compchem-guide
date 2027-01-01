@@ -1201,6 +1201,36 @@ def camphor_ecd():
     return ev, rot, nm[np.argmax(curve * (nm > 250))], max(curve[nm > 250])
 
 
+def aimd_water():
+    here = EXAMPLES / "orca_aimd_water"
+    fig, (a, b) = plt.subplots(1, 2, figsize=(8.8, 3.9))
+    d = np.loadtxt(here / "energy.txt")
+    for i, c, text, xy in ((4, ORANGE, "0.5 fs, loose SCF", (0.55, 4.3)), (3, GREEN, "2 fs", (1.7, -1.3)), (2, INK, "1 fs", (1.0, -1.3)), (1, BLUE, "0.5 fs", (0.3, -1.3))):
+        a.plot(d[:, 0], d[:, i], color=c, lw=1.2)
+        a.text(*xy, text, color=c, fontsize=10, ha="center")
+    a.set_xlim(0, 2)
+    a.set_ylim(-1.7, 7)
+    a.set_xlabel("Time (ps)")
+    a.set_ylabel("Change of total energy (kJ/mol)")
+    a.set_title("(a)", fontsize=11, color=INK)
+    d = np.loadtxt(here / "spectrum.txt")
+    for i, (c, text) in enumerate(((BLUE, "0.5 fs"), (INK, "1 fs"), (GREEN, "2 fs")), 1):
+        k = d[:, 0] > 3500
+        b.plot(d[k, 0], d[k, i] / d[k, i].max() + (3 - i) * 1.15, color=c, lw=1.3)
+        b.text(3520, (3 - i) * 1.15 + 0.12, text, color=c, fontsize=10)
+    for x in (3689.8, 3789.0):
+        b.axvline(x, color="#999999", lw=1, ls="--", zorder=0)
+    b.set_xlim(3500, 4280)
+    b.set_yticks([])
+    b.set_xlabel("Wavenumber (cm$^{-1}$)")
+    b.set_ylabel("Intensity")
+    b.set_title("(b)", fontsize=11, color=INK)
+    plain(a)
+    plain(b)
+    fig.tight_layout()
+    fig.savefig(OUT / "aimd_water.png", dpi=130)
+
+
 def nmr_errors():
     text = (EXAMPLES / "orca_spectra" / "values.txt").read_text().split("linear_fit")[0]
     rows = [line.split() for line in text.splitlines()[2:] if line.strip()]
@@ -1436,6 +1466,7 @@ if __name__ == "__main__":
     optimization_steps()
     benzene_formation()
     camphor_ecd()
+    aimd_water()
     nmr_errors()
     karplus()
     dye_structures()
