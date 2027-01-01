@@ -453,6 +453,62 @@ def phonon():
 GREEN = "#2a9d8f"
 
 
+def nbo_formamide():
+    """Resonance of formamide and its main donor-acceptor pair, from the NBO output."""
+    text = (EXAMPLES / "orca_analysis" / "charges_formamide.out").read_text(encoding="utf-8", errors="ignore")
+    summary = text[text.index("NATURAL BOND ORBITALS (Summary)") :]
+
+    def nbo(label):
+        line = next(x for x in summary.splitlines() if label in x)
+        occupation, energy = line.split(label)[1].split()[:2]
+        return float(occupation), float(energy) * 27.2114
+
+    lone, anti = nbo("LP ( 1) N  1"), nbo("BD*( 1) C  2- O  3")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9, 3.5), gridspec_kw={"width_ratios": [1.25, 1]})
+    a.set_xlim(0, 10)
+    a.set_ylim(0, 4.6)
+    a.set_aspect("equal")
+    a.axis("off")
+    a.set_title("(a)", fontsize=11)
+
+    def bond(p, q, double=False, c=INK):
+        p, q = np.array(p, float), np.array(q, float)
+        u = (q - p) / np.hypot(*(q - p))
+        side = np.array([-u[1], u[0]]) * 0.1
+        for s in (side, -side) if double else (0 * side,):
+            a.plot(*zip(p + 0.3 * u + s, q - 0.3 * u + s), color=c, lw=2, solid_capstyle="round")
+
+    for x, charged in ((0, False), (5.9, True)):
+        n, c, o, hc = (x + 1.0, 1.7), (x + 2.1, 2.4), (x + 2.1, 3.7), (x + 3.2, 1.7)
+        h1, h2 = (x + 0.0, 2.4), (x + 1.0, 0.5)
+        bond(n, c, charged, ORANGE if charged else INK)
+        bond(c, o, not charged, INK if charged else BLUE)
+        for p, q in ((c, hc), (n, h1), (n, h2)):
+            bond(p, q)
+        for p, t in ((n, "N"), (c, "C"), (o, "O"), (hc, "H"), (h1, "H"), (h2, "H")):
+            a.text(*p, t, ha="center", va="center", fontsize=13, color=INK)
+        if charged:
+            a.text(n[0] + 0.3, n[1] - 0.28, "+", ha="center", va="center", fontsize=12, color=INK)
+            a.text(o[0] + 0.35, o[1] + 0.25, "−", ha="center", va="center", fontsize=12, color=INK)
+        else:
+            a.plot([n[0] + 0.27, n[0] + 0.43], [n[1] - 0.33, n[1] - 0.17], "o", ms=4.5, color=ORANGE)
+    a.annotate("", (5.3, 2.3), (3.9, 2.3), arrowprops={"arrowstyle": "<->", "color": INK, "lw": 1.5})
+    for (occupation, energy), name, c, x in ((lone, "N lone pair", ORANGE, 0), (anti, r"C=O $\pi$*", BLUE, 1.7)):
+        b.plot([x, x + 1], [energy, energy], color=c, lw=3)
+        b.text(x + 0.5, energy + (0.4 if x else -0.4), f"{name}\n{occupation:.2f} electrons", ha="center", va="bottom" if x else "top", fontsize=10, color=INK)
+    b.annotate("", (1.66, anti[1] - 0.15), (1.04, lone[1] + 0.15), arrowprops={"arrowstyle": "->", "color": INK, "lw": 1.4, "ls": "--"})
+    b.set_xlim(-0.3, 3)
+    b.set_ylim(-11, 3.5)
+    b.set_xticks([])
+    b.set_ylabel("Energy (eV)")
+    b.set_title("(b)", fontsize=11)
+    plain(b)
+    b.spines["bottom"].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(OUT / "nbo_formamide.png", dpi=130)
+    print("Formamide NBO: lone pair", lone, "antibond", anti)
+
+
 def range_separation():
     """Share of HF exchange as a function of the distance between two electrons."""
     from math import erf
@@ -1497,6 +1553,7 @@ if __name__ == "__main__":
     benzene_formation()
     camphor_ecd()
     range_separation()
+    nbo_formamide()
     aimd_water()
     nmr_errors()
     karplus()
