@@ -67,7 +67,7 @@ Which calculation answers which question, from single atoms to biomolecules and 
 | `index.html`, `docs/` | The pages. Files ending in `_JP` are the Japanese versions |
 | [`examples/`](examples/) | Sample inputs and outputs |
 | `tools/figures.py` | Draws the plots |
-| `tools/draw_structures.py` | Draws molecular structures in the 3D view of MoleditPy |
+| `tools/draw_structures.py` | Draws molecular structures with MoleditPy; normal modes, crystals and the slab with its plugins ORCA Result Analyzer, CIF Viewer and Slab Builder |
 | `tools/draw_movies.py` | Draws the two animated pictures with MoleditPy and Large System Viewer |
 | `tools/orca_calculations.py` | Writes the ORCA inputs behind the tables on basis sets and wavefunction methods, and reads the outputs |
 

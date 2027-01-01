@@ -125,7 +125,7 @@ A surface is calculated with a slab model, in which layers of atoms alternate wi
 
 ![Slab model of the copper (111) surface](../img/slab_model.png)
 
-Figure 3. Example of a slab model: five layers of the copper (111) surface with vacuum above. The lines are the unit cell, which repeats in all directions.
+Figure 3. Example of a slab model: five layers of the copper (111) surface with 7.5 Å of vacuum above and below. The lines are the unit cell. It repeats in all directions, so neighboring slabs are 15 Å apart.
 
 - Use about 15 Å of vacuum, so that neighboring slabs do not interact
 - Add layers until the surface energy no longer changes
