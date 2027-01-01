@@ -180,6 +180,8 @@ The energies of d–d transitions give the splitting *Δ*<sub>o</sub>. In octahe
 
 Many of the excited states are mixtures of several electron configurations. TD-DFT starts from a single configuration and has difficulty with them, so CASSCF and NEVPT2 with the five d orbitals in the active space are used.
 
+In ligand-field chemistry, *Δ*<sub>o</sub> and transition energies are customarily given as wavenumbers (cm⁻¹). A wavenumber is the inverse of a wavelength and is proportional to the energy. 10000 cm⁻¹ corresponds to a wavelength of 1000 nm and an energy of 1.24 eV.
+
 Table 4. Energies of d–d transitions without a change of spin multiplicity (cm⁻¹). CASSCF and SC-NEVPT2/def2-TZVPP, CPCM (water). Structures: r²SCAN-D4/def2-TZVP, CPCM (water). The measured values are absorption maxima [6].
 
 | Complex | Transition | CASSCF | NEVPT2 | Measured |
