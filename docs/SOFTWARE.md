@@ -28,7 +28,7 @@ Even with the same method and basis set, programs differ in their default integr
 
 The terms are a guide as of December 2026. Check the official site for use in a company and for the current conditions.
 
-The column “Watch out for” is based on features and common use. Speed and accuracy were not measured.
+The column “Watch out for” is based on features and common use. Speed and accuracy were not measured. This site is made by the developer of MoleditPy.
 
 ## 2. Quantum chemistry of molecules
 
@@ -111,13 +111,13 @@ For how to run them, see [Using Machine-Learning Potentials](INPUT_MLIP.md).
 
 | Program | Terms | Known for | Watch out for |
 | :--- | :--- | :--- | :--- |
-| [MoleditPy](https://hiroyokoyama.github.io/python_molecular_editor/) | Open source | Building molecules, writing input, showing results | New, so there are few published examples and tutorials |
+| [MoleditPy](https://hiroyokoyama.github.io/python_molecular_editor/) | Open source | Building molecules, writing input, showing results | New, so there are few published examples and tutorials. Fewer features than dedicated programs for showing proteins and analyzing MD |
 | [Avogadro](https://avogadro.cc/) | Open source | Building molecules and writing input | Limited tools for analyzing results |
 | [Chemcraft](https://www.chemcraftprog.com/) | Paid | Showing results of many quantum chemistry programs, writing input | The free version has fewer features and is for Windows only |
 | [GaussView](https://gaussian.com/gaussview6/) | Paid | Writing input for Gaussian and showing its results | Not suited to other programs |
-| [VMD](https://www.tcbg.illinois.edu/Research/vmd/) | Free for non-commercial use | Showing and analyzing MD trajectories | [See below](#viewing-proteins-and-md) |
-| [PyMOL](https://pymol.org/) | Open-source and paid versions | Drawing proteins | [See below](#viewing-proteins-and-md) |
-| [ChimeraX](https://www.cgl.ucsf.edu/chimerax/) | Free for non-commercial use | Showing proteins and density maps | [See below](#viewing-proteins-and-md) |
+| [VMD](https://www.tcbg.illinois.edu/Research/vmd/) | Free for non-commercial use | Showing and analyzing MD trajectories; reads many formats | The interface is old and takes practice |
+| [PyMOL](https://pymol.org/) | Open-source and paid versions | Drawing proteins; strong for figures in papers | Not suited to analyzing long trajectories |
+| [ChimeraX](https://www.cgl.ucsf.edu/chimerax/) | Free for non-commercial use | Showing proteins and density maps; strong with large complexes | Fewer tools for analyzing MD than VMD |
 | [VESTA](https://jp-minerals.org/vesta/en/) | Free for non-commercial use | Showing crystal structures and volumetric data | Not suited to analyzing calculations on molecules |
 | [Multiwfn](http://sobereva.com/multiwfn/) | Open source | Wavefunction analysis | Driven by numbered menus with many entries, which take practice |
 | [ASE](https://ase-lib.org/) | Open source | Runs many programs from Python | Requires some Python, and the programs themselves |
@@ -125,19 +125,4 @@ For how to run them, see [Using Machine-Learning Potentials](INPUT_MLIP.md).
 | [Open Babel](https://openbabel.org/) | Open source | Converting file formats | The 3D structures it builds are rough. Optimize them first |
 | [MDAnalysis](https://www.mdanalysis.org/) | Open source | Analysis of MD in Python | Requires some Python. It does not display structures |
 
-### Viewing proteins and MD
-
-| Program | Strengths | Weaknesses |
-| :--- | :--- | :--- |
-| PyMOL | Figures for papers. Ribbons, surfaces, shadows and the language for selecting atoms are well developed, and there are many tutorials | Analysis of long trajectories. Input and results of quantum chemistry |
-| ChimeraX | Large complexes and density maps from cryo-electron microscopy. The image quality is high as well | Fewer tools for analyzing MD than VMD |
-| VMD | Playing and analyzing trajectories. It reads many formats and has many plugins | The interface is old and takes practice. Good-looking figures need more settings |
-| MoleditPy | Editing structures, and the input and results of quantum chemistry, in one window | Fewer representations, fewer ways to select atoms and fewer analyses than the three above. The only protein surface is the van der Waals surface. It is new, so there are few published examples and tutorials |
-
-- Figures of proteins for a paper: PyMOL or ChimeraX
-- Studying MD trajectories: VMD. For analyses that are repeated many times, MDAnalysis or cpptraj (AmberTools)
-- Cutting out part of an MD structure for quantum chemistry: MoleditPy
-
-To show proteins and trajectories in MoleditPy, use the plugin [Large System Viewer](https://hiroyokoyama.github.io/moleditpy_large_system_viewer/). To read XTC, TRR and DCD files, also install [MD Trajectory Viewer](https://github.com/HiroYokoyama/moleditpy_md_trajectory_viewer).
-
-This site is made by the developer of MoleditPy. The comparison is based on features and use; speed and image quality were not measured.
+For figures of proteins, PyMOL and ChimeraX are good choices, and for studying MD trajectories, VMD. To cut out part of an MD structure for quantum chemistry, MoleditPy can be used as well. Its plugin [Large System Viewer](https://hiroyokoyama.github.io/moleditpy_large_system_viewer/) shows proteins, and [MD Trajectory Viewer](https://github.com/HiroYokoyama/moleditpy_md_trajectory_viewer) reads XTC, TRR and DCD files.

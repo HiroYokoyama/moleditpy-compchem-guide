@@ -117,7 +117,7 @@ Here ⟨*u*²⟩ is the mean square displacement of an atom from its average pos
 
 Several independent runs show the spread better than one long run. The frequency of a change seen only once cannot be determined.
 
-Programs for viewing structures and trajectories are compared on the [software page](SOFTWARE.md#viewing-proteins-and-md).
+Programs for viewing structures and trajectories are compared on the [software page](SOFTWARE.md#7-building-viewing-analyzing).
 
 ### Example: ubiquitin
 
