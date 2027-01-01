@@ -82,7 +82,7 @@ The lowest absorption of acetone (n→π\*) moves to higher energy in water. The
 
 ![QM and MM regions of acetone in water](../img/qmmm_acetone.png)
 
-Figure 1. One of the 50 structures. Balls and sticks are the QM region (acetone and the five water molecules closest to the carbonyl oxygen), and the pale sticks are water described by point charges. Only water within 10 Å of the center is drawn.
+Figure 1. One of the 50 structures. Balls and sticks are the QM region (acetone and the five water molecules closest to the carbonyl oxygen), and the pale sticks are water described by point charges. Only water within 10 Å of the center is drawn. Drawn with [Large System Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Large%20System%20Viewer).
 
 - **MD**: GROMACS, OPLS-AA, TIP3P water, 298.15 K, 1 bar. The structure of acetone was fixed, and structures were taken every 20 ps
 - **QM/MM**: TD-DFT with *ω*B97X-D3 and electrostatic embedding. The basis set is ma-def2-TZVP for acetone and def2-SVP for water

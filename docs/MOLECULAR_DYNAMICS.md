@@ -82,7 +82,7 @@ In a small box too many molecules are at the surface. If the box is repeated wit
 
 ![Box of water](../img/water_box.png)
 
-Figure 1. A periodic box with 1 ibuprofen molecule in 784 water molecules (2385 atoms), a starting point for MD.
+Figure 1. A periodic box with 1 ibuprofen molecule in 784 water molecules (2385 atoms), a starting point for MD. Built with [MD System Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20System%20Builder) and drawn with [Large System Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Large%20System%20Viewer).
 
 The formulas of the Ewald sum, the cutoff correction and the pressure are in [Molecular Dynamics in Detail](MD_DETAILS.md#4-long-range-interactions-and-pressure).
 

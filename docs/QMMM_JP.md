@@ -82,7 +82,7 @@ $$
 
 ![水中のアセトンの QM 領域と MM 領域](../img/qmmm_acetone.png)
 
-図 1. 50 個の構造の 1 つ。球と棒が QM 領域（アセトンと、カルボニル酸素に近い水 5 分子）、淡い棒が点電荷で表す水です。中心から 10 Å 以内の水だけを描いています。
+図 1. 50 個の構造の 1 つ。球と棒が QM 領域（アセトンと、カルボニル酸素に近い水 5 分子）、淡い棒が点電荷で表す水です。中心から 10 Å 以内の水だけを描いています。[Large System Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Large%20System%20Viewer) で描画。
 
 - **MD**：GROMACS、OPLS-AA、TIP3P の水、298.15 K、1 bar。アセトンの構造は固定し、20 ps おきに構造を取り出した
 - **QM/MM**：*ω*B97X-D3 の TD-DFT、静電埋め込み。基底関数は、アセトンが ma-def2-TZVP、水が def2-SVP

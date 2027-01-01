@@ -45,7 +45,7 @@ In metals the occupation changes abruptly at the Fermi surface. Smearing, which 
 
 ![Crystal of GaAs](../img/gaas.png)
 
-Figure 1. A crystal of GaAs. The white, red, green and blue lines are the unit cell. Only the unit cell is calculated; the rest follows from the periodicity.
+Figure 1. A crystal of GaAs. The white, red, green and blue lines are the unit cell. Only the unit cell is calculated; the rest follows from the periodicity. Drawn with [CIF Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=CIF%20Viewer).
 
 For the reciprocal lattice, how bands form and the kinds of smearing, see the [details](PERIODIC_DETAILS.md#1-reciprocal-lattice-and-bands).
 
@@ -125,7 +125,7 @@ A surface is calculated with a slab model, in which layers of atoms alternate wi
 
 ![Slab model of the copper (111) surface](../img/slab_model.png)
 
-Figure 3. Example of a slab model: five layers of the copper (111) surface with 7.5 Å of vacuum above and below. The lines are the unit cell. It repeats in all directions, so neighboring slabs are 15 Å apart.
+Figure 3. Example of a slab model: five layers of the copper (111) surface with 7.5 Å of vacuum above and below. The lines are the unit cell. It repeats in all directions, so neighboring slabs are 15 Å apart. Drawn with [Slab Builder](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Slab%20Builder).
 
 - Use about 15 Å of vacuum, so that neighboring slabs do not interact
 - Add layers until the surface energy no longer changes

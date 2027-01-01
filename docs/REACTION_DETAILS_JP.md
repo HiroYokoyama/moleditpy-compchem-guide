@@ -36,7 +36,7 @@ $$
 
 ![HCN から HNC への遷移状態の虚振動](../img/hcn_ts_mode.png)
 
-図 2. HCN → HNC の遷移状態の虚振動（1124i cm⁻¹、PBE0/def2-TZVP）。黒が炭素、青が窒素、白が水素です。矢印は原子の変位を表し、水素が炭素から窒素へ移る向きに動きます。
+図 2. HCN → HNC の遷移状態の虚振動（1124i cm⁻¹、PBE0/def2-TZVP）。黒が炭素、青が窒素、白が水素です。矢印は原子の変位を表し、水素が炭素から窒素へ移る向きに動きます。[ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer) で描画。
 
 この解析は、同じ方法で求めた停留点でだけ意味をもちます。ほかの点では、面の傾きが曲がり方に混ざります。
 

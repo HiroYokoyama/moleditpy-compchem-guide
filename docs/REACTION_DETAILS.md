@@ -36,7 +36,7 @@ The eigenvectors ***q***<sub>*k*</sub> are the normal modes. A molecule of *N* a
 
 ![The imaginary mode of the transition state from HCN to HNC](../img/hcn_ts_mode.png)
 
-Figure 2. The imaginary mode of the transition state of HCN → HNC (1124i cm⁻¹, PBE0/def2-TZVP). Carbon is black, nitrogen blue and hydrogen white. The arrow shows the displacement: hydrogen moves from carbon to nitrogen.
+Figure 2. The imaginary mode of the transition state of HCN → HNC (1124i cm⁻¹, PBE0/def2-TZVP). Carbon is black, nitrogen blue and hydrogen white. The arrow shows the displacement: hydrogen moves from carbon to nitrogen. Drawn with [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer).
 
 This analysis holds only at a stationary point of the same method. Elsewhere the slope mixes with the curvature.
 

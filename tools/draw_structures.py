@@ -469,21 +469,21 @@ def esp():
     row, limit = [], 45
     for name, half, text in (("esp_b_c6h6.npz", 4.6, "benzene"), ("esp_q_h2o_def2-TZVP.npz", 3.2, "water"), ("esp_q_formamide_def2-TZVP.npz", 4.2, "formamide")):
         dialog = open_results("ESP Analyzer", "EspDialog", name)
-        window.view_3d_manager.set_3d_style("stick")
+        window.view_3d_manager.set_3d_style("ball_and_stick")
         dialog.units_combo.setCurrentIndex(next(i for i in range(dialog.units_combo.count()) if dialog.units_combo.itemText(i).startswith("kcal")))
         dialog.range_combo.setCurrentText("Manual")
         dialog.min_spin.setValue(-limit)
         dialog.max_spin.setValue(limit)
         dialog.show_extrema_check.setChecked(False)
-        dialog.opacity_spin.setValue(0.8)
+        dialog.opacity_spin.setValue(0.75)
         pump(0.3)
         p = window.view_3d_manager.plotter
         for bar in list(p.scalar_bars.keys()):
             p.remove_scalar_bar(bar)
         prop = p.actors["esp_surface"].prop
-        prop.ambient, prop.diffuse, prop.specular = 0.75, 0.3, 0
+        prop.ambient, prop.diffuse, prop.specular = 0.65, 0.25, 0
         normal, axis, center = plane_of()
-        row.append((shoot(*face(normal, axis, 0.6), half, center), text))
+        row.append((shoot(*face(normal, axis, 0), half, center), text))
     colors = matplotlib.colormaps[dialog.cmap_combo.currentText()]
     assert dialog.units_combo.currentText().startswith("kcal"), dialog.units_combo.currentText()
     dialog.close()

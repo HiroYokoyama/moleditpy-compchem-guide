@@ -52,7 +52,7 @@
 
 ![ホルムアルデヒドの 6 つの基準振動](../img/formaldehyde_modes.png)
 
-図 1. ホルムアルデヒドの基準振動と調和振動数（B3LYP）。矢印は原子の変位で、最も大きい変位が、どの振動でも同じ長さになるように描きました。小さい変位は、原子の中に隠れて見えません。
+図 1. ホルムアルデヒドの基準振動と調和振動数（B3LYP）。矢印は原子の変位で、最も大きい変位が、どの振動でも同じ長さになるように描きました。小さい変位は、原子の中に隠れて見えません。[ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer) で描画。
 
 PBE は、実測に近い値になります。これは、PBE の調和振動数が低すぎることと、非調和性を無視したことが打ち消し合うためです。
 
@@ -108,7 +108,7 @@ $$
 
 ![酢酸エチルの赤外スペクトルの計算値](../img/ethyl_acetate_ir.png)
 
-図 2. r²SCAN-3c で計算した、酢酸エチルの赤外スペクトル。棒が計算した線、曲線が幅を付けたもの。
+図 2. r²SCAN-3c で計算した、酢酸エチルの赤外スペクトル。棒が計算した線、曲線が幅を付けたもの。[ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer) で描画。
 
 ### 同位体
 
@@ -235,7 +235,7 @@ $$
 
 ![酢酸エチルの 1H NMR スペクトルの計算値](../img/ethyl_acetate_nmr.png)
 
-図 5. 計算した *δ* と *J* から描いた、酢酸エチルの ¹H NMR スペクトル（400 MHz）。
+図 5. 計算した *δ* と *J* から描いた、酢酸エチルの ¹H NMR スペクトル（400 MHz）。[ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer) で描画。
 
 ## 6. EPR
 
