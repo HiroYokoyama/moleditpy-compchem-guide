@@ -99,7 +99,7 @@ Choose pseudopotentials from a library with recommended cutoffs, such as SSSP [9
 | Organic molecules, drugs | GAFF2 or OpenFF | Determine the charges as the force field prescribes |
 | Nucleic acids, lipids | OL15 (DNA), OL3 (RNA) and Lipid21 of AMBER | Follow the [recommendations of AMBER](https://ambermd.org/AmberModels.php) for combinations |
 | Liquid water | TIP4P/2005 | Diffusion is too fast with TIP3P |
-| [Binding free energy](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events) | Switching off the interactions of the ligand step by step (alchemical method), analyzed with MBAR | Run at least 3 independent simulations and look at the spread |
+| [Binding free energy](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events) | Alchemical free-energy calculation (FEP) with MBAR | Run at least 3 independent simulations and look at the spread |
 | Reactions, charge transfer | [AIMD](MOLECULAR_DYNAMICS.md#8-aimd) (GGA with D3) | Limited to tens of ps. GGA underestimates barriers |
 | Enzyme reactions | [QM/MM](MOLECULAR_DYNAMICS.md#9-qmmm) | Enlarge the QM region and check that the result holds |
 | Long simulations close to DFT accuracy | [Machine-learning potentials](ML_POTENTIALS.md) | Compare with DFT values of your own system first |

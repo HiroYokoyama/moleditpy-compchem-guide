@@ -16,7 +16,7 @@ Terms and the sections that explain them.
 - Adsorption: [Periodic systems](PERIODIC_SYSTEMS.md#7-surfaces)
 - AIMD: [Molecular dynamics](MOLECULAR_DYNAMICS.md#8-aimd)
 - AIMNet2: [Machine-learning potentials](ML_POTENTIALS.md#4-general-purpose-models)
-- Alchemical method: [Molecular dynamics](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events)
+- Alchemical free-energy calculation (FEP): [Molecular dynamics](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events)
 - AlphaFold: [Biomolecules](BIOMOLECULES.md#2-obtaining-a-structure)
 - Anharmonicity: [Spectra in detail](SPECTRA_DETAILS.md#anharmonicity)
 - Atomic cluster expansion (ACE): [Machine-learning potentials in detail](ML_DETAILS.md#body-order)
