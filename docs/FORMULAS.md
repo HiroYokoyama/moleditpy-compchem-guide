@@ -48,7 +48,7 @@ In outputs and papers, a.u. stands for atomic units. The electron mass *m*<sub>e
 
 | Quantity | 1 a.u. | In other units |
 | :--- | :--- | :--- |
-| Energy | 1 Eh (hartree) | 27.2114 eV = 627.509 kcal/mol |
+| Energy | 1 Eh (hartree) | 27.2114 eV = 627.509 kcal/mol = 2625.50 kJ/mol |
 | Length | 1 bohr (*a*₀) | 0.529177 Å |
 | Force | 1 Eh/bohr | 51.4221 eV/Å |
 | Dipole moment | 1 *e* bohr | 2.54175 D |
