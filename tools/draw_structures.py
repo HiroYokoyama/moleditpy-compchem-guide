@@ -590,7 +590,6 @@ def nics():
         p = window.view_3d_manager.plotter
         for bar in list(p.scalar_bars.keys()):
             p.remove_scalar_bar(bar)
-        p.actors["nics_probe_spheres"].prop.lighting = False
         center = np.array((0, 0, 1.0))
         picture, s = shoot(view, up, 3.1, center, crop=False)
         picture = picture.resize((round(picture.width * scale / s), round(picture.height * scale / s)), Image.LANCZOS)
