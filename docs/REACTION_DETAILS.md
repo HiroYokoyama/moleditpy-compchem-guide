@@ -252,7 +252,32 @@ The proton has no electrons, so there is no electronic structure to calculate ei
 | *G* − *E* | −6.27 | −9.44 |
 | *G* − *E* (1 mol/L) | −4.38 | −7.54 |
 
-(5/2)*RT* is the sum of (3/2)*RT* for the translation and *RT* for *pV*. The ORCA input for Cl⁻ is
+The values come from these formulas. *H* − *E* is the sum of (3/2)*RT* for the translation and *RT* for *pV*:
+
+$$
+H - E = \frac{3}{2}RT + RT = \frac{5}{2}RT
+$$
+
+$$
+TS = RT\left[\ln\left\{\left(\frac{2\pi m k_{\mathrm{B}}T}{h^2}\right)^{3/2}\frac{k_{\mathrm{B}}T}{p}\right\} + \frac{5}{2}\right]
+$$
+
+$$
+G - E = (H - E) - TS = -RT\,\ln\left\{\left(\frac{2\pi m k_{\mathrm{B}}T}{h^2}\right)^{3/2}\frac{k_{\mathrm{B}}T}{p}\right\}
+$$
+
+*m* is the mass of 1 atom and *p* is 1 atm = 101325 Pa. At 298.15 K and 1 atm, only the molar mass *M* (g/mol) remains:
+
+$$
+TS = 7.749 + 0.889\,\ln M \quad (\mathrm{kcal/mol}), \qquad G - E = 1.481 - TS
+$$
+
+- H⁺ (*M* = 1.007): *TS* = 7.749 + 0.889 × 0.007 = 7.76, *G* − *E* = −6.27
+- Cl⁻ (*M* = 35.45): *TS* = 7.749 + 0.889 × 3.568 = 10.92, *G* − *E* = −9.44
+
+For 1 mol/L, add *RT* ln 24.5 = 1.89.
+
+The ORCA input for Cl⁻ is
 
 ```
 ! wB97X-D3 def2-TZVPD TightSCF

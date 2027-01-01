@@ -252,7 +252,32 @@ $$
 | *G* − *E* | −6.27 | −9.44 |
 | *G* − *E*（1 mol/L） | −4.38 | −7.54 |
 
-(5/2)*RT* は、並進の (3/2)*RT* と *pV* の *RT* の和です。Cl⁻ の ORCA の入力は次のとおりです。
+表の値は、次の式で計算しました。*H* − *E* は、並進の (3/2)*RT* と *pV* の *RT* の和です。
+
+$$
+H - E = \frac{3}{2}RT + RT = \frac{5}{2}RT
+$$
+
+$$
+TS = RT\left[\ln\left\{\left(\frac{2\pi m k_{\mathrm{B}}T}{h^2}\right)^{3/2}\frac{k_{\mathrm{B}}T}{p}\right\} + \frac{5}{2}\right]
+$$
+
+$$
+G - E = (H - E) - TS = -RT\,\ln\left\{\left(\frac{2\pi m k_{\mathrm{B}}T}{h^2}\right)^{3/2}\frac{k_{\mathrm{B}}T}{p}\right\}
+$$
+
+*m* は原子 1 個の質量、*p* は 1 atm = 101325 Pa です。298.15 K、1 atm では、モル質量 *M*（g/mol）だけで決まります。
+
+$$
+TS = 7.749 + 0.889\,\ln M \quad (\mathrm{kcal/mol}), \qquad G - E = 1.481 - TS
+$$
+
+- H⁺（*M* = 1.007）：*TS* = 7.749 + 0.889 × 0.007 = 7.76、*G* − *E* = −6.27
+- Cl⁻（*M* = 35.45）：*TS* = 7.749 + 0.889 × 3.568 = 10.92、*G* − *E* = −9.44
+
+1 mol/L にするには、*RT* ln 24.5 = 1.89 を加えます。
+
+Cl⁻ の ORCA の入力は次のとおりです。
 
 ```
 ! wB97X-D3 def2-TZVPD TightSCF
