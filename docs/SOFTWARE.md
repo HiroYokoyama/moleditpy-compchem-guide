@@ -128,7 +128,7 @@ For how to run them, see [Using Machine-Learning Potentials](INPUT_MLIP.md).
 | PyMOL | Figures for papers. Ribbons, surfaces, shadows and the language for selecting atoms are well developed, and there are many tutorials | Analysis of long trajectories. Input and results of quantum chemistry |
 | ChimeraX | Large complexes and density maps from cryo-electron microscopy. The image quality is high as well | Fewer tools for analyzing MD than VMD |
 | VMD | Playing and analyzing trajectories. It reads many formats and has many plugins | The interface is old and takes practice. Good-looking figures need more settings |
-| MoleditPy | Editing structures, and the input and results of quantum chemistry, in one window | Fewer representations such as surfaces, fewer ways to select atoms and fewer analyses than the three above. It is new, so there are few published examples and tutorials |
+| MoleditPy | Editing structures, and the input and results of quantum chemistry, in one window | Fewer representations, fewer ways to select atoms and fewer analyses than the three above. The only protein surface is the van der Waals surface. It is new, so there are few published examples and tutorials |
 
 - Figures of proteins for a paper: PyMOL or ChimeraX
 - Studying MD trajectories: VMD. For analyses that are repeated many times, MDAnalysis or cpptraj (AmberTools)
