@@ -271,8 +271,8 @@ $$
 NICS [16] is the magnetic shielding at the center of a ring, or at a point above it, with the sign reversed. In an aromatic ring, the ring current induced by the magnetic field weakens the field inside, and NICS is negative. In an antiaromatic ring it is positive.
 
 - NICS(0): the center of the ring. The *σ* bonds also contribute
-- NICS(1): 1 Å above. The effect of the *π* electrons is clearer
-- NICS(1)<sub>*zz*</sub>: the component perpendicular to the ring, which shows the ring current best [17]
+- NICS(1): 1 Å above. This point is farther from the *σ* bonds, so their effect is smaller and that of the *π* electrons is clearer
+- NICS(1)<sub>*zz*</sub>: only the component perpendicular to the ring, 1 Å above it. The ring current of the *π* electrons appears mainly in this component. The in-plane components (*xx* and *yy*) come mainly from other effects such as the *σ* bonds, so the ring current is clearer without them [17]
 
 ![NICSzz above the rings of 4 molecules](../img/nics_probes.png)
 
@@ -287,7 +287,7 @@ For benzene, pyridine and pyrrole, the value at 1 Å is the most negative of the
 | Pyrrole | 0.90 | −13.8 | −10.4 | −32.7 |
 | Cyclobutadiene | −3.56 | +28.9 | +18.8 | +58.9 |
 
-NICS values are in ppm and were calculated with GIAO. NICS(0) of pyrrole is more negative than that of benzene because the center of a 5-membered ring is closer to the *σ* bonds. The difference is small for NICS(1). Do not compare rings of different sizes with NICS(0) alone.
+NICS values are in ppm and were calculated with GIAO. NICS(0) of pyrrole is more negative than that of benzene because the center of a 5-membered ring is closer to the *σ* bonds. The difference is in the in-plane components. The mean of *xx* and *yy* at the center of the ring is −4.0 for benzene and −13.5 for pyrrole, but 1 Å above it is close to 0 for both (−0.1 and +0.8). The difference is therefore small for NICS(1). Do not compare rings of different sizes with NICS(0) alone.
 
 In fused rings, the ring currents of the neighboring rings also contribute to NICS.
 
