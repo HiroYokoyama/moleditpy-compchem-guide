@@ -322,7 +322,7 @@
 - 補助基底：[波動関数法の詳しい説明](WAVEFUNCTION_DETAILS_JP.md#実際の計算での設定)
 - ホーエンベルグ・コーンの定理：[DFT](DFT_JP.md#3-ホーエンベルグコーンの定理)
 - ポテンシャルエネルギー面：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#1-出発点シュレーディンガー方程式)
-- ホモデスモティック反応：[構造最適化と熱化学](MOLECULE_DETAILS_JP.md#6-生成エンタルピー)
+- ホモデスモティック反応：[構造最適化と熱化学](MOLECULE_DETAILS_JP.md#反応式の分類)
 - ボルン有効電荷：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#極性のある結晶)
 - ボルン・オッペンハイマー近似：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#1-出発点シュレーディンガー方程式)
 

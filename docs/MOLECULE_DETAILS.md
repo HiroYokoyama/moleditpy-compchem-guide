@@ -140,7 +140,7 @@ Points to check for radicals:
 
 ## 6. Enthalpies of formation
 
-To calculate an enthalpy of formation, use a reaction with substances whose values are known. Three kinds of reaction are common.
+To calculate an enthalpy of formation, use a reaction with substances whose values are known. Two kinds of reaction are common.
 
 **From the atoms**: calculate Δ*H* for taking the molecule apart into atoms, and subtract it from the measured enthalpies of formation of the atoms.
 
@@ -152,29 +152,43 @@ $$
 
 > C₆H₆ + 6 CH₄ → 3 C₂H₆ + 3 C₂H₄
 
-**With matching neighbors**: a homodesmotic reaction [5] also matches the hybridization of the carbon atoms of each bond and the number of hydrogen atoms on them. For benzene it uses butadiene.
+![Enthalpy of formation of benzene by two routes](../img/benzene_formation.png)
 
-> C₆H₆ + 3 C₂H₄ → 3 C₄H₆
+Figure 2. Enthalpy of formation of benzene. Squares are from the atoms, circles from the isodesmic reaction.
 
-In the isodesmic reaction, the C–C bonds of benzene (*sp*²–*sp*²) become those of ethane (*sp*³–*sp*³). Here both sides have three *sp*²–*sp*² C–C bonds, six C=C bonds, six CH and six CH₂ groups.
-
-![Enthalpy of formation of benzene by three routes](../img/benzene_formation.png)
-
-Figure 2. Enthalpy of formation of benzene. Squares are from the atoms, circles from the isodesmic reaction, diamonds from the homodesmotic reaction.
-
-| 298.15 K, kcal/mol | PBE | TPSSh | B3LYP | PBE0 | M06-2X | *ω*B97X-D3 | Mean absolute error |
+| 298.15 K, kcal/mol | PBE | TPSSh | B3LYP | PBE0 | M06-2X | *ω*B97X-D3 | Experiment |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| From the atoms | −27.3 | 12.6 | 19.1 | −2.4 | 21.2 | 22.2 | 13.5 |
-| Isodesmic reaction | 15.1 | 16.2 | 17.1 | 16.2 | 19.8 | 20.2 | 2.5 |
-| Homodesmotic reaction | 21.3 | 19.2 | 20.3 | 19.5 | 19.2 | 17.8 | 0.9 |
-
-The experimental value is 19.8 kcal/mol. The reference enthalpies of formation are from NIST, except butadiene, which is 111.15 kJ/mol from [ATcT](https://atct.anl.gov/).
+| From the atoms | −27.3 | 12.6 | 19.1 | −2.4 | 21.2 | 22.2 | 19.8 |
+| Isodesmic reaction | 15.1 | 16.2 | 17.1 | 16.2 | 19.8 | 20.2 | 19.8 |
 
 - **Errors add up from the atoms**: all 12 bonds are broken, and the error of each is added. PBE is off by 47 kcal/mol
-- **The closer the match, the more the errors cancel**: the spread between functionals falls from 50 to 5 and then 4 kcal/mol. Even PBE is within 1.5 kcal/mol with the homodesmotic reaction
-- **Agreement can be luck**: B3LYP is close to experiment even from the atoms. Its error for C–C bonds shows that this cannot be expected for other molecules
+- **Errors cancel with matching bonds**: the spread between functionals falls from 50 to 5 kcal/mol
+- **Agreement can be luck**: B3LYP is closer to experiment from the atoms. Its error for C–C bonds shows that this cannot be expected for other molecules
 
-Δ*H* of the homodesmotic reaction is also a measure of the aromatic stabilization of benzene. The bonds and hybridization match on both sides, so the effect of the cyclic conjugation remains. The six functionals give 21 to 24 kcal/mol, and the measured values give 22.3 kcal/mol.
+### Classes of reactions
+
+Reactions fall into five classes, according to what is matched on both sides [5]. Each class has stricter conditions than the one above it and also meets all of its conditions.
+
+| Class | Matched in number on both sides | Example for benzene |
+| :--- | :--- | :--- |
+| Isogyric | Electron pairs | C₆H₆ + 9 H₂ → 6 CH₄ |
+| Isodesmic | C–C, C=C and C≡C bonds | C₆H₆ + 6 CH₄ → 3 C₂H₆ + 3 C₂H₄ |
+| Hypohomodesmotic | Carbon atoms of each hybridization (*sp*³, *sp*², *sp*), and carbon atoms with 0, 1, 2 and 3 H | C₆H₆ + 3 C₂H₆ + 3 C₂H₄ → 6 CH₃CH=CH₂ |
+| Homodesmotic | C–C bonds sorted by the hybridization of both ends (*sp*³–*sp*³, *sp*²–*sp*³ and so on), and carbon atoms sorted by hybridization and number of H | C₆H₆ + 3 C₂H₄ → 3 CH₂=CH–CH=CH₂ |
+| Hyperhomodesmotic | C–C bonds sorted also by the number of H at both ends (H₃C–CH₂, HC=CH and so on), and carbon atoms sorted by hybridization and number of H | C₆H₆ + 3 CH₂=CH–CH=CH₂ → 3 CH₂=CH–CH=CH–CH=CH₂ |
+
+The C–C single bonds of benzene join two *sp*² carbon atoms. What becomes of them changes from class to class.
+
+- **Isodesmic**: they become the *sp*³–*sp*³ bond of ethane. The number of single bonds matches, but bonds of a different nature are compared
+- **Hypohomodesmotic**: the kinds of carbon match, but the bonds become the *sp*²–*sp*³ bond of propene
+- **Homodesmotic**: they become the *sp*²–*sp*² bond of butadiene, and the kinds of bonds match. The main difference left between the two sides is the cyclic conjugation. The energy of such a reaction is therefore used as a measure of aromatic stabilization or ring strain
+- **Hyperhomodesmotic**: the HC=CH bonds of benzene are also matched, by the central bond of hexatriene
+
+In a study of 38 hydrocarbons with five or six carbon atoms, the errors of homodesmotic and hyperhomodesmotic reactions were below 0.4 kcal/mol with every method tested [5].
+
+Stricter conditions need larger reference molecules. The error does not fall unless their measured values are reliable. For an enthalpy of formation, choose the strictest class for which reliable measured values exist.
+
+These definitions do not apply directly to molecules with O or N. Follow the same idea, and write a reaction in which the functional groups and the atoms next to them match on both sides.
 
 The error of a reference value enters the result multiplied by its coefficient. Choose small molecules with reliable measured values.
 
