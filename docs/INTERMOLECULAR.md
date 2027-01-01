@@ -113,7 +113,7 @@ Isosurfaces of NCI and IGMH show where the interactions are. [Reading a Wavefunc
 
 ![IGMH of stacked base pairs](../img/igmh_base_pairs.png)
 
-Figure 2. Interactions in 2 stacked adenine–thymine base pairs. The color of the surfaces is sign(*λ*₂)*ρ*. The small discs within the base pairs are hydrogen bonds, and the green surfaces between the upper and lower bases show stacking.
+Figure 2. Interactions in two stacked adenine–thymine base pairs. The color of the surfaces is sign(*λ*₂)*ρ*. The discs between the two bases of a pair, blue in the middle, are hydrogen bonds, and the green surfaces between the upper and lower bases show stacking.
 
 ## References
 
