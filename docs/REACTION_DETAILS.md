@@ -149,7 +149,7 @@ Because of rounding, the last digit of a sum can differ.
 
 The net loss of entropy is 6 to 7 kcal/mol. When both molecules are large, rotation is lost too, and the cost is often 10 kcal/mol or more at 1 atm. A reaction that splits 1 molecule into 2 gains about as much.
 
-[`thermochemistry.py`](https://github.com/HiroYokoyama/moleditpy-compchem-guide/blob/main/examples/orca_sn2/thermochemistry.py) calculates this table from the masses, rotational constants and frequencies in the ORCA outputs.
+[`thermochemistry.py`](https://github.com/HiroYokoyama/moleditpy-compchem-guide/blob/main/examples/orca_sn2/thermochemistry.py) calculates this table from the masses, rotational constants and frequencies in the ORCA outputs. [What the output contains](#what-the-output-contains) lists the lines with these values.
 
 ### Low frequencies
 
@@ -236,6 +236,38 @@ $$
 Reactions in solution refer to 1 mol/L. A solvent that takes part as a reactant has its own concentration: 55 mol/L for water, which is another *RT* ln 55 = 2.4 kcal/mol.
 
 The correction only changes the reference concentration. In solution, molecules are surrounded by solvent and do not move as in a gas. The solvation free energy of a solvent model contains this effect only roughly, so the error is larger for reactions that change the number of molecules.
+
+### What the output contains
+
+For each molecule, every term of the table of parts is in the output of the frequency calculation. Reaction energies are not. Subtract the values of the 2 reactants from those of the complex or the transition state. In ORCA 6 the lines are:
+
+| Term | Line of the output | In the printed *G* |
+| :--- | :--- | :--- |
+| Electronic energy *E* | `Electronic energy` | Yes |
+| Zero-point energy | `Zero point energy` | Yes |
+| Thermal energy of vibration, rotation, translation | `Thermal vibrational / rotational / translational correction` | Yes |
+| *pV* = *RT* | `Thermal Enthalpy correction` | Yes |
+| *TS* of vibration, rotation, translation | `Vibrational / Rotational / Translational entropy` | Yes |
+| Correction of low frequencies (quasi-RRHO) | Part of `Vibrational entropy` | Yes |
+| *H* | `Total Enthalpy` | – |
+| *G* (1 atm) | `Final Gibbs free energy` | – |
+| Change of the standard state to 1 mol/L | None | No |
+| Correction of *σ* | The list `sn=` gives *TS* of rotation for each *σ* | Uses the *σ* found by the program |
+| Other conformers | None | No |
+
+If the values of `Final Gibbs free energy` are subtracted as they are, only *σ* and the standard state differ from the table of parts.
+
+| Δ*G* (kcal/mol) | Complex | Transition state |
+| :--- | ---: | ---: |
+| Difference of the printed *G* (1 atm) | −4.92 | +11.55 |
+| *σ* changed to 3 | +0.65 | −0.41 |
+| Changed to 1 mol/L | −1.89 | −1.89 |
+| Total | **−6.17** | **+9.25** |
+
+- No *G* is printed for a monatomic ion such as Cl⁻, which has no frequency calculation. The formulas are in the next section
+- With a continuum model (CPCM, SMD), the electronic energy already contains the solvation. Do not add Δ*G*<sub>solv</sub> again
+- `Sum of electronic and thermal Free Energies` in Gaussian is also *G* at 1 atm, but low frequencies are treated as harmonic. Use a program such as GoodVibes to change to quasi-RRHO
+- `G-E(el)` is *G* minus the electronic energy. Add it to an *E* recalculated at a higher level
 
 ### The proton and monatomic ions
 

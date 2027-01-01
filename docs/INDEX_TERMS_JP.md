@@ -172,6 +172,7 @@
 - 遮蔽定数：[スペクトルの詳しい説明](SPECTRA_DETAILS_JP.md#遮蔽定数と化学シフト)
 - 自由エネルギー：[分子動力学](MOLECULAR_DYNAMICS_JP.md#7-自由エネルギーとまれな現象)、[分子](MOLECULE_JP.md#5-エネルギーの種類)
 - 周期境界：[分子動力学](MOLECULAR_DYNAMICS_JP.md#3-周期境界と長距離力)
+- 出力の自由エネルギー：[反応の詳しい説明](REACTION_DETAILS_JP.md#出力に書かれている値)
 - シュレーディンガー方程式：[電子状態の理論](ELECTRONIC_STRUCTURE_JP.md#1-出発点シュレーディンガー方程式)
 - 状態方程式：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#状態方程式)
 - 状態密度：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#状態密度)、[QE と VASP](INPUT_PERIODIC_JP.md#7-状態密度とフォノン)
