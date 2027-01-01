@@ -110,9 +110,13 @@ AIMD is useful for the spectra of molecules that keep changing their structure, 
 
 Silicon with 64 atoms was simulated as a crystal (300 K) and as a liquid (1800 K) with LDA, the Γ point and a time step of 1.9 fs. For the liquid, the crystal was melted at 4000 K for 1 ps and then run at 1800 K for 3 ps. The density was fixed at 2.37 g/cm³ for the crystal and 2.57 g/cm³ for the liquid. The first third of each run is left out as equilibration.
 
+![Structures of crystalline and liquid silicon](../img/aimd_silicon_structures.png)
+
+Figure 2. Last structures of the simulations, drawn with [CIF Viewer](https://github.com/HiroYokoyama/moleditpy_cif_viewer) in MoleditPy. Atoms within 2.67 Å are connected. Bonds across the cell boundary are not drawn.
+
 ![Radial distribution function and mean square displacement of crystalline and liquid silicon](../img/aimd_silicon.png)
 
-Figure 2. (a) Radial distribution function. (b) Mean square displacement.
+Figure 3. (a) Radial distribution function. (b) Mean square displacement.
 
 | Quantity | Crystal | Liquid |
 | :--- | ---: | ---: |

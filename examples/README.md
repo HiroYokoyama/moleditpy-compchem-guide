@@ -13,7 +13,7 @@
 | `orca_dft_errors/` | ORCA 6.1.1 | Dissociation of H2+ and H2, ionization of water and the grid dependence of benzene. `energies.txt` lists all energies; some of the outputs are included |
 | `qe_silicon/` | Quantum ESPRESSO 7.6 | Silicon with PBE: relaxation of the cell (`si`), then the density (`scf`) and the bands (`bands`) at the relaxed cell. Pseudopotential: `Si_PBE_USPP.UPF` |
 | `qe_convergence/` | Quantum ESPRESSO 7.6 | Total energies with PBE: silicon against the cutoff (`ecut`), the grid (`ksi`) and the lattice constant (`eos`), copper against the grid (`kcu`) |
-| `qe_aimd_silicon/` | Quantum ESPRESSO 7.6 | Ab initio molecular dynamics of 64 silicon atoms with LDA: the crystal at 300 K, melting at 4000 K and the liquid at 1800 K, with the radial distribution functions (`rdf.txt`) and mean square displacements (`msd.txt`). Pseudopotential: `Si.pz-vbc.UPF` |
+| `qe_aimd_silicon/` | Quantum ESPRESSO 7.6 | Ab initio molecular dynamics of 64 silicon atoms with LDA: the crystal at 300 K, melting at 4000 K and the liquid at 1800 K, with the radial distribution functions (`rdf.txt`) mean square displacements (`msd.txt`) and last structures (`*_last.cif`). Pseudopotential: `Si.pz-vbc.UPF` |
 | `qe_dos/` | Quantum ESPRESSO 7.6 | Bands and density of states of copper with PBE |
 | `qe_phonon/` | Quantum ESPRESSO 7.6 | Phonons of silicon with PBE on a 4 x 4 x 4 grid: `ph`, `q2r`, then `matdyn` for the dispersion and `phdos` for the density of states |
 | `qe_sic/` | Quantum ESPRESSO 7.6 | Cubic SiC with PBE: relaxation of the cell, then phonons at the zone center, Born effective charges and permittivity |
