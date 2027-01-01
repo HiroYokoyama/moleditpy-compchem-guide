@@ -93,9 +93,9 @@ Terms and the sections that explain them.
 
 ## D
 
-- Degree of rate control: [Periodic systems in detail](PERIODIC_DETAILS.md#catalytic-cycles-and-rates)
 - d–d transitions: [Metal complexes](METAL_COMPLEXES.md#8-dd-transitions)
 - Defects: [Periodic systems](PERIODIC_SYSTEMS.md#8-defects-and-disorder)
+- Degree of rate control: [Periodic systems in detail](PERIODIC_DETAILS.md#catalytic-cycles-and-rates)
 - Delocalization error: [DFT in detail](DFT_DETAILS.md#5-fractional-electrons-and-delocalization)
 - Density fitting (RI): [DFT in detail](DFT_DETAILS.md#density-fitting)
 - Density matrix: [Wavefunction methods in detail](WAVEFUNCTION_DETAILS.md#8-density-matrices-and-casscf)

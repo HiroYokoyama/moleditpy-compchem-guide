@@ -404,7 +404,7 @@ The table puts different masses into the same Hessian of methane (*ω*B97X-D3/de
 | Entropy (cal mol⁻¹ K⁻¹) | 44.5 | 44.6 | 48.0 | 47.5 |
 
 - The carbon does not move in the totally symmetric stretch, so ¹³C leaves its frequency unchanged. The modes that shift show which atoms move in them
-- Replacing one H by D lowers the zero-point energy by about 1.9 kcal/mol. From ¹²C to ¹³C it is 0.1 kcal/mol: the smaller the ratio of masses, the smaller the effect
+- Replacing one H by D lowers the zero-point energy by about 1.8 kcal/mol. From ¹²C to ¹³C it is 0.1 kcal/mol: the smaller the ratio of masses, the smaller the effect
 - CH₃D has a larger entropy than CD₄ because its [symmetry number](#the-symmetry-number) falls from 12 to 3
 
 Some differences, such as that between the structures of liquid D₂O and H₂O, do not appear in classical MD. They are quantum effects of the nuclei and are treated with [path-integral MD](MD_DETAILS.md#10-quantum-effects-of-the-nuclei).
