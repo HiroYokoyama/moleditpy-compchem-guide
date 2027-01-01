@@ -120,7 +120,7 @@ The rotational entropy contains −*R* ln *σ*, so *G* contains +*RT* ln *σ*:
 
 Programs take *σ* from the point group, so check the value in the output. In the ORCA outputs of the S<sub>N</sub>2 reaction, 2 values differ from those needed for the rate:
 
-- Complex: the structure is slightly distorted, so the point group was found as C<sub>s</sub> with *σ* = 1. It is C<sub>3v</sub> in practice, and *σ* is 3 as in CH₃Cl
+- Complex: the point group was found as C<sub>s</sub> with *σ* = 1. However, no atom is more than 0.001 Å away from a C<sub>3v</sub> structure. The 3 C–H bonds are equal within 0.0001 Å, and the Cl···C–Cl angle is 179.96°. This is numerical error of the optimization, not a real distortion, so *σ* is 3 as in CH₃Cl
 - Transition state: the point group was found as D<sub>3h</sub> with *σ* = 6. Half of these rotations exchange the 2 chlorines. The entering and the leaving chlorine are different atoms, so these are left out and *σ* is 3. With 6, Δ*G*<sup>‡</sup> would be 0.41 kcal/mol higher and the rate half as large
 
 ### Example: the parts for the S<sub>N</sub>2 reaction
