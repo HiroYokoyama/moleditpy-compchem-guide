@@ -475,13 +475,11 @@ def esp():
         dialog.min_spin.setValue(-limit)
         dialog.max_spin.setValue(limit)
         dialog.show_extrema_check.setChecked(False)
-        dialog.opacity_spin.setValue(0.75)
+        dialog.opacity_spin.setValue(0.6)
         pump(0.3)
         p = window.view_3d_manager.plotter
         for bar in list(p.scalar_bars.keys()):
             p.remove_scalar_bar(bar)
-        prop = p.actors["esp_surface"].prop
-        prop.ambient, prop.diffuse, prop.specular = 0.65, 0.25, 0
         normal, axis, center = plane_of()
         row.append((shoot(*face(normal, axis, 0), half, center), text))
     colors = matplotlib.colormaps[dialog.cmap_combo.currentText()]
