@@ -55,6 +55,7 @@
 | [¹H、¹³C NMR](SPECTRA_DETAILS_JP.md#4-nmr-の化学シフト) | PBE0/pcSseg-2、CPCM | 配座の平均 | 直線で補正する。ハロゲンの付いた炭素は大きくずれる |
 | [スピン結合](SPECTRA_DETAILS_JP.md#5-スピン結合) | PBE0/pcJ-2 | 配座の平均 | |
 | [EPR](SPECTRA_DETAILS_JP.md#6-epr) | B3LYP/EPR-III | 振動の平均 | def2-SVP では ¹³C の値が大きく外れる |
+| [XPS](SPECTRA_DETAILS_JP.md#8-xps) | ΔSCF の PBE0/def2-TZVP（短縮を外す） | 相対論効果を含める | 同じ試料の中での差を比べる |
 | [吸収波長](EXCITED_DETAILS_JP.md#11-方法による違い) | *ω*B97X-D3 か CAM-B3LYP の TD-DFT/def2-TZVP、CPCM | ADC(2)、EOM-CCSD | 似た色素の実測値で、汎関数を選ぶ |
 | [電荷移動励起](EXCITED_DETAILS_JP.md#4-原子価状態リュードベリ状態電荷移動状態) | *ω*B97X-D3 か CAM-B3LYP の TD-DFT | ADC(2)、EOM-CCSD | GGA では低く出すぎる |
 | 状態の交差、2 電子励起 | CASSCF と NEVPT2 | 活性空間を広げる | TD-DFT では扱えない |

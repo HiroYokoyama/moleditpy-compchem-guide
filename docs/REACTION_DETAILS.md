@@ -2,7 +2,7 @@
 
 [日本語](REACTION_DETAILS_JP.md) · [Home](../index.html)
 
-This page explains the reactions of [Calculations on Molecules](MOLECULE.md) more deeply: how the energy surface leads to a transition state, how vibrations become free energies, and how free energies become rates. The standard methods for structures, barriers and energies are in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md#2-molecules-structures-and-energies).
+This page explains the reactions of [Calculations on Molecules](MOLECULE.md) more deeply: how the energy surface leads to a transition state, how vibrations become free energies, and how free energies become rates. The last section covers electron transfer. The standard methods for structures, barriers and energies are in [Recommended Methods by Purpose](RECOMMENDED_METHODS.md#2-molecules-structures-and-energies).
 
 ## Contents
 
@@ -11,6 +11,7 @@ This page explains the reactions of [Calculations on Molecules](MOLECULE.md) mor
 - [3. From vibrations to free energy](#3-from-vibrations-to-free-energy)
 - [4. From free energy to the rate](#4-from-free-energy-to-the-rate)
 - [5. Tunneling and isotope effects](#5-tunneling-and-isotope-effects)
+- [6. Electron transfer and Marcus theory](#6-electron-transfer-and-marcus-theory)
 - [References](#references)
 
 ## 1. The potential energy surface
@@ -399,6 +400,74 @@ The rate expressions of Gierczak et al. [16] give 7.3 at this temperature. The z
 - A small effect between 0.8 and 1.4 comes from hydrogens near the reaction center (secondary effect)
 - The barrier largely cancels in the ratio, so an isotope effect tests the structure of the transition state better than a rate does
 
+## 6. Electron transfer and Marcus theory
+
+The transfer of an electron from one molecule to another has a barrier even when no bond breaks, because the stable structure and the arrangement of the solvent are different before and after the transfer. Marcus theory [17] describes the free energy before and after the transfer by two parabolas of the same shape. The height of the barrier is set by the point where they cross.
+
+$$
+\Delta G^\ddagger = \frac{(\lambda+\Delta G^\circ)^2}{4\lambda}
+$$
+
+*λ* is the reorganization energy: the energy needed to change the structure and the solvent to those after the transfer without moving the electron. When the electronic coupling *V* between the two states is weak, the rate constant is
+
+$$
+k = \frac{2\pi}{\hbar}\,\frac{V^2}{\sqrt{4\pi\lambda k_{\mathrm{B}}T}}\,\exp\left(-\frac{(\lambda+\Delta G^\circ)^2}{4\lambda k_{\mathrm{B}}T}\right)
+$$
+
+![Parabolas and rate of Marcus theory](../img/marcus.png)
+
+Figure 7. Free energy parabolas for *λ* = 1 eV (the three on the left) and the rate at 298.15 K (right). Blue is before the transfer, orange after it. The points on the right correspond to the three cases on the left.
+
+- While −Δ*G*° is smaller than *λ*, a more exergonic reaction is faster (normal region)
+- At −Δ*G*° = *λ* the barrier disappears and the rate is highest
+- When −Δ*G*° is larger than *λ*, a more exergonic reaction is slower (inverted region)
+
+In the inverted region, the quantum effects of vibrations usually keep the real rate from falling as much as this formula predicts.
+
+### Calculating the reorganization energy
+
+*λ* is the sum of a part from the structures of the molecules (inner sphere) and a part from the solvent (outer sphere). For the inner part, the structures of the neutral molecule and the ion are optimized, and a single point with the other charge is calculated at each (four-point method [18]). For the transfer of a hole between two molecules of the same kind, M⁺ + M → M + M⁺, it is
+
+$$
+\lambda_{\mathrm{i}} = \left[E_0(\mathrm{R}_+) - E_0(\mathrm{R}_0)\right] + \left[E_+(\mathrm{R}_0) - E_+(\mathrm{R}_+)\right]
+$$
+
+*E*<sub>0</sub> and *E*<sub>+</sub> are the energies of the neutral molecule and the cation, and R<sub>0</sub> and R<sub>+</sub> are their optimized structures. The table shows the values for a hole on naphthalene in the gas phase. The structures of both rows were optimized with B3LYP-D3(BJ)/def2-SVP.
+
+| Energies | Neutral term (meV) | Cation term (meV) | *λ*<sub>i</sub> (meV) |
+| :--- | ---: | ---: | ---: |
+| B3LYP-D3(BJ)/def2-SVP | 89 | 90 | 179 |
+| B3LYP/def2-TZVP | 104 | 74 | 177 |
+
+The two separate terms are biased when the structures and the energies are calculated with different basis sets. In the sum, the bias nearly cancels. To use the separate terms, calculate structures and energies with the same method.
+
+For the transfer of an electron, the anion takes the place of the cation. Anions need a basis set with diffuse functions, such as ma-def2-TZVP. In flexible molecules, *λ*<sub>i</sub> becomes larger when the conformation of the ion differs from that of the neutral molecule, so compare the same conformer.
+
+The solvent part is estimated by treating the two molecules as spheres of radius *a*<sub>1</sub> and *a*<sub>2</sub> whose centers are a distance *R* apart.
+
+$$
+\lambda_{\mathrm{o}} = \frac{e^2}{4\pi\varepsilon_0}\left(\frac{1}{2a_1}+\frac{1}{2a_2}-\frac{1}{R}\right)\left(\frac{1}{n^2}-\frac{1}{\varepsilon}\right)
+$$
+
+*n* is the refractive index of the solvent and *ε* its relative permittivity. In water (*n*² = 1.78, *ε* = 78.4), for two spheres of radius 3.5 Å in contact (*R* = 7 Å), *λ*<sub>o</sub> is 1.1 eV. In polar solvents, this is often the larger part. In nonpolar solvents such as hexane, *n*² and *ε* are nearly equal and it almost vanishes.
+
+### Electronic coupling
+
+For two molecules of the same kind in a symmetric arrangement, *V* for a hole can be estimated as half the splitting of the HOMO in the dimer. For an electron, the splitting of the LUMO is used. The table shows the values for a hole in two naphthalene molecules stacked directly on top of each other (B3LYP/def2-SVP).
+
+| Distance between the planes (Å) | 3.4 | 3.6 | 3.8 | 4.0 |
+| :--- | ---: | ---: | ---: | ---: |
+| *V* (meV) | 425 | 315 | 232 | 171 |
+
+*V* decreases exponentially with distance, here by a factor of 0.74 for every 0.2 Å.
+
+- The HOMO and HOMO−1 of the dimer are not always the pair formed from the HOMO of the single molecule. At 3.4 Å above, the HOMO−1 belongs to a pair formed from another orbital, and the partner is the HOMO−2. Check the shape or the symmetry of the orbitals
+- When the two molecules differ in orientation or environment, the splitting also contains the difference of their orbital energies, and half of it is not *V*
+
+The rate formula above holds when *V* is much smaller than *λ*/4. When *V* reaches *λ*/2, the barrier disappears and the charge spreads over both molecules. Counting *λ*<sub>i</sub> alone, *λ*/2 of naphthalene is 90 meV, so this is the case for all arrangements in the table. For *V* = 10 meV, *λ* = 179 meV and Δ*G*° = 0, *k* at 298.15 K is 7.0 × 10¹¹ s⁻¹.
+
+The files of this example are on [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples/orca_electron_transfer).
+
 ## References
 
 1. H. B. Schlegel, *WIREs Comput. Mol. Sci.* **2011**, *1*, 790–809. [doi:10.1002/wcms.34](https://doi.org/10.1002/wcms.34)
@@ -417,3 +486,5 @@ The rate expressions of Gierczak et al. [16] give 7.3 at this temperature. The z
 14. E. Wigner, *Z. Phys. Chem. B* **1932**, *19*, 203–216. [doi:10.1515/zpch-1932-1920](https://doi.org/10.1515/zpch-1932-1920)
 15. J. Bigeleisen, M. Goeppert Mayer, *J. Chem. Phys.* **1947**, *15*, 261–267. [doi:10.1063/1.1746492](https://doi.org/10.1063/1.1746492)
 16. T. Gierczak, R. K. Talukdar, S. C. Herndon, G. L. Vaghjiani, A. R. Ravishankara, *J. Phys. Chem. A* **1997**, *101*, 3125–3134. [doi:10.1021/jp963892r](https://doi.org/10.1021/jp963892r)
+17. R. A. Marcus, *J. Chem. Phys.* **1956**, *24*, 966–978. [doi:10.1063/1.1742723](https://doi.org/10.1063/1.1742723)
+18. S. F. Nelsen, S. C. Blackstock, Y. Kim, *J. Am. Chem. Soc.* **1987**, *109*, 677–682. [doi:10.1021/ja00237a007](https://doi.org/10.1021/ja00237a007)

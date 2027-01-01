@@ -55,6 +55,7 @@ The table assumes closed-shell organic molecules described well by one electron 
 | [¹H and ¹³C NMR](SPECTRA_DETAILS.md#4-nmr-chemical-shifts) | PBE0/pcSseg-2, CPCM | Average over conformers | Correct with a straight line. Carbons bonded to halogens are far off |
 | [Spin–spin coupling](SPECTRA_DETAILS.md#5-spinspin-coupling) | PBE0/pcJ-2 | Average over conformers | |
 | [EPR](SPECTRA_DETAILS.md#6-epr) | B3LYP/EPR-III | Average over vibrations | def2-SVP gives ¹³C values far from the others |
+| [XPS](SPECTRA_DETAILS.md#8-xps) | ΔSCF with PBE0/def2-TZVP (decontracted) | Include relativistic effects | Compare differences within one sample |
 | [Absorption wavelength](EXCITED_DETAILS.md#11-differences-between-methods) | TD-DFT with *ω*B97X-D3 or CAM-B3LYP/def2-TZVP, CPCM | ADC(2), EOM-CCSD | Choose the functional with measured values of similar dyes |
 | [Charge-transfer excitation](EXCITED_DETAILS.md#4-valence-rydberg-and-charge-transfer-states) | TD-DFT with *ω*B97X-D3 or CAM-B3LYP | ADC(2), EOM-CCSD | GGA values are much too low |
 | Crossings, two-electron excitations | CASSCF and NEVPT2 | Larger active space | TD-DFT cannot describe them |

@@ -1032,6 +1032,56 @@ def wavelength_errors():
     fig.savefig(OUT / "wavelength_errors.png", dpi=130)
 
 
+def esca():
+    """C 1s ionization energies of ethyl trifluoroacetate: picture of draw_structures.esca(), calculated lines and experiment."""
+    here = EXAMPLES / "orca_xps"
+    energy = lambda name: float(re.findall(r"FINAL SINGLE POINT ENERGY +(\S+)", (here / f"{name}.out").read_text(encoding="utf-8", errors="replace"))[-1])
+    labels = ("CF$_3$", "C=O", "OCH$_2$", "CH$_3$")
+    calc = [(energy(f"cation_{n}") - energy("neutral")) * 27.211386 for n in ("cf3", "co", "ch2", "ch3")]
+    fig, (top, ax) = plt.subplots(2, 1, figsize=(6.8, 5.6), height_ratios=(1.25, 1), layout="constrained")
+    top.imshow(plt.imread(OUT / "esca_molecule.png"))
+    top.axis("off")
+    x = np.linspace(289.5, 300.5, 1200)
+    ax.plot(x, sum(np.exp(-4 * np.log(2) * ((x - e) / 0.7) ** 2) for e in calc), color=BLUE, lw=2, label="ΔSCF, PBE0")
+    ax.vlines(calc, 0, 1, color=BLUE, lw=1)
+    for k, (e, v) in enumerate(zip((298.93, 295.80, 293.19, 291.47), calc)):
+        ax.plot([e, e], [0, 1], color=ORANGE, lw=2, ls=(0, (4, 2)), label="experiment" if k == 0 else None)
+        ax.text((e + v) / 2, 1.06, labels[k], ha="center", va="bottom")
+    ax.set(xlim=(300.5, 289.5), ylim=(0, 1.5), yticks=[], xlabel="C 1s ionization energy / eV")
+    ax.legend(frameon=False, loc="upper center", ncols=2, fontsize=9)
+    plain(ax)
+    ax.spines["left"].set_visible(False)
+    fig.savefig(OUT / "esca.png", dpi=150)
+
+
+def marcus():
+    """Free energy parabolas and the rate of Marcus theory for a reorganization energy of 1 eV."""
+    fig = plt.figure(figsize=(10.2, 3.5), layout="constrained")
+    grid = fig.add_gridspec(1, 4, width_ratios=(1, 1, 1, 1.5))
+    x = np.linspace(-1.1, 2.1, 300)
+    for k, (dg, title) in enumerate(((-0.4, "normal"), (-1.0, "no barrier"), (-1.6, "inverted"))):
+        ax = fig.add_subplot(grid[k])
+        ax.plot(x, x**2, color=BLUE, lw=2)
+        ax.plot(x, (x - 1) ** 2 + dg, color=ORANGE, lw=2)
+        cross = (1 + dg) / 2
+        ax.plot(cross, cross**2, "o", color=INK, ms=6)
+        ax.set(xlim=(-1.1, 2.1), ylim=(-1.75, 1.3), title=f"{title}\nΔG° = −{-dg:.1f} eV", xticks=[], xlabel="reaction coordinate")
+        ax.title.set_fontsize(10.5)
+        if k:
+            ax.set_yticks([])
+        else:
+            ax.set_ylabel("free energy / eV")
+        plain(ax)
+    ax = fig.add_subplot(grid[3])
+    drive = np.linspace(0, 2, 300)
+    ax.plot(drive, -((1 - drive) ** 2) / (4 * 0.0256926 * np.log(10)), color=INK, lw=2)
+    for v in (0.4, 1.0, 1.6):
+        ax.plot(v, -((1 - v) ** 2) / (4 * 0.0256926 * np.log(10)), "o", color=ORANGE, ms=6)
+    ax.set(xlabel="−ΔG° / eV", ylabel="log₁₀ (k / k$_{max}$)", xlim=(0, 2), ylim=(-4.5, 0.3))
+    plain(ax)
+    fig.savefig(OUT / "marcus.png", dpi=145)
+
+
 def nmr_errors():
     text = (EXAMPLES / "orca_spectra" / "values.txt").read_text().split("linear_fit")[0]
     rows = [line.split() for line in text.splitlines()[2:] if line.strip()]
@@ -1268,4 +1318,6 @@ if __name__ == "__main__":
     dye_wavelengths()
     d_orbitals()
     metal_spin()
+    esca()
+    marcus()
     ubiquitin()
