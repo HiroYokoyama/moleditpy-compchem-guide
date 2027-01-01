@@ -108,9 +108,9 @@ The energy difference changes almost linearly with the share of HF exchange. Low
 
 ### Comparison with higher-level calculations
 
-Extrapolated DLPNO-CCSD(T) gives 33.3 kcal/mol for [Fe(H₂O)₆]²⁺ and 11.3 for [Fe(NH₃)₆]²⁺ [4]. In Figure 2, r²SCAN, M06-L, B3LYP and *ω*B97X-V are within 4 kcal/mol of these values for both complexes.
+Extrapolated DLPNO-CCSD(T) gives 33.3 kcal/mol for [Fe(H₂O)₆]²⁺ and 11.3 for [Fe(NH₃)₆]²⁺ [4]. In Figure 2, r²SCAN, M06-L, B3LYP and *ω*B97X-V are within 4 kcal/mol of these values for both complexes. Note that the DLPNO-CCSD(T) values include relativistic effects and those in Figure 2 do not.
 
-Higher-level methods do not agree with each other either. Diffusion Monte Carlo values of 41.0 and 28.4 kcal/mol have been reported [4]. No measured values exist for the gas phase, so which is right remains open.
+Higher-level methods do not agree with each other either. Reported diffusion Monte Carlo values are 41.0 and 60.0 kcal/mol for [Fe(H₂O)₆]²⁺, and 28.4 and 35.7 for [Fe(NH₃)₆]²⁺ (collected in [4]). No measured values exist for the gas phase, so which is right remains open.
 
 ### Contribution of entropy
 
@@ -200,7 +200,7 @@ The calculated values are averages over the split components.
 - CASSCF puts the transitions marked (P) 1500–4100 cm⁻¹ too high, because it overestimates the repulsion between electrons. Adding dynamic correlation with NEVPT2 reduces the difference for V and Ni
 - NEVPT2 is 500–3200 cm⁻¹ (0.06–0.40 eV) too high for every transition. The order of the transitions is correct
 
-These calculations include only the six water molecules bound to the metal. Water outside them has been reported to change the excitation energies by up to 0.5 eV. With a sufficiently large active space and basis set as well, the mean error of NEVPT2 falls to 0.13 eV [8].
+These calculations include only the six water molecules bound to the metal. The water outside them is approximated by a continuum model. A study that also added outer water molecules reported solvent effects of up to 0.5 eV on the excitation energies [8]. With a sufficiently large active space and basis set as well, the mean absolute error of NEVPT2 in that study was 0.13 eV.
 
 In [Ni(H₂O)₆]²⁺, a singlet state lies close to the second transition (16400 cm⁻¹ with NEVPT2). [Spin–orbit coupling](EXCITED_DETAILS.md#spinorbit-coupling) mixes the two, so include it when comparing with the shape of the measured band.
 
