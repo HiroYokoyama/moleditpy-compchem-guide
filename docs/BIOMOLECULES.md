@@ -193,7 +193,7 @@ The principle and the choice of intermediate states are in [Molecular Dynamics i
 | Field and steric constraints of the surroundings | Included | Approximated by fixing atoms at the edge |
 | Difficulties | Treatment of the boundary, many structures | Depends on the part cut out |
 
-QM/MM was proposed in 1976 to study the reaction of lysozyme [12]. A calculation proceeds as follows.
+QM/MM was proposed in 1976 to study the reaction of lysozyme [12]. The energy expressions, the embedding and examples of the size of the QM region are on the page [QM/MM](QMMM.md). A calculation proceeds as follows.
 
 1. Run MD with the substrate bound and select several arrangements that can react
 2. Choose the QM region: the substrate, catalytic residues, metals with their ligands, and waters taking part in the reaction

@@ -102,7 +102,7 @@ Choose pseudopotentials from a library with recommended cutoffs, such as SSSP [9
 | Liquid water | TIP4P/2005 | Diffusion is too fast with TIP3P |
 | [Binding free energy](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events) | Alchemical free-energy calculation (FEP) with MBAR | Run at least 3 independent simulations and look at the spread |
 | Reactions, charge transfer | [AIMD](MOLECULAR_DYNAMICS.md#8-aimd) (GGA with D3) | Limited to tens of ps. GGA underestimates barriers |
-| Enzyme reactions | [QM/MM](MOLECULAR_DYNAMICS.md#9-qmmm) | Enlarge the QM region and check that the result holds |
+| Enzyme reactions | [QM/MM](QMMM.md) | Enlarge the QM region and check that the result holds |
 | Long simulations close to DFT accuracy | [Machine-learning potentials](ML_POTENTIALS.md) | Compare with DFT values of your own system first |
 
 Use a force field, water model and ion parameters that were developed together. Do not mix them with those of another force field. The entries for proteins, nucleic acids and lipids are AMBER combinations. Those for CHARMM are on the [page on biomolecules](BIOMOLECULES.md#4-force-fields-and-water).

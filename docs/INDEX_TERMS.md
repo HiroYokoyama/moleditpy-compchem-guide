@@ -116,6 +116,7 @@ Terms and the sections that explain them.
 - Effective core potential: [Electronic structure](ELECTRONIC_STRUCTURE.md#how-to-include-them)
 - El-Sayed's rule: [Excited states in detail](EXCITED_DETAILS.md#spinorbit-coupling)
 - Electron transfer: [Reactions in detail](REACTION_DETAILS.md#6-electron-transfer-and-marcus-theory)
+- Electrostatic embedding: [QM/MM](QMMM.md#3-including-the-charges-of-the-surroundings)
 - Electrostatic potential: [Analysis of the electronic structure](ANALYSIS.md#7-electrostatic-potential)
 - ELF: [Analysis of the electronic structure](ANALYSIS.md#6-elf)
 - Energetic span: [Reactions in detail](REACTION_DETAILS.md#catalytic-cycles)
@@ -241,6 +242,7 @@ Terms and the sections that explain them.
 
 ## O
 
+- ONIOM: [QM/MM](QMMM.md#2-energy-expressions)
 - OpenMM: [GROMACS, LAMMPS and OpenMM](INPUT_MD.md#6-matching-settings)
 - Optimal tuning: [DFT](DFT.md#tuning-ω-for-one-molecule)
 - Orbital energies: [DFT in detail](DFT_DETAILS.md#7-what-orbital-energies-mean)
@@ -277,7 +279,7 @@ Terms and the sections that explain them.
 
 ## Q
 
-- QM/MM: [Molecular dynamics](MOLECULAR_DYNAMICS.md#9-qmmm), [Biomolecules](BIOMOLECULES.md#8-enzyme-reactions)
+- QM/MM: [QM/MM](QMMM.md), [Molecular dynamics](MOLECULAR_DYNAMICS.md#9-qmmm), [Biomolecules](BIOMOLECULES.md#8-enzyme-reactions)
 - QTAIM: [Analysis of the electronic structure](ANALYSIS.md#4-the-shape-of-the-density-qtaim)
 - Quantum ESPRESSO: [QE and VASP](INPUT_PERIODIC.md#2-quantum-espresso)
 - quasi-RRHO: [Reactions in detail](REACTION_DETAILS.md#low-frequencies)

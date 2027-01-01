@@ -1,0 +1,8 @@
+python prep.py
+gmx solvate -cp ac.gro -cs spc216.gro -p topol.top -o start.gro
+gmx grompp -f em.mdp -c start.gro -r start.gro -p topol.top -o em.tpr && gmx mdrun -deffnm em
+gmx grompp -f npt.mdp -c em.gro -r start.gro -p topol.top -o npt.tpr && gmx mdrun -deffnm npt
+gmx grompp -f md.mdp -c npt.gro -r start.gro -t npt.cpt -p topol.top -o md.tpr && gmx mdrun -deffnm md
+echo 0 | gmx trjconv -f md.xtc -s md.tpr -b 20 -o snap.gro
+python mkqm.py
+orca NAME.inp > NAME.out   # for each NAME in the file "list"

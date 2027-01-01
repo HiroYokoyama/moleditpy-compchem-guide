@@ -39,7 +39,7 @@ EXAMPLES, OUT = ROOT / "examples", ROOT / "img"
 FONT = str(Path(matplotlib.get_data_path()) / "fonts" / "ttf" / "DejaVuSans.ttf")
 INK = (15, 23, 42)
 RADII = {"H": 0.31, "C": 0.76, "N": 0.71, "F": 0.57, "O": 0.66, "S": 1.05, "Cl": 1.02, "Si": 1.15, "Fe": 1.5, "Co": 1.5, "Cu": 0.1}
-PLUGINS = ("moleditpy_orca_result_analyzer_plugin/orca_result_analyzer", "moleditpy_cif_viewer/cif_viewer", "moleditpy_slab_builder/slab_builder", "moleditpy_igmh_analyzer/igmh_analyzer", *(f"moleditpy_{p}_analyzer/{p}_analyzer" for p in ("qtaim", "fukui", "esp", "elf")), "moleditpy_orca_nics_analyzer/orca_nics_analyzer")
+PLUGINS = ("moleditpy_orca_result_analyzer_plugin/orca_result_analyzer", "moleditpy_cif_viewer/cif_viewer", "moleditpy_slab_builder/slab_builder", "moleditpy_igmh_analyzer/igmh_analyzer", *(f"moleditpy_{p}_analyzer/{p}_analyzer" for p in ("qtaim", "fukui", "esp", "elf")), "moleditpy_orca_nics_analyzer/orca_nics_analyzer", "moleditpy_large_system_viewer/large_system_viewer")
 norm = np.linalg.norm
 app = window = None
 
@@ -49,6 +49,9 @@ def start():
     for path in PLUGINS:
         if (ROOT.parent / path).is_dir():
             shutil.copytree(ROOT.parent / path, HOME / ".moleditpy" / "plugins" / Path(path).name, ignore=shutil.ignore_patterns("settings.json", "__pycache__"))
+    viewer = HOME / ".moleditpy" / "plugins" / "large_system_viewer"
+    if viewer.is_dir():  # only for qmmm(): thin sticks, and no switch for the small molecules of the other pictures
+        (viewer / "settings.json").write_text(json.dumps({"representation": "licorice", "licorice_radius": 0.07, "inherit_host_appearance": False, "bond_color_by_atom": True, "large_action": "switch", "switch_threshold": 300, "auto_open_panel": False, "show_box": False}))
     for name in ("warning", "critical", "information", "question"):
         setattr(QMessageBox, name, staticmethod(lambda *a, **k: QMessageBox.StandardButton.Yes))
     app = QApplication(["moleditpy"])
@@ -528,6 +531,34 @@ def esca():
     print("esca_molecule.png", image.size, s)
 
 
+def qmmm():
+    """Acetone with five water molecules (QM) in the water of the force field (MM), which is drawn by Large System Viewer."""
+    here = EXAMPLES / "orca_qmmm_acetone"
+    qm = [(line.split()[0], np.array([float(v) for v in line.split()[1:4]])) for line in (here / "s06_q5.inp").read_text().split("* xyz 0 1\n")[1].split("\n") if len(line.split()) > 3]
+    charges = np.array([[float(v) for v in line.split()] for line in (here / "s06_q5.pc").read_text().split("\n")[1:] if line.strip()])[:, 1:]
+    water = [w for w in charges.reshape(-1, 3, 3) if norm(w[0] - qm[0][1]) < 10]
+    path = Path(tempfile.mkdtemp()) / "water.pdb"
+    path.write_text("".join(f"HETATM{3 * i + j + 1:5d}  {n:<3s} HOH A{i + 1:4d}    {x[0]:8.3f}{x[1]:8.3f}{x[2]:8.3f}  1.00  0.00           {n[0]}\n" for i, w in enumerate(water) for j, (n, x) in enumerate(zip(("O", "H1", "H2"), w))) + "END\n")
+    view, up, size = np.array((-1.0, 0.45, 0.1)), (0, 0, 1), 8.6
+    viewer = window._large_system_viewer_controller
+    viewer.open_file(str(path))
+    pump(1.0)
+    faint, s = shoot(view, up, size, np.zeros(3), crop=False)
+    window.state_manager.has_unsaved_changes = False
+    faint = Image.blend(faint.convert("RGB"), Image.new("RGB", faint.size, "white"), 0.62)
+    window.view_3d_manager.set_3d_style("ball_and_stick")
+    window.view_3d_manager.draw_molecule_3d(molecule(qm))
+    pump(0.5)
+    solid, _ = shoot(view, up, size, np.zeros(3), crop=False)
+    solid = solid.convert("RGB")
+    mask = Image.fromarray(((np.asarray(solid).astype(int).min(2) < 250) * 255).astype("uint8"))
+    faint.paste(solid, (0, 0), mask)
+    w, h = faint.size
+    faint = faint.crop((max(0, (w - h) // 2), 0, min(w, (w + h) // 2), h)).resize((900, 900), Image.LANCZOS)
+    faint.save(OUT / "qmmm_acetone.png", optimize=True)
+    print("qmmm_acetone.png", faint.size, len(water))
+
+
 def nics():
     """NICSzz above four rings by ORCA NICS Analyzer, from examples/orca_analysis/nics_*.out."""
     limit, scale, font = 60, 62, ImageFont.truetype(FONT, 21)
@@ -613,7 +644,7 @@ def ethane():
     save("ethane_conformers.png", [row], 100, 900)
 
 
-PICTURES = {f.__name__: f for f in (complexes, sn2, hydrogen_transfer, clusters, small_molecules, formaldehyde_modes, crystals, slab, base_pairs, qtaim, esp, elf, esca, nics, fukui, ethane)}
+PICTURES = {f.__name__: f for f in (complexes, sn2, hydrogen_transfer, clusters, small_molecules, formaldehyde_modes, crystals, slab, base_pairs, qtaim, esp, elf, esca, qmmm, nics, fukui, ethane)}
 
 if __name__ == "__main__":
     start()

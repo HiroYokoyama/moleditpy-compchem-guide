@@ -80,7 +80,7 @@ AIMD solves for the electrons at every step, so bonds can rearrange. In return, 
 
 Figure 1. The range of common calculations: dynamics above, single structures below. The borders are a guide and move with the computer and the settings.
 
-It is also possible to treat only a part of the system accurately. In QM/MM [10] the reacting part is described by DFT, for example, and its surroundings by a force field.
+It is also possible to treat only a part of the system accurately. In [QM/MM](QMMM.md) [10] the reacting part is described by DFT, for example, and its surroundings by a force field.
 
 ## 5. How to include the surroundings
 
