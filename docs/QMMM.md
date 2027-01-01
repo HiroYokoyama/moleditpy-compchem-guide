@@ -78,7 +78,7 @@ With any of them, the place of the cut matters.
 
 ## 5. Example: light absorption of acetone in water
 
-The lowest absorption of acetone (n→π\*) moves to higher energy in water. The measured shift from the gas phase to water is +0.22 eV (1785 cm⁻¹) [4]. Here it is calculated as an average over 50 structures taken from MD with a force field.
+The lowest absorption of acetone (n→π\*) moves to higher energy in water. The measured shift from the gas phase to water is +0.22 eV (1785 cm⁻¹) [4]. Here 50 structures are taken from MD with a force field, the excitation energy of each is calculated with a QM/MM single point, and the results are averaged.
 
 ![QM and MM regions of acetone in water](../img/qmmm_acetone.png)
 
@@ -87,19 +87,24 @@ Figure 1. One of the 50 structures. Balls and sticks are the QM region (acetone 
 - **MD**: GROMACS, OPLS-AA, TIP3P water, 298.15 K, 1 bar. The structure of acetone was fixed, and structures were taken every 20 ps
 - **QM/MM**: TD-DFT with *ω*B97X-D3 and electrostatic embedding. The basis set is ma-def2-TZVP for acetone and def2-SVP for water
 
-| Treatment of water | Structures | Excitation energy (eV) | Shift from the gas phase (eV) |
-| :--- | ---: | ---: | ---: |
-| None (gas phase) | 1 | 4.48 | 0 |
-| All point charges | 50 | 4.65 | +0.16 |
-| 2 molecules QM, the rest point charges | 50 | 4.64 | +0.16 |
-| 5 molecules QM, the rest point charges | 50 | 4.63 | +0.15 |
-| 10 molecules QM, the rest point charges | 25 | 4.64 | +0.16 |
-| 5 molecules QM, the rest left out | 50 | 4.56 | +0.08 |
-| Continuum (CPCM) | 1 | 4.67 | +0.19 |
-| Continuum (SMD) | 1 | 4.76 | +0.28 |
-| Experiment [4] | | | +0.22 |
+This procedure is called sequential QM/MM. QM/MM is used only for the excitation energies, and the force field moves the structures. It differs from a general QM/MM calculation in these points.
 
-The statistical error of the averages over MD structures is about 0.01 eV.
+- The van der Waals term between QM and MM is not calculated. For a given structure it is the same in the ground and excited states and cancels in the difference. It cannot be left out of geometry optimizations or reaction barriers
+- The boundary between QM and MM lies between molecules, so no [bonds are cut](#4-boundaries-that-cut-bonds)
+
+| Method | Treatment of water | Structures | Excitation energy (eV) | Shift from the gas phase (eV) |
+| :--- | :--- | ---: | ---: | ---: |
+| Gas phase | None | 1 | 4.48 | 0 |
+| QM/MM | All point charges | 50 | 4.65 | +0.16 |
+| QM/MM | 2 molecules QM, the rest point charges | 50 | 4.64 | +0.16 |
+| QM/MM | 5 molecules QM, the rest point charges | 50 | 4.63 | +0.15 |
+| QM/MM | 10 molecules QM, the rest point charges | 25 | 4.64 | +0.16 |
+| Cluster | 5 molecules QM, the rest left out | 50 | 4.56 | +0.08 |
+| Continuum | CPCM | 1 | 4.67 | +0.19 |
+| Continuum | SMD | 1 | 4.76 | +0.28 |
+| Experiment [4] | | | | +0.22 |
+
+The cluster and continuum rows are not QM/MM and serve as comparisons. The statistical error of the averages over MD structures is about 0.01 eV.
 
 - **Distant water matters**: with five water molecules and no point charges, the shift is half as large. A cluster of only the nearest molecules is not enough
 - **The number of QM water molecules matters little**: for the same 25 structures, the averages with 0 to 10 molecules agree within 0.02 eV
