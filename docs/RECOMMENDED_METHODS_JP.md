@@ -33,17 +33,17 @@
 | 目的 | 標準 | 軽い方法 | 精度を上げる |
 | :--- | :--- | :--- | :--- |
 | 構造、振動数 | r²SCAN-3c [2] | GFN2-xTB [3] | PBE0-D4/def2-TZVP |
-| [配座](MOLECULE_JP.md#2-配座) | CREST [4] で探し、r²SCAN-3c で最適化して並べ直す | CREST と GFN2-xTB だけ | *ω*B97M-V/def2-QZVPP//r²SCAN-3c |
-| 反応エネルギー | *ω*B97M-V/def2-QZVPP//r²SCAN-3c | r²SCAN-3c | DLPNO-CCSD(T)/CBS |
-| [反応障壁](REACTION_DETAILS_JP.md) | *ω*B97M-V または *ω*B97X-V/def2-QZVPP | PBEh-3c（遷移状態の候補を作るまで） | DLPNO-CCSD(T)/CBS |
+| [配座](MOLECULE_JP.md#2-配座) | CREST [4] で探し、r²SCAN-3c で最適化して並べ直す | CREST と GFN2-xTB だけ | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c |
+| 反応エネルギー | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c | r²SCAN-3c | *ω*B97M-V/def2-QZVPP、DLPNO-CCSD(T)/CBS |
+| [反応障壁](REACTION_DETAILS_JP.md) | *ω*B97X-D4/def2-TZVPP//PBEh-3c | PBEh-3c（遷移状態の候補を作るまで） | *ω*B97M-V/def2-QZVPP、DLPNO-CCSD(T)/CBS |
 | [分子間の相互作用エネルギー](INTERMOLECULAR_JP.md#3-相互作用エネルギーと会合エネルギー) | r²SCAN-3c | GFN2-xTB | *ω*B97M-V/def2-QZVPP、DLPNO-CCSD(T)/CBS |
 | 溶液中の自由エネルギー | 上のエネルギーに、振動の補正（quasi-RRHO）と SMD [5] を加える | r²SCAN-3c と SMD | 溶媒分子を数個加える、AIMD |
 | p*K*<sub>a</sub>、酸化還元電位 | 溶液中の自由エネルギー。似た化合物の実測値を基準にする | | 溶媒分子を数個加える |
-| 結合の切断、ビラジカル | [CASSCF と NEVPT2](WAVEFUNCTION_JP.md#7-多参照法) | 非制限の DFT で目安をつける | 活性空間を広げる |
+| 結合の切断、ジラジカル | [CASSCF と NEVPT2](WAVEFUNCTION_JP.md#7-多参照法) | 非制限の DFT で目安をつける | 活性空間を広げる |
 
 - エネルギーには、トリプルゼータ以上の基底関数を使う。陰イオンでは def2-TZVPD のように diffuse 関数を加える
-- 分散力補正（D3、D4、VV10）は必ず付ける。*ω*B97M-V と *ω*B97X-V は VV10 を、r²SCAN-3c は D4 を含むので、さらに加えない
-- *ω*B97M-V が使えないときは、PW6B95-D4 が反応エネルギーの候補になる
+- 分散力補正（D3、D4、VV10）は必ず付ける。*ω*B97X-D4 と r²SCAN-3c は D4 を、*ω*B97M-V は VV10 をすでに含むので、さらに加えない
+- *ω*B97X-D4 が使えないプログラム（Gaussian 16 など）では、*ω*B97X-D3 や *ω*B97X-D を使う。反応エネルギーには PW6B95-D4 も候補になる。VV10 は構造最適化や振動計算で重いため、*ω*B97M-V や *ω*B97X-V は一点計算だけに使う
 - DLPNO-CCSD(T) は、TightPNO と基底関数極限（CBS）への外挿を組み合わせる
 - イオンの溶媒和エネルギーは誤差が大きい。電荷の数が変わらない反応に組み直すと、誤差の一部が打ち消し合う
 
@@ -113,7 +113,7 @@
 | :--- | :--- | :--- |
 | 分散力補正のない B3LYP/6-31G\* | 分散力がなく、基底関数も小さい。一部の誤差が打ち消し合って、合うように見えることがある [1] | r²SCAN-3c |
 | ダブルゼータのエネルギー | 基底関数の誤差が大きい | トリプルゼータ以上、または複合法 |
-| GGA、meta-GGA での反応障壁 | 自己相互作用誤差で低く出る | *ω*B97M-V、*ω*B97X-V |
+| GGA、meta-GGA での反応障壁 | 自己相互作用誤差で低く出る | *ω*B97X-D4、*ω*B97X-D3 |
 | 遷移金属に M06-2X | HF 交換が多すぎる | PBE0-D4、r²SCAN-D4 |
 | ダブルゼータの CCSD(T) | DFT より悪くなることがある | DLPNO-CCSD(T)/CBS |
 | GGA の TD-DFT で電荷移動、リュードベリ状態 | 励起エネルギーが低く出すぎる | *ω*B97X-D3、CAM-B3LYP |
@@ -128,7 +128,7 @@
 | 目的 | キーワード |
 | :--- | :--- |
 | 構造、振動数 | `! r2SCAN-3c TightOpt Freq SMD(water)` |
-| 反応エネルギー、障壁 | `! wB97M-V def2-QZVPP TightSCF SMD(water)` |
+| 反応エネルギー、障壁 | `! wB97X-D4 def2-TZVPP TightSCF SMD(water)` |
 | 遷移状態 | `! PBEh-3c OptTS Freq` |
 | 高精度のエネルギー | `! DLPNO-CCSD(T) Extrapolate(3/4,cc) AutoAux TightPNO TightSCF` |
 | 吸収波長 | `! wB97X-D3 def2-TZVP TightSCF CPCM(water)` |
