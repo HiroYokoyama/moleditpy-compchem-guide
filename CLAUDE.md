@@ -64,7 +64,7 @@ The scope is the chemistry of molecules, aggregates and crystals. Mesoscale and 
 
 ## Calculations and example files
 
-- Examples use ORCA, Quantum ESPRESSO and GROMACS. Do not add Gaussian or VASP outputs
+- Examples mainly use ORCA, Quantum ESPRESSO and GROMACS. Gaussian outputs are fine once they are sanitized (see below). VASP is not available for this project, so do not plan calculations with it
 - Do not run quantum chemistry on the local computer. Submit it to a compute host with MoleditPy's Job Manager
 - Check for an existing output in `examples/` before starting a new calculation
 - Before quoting a result, check normal termination, convergence, ⟨*S*²⟩ for open shells, and imaginary frequencies
