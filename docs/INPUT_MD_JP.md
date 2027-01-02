@@ -14,7 +14,7 @@
 - [6. 設定の対応](#6-設定の対応)
 - [7. 止まったとき](#7-止まったとき)
 - [8. MoleditPy で使う](#8-moleditpy-で使う)
-- [公式の説明書](#公式の説明書)
+- [公式マニュアル](#公式マニュアル)
 - [参考文献](#参考文献)
 
 ## 1. 違い
@@ -84,12 +84,12 @@ nstxout-compressed = 500
 nstenergy   = 500
 ```
 
-- `dt` と `nsteps`：時間刻み（ps）と回数。積が計算の長さになる
+- `dt` と `nsteps`：時間刻み（ps）とステップ数。積が計算の長さになる
 - `constraints`：水素を含む結合の長さを固定する。2 fs の刻みに必要
 - `rcoulomb` と `rvdw`：カットオフ（nm）。力場が前提とする値に合わせる
 - `tcoupl`：温度を保つ方法
 - `gen-vel`：初めの速度を乱数で与える。最初の計算だけ `yes` にする
-- `nstxout-compressed`：座標を保存する間隔。500 回ごとなら 1 ps ごと
+- `nstxout-compressed`：座標を保存する間隔。500 ステップごとなら 1 ps ごと
 
 `npt.mdp`：圧力も合わせる 200 ps の計算。`nvt.mdp` の `nsteps` を `100000`、`gen-vel` を `no` に変え、`gen-temp` を消して、次の行を加えます。
 
@@ -175,8 +175,8 @@ gmx msd -f md.xtc -s md.tpr -sel "name OW" -beginfit 100 -endfit 1000 -o msd.xvg
 
 | 設定 | GROMACS | LAMMPS | OpenMM |
 | :--- | :--- | :--- | :--- |
-| 刻み 2 fs | `dt = 0.002` | `timestep 2.0` | `2*femtoseconds` |
-| 回数 | `nsteps = 1000000` | `run 1000000` | `simulation.step(1000000)` |
+| 時間刻み 2 fs | `dt = 0.002` | `timestep 2.0` | `2*femtoseconds` |
+| ステップ数 | `nsteps = 1000000` | `run 1000000` | `simulation.step(1000000)` |
 | カットオフ 10 Å | `rvdw = 1.0`、`rcoulomb = 1.0` | `pair_style lj/cut/coul/long 10.0` | `nonbondedCutoff=1*nanometer` |
 | 長距離の静電力 | `coulombtype = PME` | `kspace_style pppm 1.0e-4` | `nonbondedMethod=PME` |
 | 水素を含む結合の固定 | `constraints = h-bonds` | `fix shake` | `constraints=HBonds` |
@@ -192,9 +192,9 @@ LAMMPS では、力場の係数も入力スクリプトかデータファイル�
 
 | 症状 | 主な原因 | 対処 |
 | :--- | :--- | :--- |
-| `LINCS warning`、水の `SETTLE` の失敗 | 原子の重なり、大きすぎる刻み | 最小化をやり直し、短い刻みで始める |
+| `LINCS warning`、水の `SETTLE` の失敗 | 原子の重なり、長すぎる時間刻み | 最小化をやり直し、短い時間刻みで始める |
 | 箱が急に縮む、膨らむ | 初めの密度が違いすぎる | NVT を先に行い、`tau-p` を大きくする |
-| `atomtype not found` | 力場を読み込む順番 | 原子型を、分子の定義より前に読み込む |
+| `atomtype not found` | 力場を読み込む順番 | 原子タイプを、分子の定義より前に読み込む |
 | `System has non-zero total charge` | イオンの不足、電荷の丸め | イオンを加え、分子の電荷の合計を確かめる |
 | 分子が箱の端で切れて見える | 周期境界をまたいだ表示 | `gmx trjconv -pbc mol` で直す |
 
@@ -214,9 +214,9 @@ MoleditPy の操作とプラグインの入れ方は、[MoleditPy の使い方](
 | トラジェクトリを見る、解析する | [MD Trajectory Viewer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=MD%20Trajectory%20Viewer)、[Trajectory Analysis](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Trajectory%20Analysis) |
 | 計算機に投入する | [Job Manager](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Job%20Manager) |
 
-## 公式の説明書
+## 公式マニュアル
 
-詳しい設定と最新の書き方は、公式の説明書で確かめてください。
+詳しい設定と最新の書き方は、公式マニュアルで確かめてください。
 
 - [GROMACS の mdp の設定](https://manual.gromacs.org/current/user-guide/mdp-options.html)
 - [LAMMPS の説明書](https://docs.lammps.org/Manual.html)

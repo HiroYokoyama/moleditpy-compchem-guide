@@ -118,7 +118,7 @@ MD では、プログラムとは別に力場を選びます。同じ力場を�
 | [VMD](https://www.tcbg.illinois.edu/Research/vmd/) | 非商用無料 | MD のトラジェクトリの表示と解析。読める形式が多い | 操作画面が古く、慣れが必要 |
 | [PyMOL](https://pymol.org/) | 公開版と有償版 | タンパク質の描画。論文用の図に強い | 長いトラジェクトリの解析には向かない |
 | [ChimeraX](https://www.cgl.ucsf.edu/chimerax/) | 非商用無料 | タンパク質と密度マップの表示。大きな複合体に強い | MD の解析機能は VMD より少ない |
-| [VESTA](https://jp-minerals.org/vesta/en/) | 非商用無料 | 結晶構造と体積データの表示 | 分子の計算結果の解析には向かない |
+| [VESTA](https://jp-minerals.org/vesta/en/) | 非商用無料 | 結晶構造と 3 次元グリッドデータ（電子密度など）の表示 | 分子の計算結果の解析には向かない |
 | [Multiwfn](http://sobereva.com/multiwfn/) | 公開 | 波動関数の解析 | 番号で選ぶ対話式で、項目が多く、慣れが必要 |
 | [AICD](https://www.otto-diels-institut.de/herges/pages_en/projects_acid.html) | 開発者に問い合わせ | ACID の図で電子の非局在化を見る（[手順](RING_CURRENT_JP.md)） | Gaussian の計算と、PovChem、POV-Ray が必要 |
 | [GIMIC](https://github.com/qmcurrents/gimic) | 公開 | 環電流の強さと電流密度を求める（[手順](RING_CURRENT_JP.md)） | ほかのプログラムの計算結果を変換して使う。図は ParaView などで描く |
