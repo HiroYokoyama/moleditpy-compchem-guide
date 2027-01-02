@@ -268,7 +268,7 @@ $$
 *a* の等方的な部分は、核の位置でのスピン密度に比例します。
 
 $$
-a_{\mathrm{iso}} = \frac{2\mu_0}{3}\, g_e \mu_B\, g_N \mu_N\, \frac{\rho^{\alpha-\beta}(\mathbf{R}_N)}{2S}
+a_{\mathrm{iso}} = \frac{2\mu_0}{3h}\, g_e \mu_{\mathrm{B}}\, g_{\mathrm{N}} \mu_{\mathrm{N}}\, \frac{\rho^{\alpha-\beta}(\mathbf{R}_N)}{2S}
 $$
 
 メチルラジカルの計算値を示します（MHz）。

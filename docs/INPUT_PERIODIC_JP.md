@@ -249,11 +249,12 @@ Phonons of silicon
   flfrc = 'si.fc'
   flfrq = 'si.freq'
   q_in_band_form = .true.
+  q_in_cryst_coord = .true.
 /
 3
 0.5 0.5 0.5 40
 0.0 0.0 0.0 46
-0.0 1.0 0.0 1
+0.5 0.0 0.5 1
 ```
 
 ```text

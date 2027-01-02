@@ -107,7 +107,7 @@
       unit.innerHTML = "";
       UNITS[kind.value].forEach(function (x, i) { unit.add(new Option(x[0], i)); });
     }
-    fill(); kind.addEventListener("input", fill);
+    fill(); kind.addEventListener("input", fill); kind.addEventListener("change", fill);
     return function () {
       var x = num(value.value), i = Number(unit.value);
       if (isNaN(x) || (x <= 0 && UNITS[kind.value][i][2])) return "";
@@ -146,7 +146,7 @@
       var x = num(value.value) / Number(unit.value), t0 = num(T.value);
       if (isNaN(x) || !(t0 > 0)) return "";
       var y = x / (R * t0), a = 1 / (1 + Math.exp(-y));
-      return table([[t("比 A : B", "Ratio A : B"), y < 0 ? "1 : " + show(Number(Math.exp(-y).toPrecision(3))) : show(Number(Math.exp(y).toPrecision(3))) + " : 1"],
+      return table([[t("比 A : B", "Ratio A : B"), y < 0 ? "1 : " + show(Math.exp(-y), 3) : show(Math.exp(y), 3) + " : 1"],
         [t("割合 A : B", "Share A : B"), fix(100 * a, 1) + " % : " + fix(100 - 100 * a, 1) + " %"],
         [t("鏡像体過剰率", "Enantiomeric excess"), fix(100 * Math.abs(Math.tanh(y / 2)), 1) + " %"]]);
     };

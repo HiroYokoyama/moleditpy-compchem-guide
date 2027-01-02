@@ -132,8 +132,8 @@ Table 2. How to ask for the same thing.
 | [Isotopes](REACTION_DETAILS.md#input-for-isotopes) (deuterium) | `M 2.0141` after the coordinates | `H(Iso=2)` | |
 | Excited states | `%tddft nroots 10 end` | `TD=(NStates=10)` | |
 | PBE0 | `PBE0` | `PBE1PBE` | |
-| D3(BJ) | `D3BJ` | `EmpiricalDispersion=GD3BJ` | Built in |
-| def2-TZVP | `def2-TZVP` | `Def2TZVP` | Built in |
+| D3(BJ) | `D3BJ` | `EmpiricalDispersion=GD3BJ` | Built in (D4 in GFN2) |
+| def2-TZVP | `def2-TZVP` | `Def2TZVP` | Fixed minimal basis |
 | Solvent (water) | `SMD(water)` | `SCRF=(SMD,Solvent=Water)` | `--alpb water` |
 
 DLPNO-CCSD(T) in ORCA also needs the auxiliary basis set for correlation (`/C`), as in `! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF`.
@@ -169,7 +169,7 @@ The same keyword can mean different things.
 - B3LYP: ORCA and Gaussian use different formulas for the local correlation. To match Gaussian, write `B3LYP/G` in ORCA
 - TD-DFT: the default in ORCA is an approximation called TDA, while `TD` in Gaussian is without it. `tda false` in the `%tddft` block of ORCA makes them match
 - RI approximation: ORCA uses RIJCOSX automatically for hybrid functionals. The total energy changes slightly
-- Number of d functions: Gaussian uses 6 for 6-31G and 5 for the def2 sets. ORCA always uses 5
+- Number of d functions: Gaussian uses 6 for 6-31G(d) and 5 for the def2 sets. ORCA always uses 5
 
 Calculate all molecules of a reaction with the same program and the same settings.
 

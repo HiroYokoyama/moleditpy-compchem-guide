@@ -537,7 +537,7 @@ def elf():
 
 
 def esca():
-    """Ethyl trifluoroacetate with its four carbons marked; the spectrum below is drawn by figures.xps()."""
+    """Ethyl trifluoroacetate with its four carbons marked; the spectrum below is drawn by figures.esca()."""
     atoms = read_xyz("orca_xps/structure.xyz")
     x = np.array([a[1] for a in atoms])
     axis = x[5] - x[0]

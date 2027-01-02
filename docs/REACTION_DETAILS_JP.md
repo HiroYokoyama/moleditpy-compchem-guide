@@ -82,7 +82,7 @@ $$
 統計力学では、1 分子の分配関数 *q* から自由エネルギーを求めます。*q* は、温度 *T* でとりうる状態の数を表します。とりうる状態が多いほど、*G* は低くなります。
 
 $$
-G = E + E_{\mathrm{ZPE}} - RT\,\ln\frac{q_{\mathrm{trans}}\,q_{\mathrm{rot}}\,q_{\mathrm{vib}}\,q_{\mathrm{el}}}{N_{\mathrm{A}}}, \qquad E_{\mathrm{ZPE}} = \frac{1}{2}\sum_k hc\,\tilde{\nu}_k
+G = E + E_{\mathrm{ZPE}} - RT\,\ln\frac{q_{\mathrm{trans}}\,q_{\mathrm{rot}}\,q_{\mathrm{vib}}\,q_{\mathrm{el}}}{N_{\mathrm{A}}}, \qquad E_{\mathrm{ZPE}} = \frac{1}{2}N_{\mathrm{A}}\sum_k hc\,\tilde{\nu}_k
 $$
 
 *N*<sub>A</sub> で割るのは、1 mol の同じ分子を互いに区別できないためです。この式の *G* は、*H* − *TS* と同じ値になります。

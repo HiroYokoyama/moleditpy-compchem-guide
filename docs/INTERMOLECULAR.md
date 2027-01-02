@@ -41,7 +41,7 @@ $$
 E_{\mathrm{disp}} = -\sum_{A<B} \sum_{n=6,8} s_n \frac{C_n^{AB}}{R_{AB}^n + f(R_0^{AB})^n}
 $$
 
-The coefficients *C*<sub>*n*</sub> depend on the elements and their coordination numbers, and *f* prevents the sum from diverging at short distance (Becke–Johnson form). The correction takes almost no time.
+The coefficients *C*<sub>*n*</sub> depend on the elements and their coordination numbers, and *f* prevents the sum from diverging at short distance (Becke–Johnson form [3]). The correction takes almost no time.
 
 The origin of the coefficients and many-body effects are explained in [Intermolecular Forces and Solvents in Detail](INTERMOLECULAR_DETAILS.md#3-dispersion).
 
@@ -57,7 +57,7 @@ The interaction energy subtracts A and B in the shapes they have in the complex.
 
 ### Basis set superposition error (BSSE)
 
-With a small basis set, a molecule in the complex borrows functions of its partner and becomes too stable. The counterpoise method [3] recalculates the single molecules with ghost atoms, which carry only basis functions, in place of the partner. For DFT, the error becomes much smaller with triple-zeta or larger basis sets.
+With a small basis set, a molecule in the complex borrows functions of its partner and becomes too stable. The counterpoise method [4] recalculates the single molecules with ghost atoms, which carry only basis functions, in place of the partner. For DFT, the error becomes much smaller with triple-zeta or larger basis sets.
 
 Calculated examples of the counterpoise correction and extrapolation are in [Intermolecular Forces and Solvents in Detail](INTERMOLECULAR_DETAILS.md#6-basis-sets-and-interaction-energies).
 
@@ -84,13 +84,13 @@ The relative permittivity of water is about 78 at 25 °C. Charges of +1 and −1
 
 ### Continuum models
 
-The solvent is replaced by a dielectric with a cavity in the shape of the molecule [4]. The charges of the molecule polarize the dielectric, which acts back on the molecule.
+The solvent is replaced by a dielectric with a cavity in the shape of the molecule [5]. The charges of the molecule polarize the dielectric, which acts back on the molecule.
 
 $$
 \Delta G_{\mathrm{solv}} = \Delta G_{\mathrm{elec}} + \Delta G_{\mathrm{cav}} + \Delta G_{\mathrm{disp\text{-}rep}}
 $$
 
-Besides the electrostatic term, there are terms for making the cavity and for dispersion and repulsion. The electrostatic term of CPCM alone is not a solvation free energy. For solubilities and p*K*<sub>a</sub>, use a model with the other terms, such as SMD [5].
+Besides the electrostatic term, there are terms for making the cavity and for dispersion and repulsion. The electrostatic term of CPCM alone is not a solvation free energy. For solubilities and p*K*<sub>a</sub>, use a model with the other terms, such as SMD [6].
 
 The formulas of the models are in [Intermolecular Forces and Solvents in Detail](INTERMOLECULAR_DETAILS.md#8-continuum-models).
 
@@ -119,6 +119,7 @@ Figure 2. Interactions in two stacked adenine–thymine base pairs, drawn with [
 
 1. B. Jeziorski, R. Moszynski, K. Szalewicz, *Chem. Rev.* **1994**, *94*, 1887–1930. [doi:10.1021/cr00031a008](https://doi.org/10.1021/cr00031a008)
 2. S. Grimme, J. Antony, S. Ehrlich, H. Krieg, *J. Chem. Phys.* **2010**, *132*, 154104. [doi:10.1063/1.3382344](https://doi.org/10.1063/1.3382344)
-3. S. F. Boys, F. Bernardi, *Mol. Phys.* **1970**, *19*, 553–566. [doi:10.1080/00268977000101561](https://doi.org/10.1080/00268977000101561)
-4. J. Tomasi, B. Mennucci, R. Cammi, *Chem. Rev.* **2005**, *105*, 2999–3094. [doi:10.1021/cr9904009](https://doi.org/10.1021/cr9904009)
-5. A. V. Marenich, C. J. Cramer, D. G. Truhlar, *J. Phys. Chem. B* **2009**, *113*, 6378–6396. [doi:10.1021/jp810292n](https://doi.org/10.1021/jp810292n)
+3. S. Grimme, S. Ehrlich, L. Goerigk, *J. Comput. Chem.* **2011**, *32*, 1456–1465. [doi:10.1002/jcc.21759](https://doi.org/10.1002/jcc.21759)
+4. S. F. Boys, F. Bernardi, *Mol. Phys.* **1970**, *19*, 553–566. [doi:10.1080/00268977000101561](https://doi.org/10.1080/00268977000101561)
+5. J. Tomasi, B. Mennucci, R. Cammi, *Chem. Rev.* **2005**, *105*, 2999–3094. [doi:10.1021/cr9904009](https://doi.org/10.1021/cr9904009)
+6. A. V. Marenich, C. J. Cramer, D. G. Truhlar, *J. Phys. Chem. B* **2009**, *113*, 6378–6396. [doi:10.1021/jp810292n](https://doi.org/10.1021/jp810292n)

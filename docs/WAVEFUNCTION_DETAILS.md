@@ -197,7 +197,7 @@ Core electrons are left out of the correlation treatment by default. The usual c
 The correlation of 2 electrons falls off as *R*⁻⁶ with their distance *R*. With localized occupied orbitals, most pairs in a large molecule can therefore be neglected or treated approximately. For the remaining pairs, a small set of empty orbitals suitable for each pair is made. The approximate MP2 amplitudes ***T*** of the pair *ij* give a density, whose eigenvectors are the pair natural orbitals (PNOs):
 
 $$
-\mathbf{D}^{ij} = \tilde{\mathbf{T}}^{ij\dagger}\mathbf{T}^{ij} + \tilde{\mathbf{T}}^{ij}\mathbf{T}^{ij\dagger}, \qquad \mathbf{D}^{ij}\mathbf{d}_a = n_a\,\mathbf{d}_a
+\mathbf{D}^{ij} = \frac{1}{1+\delta_{ij}}\left(\tilde{\mathbf{T}}^{ij\dagger}\mathbf{T}^{ij} + \tilde{\mathbf{T}}^{ij}\mathbf{T}^{ij\dagger}\right), \qquad \tilde{\mathbf{T}}^{ij} = 2\mathbf{T}^{ij} - \mathbf{T}^{ij\top}, \qquad \mathbf{D}^{ij}\mathbf{d}_a = n_a\,\mathbf{d}_a
 $$
 
 Only PNOs whose occupation number *n*<sub>*a*</sub> is above a threshold are kept. In DLPNO [14], each pair is also restricted to atoms near it (its domain), so the cost grows almost linearly with size. The main thresholds are [15]:
@@ -376,7 +376,7 @@ HF, without correlation, gives only about half of the dissociation energy. CCSD(
 10. T. Helgaker, W. Klopper, H. Koch, J. Noga, *J. Chem. Phys.* **1997**, *106*, 9639–9646. [doi:10.1063/1.473863](https://doi.org/10.1063/1.473863)
 11. W. Klopper, F. R. Manby, S. Ten-no, E. F. Valeev, *Int. Rev. Phys. Chem.* **2006**, *25*, 427–468. [doi:10.1080/01442350600799921](https://doi.org/10.1080/01442350600799921)
 12. K. A. Peterson, T. B. Adler, H.-J. Werner, *J. Chem. Phys.* **2008**, *128*, 084102. [doi:10.1063/1.2831537](https://doi.org/10.1063/1.2831537)
-13. T. B. Adler, G. Knizia, H.-J. Werner, *J. Chem. Phys.* **2007**, *127*, 221106. [doi:10.1063/1.2817618](https://doi.org/10.1063/1.2817618)
+13. K. A. Peterson, M. K. Kesharwani, J. M. L. Martin, *Mol. Phys.* **2015**, *113*, 1551–1558. [doi:10.1080/00268976.2014.985755](https://doi.org/10.1080/00268976.2014.985755)
 14. C. Riplinger, P. Pinski, U. Becker, E. F. Valeev, F. Neese, *J. Chem. Phys.* **2016**, *144*, 024109. [doi:10.1063/1.4939030](https://doi.org/10.1063/1.4939030)
 15. D. G. Liakos, M. Sparta, M. K. Kesharwani, J. M. L. Martin, F. Neese, *J. Chem. Theory Comput.* **2015**, *11*, 1525–1539. [doi:10.1021/ct501129s](https://doi.org/10.1021/ct501129s)
 16. Y. Guo, C. Riplinger, U. Becker, D. G. Liakos, Y. Minenkov, L. Cavallo, F. Neese, *J. Chem. Phys.* **2018**, *148*, 011101. [doi:10.1063/1.5011798](https://doi.org/10.1063/1.5011798)

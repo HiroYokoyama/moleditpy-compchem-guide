@@ -265,13 +265,13 @@ The number in parentheses on the first line is the occupation, those on the next
 
 ## 6. ELF
 
-ELF (electron localization function) [13] shows where electron pairs are found, with values from 0 to 1.
+ELF (electron localization function) [13] shows where electrons are localized, with values from 0 to 1.
 
 $$
 \mathrm{ELF} = \frac{1}{1+(D/D_0)^2}
 $$
 
-*D* is the density of the additional kinetic energy caused by electrons of the same spin coming close, and *D*<sub>0</sub> is its value in a uniform electron gas of the same density. Values near 1 mean paired electrons. 0.5 is the value of a uniform electron gas.
+*D* is the density of the additional kinetic energy caused by electrons of the same spin coming close, and *D*<sub>0</sub> is its value in a uniform electron gas of the same density. Values near 1 mean localized electron pairs or single unpaired electrons. 0.5 is the value of a uniform electron gas.
 
 ![ELF of LiF, N₂, ethylene and acetylene](../img/elf_surfaces.png)
 
@@ -393,12 +393,12 @@ For benzene, pyridine and pyrrole, the value at 1 Å is the most negative of the
 
 | Molecule | HOMA | NICS(0) | NICS(1) | NICS(1)<sub>*zz*</sub> |
 | :--- | ---: | ---: | ---: | ---: |
-| Benzene | 1.00 | −7.9 | −10.1 | −30.0 |
+| Benzene | 0.97 | −7.9 | −10.1 | −30.0 |
 | Pyridine | 1.00 | −6.6 | −10.1 | −29.8 |
 | Pyrrole | 0.90 | −13.8 | −10.4 | −32.7 |
 | Cyclobutadiene | −3.56 | +28.9 | +18.8 | +58.9 |
 
-NICS values are in ppm and were calculated with GIAO. NICS(0) of pyrrole is more negative than that of benzene because the center of a 5-membered ring is closer to the *σ* bonds. The difference is in the in-plane components. The mean of *xx* and *yy* at the center of the ring is −4.0 for benzene and −13.5 for pyrrole, but 1 Å above it is close to 0 for both (−0.1 and +0.7). The difference is therefore small for NICS(1). Do not compare rings of different sizes with NICS(0) alone.
+NICS values are in ppm and were calculated with GIAO (for benzene, the C–C bond length in the example file is 1.399 Å, giving HOMA = 0.97; at the PBE0-D3(BJ)/def2-TZVP minimum of 1.388 Å, HOMA = 1.00). NICS(0) of pyrrole is more negative than that of benzene because the center of a 5-membered ring is closer to the *σ* bonds. The difference is in the in-plane components. The mean of *xx* and *yy* at the center of the ring is −4.0 for benzene and −13.5 for pyrrole, but 1 Å above it is close to 0 for both (−0.1 and +0.7). The difference is therefore small for NICS(1). Do not compare rings of different sizes with NICS(0) alone.
 
 In fused rings, the ring currents of the neighboring rings also contribute to NICS.
 
@@ -430,7 +430,7 @@ The stabilization by delocalization is estimated with the energy of a reaction.
 9. J. Pipek, P. G. Mezey, *J. Chem. Phys.* **1989**, *90*, 4916–4926. [doi:10.1063/1.456588](https://doi.org/10.1063/1.456588)
 10. A. E. Reed, L. A. Curtiss, F. Weinhold, *Chem. Rev.* **1988**, *88*, 899–926. [doi:10.1021/cr00088a005](https://doi.org/10.1021/cr00088a005)
 11. E. D. Glendening, C. R. Landis, F. Weinhold, *WIREs Comput. Mol. Sci.* **2012**, *2*, 1–42. [doi:10.1002/wcms.51](https://doi.org/10.1002/wcms.51)
-12. E. D. Glendening, F. Weinhold, *J. Comput. Chem.* **1998**, *19*, 593–609. [doi:10.1002/(SICI)1096-987X(19980430)19:6%3C593::AID-JCC3%3E3.0.CO;2-M](https://doi.org/10.1002/(SICI)1096-987X(19980430)19:6%3C593::AID-JCC3%3E3.0.CO;2-M)
+12. E. D. Glendening, F. Weinhold, *J. Comput. Chem.* **1998**, *19*, 593–609. [doi:10.1002/(SICI)1096-987X(19980430)19:6&lt;593::AID-JCC3&gt;3.0.CO;2-M](https://doi.org/10.1002/(SICI)1096-987X(19980430)19:6%3C593::AID-JCC3%3E3.0.CO;2-M)
 13. A. D. Becke, K. E. Edgecombe, *J. Chem. Phys.* **1990**, *92*, 5397–5403. [doi:10.1063/1.458517](https://doi.org/10.1063/1.458517)
 14. J. S. Murray, P. Politzer, *WIREs Comput. Mol. Sci.* **2011**, *1*, 153–163. [doi:10.1002/wcms.19](https://doi.org/10.1002/wcms.19)
 15. R. G. Parr, W. Yang, *J. Am. Chem. Soc.* **1984**, *106*, 4049–4050. [doi:10.1021/ja00326a036](https://doi.org/10.1021/ja00326a036)

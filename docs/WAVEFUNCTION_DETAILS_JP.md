@@ -197,7 +197,7 @@ F12 法を使うと、CCSD の部分は、*X* が 2 つ大きい普通の基底�
 2 個の電子の相関は、距離 *R* の −6 乗で弱くなります。占有軌道を局在化すると、大きな分子では、ほとんどの電子対を省くか、近似で済ませられます。残った電子対には、それぞれに合った少数の空軌道を作ります。電子対 *ij* の近似的な MP2 の振幅 ***T*** から密度を作り、その固有ベクトルを対自然軌道（PNO）とします。
 
 $$
-\mathbf{D}^{ij} = \tilde{\mathbf{T}}^{ij\dagger}\mathbf{T}^{ij} + \tilde{\mathbf{T}}^{ij}\mathbf{T}^{ij\dagger}, \qquad \mathbf{D}^{ij}\mathbf{d}_a = n_a\,\mathbf{d}_a
+\mathbf{D}^{ij} = \frac{1}{1+\delta_{ij}}\left(\tilde{\mathbf{T}}^{ij\dagger}\mathbf{T}^{ij} + \tilde{\mathbf{T}}^{ij}\mathbf{T}^{ij\dagger}\right), \qquad \tilde{\mathbf{T}}^{ij} = 2\mathbf{T}^{ij} - \mathbf{T}^{ij\top}, \qquad \mathbf{D}^{ij}\mathbf{d}_a = n_a\,\mathbf{d}_a
 $$
 
 占有数 *n*<sub>*a*</sub> が基準より大きい PNO だけを残します。DLPNO 法 [14] では、電子対ごとに使う原子も近くのもの（ドメイン）に限るので、計算量は系の大きさにほぼ比例します。主な基準は次のとおりです [15]。
@@ -376,7 +376,7 @@ N₂ → 2N の解離エネルギーを組み立てた例です。
 10. T. Helgaker, W. Klopper, H. Koch, J. Noga, *J. Chem. Phys.* **1997**, *106*, 9639–9646. [doi:10.1063/1.473863](https://doi.org/10.1063/1.473863)
 11. W. Klopper, F. R. Manby, S. Ten-no, E. F. Valeev, *Int. Rev. Phys. Chem.* **2006**, *25*, 427–468. [doi:10.1080/01442350600799921](https://doi.org/10.1080/01442350600799921)
 12. K. A. Peterson, T. B. Adler, H.-J. Werner, *J. Chem. Phys.* **2008**, *128*, 084102. [doi:10.1063/1.2831537](https://doi.org/10.1063/1.2831537)
-13. T. B. Adler, G. Knizia, H.-J. Werner, *J. Chem. Phys.* **2007**, *127*, 221106. [doi:10.1063/1.2817618](https://doi.org/10.1063/1.2817618)
+13. K. A. Peterson, M. K. Kesharwani, J. M. L. Martin, *Mol. Phys.* **2015**, *113*, 1551–1558. [doi:10.1080/00268976.2014.985755](https://doi.org/10.1080/00268976.2014.985755)
 14. C. Riplinger, P. Pinski, U. Becker, E. F. Valeev, F. Neese, *J. Chem. Phys.* **2016**, *144*, 024109. [doi:10.1063/1.4939030](https://doi.org/10.1063/1.4939030)
 15. D. G. Liakos, M. Sparta, M. K. Kesharwani, J. M. L. Martin, F. Neese, *J. Chem. Theory Comput.* **2015**, *11*, 1525–1539. [doi:10.1021/ct501129s](https://doi.org/10.1021/ct501129s)
 16. Y. Guo, C. Riplinger, U. Becker, D. G. Liakos, Y. Minenkov, L. Cavallo, F. Neese, *J. Chem. Phys.* **2018**, *148*, 011101. [doi:10.1063/1.5011798](https://doi.org/10.1063/1.5011798)

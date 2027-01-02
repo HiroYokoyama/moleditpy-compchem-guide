@@ -132,8 +132,8 @@ crest molecule.xyz --gfn2 --alpb water -T 8 > crest.out
 | [同位体](REACTION_DETAILS_JP.md#同位体の入力例)（重水素） | 座標の後ろに `M 2.0141` | `H(Iso=2)` | |
 | 励起状態 | `%tddft nroots 10 end` | `TD=(NStates=10)` | |
 | PBE0 | `PBE0` | `PBE1PBE` | |
-| D3(BJ) | `D3BJ` | `EmpiricalDispersion=GD3BJ` | 組み込み済み |
-| def2-TZVP | `def2-TZVP` | `Def2TZVP` | 組み込み済み |
+| D3(BJ) | `D3BJ` | `EmpiricalDispersion=GD3BJ` | 組み込み済み（GFN2 は D4） |
+| def2-TZVP | `def2-TZVP` | `Def2TZVP` | 固定の最小基底 |
 | 溶媒（水） | `SMD(water)` | `SCRF=(SMD,Solvent=Water)` | `--alpb water` |
 
 ORCA の DLPNO-CCSD(T) は、`! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF` のように、相関計算用の補助基底（`/C`）も指定します。
@@ -169,7 +169,7 @@ ORCA と xTB の[出力のサンプル](https://github.com/HiroYokoyama/moleditp
 - B3LYP：ORCA と Gaussian では、局所相関の式が違う。Gaussian に合わせるには、ORCA で `B3LYP/G` と書く
 - TD-DFT：ORCA の既定は TDA という近似で、Gaussian の `TD` は近似なし。ORCA で `%tddft` に `tda false` を書くとそろう
 - RI 近似：ORCA は、ハイブリッド汎関数で RIJCOSX 近似を自動で使う。全エネルギーがわずかに変わる
-- d 関数の数：Gaussian の 6-31G は 6 個、def2 系は 5 個の d 関数を使う。ORCA は常に 5 個
+- d 関数の数：Gaussian の 6-31G(d) は 6 個、def2 系は 5 個の d 関数を使う。ORCA は常に 5 個
 
 反応の中のすべての分子を、同じプログラム、同じ設定で計算します。
 

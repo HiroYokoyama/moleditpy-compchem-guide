@@ -44,7 +44,7 @@ It also runs without a GPU. In that case, change `device="cuda"` below to `"cpu"
 
 ```python
 from ase.build import molecule
-from ase.io import write
+from ase.io import read, write
 from ase.optimize import BFGS
 from ase.vibrations import Vibrations
 from mace.calculators import mace_off

@@ -19,7 +19,7 @@ This page goes further than [Intermolecular Forces, Aggregates and Solutions](IN
 
 ## 1. Electrostatics
 
-Outside a molecule, its field can be written as a series: charge, dipole, quadrupole and so on. This is the multipole expansion. For two dipoles ***μ***<sub>A</sub> and ***μ***<sub>B</sub> at a distance *R*, with the unit vector **n** along the line between them,
+Outside a molecule, its field can be written as a series: charge, dipole, quadrupole and so on. This is the multipole expansion. For two dipoles ***μ***<sub>A</sub> and ***μ***<sub>B</sub> at a distance *R*, with the unit vector ***n*** along the line between them,
 
 $$
 E_{\mathrm{dd}} = \frac{\boldsymbol{\mu}_{\mathrm{A}}\cdot\boldsymbol{\mu}_{\mathrm{B}} - 3(\boldsymbol{\mu}_{\mathrm{A}}\cdot\mathbf{n})(\boldsymbol{\mu}_{\mathrm{B}}\cdot\mathbf{n})}{R^3}

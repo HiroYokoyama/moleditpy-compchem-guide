@@ -82,7 +82,7 @@ The energy *E* of a quantum chemical calculation belongs to nuclei at rest. The 
 Statistical mechanics gives the free energy from the partition function *q* of 1 molecule, which counts the states that can be reached at the temperature *T*. The more states, the lower *G*:
 
 $$
-G = E + E_{\mathrm{ZPE}} - RT\,\ln\frac{q_{\mathrm{trans}}\,q_{\mathrm{rot}}\,q_{\mathrm{vib}}\,q_{\mathrm{el}}}{N_{\mathrm{A}}}, \qquad E_{\mathrm{ZPE}} = \frac{1}{2}\sum_k hc\,\tilde{\nu}_k
+G = E + E_{\mathrm{ZPE}} - RT\,\ln\frac{q_{\mathrm{trans}}\,q_{\mathrm{rot}}\,q_{\mathrm{vib}}\,q_{\mathrm{el}}}{N_{\mathrm{A}}}, \qquad E_{\mathrm{ZPE}} = \frac{1}{2}N_{\mathrm{A}}\sum_k hc\,\tilde{\nu}_k
 $$
 
 The division by *N*<sub>A</sub> is there because the equal molecules of 1 mol cannot be told apart. *G* from this formula is the same as *H* − *TS*.

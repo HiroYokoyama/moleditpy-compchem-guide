@@ -319,7 +319,7 @@ $$
 P_{\mathrm{acc}} = \min\left(1,\; e^{(\beta_1-\beta_2)(U_1-U_2)}\right), \qquad \beta = \frac{1}{k_{\mathrm{B}}T}
 $$
 
-Replica exchange needs no coordinate, but the energies of neighbors must overlap, and the number of copies grows with the square root of the system size. If *ξ* is the distance between two particles, *F* contains the term −2*k*<sub>B</sub>*T* ln *ξ*, because a larger sphere offers more room. Add it back before comparing with a potential.
+Replica exchange needs no coordinate, but the energies of neighbors must overlap, and the number of copies grows with the square root of the system size. If *ξ* is the distance between two particles, *F* contains the term −2*k*<sub>B</sub>*T* ln *ξ*, because a larger sphere offers more room. Add 2*k*<sub>B</sub>*T* ln *ξ* back before comparing with a potential.
 
 To test convergence, check that the result no longer changes with time, and that the system passes back and forth along *ξ* several times.
 
