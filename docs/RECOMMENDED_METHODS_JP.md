@@ -44,14 +44,14 @@
 - エネルギーには、トリプルゼータ以上の基底関数を使う。陰イオンや分子間相互作用では ma-def2-TZVPP や def2-TZVPPD のように diffuse 関数を加える
 - 分散力補正（D3、D4、VV10）は必ず付ける。*ω*B97X-D4 と r²SCAN-3c は D4 を、*ω*B97M-V は VV10 をすでに含むので、さらに加えない
 - *ω*B97X-D4 が使えないときは、ORCA では *ω*B97X-D3、Gaussian 16 では *ω*B97X-D（`wB97XD`）を使う。反応エネルギーには PW6B95-D4（Gaussian 16 では PW6B95-D3）も候補になる。VV10 は構造最適化や振動計算で重いため、*ω*B97M-V や *ω*B97X-V は一点計算だけに使う
-- DLPNO-CCSD(T) は、TightPNO と基底関数極限（CBS）への外挿を組み合わせる
+- DLPNO-CCSD(T) は、大きい分子では NormalPNO とトリプルゼータでも使える。非共有結合や配座、金属錯体で精度を詰めるときは、TightPNO と基底関数極限（CBS）への外挿（または F12 法）を使う
 - イオンの溶媒和エネルギーは誤差が大きい。電荷の数が変わらない反応に組み直すと、誤差の一部が打ち消し合う
 
 ## 3. 分子：スペクトルと励起状態
 
 | 目的 | 標準 | 精度を上げる | 注意する点 |
 | :--- | :--- | :--- | :--- |
-| [赤外、ラマン](SPECTRA_DETAILS_JP.md#2-赤外スペクトル) | r²SCAN-3c、B3LYP-D3(BJ)/def2-TZVP | VPT2（小さい分子） | スケーリング係数を掛ける |
+| [赤外、ラマン](SPECTRA_DETAILS_JP.md#2-赤外スペクトル) | r²SCAN-3c、B97-3c、B3LYP-D3(BJ)/def2-TZVP | VPT2（小さい分子） | スケーリング係数を掛ける |
 | [¹H、¹³C NMR](SPECTRA_DETAILS_JP.md#4-nmr-の化学シフト) | PBE0/pcSseg-2、CPCM | 配座の平均 | 直線で補正する。ハロゲンの付いた炭素は大きくずれる |
 | [スピン結合](SPECTRA_DETAILS_JP.md#5-スピン結合) | PBE0/pcJ-2 | 配座の平均 | |
 | [EPR](SPECTRA_DETAILS_JP.md#6-epr) | B3LYP/EPR-III | 振動の平均 | def2-SVP では ¹³C の値が大きく外れる |
