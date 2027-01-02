@@ -37,6 +37,7 @@
 | `orca_exchange/` | ORCA 6.1.1 | Exchange coupling constant of copper acetate with broken symmetry and three functionals |
 | `orca_ecd_camphor/` | ORCA 6.1.1 | ECD of (1R,4R)-camphor, CAM-B3LYP/def2-TZVPD |
 | `orca_xps/` | ORCA 6.1.1 | C 1s levels of ethyl trifluoroacetate: optimization, orbital energies with three methods (`orbitals_*`) and ΔSCF with PBE0 (`neutral`, `cation_*`) |
+| `orca_triplet/` | ORCA 6.1.1 | Triplet energies of formaldehyde, ethylene and naphthalene with PBE0-D3(BJ)/def2-TZVP, and CCSD(T)/aug-cc-pVTZ for the first two: both states at both structures (`*_s0_at_t1`, `*_t1_at_s0`). `triplet.py` prints `results.txt` |
 | `orca_electron_transfer/` | ORCA 6.1.1 | Reorganization energy of naphthalene with the four-point method (`opt_*`, `svp_*`, `tzvp_*`) and stacked dimers for the coupling (`dimer_*`) |
 | `orca_aimd_water/` | ORCA 6.1.1 | NVE dynamics of one water molecule with different time steps and SCF criteria, PBE/def2-SVP |
 | `orca_qmmm_acetone/` | GROMACS 2025.3, ORCA 6.1.1 | Absorption of acetone in water with QM/MM. `commands.txt` has the procedure, `results.txt` all excitation energies; the inputs and outputs of one structure (`s06`) are included. `s07_*` is an optimization with the QM/MM of ORCA (`!QMMM`) |
