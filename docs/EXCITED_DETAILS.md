@@ -34,7 +34,7 @@ Figure 1. (a) Energies of two states against the structure, with the vibrational
 | 0-0 | Adiabatic, plus the difference in zero-point energy | The 0-0 line of a resolved spectrum |
 | Vertical emission | Both states at the excited-state minimum | Approximately the maximum of the fluorescence band |
 
-Only the 0-0 energy is an exact counterpart of a measured line. For the first singlet state of formaldehyde (n→π\*), TD-DFT with PBE0 and aug-cc-pVTZ gives:
+Only the 0-0 energy is an exact counterpart of a measured line. For the first singlet state of formaldehyde (n→π\*), TD-DFT (PBE0/aug-cc-pVTZ) gives:
 
 | Energy | Value (eV) |
 | :--- | ---: |
@@ -209,7 +209,7 @@ If the ground state is close to breaking its symmetry ([Static correlation and b
 
 ![Lowest triplet excitation of hydrogen against the distance](../img/triplet_h2.png)
 
-Figure 4. The lowest triplet excitation of H₂ with PBE and def2-QZVPP. The full equations (TD-DFT) have a real solution up to 1.6 Å, but not at 1.7 Å.
+Figure 4. The lowest triplet excitation of H₂ at the PBE/def2-QZVPP level. The full equations (TD-DFT) have a real solution up to 1.6 Å, but not at 1.7 Å.
 
 At 1.4 Å, the exact value is 3.45 eV, TDA gives 3.49 eV and the full equations 2.75 eV. Beyond about 2.2 Å, TDA also falls below 0, because the energy of the restricted ground state is too high there.
 
