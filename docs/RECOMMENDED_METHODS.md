@@ -111,7 +111,7 @@ Use a force field, water model and ion parameters that were developed together. 
 
 | Avoid | Reason | Instead |
 | :--- | :--- | :--- |
-| B3LYP/6-31G\* without dispersion | No dispersion and a small basis set. Partial cancellation of errors can make it look right [1] | r²SCAN-3c |
+| B3LYP/6-31G\* without dispersion | Widely used historically, but slower than modern composite methods and poor in accuracy (no dispersion, small basis set); partial error cancellation can make it look right, and modern guidelines advise against it [1] | r²SCAN-3c |
 | Energies with a double-zeta basis set | Large basis set error | Triple zeta or larger, or a composite method |
 | Barriers with GGA or meta-GGA | Too low because of the self-interaction error | *ω*B97X-D4, *ω*B97X-D3 |
 | M06-2X for transition metals | Too much HF exchange | PBE0-D4, r²SCAN-D4 |
