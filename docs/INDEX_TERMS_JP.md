@@ -186,6 +186,7 @@
 - サイズ無矛盾性：[波動関数法](WAVEFUNCTION_JP.md#途中で打ち切ると)
 - 避けたい組み合わせ：[目的別のおすすめ手法](RECOMMENDED_METHODS_JP.md#7-避けたい組み合わせ)
 - 酸化還元電位：[分子間力と溶媒の詳しい説明](INTERMOLECULAR_DETAILS_JP.md#酸性度と酸化還元電位)、[金属錯体の計算](METAL_COMPLEXES_JP.md#6-酸化還元電位)
+- 三重項エネルギー：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#三重項のエネルギーの求め方)
 - 三重項不安定性：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#三重項不安定性)
 - 仕事関数：[周期系の詳しい説明](PERIODIC_DETAILS_JP.md#仕事関数)
 - 時間刻み：[分子動力学](MOLECULAR_DYNAMICS_JP.md#時間刻み)
