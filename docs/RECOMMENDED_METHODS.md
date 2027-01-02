@@ -33,17 +33,17 @@ The table assumes closed-shell organic molecules described well by one electron 
 | Purpose | Standard | Lighter | More accurate |
 | :--- | :--- | :--- | :--- |
 | Structure, frequencies | r²SCAN-3c [2] | GFN2-xTB [3] | PBE0-D4/def2-TZVP |
-| [Conformers](MOLECULE.md#2-conformers) | Search with CREST [4], then optimize and rank with r²SCAN-3c | CREST with GFN2-xTB only | *ω*B97M-V/def2-QZVPP//r²SCAN-3c |
-| Reaction energy | *ω*B97M-V/def2-QZVPP//r²SCAN-3c | r²SCAN-3c | DLPNO-CCSD(T)/CBS |
-| [Reaction barrier](REACTION_DETAILS.md) | *ω*B97M-V or *ω*B97X-V/def2-QZVPP | PBEh-3c (only to find candidate transition states) | DLPNO-CCSD(T)/CBS |
+| [Conformers](MOLECULE.md#2-conformers) | Search with CREST [4], then optimize and rank with r²SCAN-3c | CREST with GFN2-xTB only | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c |
+| Reaction energy | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c | r²SCAN-3c | *ω*B97M-V/def2-QZVPP, DLPNO-CCSD(T)/CBS |
+| [Reaction barrier](REACTION_DETAILS.md) | *ω*B97X-D4/def2-TZVPP//PBEh-3c | PBEh-3c (only to find candidate transition states) | *ω*B97M-V/def2-QZVPP, DLPNO-CCSD(T)/CBS |
 | [Interaction energy between molecules](INTERMOLECULAR.md#3-interaction-energies-and-binding-energies) | r²SCAN-3c | GFN2-xTB | *ω*B97M-V/def2-QZVPP, DLPNO-CCSD(T)/CBS |
 | Free energy in solution | Energy as above, plus vibrational corrections (quasi-RRHO) and SMD [5] | r²SCAN-3c and SMD | Add a few solvent molecules, AIMD |
 | p*K*<sub>a</sub>, redox potential | Free energies in solution, relative to a measured value of a similar compound | | Add a few solvent molecules |
 | Bond breaking, diradicals | [CASSCF and NEVPT2](WAVEFUNCTION.md#7-multireference-methods) | Unrestricted DFT for a first estimate | Larger active space |
 
 - Use at least a triple-zeta basis set for energies. For anions add diffuse functions, as in def2-TZVPD
-- Always include a dispersion correction (D3, D4 or VV10). *ω*B97M-V and *ω*B97X-V contain VV10, and r²SCAN-3c contains D4, so do not add another one
-- Where *ω*B97M-V is not available, PW6B95-D4 is an option for reaction energies
+- Always include a dispersion correction (D3, D4 or VV10). *ω*B97X-D4 and r²SCAN-3c already contain D4, and *ω*B97M-V contains VV10, so do not add another one
+- Where *ω*B97X-D4 is not available (such as in Gaussian 16), use *ω*B97X-D3 or *ω*B97X-D; PW6B95-D4 is also an option for reaction energies. Use *ω*B97M-V and *ω*B97X-V for single points only, because VV10 is expensive in optimizations and frequencies
 - For DLPNO-CCSD(T), combine TightPNO with an extrapolation to the complete basis set limit (CBS)
 - Solvation energies of ions have large errors. Rewriting the reaction so that the number of charges stays the same cancels part of them
 
@@ -113,7 +113,7 @@ Use a force field, water model and ion parameters that were developed together. 
 | :--- | :--- | :--- |
 | B3LYP/6-31G\* without dispersion | No dispersion and a small basis set. Partial cancellation of errors can make it look right [1] | r²SCAN-3c |
 | Energies with a double-zeta basis set | Large basis set error | Triple zeta or larger, or a composite method |
-| Barriers with GGA or meta-GGA | Too low because of the self-interaction error | *ω*B97M-V, *ω*B97X-V |
+| Barriers with GGA or meta-GGA | Too low because of the self-interaction error | *ω*B97X-D4, *ω*B97X-D3 |
 | M06-2X for transition metals | Too much HF exchange | PBE0-D4, r²SCAN-D4 |
 | CCSD(T) with a double-zeta basis set | Can be worse than DFT | DLPNO-CCSD(T)/CBS |
 | TD-DFT with GGA for charge-transfer and Rydberg states | Excitation energies much too low | *ω*B97X-D3, CAM-B3LYP |
@@ -128,7 +128,7 @@ Examples of the keywords on the first line. The solvent is water (chloroform for
 | Purpose | Keywords |
 | :--- | :--- |
 | Structure, frequencies | `! r2SCAN-3c TightOpt Freq SMD(water)` |
-| Reaction energies, barriers | `! wB97M-V def2-QZVPP TightSCF SMD(water)` |
+| Reaction energies, barriers | `! wB97X-D4 def2-TZVPP TightSCF SMD(water)` |
 | Transition state | `! PBEh-3c OptTS Freq` |
 | Accurate energy | `! DLPNO-CCSD(T) Extrapolate(3/4,cc) AutoAux TightPNO TightSCF` |
 | Absorption wavelength | `! wB97X-D3 def2-TZVP TightSCF CPCM(water)` |
