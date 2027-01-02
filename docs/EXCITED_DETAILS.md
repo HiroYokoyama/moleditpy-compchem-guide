@@ -86,6 +86,29 @@ The question decides which one to use.
 - **The difference in zero-point energy is usually negative**: excitation weakens bonds and lowers the frequencies. In the example above it is −0.09 eV
 - **The adiabatic energy is not related to the adiabatic approximation**: the approximation in TD-DFT ([section 2](#2-linear-response-and-td-dft)) is about the functional, not about the relaxation of the structure
 
+### The 0-0 energy
+
+Even at its minimum, a molecule vibrates with the zero-point energy (ZPE). The 0-0 energy is the difference between the lowest vibrational levels of the two states.
+
+$$
+E_{0\text{-}0} = E_{\mathrm{ad}} + \left[\mathrm{ZPE}_{\mathrm{e}} - \mathrm{ZPE}_{\mathrm{g}}\right]
+$$
+
+It is the line of lowest energy in absorption and of highest energy in emission, where the two bands overlap (Figure 1(b)). Lines from thermally excited vibrational levels are left out here.
+
+**From experiment**
+
+- Gas or cold sample: read it directly from the resolved lines
+- Solution: estimate it from the crossing point of the absorption and fluorescence spectra, scaled to the same height
+- Phosphorescence: measure at low temperature and take the band of highest energy
+- If the structure changes much, the 0-0 line can be too weak to see. Taking the edge of the band as the 0-0 line can then be wrong
+
+**From a calculation**
+
+- Optimize both states and calculate the frequencies with the same method. Frequencies of an excited state take long with numerical derivatives
+- Check that neither state has an imaginary frequency
+- For a large molecule without frequencies, use the adiabatic energy instead. It tends to be too high by the difference in zero-point energy
+
 ## 2. Linear response and TD-DFT
 
 The Runge–Gross theorem extends DFT to potentials that change with time [2]. For a weak field, the first-order change of the density is enough. The density responds infinitely strongly at the excitation energies *ω*, and this condition leads to the Casida equations [3]:

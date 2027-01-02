@@ -8,7 +8,7 @@
 
 ## A–Z
 
-- 0-0 エネルギー：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#1-吸収と発光のエネルギー)
+- 0-0 エネルギー：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#0-0-エネルギー)
 - ACID：[環電流の計算](RING_CURRENT_JP.md#4-aicd図を描く)
 - ADC(2)：[励起状態の詳しい説明](EXCITED_DETAILS_JP.md#小さな分子)
 - AICD（プログラム）：[環電流の計算](RING_CURRENT_JP.md#3-aicdgaussian-の計算)
