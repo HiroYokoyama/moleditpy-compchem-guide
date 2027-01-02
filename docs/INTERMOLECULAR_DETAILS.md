@@ -60,7 +60,7 @@ $$
 \Delta E_{3} = E_{\mathrm{ABC}} - \left(E_{\mathrm{AB}}+E_{\mathrm{BC}}+E_{\mathrm{CA}}\right) + \left(E_{\mathrm{A}}+E_{\mathrm{B}}+E_{\mathrm{C}}\right)
 $$
 
-For the ring of 3 water molecules, MP2 with aug-cc-pVTZ gives −2.8 kcal/mol, which is 18% of the interaction energy of −15.3 kcal/mol. Force fields with fixed charges include such effects only on average, by using larger dipoles than those of the free molecule. Polarizable force fields calculate them.
+For the ring of 3 water molecules, MP2/aug-cc-pVTZ gives −2.8 kcal/mol, which is 18% of the interaction energy of −15.3 kcal/mol. Force fields with fixed charges include such effects only on average, by using larger dipoles than those of the free molecule. Polarizable force fields calculate them.
 
 ![Structures of the methane dimer, water dimer and water trimer](../img/cluster_structures.png)
 
@@ -92,7 +92,7 @@ It shows why large, soft atoms such as iodine attract each other strongly. For t
 
 ![Interaction energy of two methane molecules](../img/methane_dimer.png)
 
-Figure 2. Two methane molecules that face each other with 3 hydrogen atoms each. PBE with def2-QZVPP. CCSD(T) is an estimate for the complete basis set, from extrapolated MP2 and DLPNO-CCSD(T) with counterpoise correction (section 6).
+Figure 2. Two methane molecules that face each other with 3 hydrogen atoms each. PBE values are PBE/def2-QZVPP. CCSD(T) is an estimate for the complete basis set, from extrapolated MP2 and DLPNO-CCSD(T) with counterpoise correction (section 6).
 
 Methane has neither charge nor dipole, so nearly all of the attraction is dispersion. The minimum of CCSD(T) is −0.51 kcal/mol. PBE gives −0.17 kcal/mol, and PBE-D3(BJ) −0.68 kcal/mol.
 

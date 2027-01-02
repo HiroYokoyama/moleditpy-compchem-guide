@@ -356,7 +356,7 @@ The dissociation energy of N₂ → 2N, put together in this way:
 | Sum (0 K) | | 224.6 |
 | Experiment [31] | | 224.9 |
 
-HF, without correlation, gives only about half of the dissociation energy. CCSD(T) with cc-pVTZ and no extrapolation gives 216.1 instead of 227.0 kcal/mol for the terms up to (T), an error of 11 kcal/mol.
+HF, without correlation, gives only about half of the dissociation energy. CCSD(T)/cc-pVTZ with no extrapolation gives 216.1 instead of 227.0 kcal/mol for the terms up to (T), an error of 11 kcal/mol.
 
 - The contributions of the core, relativity and the zero-point energy largely cancel in many reactions. They matter most when bonds are broken into atoms
 - With heavier elements, relativity becomes one of the largest terms ([Relativistic effects](ELECTRONIC_STRUCTURE.md#9-relativistic-effects)). Atoms with an open p or d shell often need spin–orbit coupling as well
