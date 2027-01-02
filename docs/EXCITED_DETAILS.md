@@ -261,13 +261,38 @@ Vertical excitation energies with TDA. Singlets and triplets are both printed, s
 
 </details>
 
+### Example: triplets of three molecules
+
+The energy of T₁ was calculated with ΔSCF for three molecules whose structures change to a different extent (eV).
+
+![Triplet energies of three molecules](../img/triplet_energies.png)
+
+Figure 4. Triplet energies at the PBE0-D3(BJ)/def2-TZVP level. The dashed lines are measured 0-0 energies.
+
+| Molecule | Method | Vertical excitation | Adiabatic | 0-0 | Vertical emission | Measured 0-0 |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| Formaldehyde | PBE0-D3(BJ) | 3.28 | 2.86 | 2.77 | 1.90 | 3.12 [7] |
+| Formaldehyde | CCSD(T) | 3.67 | 3.17 | 3.07 | 2.37 | 3.12 [7] |
+| Ethylene | PBE0-D3(BJ) | 4.37 | 2.67 | 2.52 | 0.04 | — |
+| Ethylene | CCSD(T) | 4.64 | 2.93 | 2.78 | — | — |
+| Naphthalene | PBE0-D3(BJ) | 3.15 | 2.70 | 2.55 | 2.26 | 2.63 [8] |
+
+CCSD(T) uses aug-cc-pVTZ, with structures and zero-point energies from PBE0-D3(BJ)/def2-TZVP. The measured value of naphthalene is for the phosphorescence of the crystal, and the calculation is for the gas phase.
+
+- **Formaldehyde (n→π\*)**: the C=O bond grows from 1.20 to 1.30 Å and the molecule becomes pyramidal. Vertical excitation and emission differ by 1.4 eV
+- **Ethylene (π→π\*)**: in T₁ the two CH₂ groups are twisted by 90° and the C=C bond grows to 1.44 Å. The adiabatic energy is 1.7 eV below the vertical excitation
+- **Naphthalene (π→π\*)**: the molecule stays planar and no C–C bond changes by more than 0.07 Å. In this rigid molecule, vertical excitation and emission differ by 0.9 eV, the smallest of the three
+- **Methods**: for the 0-0 energy of formaldehyde, PBE0 is 0.35 eV below experiment, and CCSD(T) is within 0.05 eV
+
+In twisted ethylene, S₀ is a diradical with 1 electron in each of two orbitals, which a closed-shell calculation cannot describe. Closed-shell PBE0 puts S₀ 1.5 eV above T₁, so the emission energy is negative. The table uses the [broken-symmetry solution](DFT_DETAILS.md#6-static-correlation-and-broken-symmetry). At this structure S₀ and T₁ are almost equal in energy, so ethylene is expected to return to the ground state with hardly any phosphorescence.
+
 ### Triplet instability
 
-If the ground state is close to breaking its symmetry ([Static correlation and broken symmetry](DFT_DETAILS.md#6-static-correlation-and-broken-symmetry)), the full equations give triplet energies that are too low, and finally imaginary ones [7].
+If the ground state is close to breaking its symmetry ([Static correlation and broken symmetry](DFT_DETAILS.md#6-static-correlation-and-broken-symmetry)), the full equations give triplet energies that are too low, and finally imaginary ones [9].
 
 ![Lowest triplet excitation of hydrogen against the distance](../img/triplet_h2.png)
 
-Figure 4. The lowest triplet excitation of H₂ at the PBE/def2-QZVPP level. The full equations (TD-DFT) have a real solution up to 1.6 Å, but not at 1.7 Å.
+Figure 5. The lowest triplet excitation of H₂ at the PBE/def2-QZVPP level. The full equations (TD-DFT) have a real solution up to 1.6 Å, but not at 1.7 Å.
 
 At 1.4 Å, the exact value is 3.45 eV, TDA gives 3.49 eV and the full equations 2.75 eV. Beyond about 2.2 Å, TDA also falls below 0, because the energy of the restricted ground state is too high there.
 
@@ -275,7 +300,7 @@ More HF exchange makes the instability stronger. For the triplet π→π\* state
 
 ### Spin–orbit coupling
 
-Transitions between singlets and triplets are forbidden without spin–orbit coupling. The rate of intersystem crossing grows with the square of the coupling and is larger for a small energy gap [8]. El-Sayed's rule [9] says that the coupling is large if the kind of orbital changes with the spin, for example from n→π\* to π→π\*. The change of the orbital compensates the change of the spin. For planar formaldehyde (TDA, PBE0/def2-TZVP):
+Transitions between singlets and triplets are forbidden without spin–orbit coupling. The rate of intersystem crossing grows with the square of the coupling and is larger for a small energy gap [10]. El-Sayed's rule [11] says that the coupling is large if the kind of orbital changes with the spin, for example from n→π\* to π→π\*. The change of the orbital compensates the change of the spin. For planar formaldehyde (TDA, PBE0/def2-TZVP):
 
 | Pair of states | Coupling (cm⁻¹) |
 | :--- | ---: |
@@ -287,7 +312,7 @@ Heavy atoms increase the coupling strongly.
 
 ## 6. The character of a state
 
-A state is often a mixture of many pairs of orbitals, and a list of them is hard to read. Natural transition orbitals (NTO) [10] transform the occupied and the empty orbitals separately, so that the excitation is written with as few pairs as possible:
+A state is often a mixture of many pairs of orbitals, and a list of them is hard to read. Natural transition orbitals (NTO) [12] transform the occupied and the empty orbitals separately, so that the excitation is written with as few pairs as possible:
 
 $$
 \mathbf{T} = \mathbf{U}\,\boldsymbol{\Lambda}\,\mathbf{V}^{\mathrm{T}}
@@ -309,11 +334,11 @@ A solvent responds in 2 parts: its electrons at once, described by the square of
 | Optimization of the excited state (equilibrium) | Follow the excited state | Follows the excited state |
 | Emission (nonequilibrium) | Follow the ground state | Remains as for the excited state |
 
-Linear response in a continuum [11] describes the response of the solvent through the transition density. For a charge-transfer state this density is small, and the effect of the changed dipole is missed. State-specific methods use the density of the excited state itself. Hydrogen bonds need explicit molecules of the solvent ([Adding solvent molecules](INTERMOLECULAR.md#adding-solvent-molecules)).
+Linear response in a continuum [13] describes the response of the solvent through the transition density. For a charge-transfer state this density is small, and the effect of the changed dipole is missed. State-specific methods use the density of the excited state itself. Hydrogen bonds need explicit molecules of the solvent ([Adding solvent molecules](INTERMOLECULAR.md#adding-solvent-molecules)).
 
 ## 8. After absorption
 
-Kasha's rule [12]: a molecule emits from the lowest excited state of a given spin, whichever state absorbed the light. Higher states are close to each other and relax in picoseconds or less. Exceptions such as azulene have a large gap between the first and the second excited state.
+Kasha's rule [14]: a molecule emits from the lowest excited state of a given spin, whichever state absorbed the light. Higher states are close to each other and relax in picoseconds or less. Exceptions such as azulene have a large gap between the first and the second excited state.
 
 | Process | Change of spin | Typical time |
 | :--- | :--- | :--- |
@@ -334,7 +359,7 @@ $$
 
 Two states of the same spin cross at a conical intersection. For *N* atoms, the energies are equal in 3*N* − 8 of the 3*N* − 6 dimensions. In the other 2, the surfaces separate like a double cone. Molecules return to the ground state through such points in well below 1 ps, so they decide the products of many photoreactions.
 
-TD-DFT treats the ground state separately from the excited ones, and the coupling between them is missing. Near a crossing with the ground state, the surfaces have the wrong number of dimensions of contact [13]. The Kohn–Sham calculation itself also becomes unstable. Crossings between two excited states are described in the right form. For the ground state, use CASSCF with NEVPT2 or CASPT2, or spin-flip TD-DFT, which starts from a triplet and obtains both states as excitations.
+TD-DFT treats the ground state separately from the excited ones, and the coupling between them is missing. Near a crossing with the ground state, the surfaces have the wrong number of dimensions of contact [15]. The Kohn–Sham calculation itself also becomes unstable. Crossings between two excited states are described in the right form. For the ground state, use CASSCF with NEVPT2 or CASPT2, or spin-flip TD-DFT, which starts from a triplet and obtains both states as excitations.
 
 States with 2 excited electrons, such as the 2¹A<sub>g</sub> state of long polyenes, are missing or much too high.
 
@@ -342,11 +367,11 @@ States with 2 excited electrons, such as the 2¹A<sub>g</sub> state of long poly
 
 | Method | Idea | Note |
 | :--- | :--- | :--- |
-| CIS | Single excitations from HF | No correlation; valence energies often 0.5 to 2 eV too high [14] |
-| ADC(2) [15] | Perturbation theory for the response, second order | Charge transfer is correct; needs a good HF ground state |
-| EOM-CCSD [16] | Excitations from the CCSD ground state | Good for 1-electron excitations; poor for 2-electron ones |
+| CIS | Single excitations from HF | No correlation; valence energies often 0.5 to 2 eV too high [16] |
+| ADC(2) [17] | Perturbation theory for the response, second order | Charge transfer is correct; needs a good HF ground state |
+| EOM-CCSD [18] | Excitations from the CCSD ground state | Good for 1-electron excitations; poor for 2-electron ones |
 | CASSCF with NEVPT2 or CASPT2 | Several configurations, then correlation | Needs a suitable active space |
-| GW with BSE [17] | Orbital energies from GW, then the attraction of the electron and the hole | Standard for the optical spectra of solids; charge transfer is correct |
+| GW with BSE [19] | Orbital energies from GW, then the attraction of the electron and the hole | Standard for the optical spectra of solids; charge transfer is correct |
 
 To check a TD-DFT result, compare a GGA, a hybrid and a range-separated functional first. If a state moves by much more than the others, it probably has charge-transfer or Rydberg character. Then check a smaller model with ADC(2) or EOM-CCSD.
 
@@ -354,11 +379,11 @@ To check a TD-DFT result, compare a GGA, a hybrid and a range-separated function
 
 ### Small molecules
 
-Vertical excitation energies of 10 small molecules were calculated and compared with theoretical values from high-level wavefunction methods [18]. The basis set is always aug-cc-pVTZ.
+Vertical excitation energies of 10 small molecules were calculated and compared with theoretical values from high-level wavefunction methods [20]. The basis set is always aug-cc-pVTZ.
 
 ![The ten molecules](../img/small_molecules.png)
 
-Figure 5. The ten molecules of this comparison.
+Figure 6. The ten molecules of this comparison.
 
 | Method | n→π\* (6 states) | π→π\* (8 states) | Rydberg 3s (6 states) |
 | :--- | ---: | ---: | ---: |
@@ -376,7 +401,7 @@ The values are mean absolute errors, with the mean signed errors in parentheses 
 
 ![Errors of the excitation energies for each method](../img/wavelength_errors.png)
 
-Figure 6. The errors, state by state. Each point is one state. ADC(2) has points only for the states with a value in the table below.
+Figure 7. The errors, state by state. Each point is one state. ADC(2) has points only for the states with a value in the table below.
 
 - Rydberg states come out 1 eV too low with the GGA functional PBE. The error shrinks with more HF exchange, and *ω*B97X-D3, which reaches 100% at long range, agrees best
 - n→π\* states agree within 0.1 eV on average with the range-separated functionals
@@ -390,7 +415,7 @@ The NEVPT2 result depends on the active space. The strong band of butadiene (the
 
 The ADC(2) and EOM-CCSD values, for the same structures and basis set, are as follows (eV).
 
-| Molecule | State | Theory [18] | *ω*B97X-D3 | NEVPT2 | ADC(2) | EOM-CCSD |
+| Molecule | State | Theory [20] | *ω*B97X-D3 | NEVPT2 | ADC(2) | EOM-CCSD |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
 | Formaldehyde | n→π\* | 3.97 | 3.95 | 4.17 | 3.92 | 4.01 |
 | Acetone | n→π\* | 4.47 | 4.49 | 4.71 | 4.37 | 4.54 |
@@ -423,7 +448,7 @@ A dash marks a state that was not calculated.
 
 ### Absorption wavelengths of dyes
 
-The measured absorption maxima [19] are compared with the first strong band from TD-DFT. The structures are optimized with PBE0-D3(BJ)/def2-SVP, the excitations use def2-TZVP, and the solvent is included with CPCM.
+The measured absorption maxima [21] are compared with the first strong band from TD-DFT. The structures are optimized with PBE0-D3(BJ)/def2-SVP, the excitations use def2-TZVP, and the solvent is included with CPCM.
 
 <details markdown="1">
 <summary>Table of the absorption wavelengths of the nine dyes</summary>
@@ -445,11 +470,11 @@ The measured absorption maxima [19] are compared with the first strong band from
 
 ![Structures of the nine dyes](../img/dye_structures.png)
 
-Figure 7. Structures of the dyes in the table. Crystal violet is a cation, drawn as one of its resonance forms.
+Figure 8. Structures of the dyes in the table. Crystal violet is a cation, drawn as one of its resonance forms.
 
 ![Calculated and measured absorption wavelengths of dyes](../img/dye_wavelengths.png)
 
-Figure 8. The values of the table on a wavelength axis. The vertical bars are the measured absorption maxima.
+Figure 9. The values of the table on a wavelength axis. The vertical bars are the measured absorption maxima.
 
 DANS is 4-dimethylamino-4′-nitrostilbene.
 
@@ -474,16 +499,18 @@ The inputs, outputs and all values are on [GitHub](https://github.com/HiroYokoya
 4. S. Hirata, M. Head-Gordon, *Chem. Phys. Lett.* **1999**, *314*, 291–299. [doi:10.1016/S0009-2614(99)01149-5](https://doi.org/10.1016/S0009-2614(99)01149-5)
 5. P.-F. Loos, A. Scemama, A. Blondel, Y. Garniron, M. Caffarel, D. Jacquemin, *J. Chem. Theory Comput.* **2018**, *14*, 4360–4379. [doi:10.1021/acs.jctc.8b00406](https://doi.org/10.1021/acs.jctc.8b00406)
 6. A. Dreuw, J. L. Weisman, M. Head-Gordon, *J. Chem. Phys.* **2003**, *119*, 2943–2946. [doi:10.1063/1.1590951](https://doi.org/10.1063/1.1590951)
-7. M. J. G. Peach, M. J. Williamson, D. J. Tozer, *J. Chem. Theory Comput.* **2011**, *7*, 3578–3585. [doi:10.1021/ct200651r](https://doi.org/10.1021/ct200651r)
-8. C. M. Marian, *WIREs Comput. Mol. Sci.* **2012**, *2*, 187–203. [doi:10.1002/wcms.83](https://doi.org/10.1002/wcms.83)
-9. M. A. El-Sayed, *J. Chem. Phys.* **1963**, *38*, 2834–2838. [doi:10.1063/1.1733610](https://doi.org/10.1063/1.1733610)
-10. R. L. Martin, *J. Chem. Phys.* **2003**, *118*, 4775–4777. [doi:10.1063/1.1558471](https://doi.org/10.1063/1.1558471)
-11. R. Cammi, B. Mennucci, *J. Chem. Phys.* **1999**, *110*, 9877–9886. [doi:10.1063/1.478861](https://doi.org/10.1063/1.478861)
-12. M. Kasha, *Discuss. Faraday Soc.* **1950**, *9*, 14–19. [doi:10.1039/DF9500900014](https://doi.org/10.1039/DF9500900014)
-13. B. G. Levine, C. Ko, J. Quenneville, T. J. Martínez, *Mol. Phys.* **2006**, *104*, 1039–1051. [doi:10.1080/00268970500417762](https://doi.org/10.1080/00268970500417762)
-14. A. Dreuw, M. Head-Gordon, *Chem. Rev.* **2005**, *105*, 4009–4037. [doi:10.1021/cr0505627](https://doi.org/10.1021/cr0505627)
-15. A. Dreuw, M. Wormit, *WIREs Comput. Mol. Sci.* **2015**, *5*, 82–95. [doi:10.1002/wcms.1206](https://doi.org/10.1002/wcms.1206)
-16. J. F. Stanton, R. J. Bartlett, *J. Chem. Phys.* **1993**, *98*, 7029–7039. [doi:10.1063/1.464746](https://doi.org/10.1063/1.464746)
-17. X. Blase, I. Duchemin, D. Jacquemin, P.-F. Loos, *J. Phys. Chem. Lett.* **2020**, *11*, 7371–7382. [doi:10.1021/acs.jpclett.0c01875](https://doi.org/10.1021/acs.jpclett.0c01875)
-18. P.-F. Loos, M. Boggio-Pasqua, A. Blondel, F. Lipparini, D. Jacquemin, *arXiv* **2025**, 2506.11590. [doi:10.48550/arXiv.2506.11590](https://doi.org/10.48550/arXiv.2506.11590)
-19. M. Taniguchi, J. S. Lindsey, *Photochem. Photobiol.* **2018**, *94*, 290–327. [doi:10.1111/php.12860](https://doi.org/10.1111/php.12860)
+7. C. P. Rodrigo, S. Sutradhar, H. Reisler, *J. Phys. Chem. A* **2014**, *118*, 11916–11925. [doi:10.1021/jp505108k](https://doi.org/10.1021/jp505108k)
+8. E. B. Priestley, A. Haug, *J. Chem. Phys.* **1968**, *49*, 622–629. [doi:10.1063/1.1670118](https://doi.org/10.1063/1.1670118)
+9. M. J. G. Peach, M. J. Williamson, D. J. Tozer, *J. Chem. Theory Comput.* **2011**, *7*, 3578–3585. [doi:10.1021/ct200651r](https://doi.org/10.1021/ct200651r)
+10. C. M. Marian, *WIREs Comput. Mol. Sci.* **2012**, *2*, 187–203. [doi:10.1002/wcms.83](https://doi.org/10.1002/wcms.83)
+11. M. A. El-Sayed, *J. Chem. Phys.* **1963**, *38*, 2834–2838. [doi:10.1063/1.1733610](https://doi.org/10.1063/1.1733610)
+12. R. L. Martin, *J. Chem. Phys.* **2003**, *118*, 4775–4777. [doi:10.1063/1.1558471](https://doi.org/10.1063/1.1558471)
+13. R. Cammi, B. Mennucci, *J. Chem. Phys.* **1999**, *110*, 9877–9886. [doi:10.1063/1.478861](https://doi.org/10.1063/1.478861)
+14. M. Kasha, *Discuss. Faraday Soc.* **1950**, *9*, 14–19. [doi:10.1039/DF9500900014](https://doi.org/10.1039/DF9500900014)
+15. B. G. Levine, C. Ko, J. Quenneville, T. J. Martínez, *Mol. Phys.* **2006**, *104*, 1039–1051. [doi:10.1080/00268970500417762](https://doi.org/10.1080/00268970500417762)
+16. A. Dreuw, M. Head-Gordon, *Chem. Rev.* **2005**, *105*, 4009–4037. [doi:10.1021/cr0505627](https://doi.org/10.1021/cr0505627)
+17. A. Dreuw, M. Wormit, *WIREs Comput. Mol. Sci.* **2015**, *5*, 82–95. [doi:10.1002/wcms.1206](https://doi.org/10.1002/wcms.1206)
+18. J. F. Stanton, R. J. Bartlett, *J. Chem. Phys.* **1993**, *98*, 7029–7039. [doi:10.1063/1.464746](https://doi.org/10.1063/1.464746)
+19. X. Blase, I. Duchemin, D. Jacquemin, P.-F. Loos, *J. Phys. Chem. Lett.* **2020**, *11*, 7371–7382. [doi:10.1021/acs.jpclett.0c01875](https://doi.org/10.1021/acs.jpclett.0c01875)
+20. P.-F. Loos, M. Boggio-Pasqua, A. Blondel, F. Lipparini, D. Jacquemin, *arXiv* **2025**, 2506.11590. [doi:10.48550/arXiv.2506.11590](https://doi.org/10.48550/arXiv.2506.11590)
+21. M. Taniguchi, J. S. Lindsey, *Photochem. Photobiol.* **2018**, *94*, 290–327. [doi:10.1111/php.12860](https://doi.org/10.1111/php.12860)

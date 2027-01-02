@@ -694,6 +694,28 @@ def charge_transfer():
 CT_LINES = [("ref", INK, r"$I_\mathrm{D} - A_\mathrm{A} - 1/R$"), ("wB97X", GREEN, r"$\omega$B97X"), ("PBE0", ORANGE, "PBE0"), ("PBE", BLUE, "PBE")]
 
 
+def triplet_energies():
+    """Triplet energies of three molecules (examples/orca_triplet/results.txt)."""
+    rows = [line.split() for line in (EXAMPLES / "orca_triplet" / "results.txt").read_text().splitlines() if "PBE0" in line]
+    fig, ax = plt.subplots(figsize=(7.2, 4.1))
+    for x, (row, name) in enumerate(zip(rows, ("formaldehyde", "ethylene", "naphthalene"))):
+        for k, (v, c) in enumerate(zip(map(float, row[2:6]), (ORANGE, BLUE, INK, GREEN))):
+            ax.hlines(v, x - 0.36 + 0.18 * k, x - 0.2 + 0.18 * k, color=c, lw=3.5)
+            ax.text(x - 0.28 + 0.18 * k, v + (0.08 if k != 2 else -0.24), f"{v:.2f}", color=c, ha="center", fontsize=9)
+    for k, (c, text) in enumerate(((ORANGE, "vertical excitation"), (BLUE, "adiabatic"), (INK, "0-0"), (GREEN, "vertical emission"))):
+        ax.plot([], [], color=c, lw=3.5, label=text)
+    for x, v in ((0, 3.12), (2, 2.63)):
+        ax.hlines(v, x - 0.42, x + 0.42, color="#888888", lw=1.1, ls="--", zorder=0, label="measured 0-0" if x == 0 else None)
+    ax.set_xticks(range(3), ("formaldehyde", "ethylene", "naphthalene"), fontsize=10.5)
+    ax.set_xlim(-0.55, 2.55)
+    ax.set_ylim(0, 5.6)
+    ax.set_ylabel("Energy above the ground state (eV)")
+    ax.legend(frameon=False, ncol=3, fontsize=9.5, loc="upper center")
+    plain(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "triplet_energies.png", dpi=130)
+
+
 def triplet_h2():
     fig, ax = plt.subplots(figsize=(5.8, 4.1))
     for name, c, label, x, y in (("exact", INK, "exact (FCI)", 0.95, 9.0), ("tda", ORANGE, "TDA", 2.2, -1.1), ("full", BLUE, "TD-DFT", 1.0, 1.3)):
@@ -1559,6 +1581,7 @@ if __name__ == "__main__":
     dissociation()
     franck_condon()
     charge_transfer()
+    triplet_energies()
     triplet_h2()
     surface()
     sn2_path()
