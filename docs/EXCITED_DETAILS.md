@@ -286,6 +286,54 @@ CCSD(T) uses aug-cc-pVTZ, with structures and zero-point energies from PBE0-D3(B
 
 In twisted ethylene, S₀ is a diradical with 1 electron in each of two orbitals, which a closed-shell calculation cannot describe. Closed-shell PBE0 puts S₀ 1.5 eV above T₁, so the emission energy is negative. The table uses the [broken-symmetry solution](DFT_DETAILS.md#6-static-correlation-and-broken-symmetry). At this structure S₀ and T₁ are almost equal in energy, so ethylene is expected to return to the ground state with hardly any phosphorescence.
 
+<details markdown="1">
+<summary>Reading the values from the output (ORCA)</summary>
+
+The example is formaldehyde at the PBE0-D3(BJ)/def2-TZVP level. In the output of the optimization and frequencies of T₁, read these lines:
+
+```text
+FINAL SINGLE POINT ENERGY      -114.314527945426
+Zero point energy                ...      0.02333101 Eh      14.64 kcal/mol
+Expectation value of <S**2>     :     2.006948
+```
+
+`FINAL SINGLE POINT ENERGY` is printed for every step of the optimization. Use the last one. The four calculations give:
+
+| | State | Structure | Energy (Eh) | Zero-point energy (Eh) |
+| :--- | :--- | :--- | ---: | ---: |
+| (1) | S₀ | S₀ minimum | −114.419646 | 0.026693 |
+| (2) | T₁ | T₁ minimum | −114.314528 | 0.023331 |
+| (3) | T₁ | S₀ minimum | −114.299213 | |
+| (4) | S₀ | T₁ minimum | −114.384283 | |
+
+Take the differences and convert them with 1 Eh = 27.2114 eV.
+
+| Energy | Formula | Difference (Eh) | Value (eV) |
+| :--- | :--- | ---: | ---: |
+| Vertical excitation | (3) − (1) | 0.120434 | 3.28 |
+| Adiabatic | (2) − (1) | 0.105118 | 2.86 |
+| 0-0 | (2) − (1) + difference in zero-point energy | 0.101756 | 2.77 |
+| Vertical emission | (2) − (4) | 0.069755 | 1.90 |
+
+In a TDA calculation, the first line in the list of triplets is the vertical excitation energy of T₁. Here it is 3.33 eV, close to 3.28 eV from ΔSCF.
+
+```text
+TD-DFT/TDA EXCITED STATES (TRIPLETS)
+STATE  6:  E=   0.122441 au      3.332 eV    26872.7 cm**-1 <S**2> =   2.000000 Mult 3
+```
+
+Before using the values, check that
+
+- the output ends with `ORCA TERMINATED NORMALLY`
+- the output of an optimization contains `THE OPTIMIZATION HAS CONVERGED`
+- no frequency is negative (imaginary)
+- `<S**2>` of T₁ is close to 2
+- the functional, basis set and dispersion correction are the same in all four calculations
+
+In the TDA output, `FINAL SINGLE POINT ENERGY` includes an excitation energy, so it is not the energy of the ground state.
+
+</details>
+
 ### Triplet instability
 
 If the ground state is close to breaking its symmetry ([Static correlation and broken symmetry](DFT_DETAILS.md#6-static-correlation-and-broken-symmetry)), the full equations give triplet energies that are too low, and finally imaginary ones [9].
