@@ -32,12 +32,12 @@
 
 | 目的 | 標準 | 軽い方法 | 精度を上げる |
 | :--- | :--- | :--- | :--- |
-| 構造、振動数 | r²SCAN-3c [2] | GFN2-xTB [3] | PBE0-D4/def2-TZVP |
-| [配座](MOLECULE_JP.md#2-配座) | CREST [4] で探し、r²SCAN-3c で最適化して並べ直す | CREST と GFN2-xTB だけ | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c |
+| 構造、振動数 | r²SCAN-3c [2] | B97-3c [3]、GFN2-xTB [4] | PBE0-D4/def2-TZVP |
+| [配座](MOLECULE_JP.md#2-配座) | CREST [5] で探し、r²SCAN-3c で最適化して並べ直す | CREST と GFN2-xTB だけ | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c |
 | 反応エネルギー | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c | r²SCAN-3c | *ω*B97M-V/def2-QZVPP、DLPNO-CCSD(T)/CBS |
 | [反応障壁](REACTION_DETAILS_JP.md) | *ω*B97X-D4/def2-TZVPP//PBEh-3c | PBEh-3c（遷移状態の候補を作るまで） | *ω*B97M-V/def2-QZVPP、DLPNO-CCSD(T)/CBS |
 | [分子間の相互作用エネルギー](INTERMOLECULAR_JP.md#3-相互作用エネルギーと会合エネルギー) | r²SCAN-3c | GFN2-xTB | *ω*B97M-V/def2-QZVPP、DLPNO-CCSD(T)/CBS |
-| 溶液中の自由エネルギー | 上のエネルギーに、振動の補正（quasi-RRHO）と SMD [5] を加える | r²SCAN-3c と SMD | 溶媒分子を数個加える、AIMD |
+| 溶液中の自由エネルギー | 上のエネルギーに、振動の補正（quasi-RRHO）と SMD [6] を加える | r²SCAN-3c と SMD | 溶媒分子を数個加える、AIMD |
 | p*K*<sub>a</sub>、酸化還元電位 | 溶液中の自由エネルギー。似た化合物の実測値を基準にする | | 溶媒分子を数個加える |
 | 結合の切断、ジラジカル | [CASSCF と NEVPT2](WAVEFUNCTION_JP.md#7-多参照法) | 非制限の DFT で目安をつける | 活性空間を広げる |
 
@@ -72,7 +72,7 @@
 | 反応エネルギー（閉殻） | PBE0-D4/def2-QZVPP | r²SCAN-D4 と比べる |
 | スピン状態の順序 | HF 交換の割合が違う汎関数を 2 つ以上使う | DLPNO-CCSD(T)、CASSCF と NEVPT2 |
 
-閉殻の金属錯体の反応 41 個では、平均絶対誤差は PBE0-D4 が 2.3 kcal/mol、r²SCAN-D4 が 3.3 kcal/mol です [6]。遷移金属に適した HF 交換の割合は、有機分子の半分ほどです [1]。M06-2X のように割合が大きい汎関数は使いません。長距離補正の汎関数も、慎重に使います。
+閉殻の金属錯体の反応 41 個では、平均絶対誤差は PBE0-D4 が 2.3 kcal/mol、r²SCAN-D4 が 3.3 kcal/mol です [7]。遷移金属に適した HF 交換の割合は、有機分子の半分ほどです [1]。M06-2X のように割合が大きい汎関数は使いません。長距離補正の汎関数も、慎重に使います。
 
 スピン多重度は、可能なものをすべて計算し、⟨*S*²⟩ が期待値から外れていないか確かめます。第 5 周期以降の元素には、def2 系の基底関数と有効内殻ポテンシャルを使います。
 
@@ -80,7 +80,7 @@
 
 | 目的 | 標準 | 精度を上げる | 注意する点 |
 | :--- | :--- | :--- | :--- |
-| 格子定数 | PBEsol [7] | ほかの汎関数、実測値と比べる | PBE は少し大きく出ることが多い |
+| 格子定数 | PBEsol [8] | ほかの汎関数、実測値と比べる | PBE は少し大きく出ることが多い |
 | 層状物質、分子結晶 | PBE-D3(BJ) | vdW-DF、多体の分散力 | 分散力がないと層が離れる |
 | [バンド構造](INPUT_PERIODIC_JP.md#6-バンド構造) | PBE | HSE06、*GW* | 形は PBE でもわかる。ギャップは小さく出る |
 | バンドギャップ | HSE06、mBJ | *GW* | 重い元素では、スピン軌道相互作用を入れる |
@@ -88,15 +88,15 @@
 | [表面、吸着](PERIODIC_SYSTEMS_JP.md#7-表面) | PBE-D3(BJ) のスラブモデル | ほかの汎関数と比べる | 層の数、真空、双極子補正 |
 | [フォノン](PERIODIC_DETAILS_JP.md#7-フォノン) | PBEsol または PBE、線形応答 | | 力をよく収束させてから計算する |
 
-472 種類の固体のバンドギャップでは、平均絶対誤差は PBE が 1.1 eV、mBJ と HSE06 が 0.5 eV です [8]。mBJ はポテンシャルだけの近似なので、エネルギーや構造の最適化には使えません。
+472 種類の固体のバンドギャップでは、平均絶対誤差は PBE が 1.1 eV、mBJ と HSE06 が 0.5 eV です [9]。mBJ はポテンシャルだけの近似なので、エネルギーや構造の最適化には使えません。
 
-擬ポテンシャルは、推奨のカットオフが付いた SSSP [9] などから選びます。カットオフと *k* 点は、求めたい量そのものが変わらなくなるまで増やします。
+擬ポテンシャルは、推奨のカットオフが付いた SSSP [10] などから選びます。カットオフと *k* 点は、求めたい量そのものが変わらなくなるまで増やします。
 
 ## 6. 分子動力学
 
 | 対象 | 標準 | 注意する点 |
 | :--- | :--- | :--- |
-| [タンパク質](BIOMOLECULES_JP.md)と水 | ff19SB と OPC [10] | ff14SB には TIP3P を使う |
+| [タンパク質](BIOMOLECULES_JP.md)と水 | ff19SB と OPC [11] | ff14SB には TIP3P を使う |
 | 有機分子、薬の分子 | GAFF2 または OpenFF | 電荷は、力場が指定する方法で決める |
 | 核酸、脂質 | AMBER の OL15（DNA）、OL3（RNA）、Lipid21 | 組み合わせは [AMBER の推奨](https://ambermd.org/AmberModels.php)に従う |
 | 液体の水 | TIP4P/2005 | TIP3P は拡散が速すぎる |
@@ -143,11 +143,12 @@
 
 1. M. Bursch, J.-M. Mewes, A. Hansen, S. Grimme, *Angew. Chem. Int. Ed.* **2022**, *61*, e202205735. [doi:10.1002/anie.202205735](https://doi.org/10.1002/anie.202205735)
 2. S. Grimme, A. Hansen, S. Ehlert, J.-M. Mewes, *J. Chem. Phys.* **2021**, *154*, 064103. [doi:10.1063/5.0040021](https://doi.org/10.1063/5.0040021)
-3. C. Bannwarth, S. Ehlert, S. Grimme, *J. Chem. Theory Comput.* **2019**, *15*, 1652–1671. [doi:10.1021/acs.jctc.8b01176](https://doi.org/10.1021/acs.jctc.8b01176)
-4. P. Pracht, F. Bohle, S. Grimme, *Phys. Chem. Chem. Phys.* **2020**, *22*, 7169–7192. [doi:10.1039/C9CP06869D](https://doi.org/10.1039/C9CP06869D)
-5. A. V. Marenich, C. J. Cramer, D. G. Truhlar, *J. Phys. Chem. B* **2009**, *113*, 6378–6396. [doi:10.1021/jp810292n](https://doi.org/10.1021/jp810292n)
-6. S. Ehlert, U. Huniar, J. Ning, J. W. Furness, J. Sun, A. D. Kaplan, J. P. Perdew, J. G. Brandenburg, *J. Chem. Phys.* **2021**, *154*, 061101. [doi:10.1063/5.0041008](https://doi.org/10.1063/5.0041008)
-7. J. P. Perdew, A. Ruzsinszky, G. I. Csonka, O. A. Vydrov, G. E. Scuseria, L. A. Constantin, X. Zhou, K. Burke, *Phys. Rev. Lett.* **2008**, *100*, 136406. [doi:10.1103/PhysRevLett.100.136406](https://doi.org/10.1103/PhysRevLett.100.136406)
-8. P. Borlido, T. Aull, A. W. Huran, F. Tran, M. A. L. Marques, S. Botti, *J. Chem. Theory Comput.* **2019**, *15*, 5069–5079. [doi:10.1021/acs.jctc.9b00322](https://doi.org/10.1021/acs.jctc.9b00322)
-9. G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, *npj Comput. Mater.* **2018**, *4*, 72. [doi:10.1038/s41524-018-0127-2](https://doi.org/10.1038/s41524-018-0127-2)
-10. C. Tian, K. Kasavajhala, K. A. A. Belfon, L. Raguette, H. Huang, A. N. Migues, J. Bickel, Y. Wang, J. Pincay, Q. Wu, C. Simmerling, *J. Chem. Theory Comput.* **2020**, *16*, 528–552. [doi:10.1021/acs.jctc.9b00591](https://doi.org/10.1021/acs.jctc.9b00591)
+3. J. G. Brandenburg, C. Bannwarth, A. Hansen, S. Grimme, *J. Chem. Phys.* **2018**, *148*, 064104. [doi:10.1063/1.5012601](https://doi.org/10.1063/1.5012601)
+4. C. Bannwarth, S. Ehlert, S. Grimme, *J. Chem. Theory Comput.* **2019**, *15*, 1652–1671. [doi:10.1021/acs.jctc.8b01176](https://doi.org/10.1021/acs.jctc.8b01176)
+5. P. Pracht, F. Bohle, S. Grimme, *Phys. Chem. Chem. Phys.* **2020**, *22*, 7169–7192. [doi:10.1039/C9CP06869D](https://doi.org/10.1039/C9CP06869D)
+6. A. V. Marenich, C. J. Cramer, D. G. Truhlar, *J. Phys. Chem. B* **2009**, *113*, 6378–6396. [doi:10.1021/jp810292n](https://doi.org/10.1021/jp810292n)
+7. S. Ehlert, U. Huniar, J. Ning, J. W. Furness, J. Sun, A. D. Kaplan, J. P. Perdew, J. G. Brandenburg, *J. Chem. Phys.* **2021**, *154*, 061101. [doi:10.1063/5.0041008](https://doi.org/10.1063/5.0041008)
+8. J. P. Perdew, A. Ruzsinszky, G. I. Csonka, O. A. Vydrov, G. E. Scuseria, L. A. Constantin, X. Zhou, K. Burke, *Phys. Rev. Lett.* **2008**, *100*, 136406. [doi:10.1103/PhysRevLett.100.136406](https://doi.org/10.1103/PhysRevLett.100.136406)
+9. P. Borlido, T. Aull, A. W. Huran, F. Tran, M. A. L. Marques, S. Botti, *J. Chem. Theory Comput.* **2019**, *15*, 5069–5079. [doi:10.1021/acs.jctc.9b00322](https://doi.org/10.1021/acs.jctc.9b00322)
+10. G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, *npj Comput. Mater.* **2018**, *4*, 72. [doi:10.1038/s41524-018-0127-2](https://doi.org/10.1038/s41524-018-0127-2)
+11. C. Tian, K. Kasavajhala, K. A. A. Belfon, L. Raguette, H. Huang, A. N. Migues, J. Bickel, Y. Wang, J. Pincay, Q. Wu, C. Simmerling, *J. Chem. Theory Comput.* **2020**, *16*, 528–552. [doi:10.1021/acs.jctc.9b00591](https://doi.org/10.1021/acs.jctc.9b00591)
