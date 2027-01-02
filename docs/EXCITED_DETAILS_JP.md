@@ -240,14 +240,14 @@ T₁ は、三重項の中で最も低い状態なので、普通の SCF でも�
 断熱エネルギーと 0-0 エネルギーには、S₀ と T₁ の最適化と振動数計算をします。`0 3` の 3 が多重度です。
 
 ```text
-! PBE0 D3BJ def2-TZVP TightSCF Opt Freq
+! PBE0 D4 def2-TZVP TightSCF Opt Freq
 * xyzfile 0 3 start.xyz
 ```
 
 S₀ の計算では `0 1` にします。垂直発光のエネルギーには、T₁ の構造で S₀ の 1 点計算をします。
 
 ```text
-! PBE0 D3BJ def2-TZVP TightSCF
+! PBE0 D4 def2-TZVP TightSCF
 * xyzfile 0 1 t1_opt.xyz
 ```
 

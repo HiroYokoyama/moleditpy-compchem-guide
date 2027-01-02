@@ -240,14 +240,14 @@ T₁ is the lowest of the triplets, so an ordinary SCF calculation can also find
 The adiabatic and 0-0 energies need an optimization and a frequency calculation of both S₀ and T₁. The 3 in `0 3` is the multiplicity.
 
 ```text
-! PBE0 D3BJ def2-TZVP TightSCF Opt Freq
+! PBE0 D4 def2-TZVP TightSCF Opt Freq
 * xyzfile 0 3 start.xyz
 ```
 
 For S₀, use `0 1`. The vertical emission energy needs a single point of S₀ at the structure of T₁.
 
 ```text
-! PBE0 D3BJ def2-TZVP TightSCF
+! PBE0 D4 def2-TZVP TightSCF
 * xyzfile 0 1 t1_opt.xyz
 ```
 
