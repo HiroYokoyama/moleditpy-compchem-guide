@@ -18,9 +18,10 @@ The scope is the chemistry of molecules, aggregates and crystals. Mesoscale and 
 | `docs/INPUT_*.md` | How to write inputs. Theory pages do not explain programs |
 | `docs/INDEX_TERMS*.md` | Index of terms, in alphabetical (Japanese: a-i-u-e-o) order |
 | `_includes/chapters.html` | List of chapters at the bottom of every page |
-| `img/` | Figures, all made by the scripts in `tools/` |
+| `img/` | Figures |
 | `tools/figures.py` | Plots and diagrams (matplotlib, RDKit) |
 | `tools/draw_structures.py`, `tools/draw_movies.py` | Molecules, drawn in the running MoleditPy (needs a display) |
+| `assets/css/guide.css` | Styles of this site. `plugin-docs.css` is a copy from `moleditpy-common-tools`: do not edit it here |
 | `examples/` | Inputs and outputs behind the numbers, one row per folder in `examples/README.md` |
 
 `_config.yml` excludes `tools`, `examples` and files for maintainers from the site. Any other Markdown file becomes a page.
@@ -45,6 +46,13 @@ The scope is the chemistry of molecules, aggregates and crystals. Mesoscale and 
 - Levels of theory are written as method/basis set: `PBE/def2-QZVPP`, not "PBE and def2-QZVPP"
 - Do not use `|` in running text: kramdown can read it as a table
 - Number figures and references by first appearance on the page. Inserting one means renumbering the rest in both languages
+
+## Figures
+
+- Make figures of molecules, crystals, orbitals, surfaces and trajectories with MoleditPy. If a plugin can draw or build it, use the plugin first: ORCA Result Analyzer for orbitals and vibrations, CIF Viewer for crystals, Slab Builder for surfaces, Large System Viewer for proteins, the analyzers for QTAIM, NCI, IGMH, ESP, ELF and Fukui functions
+- Use matplotlib only for plots and diagrams, and RDKit only for 2D structural formulas
+- Name the plugin once in the caption, with a link to its page in the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/)
+- Plots, diagrams and most structures come from scripts in `tools/`; add new ones there so that they can be drawn again. Others are pictures taken in the running MoleditPy, with a real result loaded
 
 ## Numbers and sources
 
