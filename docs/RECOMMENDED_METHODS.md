@@ -35,7 +35,7 @@ The table assumes closed-shell organic molecules described well by one electron 
 | Structure, frequencies | r²SCAN-3c [2] | B97-3c [3], GFN2-xTB [4] | PBE0-D4/def2-TZVP |
 | [Conformers](MOLECULE.md#2-conformers) | Search with CREST [5], then optimize and rank with r²SCAN-3c | CREST with GFN2-xTB only | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c |
 | Reaction energy | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c | r²SCAN-3c | *ω*B97M-V/def2-QZVPP, DLPNO-CCSD(T)/CBS |
-| [Reaction barrier](REACTION_DETAILS.md) | *ω*B97X-D4/def2-TZVPP//PBEh-3c | PBEh-3c (only to find candidate transition states) | *ω*B97M-V/def2-QZVPP, DLPNO-CCSD(T)/CBS |
+| [Reaction barrier](REACTION_DETAILS.md) | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c (or //PBEh-3c) | PBEh-3c (only to find candidate transition states) | *ω*B97M-V/def2-QZVPP, DLPNO-CCSD(T)/CBS |
 | [Interaction energy between molecules](INTERMOLECULAR.md#3-interaction-energies-and-binding-energies) | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c | r²SCAN-3c | *ω*B97M-V/def2-QZVPP, DLPNO-CCSD(T)/CBS |
 | Free energy in solution | Energy as above, plus vibrational corrections (quasi-RRHO) and SMD [6] | r²SCAN-3c and SMD | Add a few solvent molecules, AIMD |
 | p*K*<sub>a</sub>, redox potential | Free energies in solution, relative to a measured value of a similar compound | | Add a few solvent molecules |
@@ -51,16 +51,16 @@ The table assumes closed-shell organic molecules described well by one electron 
 
 | Purpose | Standard | More accurate | Watch out for |
 | :--- | :--- | :--- | :--- |
-| [Infrared, Raman](SPECTRA_DETAILS.md#2-infrared-spectra) | r²SCAN-3c, B97-3c, B3LYP-D3(BJ)/def2-TZVP | VPT2 (small molecules) | Multiply by a scaling factor |
-| [¹H and ¹³C NMR](SPECTRA_DETAILS.md#4-nmr-chemical-shifts) | PBE0/pcSseg-2, CPCM | Average over conformers | Correct with a straight line. Carbons bonded to halogens are far off |
+| [Infrared, Raman](SPECTRA_DETAILS.md#2-infrared-spectra) | r²SCAN-3c, B97-3c, B3LYP-D3(BJ)/def2-TZVP | VPT2 (small molecules) | Multiply by a scaling factor. Add diffuse functions for Raman intensities |
+| [¹H and ¹³C NMR](SPECTRA_DETAILS.md#4-nmr-chemical-shifts) | PBE0/pcSseg-2, CPCM | Average over conformers | Correct with a straight line. Carbons bonded to Cl, Br or I are far off |
 | [Spin–spin coupling](SPECTRA_DETAILS.md#5-spinspin-coupling) | PBE0/pcJ-2 | Average over conformers | |
-| [EPR](SPECTRA_DETAILS.md#6-epr) | B3LYP/EPR-III | Average over vibrations | def2-SVP gives ¹³C values far from the others |
+| [EPR](SPECTRA_DETAILS.md#6-epr) | B3LYP/EPR-III (H, B–F); pcH-2 or decontracted def2-TZVP for heavier elements | Average over vibrations | def2-SVP gives ¹³C values far from the others |
 | [XPS](SPECTRA_DETAILS.md#8-xps) | ΔSCF with PBE0/def2-TZVP (decontracted) | Include relativistic effects | Compare differences within one sample |
 | [Absorption wavelength](EXCITED_DETAILS.md#11-differences-between-methods) | TD-DFT with *ω*B97X-D3 or CAM-B3LYP/def2-TZVP, CPCM | ADC(2), EOM-CCSD | Choose the functional with measured values of similar dyes |
 | [Charge-transfer excitation](EXCITED_DETAILS.md#4-valence-rydberg-and-charge-transfer-states) | TD-DFT with *ω*B97X-D3 or CAM-B3LYP | ADC(2), EOM-CCSD | GGA values are much too low |
 | Crossings, two-electron excitations | CASSCF and NEVPT2 | Larger active space | TD-DFT cannot describe them |
 
-For Rydberg states and anions use def2-TZVPD or aug-cc-pVTZ.
+Add diffuse functions (such as ma-def2-TZVP or def2-TZVPD) for small to medium molecules, oscillator strengths and charge-transfer states (def2-TZVP is practical for the visible absorption of large dyes). For Rydberg states and anions use def2-TZVPD or aug-cc-pVTZ. In Gaussian 16, where *ω*B97X-D3 is not available, use *ω*B97X-D (`wB97XD`) or CAM-B3LYP.
 
 ## 4. Metal complexes
 
@@ -69,7 +69,7 @@ Calculated examples of spin states and redox potentials are in [Calculations on 
 | Purpose | Standard | Check |
 | :--- | :--- | :--- |
 | Structure | r²SCAN-3c | Compare with PBE0-D4/def2-TZVP |
-| Reaction energy (closed shell) | PBE0-D4/def2-QZVPP | Compare with r²SCAN-D4 |
+| Reaction energy (closed shell) | PBE0-D4/def2-TZVPP | Compare with r²SCAN-D4; use def2-QZVPP for tight checks |
 | Order of spin states | Two or more functionals with different fractions of HF exchange | DLPNO-CCSD(T), CASSCF and NEVPT2 |
 
 For 41 reactions of closed-shell metal complexes, the mean absolute error is 2.3 kcal/mol with PBE0-D4 and 3.3 kcal/mol with r²SCAN-D4 [7]. The fraction of HF exchange that suits transition metals is about half of that for organic molecules [1]. Do not use functionals with a large fraction, such as M06-2X, and use range-separated functionals with care.
@@ -85,7 +85,7 @@ Calculate every possible spin multiplicity, and check that ⟨*S*²⟩ does not 
 | [Band structure](INPUT_PERIODIC.md#6-band-structure) | PBE | HSE06, *GW* | The shape is right even with PBE, but the gap is too small |
 | Band gap | HSE06, mBJ | *GW* | Include spin–orbit coupling for heavy elements |
 | Transition-metal oxides, magnetism | PBE+*U*, spin-polarized | HSE06 | Try several magnetic orders. State the source of *U* |
-| [Surfaces, adsorption](PERIODIC_SYSTEMS.md#7-surfaces) | Slab model with PBE-D3(BJ) | Compare with other functionals | Number of layers, vacuum, dipole correction |
+| [Surfaces, adsorption](PERIODIC_SYSTEMS.md#7-surfaces) | Slab model with PBE-D3(BJ) | Compare with RPBE-D3(BJ), BEEF-vdW or other functionals | Number of layers, vacuum, dipole correction; PBE-D3(BJ) tends to overbind chemisorption on metals |
 | [Phonons](PERIODIC_DETAILS.md#7-phonons) | PBEsol or PBE, linear response | | Converge the forces tightly first |
 
 For the band gaps of 472 solids, the mean absolute error is 1.1 eV with PBE and 0.5 eV with mBJ and HSE06 [9]. mBJ approximates only the potential, so it cannot be used for energies or optimizations.
@@ -98,10 +98,10 @@ Choose pseudopotentials from a library with recommended cutoffs, such as SSSP [1
 | :--- | :--- | :--- |
 | [Protein](BIOMOLECULES.md) in water | ff19SB with OPC [11] | Use TIP3P with ff14SB |
 | Organic molecules, drugs | GAFF2 or OpenFF | Determine the charges as the force field prescribes |
-| Nucleic acids, lipids | OL15 (DNA), OL3 (RNA) and Lipid21 of AMBER | Follow the [recommendations of AMBER](https://ambermd.org/AmberModels.php) for combinations |
+| Nucleic acids, lipids | OL21 or OL15 (DNA), OL3 (RNA) and Lipid21 of AMBER | Follow the [recommendations of AMBER](https://ambermd.org/AmberModels.php) for combinations |
 | Liquid water | TIP4P/2005 | Diffusion is too fast with TIP3P |
 | [Binding free energy](MOLECULAR_DYNAMICS.md#7-free-energies-and-rare-events) | Alchemical free-energy calculation (FEP) with MBAR | Run at least 3 independent simulations and look at the spread |
-| Reactions, charge transfer | [AIMD](AIMD.md) (GGA with D3) | Limited to tens of ps. GGA underestimates barriers |
+| Reactions, charge transfer | [AIMD](AIMD.md) (GGA with D3) | Limited to tens of ps; combine with enhanced sampling for barriers. GGA underestimates barriers |
 | Enzyme reactions | [QM/MM](QMMM.md) | Enlarge the QM region and check that the result holds |
 | Long simulations close to DFT accuracy | [Machine-learning potentials](ML_POTENTIALS.md) | Compare with DFT values of your own system first |
 
@@ -133,9 +133,9 @@ Examples of the keywords on the first line. The solvent is water (chloroform for
 | Accurate energy | `! DLPNO-CCSD(T) Extrapolate(3/4,cc) AutoAux TightPNO TightSCF` |
 | Absorption wavelength | `! wB97X-D3 def2-TZVP TightSCF CPCM(water)` |
 | NMR shifts | `! PBE0 pcSseg-2 AutoAux TightSCF NMR CPCM(chloroform)` |
-| Reactions of metal complexes | `! PBE0 D4 def2-QZVPP TightSCF` |
+| Reactions of metal complexes | `! PBE0 D4 def2-TZVPP TightSCF` |
 
-`Extrapolate(3/4,cc)` extrapolates to the basis set limit from cc-pVTZ and cc-pVQZ. For TD-DFT also write `%tddft nroots 10 tda false end`.
+`Extrapolate(3/4,cc)` extrapolates to the basis set limit from cc-pVTZ and cc-pVQZ. For `OptTS`, also add `%geom Calc_Hess true end` to compute the initial Hessian; for TD-DFT, add `%tddft nroots 10 tda false end`.
 
 Complete inputs and how to read the results are in [Using ORCA, Gaussian and xTB](INPUT_MOLECULE.md). For crystals see [Using Quantum ESPRESSO and VASP](INPUT_PERIODIC.md), and for molecular dynamics [Using GROMACS, LAMMPS and OpenMM](INPUT_MD.md).
 

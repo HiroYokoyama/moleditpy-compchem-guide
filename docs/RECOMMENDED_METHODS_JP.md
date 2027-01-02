@@ -35,7 +35,7 @@
 | 構造、振動数 | r²SCAN-3c [2] | B97-3c [3]、GFN2-xTB [4] | PBE0-D4/def2-TZVP |
 | [配座](MOLECULE_JP.md#2-配座) | CREST [5] で探し、r²SCAN-3c で最適化して並べ直す | CREST と GFN2-xTB だけ | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c |
 | 反応エネルギー | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c | r²SCAN-3c | *ω*B97M-V/def2-QZVPP、DLPNO-CCSD(T)/CBS |
-| [反応障壁](REACTION_DETAILS_JP.md) | *ω*B97X-D4/def2-TZVPP//PBEh-3c | PBEh-3c（遷移状態の候補を作るまで） | *ω*B97M-V/def2-QZVPP、DLPNO-CCSD(T)/CBS |
+| [反応障壁](REACTION_DETAILS_JP.md) | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c（または //PBEh-3c） | PBEh-3c（遷移状態の候補を作るまで） | *ω*B97M-V/def2-QZVPP、DLPNO-CCSD(T)/CBS |
 | [分子間の相互作用エネルギー](INTERMOLECULAR_JP.md#3-相互作用エネルギーと会合エネルギー) | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c | r²SCAN-3c | *ω*B97M-V/def2-QZVPP、DLPNO-CCSD(T)/CBS |
 | 溶液中の自由エネルギー | 上のエネルギーに、振動の補正（quasi-RRHO）と SMD [6] を加える | r²SCAN-3c と SMD | 溶媒分子を数個加える、AIMD |
 | p*K*<sub>a</sub>、酸化還元電位 | 溶液中の自由エネルギー。似た化合物の実測値を基準にする | | 溶媒分子を数個加える |
@@ -51,16 +51,16 @@
 
 | 目的 | 標準 | 精度を上げる | 注意する点 |
 | :--- | :--- | :--- | :--- |
-| [赤外、ラマン](SPECTRA_DETAILS_JP.md#2-赤外スペクトル) | r²SCAN-3c、B97-3c、B3LYP-D3(BJ)/def2-TZVP | VPT2（小さい分子） | スケーリング係数を掛ける |
-| [¹H、¹³C NMR](SPECTRA_DETAILS_JP.md#4-nmr-の化学シフト) | PBE0/pcSseg-2、CPCM | 配座の平均 | 直線で補正する。ハロゲンの付いた炭素は大きくずれる |
+| [赤外、ラマン](SPECTRA_DETAILS_JP.md#2-赤外スペクトル) | r²SCAN-3c、B97-3c、B3LYP-D3(BJ)/def2-TZVP | VPT2（小さい分子） | スケーリング係数を掛ける。ラマン強度には diffuse 関数を加える |
+| [¹H、¹³C NMR](SPECTRA_DETAILS_JP.md#4-nmr-の化学シフト) | PBE0/pcSseg-2、CPCM | 配座の平均 | 直線で補正する。塩素、臭素、ヨウ素の付いた炭素は大きくずれる |
 | [スピン結合](SPECTRA_DETAILS_JP.md#5-スピン結合) | PBE0/pcJ-2 | 配座の平均 | |
-| [EPR](SPECTRA_DETAILS_JP.md#6-epr) | B3LYP/EPR-III | 振動の平均 | def2-SVP では ¹³C の値が大きく外れる |
+| [EPR](SPECTRA_DETAILS_JP.md#6-epr) | B3LYP/EPR-III（H、B〜F）。それ以外の元素には pcH-2 や短縮を外した def2-TZVP | 振動の平均 | def2-SVP では ¹³C の値が大きく外れる |
 | [XPS](SPECTRA_DETAILS_JP.md#8-xps) | ΔSCF の PBE0/def2-TZVP（短縮を外す） | 相対論効果を含める | 同じ試料の中での差を比べる |
 | [吸収波長](EXCITED_DETAILS_JP.md#11-方法による違い) | *ω*B97X-D3 か CAM-B3LYP の TD-DFT/def2-TZVP、CPCM | ADC(2)、EOM-CCSD | 似た色素の実測値で、汎関数を選ぶ |
 | [電荷移動励起](EXCITED_DETAILS_JP.md#4-原子価状態リュードベリ状態電荷移動状態) | *ω*B97X-D3 か CAM-B3LYP の TD-DFT | ADC(2)、EOM-CCSD | GGA では低く出すぎる |
 | 状態の交差、2 電子励起 | CASSCF と NEVPT2 | 活性空間を広げる | TD-DFT では扱えない |
 
-リュードベリ状態や陰イオンでは、def2-TZVPD や aug-cc-pVTZ を使います。
+中小分子、振動子強度、電荷移動状態では、ma-def2-TZVP や def2-TZVPD のように diffuse 関数を加えます（大きい色素の可視吸収では def2-TZVP でも実用的です）。リュードベリ状態や陰イオンでは、def2-TZVPD や aug-cc-pVTZ を使います。Gaussian 16 で *ω*B97X-D3 が使えないときは、*ω*B97X-D（`wB97XD`）か CAM-B3LYP を使います。
 
 ## 4. 金属錯体
 
@@ -69,7 +69,7 @@
 | 目的 | 標準 | 確かめ方 |
 | :--- | :--- | :--- |
 | 構造 | r²SCAN-3c | PBE0-D4/def2-TZVP と比べる |
-| 反応エネルギー（閉殻） | PBE0-D4/def2-QZVPP | r²SCAN-D4 と比べる |
+| 反応エネルギー（閉殻） | PBE0-D4/def2-TZVPP | r²SCAN-D4 と比べる。精度を詰めるときは def2-QZVPP |
 | スピン状態の順序 | HF 交換の割合が違う汎関数を 2 つ以上使う | DLPNO-CCSD(T)、CASSCF と NEVPT2 |
 
 閉殻の金属錯体の反応 41 個では、平均絶対誤差は PBE0-D4 が 2.3 kcal/mol、r²SCAN-D4 が 3.3 kcal/mol です [7]。遷移金属に適した HF 交換の割合は、有機分子の半分ほどです [1]。M06-2X のように割合が大きい汎関数は使いません。長距離補正の汎関数も、慎重に使います。
@@ -85,7 +85,7 @@
 | [バンド構造](INPUT_PERIODIC_JP.md#6-バンド構造) | PBE | HSE06、*GW* | 形は PBE でもわかる。ギャップは小さく出る |
 | バンドギャップ | HSE06、mBJ | *GW* | 重い元素では、スピン軌道相互作用を入れる |
 | 遷移金属酸化物、磁性 | PBE+*U*、スピン分極 | HSE06 | 磁気秩序をいくつか試す。*U* の出典を示す |
-| [表面、吸着](PERIODIC_SYSTEMS_JP.md#7-表面) | PBE-D3(BJ) のスラブモデル | ほかの汎関数と比べる | 層の数、真空、双極子補正 |
+| [表面、吸着](PERIODIC_SYSTEMS_JP.md#7-表面) | PBE-D3(BJ) のスラブモデル | RPBE-D3(BJ)、BEEF-vdW などほかの汎関数と比べる | 層の数、真空、双極子補正。金属表面の化学吸着では過結合になりやすい |
 | [フォノン](PERIODIC_DETAILS_JP.md#7-フォノン) | PBEsol または PBE、線形応答 | | 力をよく収束させてから計算する |
 
 472 種類の固体のバンドギャップでは、平均絶対誤差は PBE が 1.1 eV、mBJ と HSE06 が 0.5 eV です [9]。mBJ はポテンシャルだけの近似なので、エネルギーや構造の最適化には使えません。
@@ -98,10 +98,10 @@
 | :--- | :--- | :--- |
 | [タンパク質](BIOMOLECULES_JP.md)と水 | ff19SB と OPC [11] | ff14SB には TIP3P を使う |
 | 有機分子、薬の分子 | GAFF2 または OpenFF | 電荷は、力場が指定する方法で決める |
-| 核酸、脂質 | AMBER の OL15（DNA）、OL3（RNA）、Lipid21 | 組み合わせは [AMBER の推奨](https://ambermd.org/AmberModels.php)に従う |
+| 核酸、脂質 | AMBER の OL21 または OL15（DNA）、OL3（RNA）、Lipid21 | 組み合わせは [AMBER の推奨](https://ambermd.org/AmberModels.php)に従う |
 | 液体の水 | TIP4P/2005 | TIP3P は拡散が速すぎる |
 | [結合の自由エネルギー](MOLECULAR_DYNAMICS_JP.md#7-自由エネルギーとまれな現象) | アルケミカル自由エネルギー計算（FEP）と MBAR | 独立な計算を 3 回以上行い、ばらつきを見る |
-| 反応、電荷の移動 | [AIMD](AIMD_JP.md)（GGA と D3） | 時間は数十 ps まで。GGA は障壁を低く見積もる |
+| 反応、電荷の移動 | [AIMD](AIMD_JP.md)（GGA と D3） | 時間は数十 ps まで。障壁のある反応では拡張サンプリングと併用する。GGA は障壁を低く見積もる |
 | 酵素の反応 | [QM/MM](QMMM_JP.md) | QM 領域を広げて、結果が変わらないか確かめる |
 | DFT に近い精度で長い時間 | [機械学習ポテンシャル](ML_POTENTIALS_JP.md) | 対象の系の DFT の値と比べてから使う |
 
@@ -133,9 +133,9 @@
 | 高精度のエネルギー | `! DLPNO-CCSD(T) Extrapolate(3/4,cc) AutoAux TightPNO TightSCF` |
 | 吸収波長 | `! wB97X-D3 def2-TZVP TightSCF CPCM(water)` |
 | NMR のシフト | `! PBE0 pcSseg-2 AutoAux TightSCF NMR CPCM(chloroform)` |
-| 金属錯体の反応 | `! PBE0 D4 def2-QZVPP TightSCF` |
+| 金属錯体の反応 | `! PBE0 D4 def2-TZVPP TightSCF` |
 
-`Extrapolate(3/4,cc)` は、cc-pVTZ と cc-pVQZ から基底関数極限へ外挿します。TD-DFT には `%tddft nroots 10 tda false end` も書きます。
+`Extrapolate(3/4,cc)` は、cc-pVTZ と cc-pVQZ から基底関数極限へ外挿します。`OptTS` には初期ヘシアンを計算する `%geom Calc_Hess true end` を、TD-DFT には `%tddft nroots 10 tda false end` も書きます。
 
 入力の全体と結果の見方は、[ORCA、Gaussian、xTB の使い方](INPUT_MOLECULE_JP.md)にあります。結晶は [Quantum ESPRESSO と VASP の使い方](INPUT_PERIODIC_JP.md)、分子動力学は [GROMACS、LAMMPS、OpenMM の使い方](INPUT_MD_JP.md)を見てください。
 
