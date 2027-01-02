@@ -249,7 +249,7 @@ $$
 \Delta G_{\mathrm{int}} = \int_{\Gamma}\sigma(\mathbf{s})\,V(\mathbf{s})\,d\mathbf{s}
 $$
 
-*V* is the potential of the molecule. Half of this energy is spent on polarizing the solvent. The charge depends on the density of the molecule and changes it in turn, so both are solved together in the SCF (self-consistent reaction field).
+*V* is the potential of the molecule. Half of this energy is spent on polarizing the solvent, so the electrostatic solvation free energy is Δ*G*<sub>elec</sub> = (1/2)Δ*G*<sub>int</sub>. The charge depends on the density of the molecule and changes it in turn, so both are solved together in the SCF (self-consistent reaction field).
 
 | Model | Surface charge | Other terms |
 | :--- | :--- | :--- |

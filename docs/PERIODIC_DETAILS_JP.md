@@ -176,7 +176,7 @@ $$
 
 ### 状態密度
 
-状態密度は、エネルギーごとの状態の数です。
+状態密度は、エネルギーごとの状態の数です（係数 2 はスピン縮退を仮定しています）。
 
 $$
 D(\varepsilon) = \sum_n \frac{\Omega}{(2\pi)^3}\int_{\mathrm{BZ}} 2\,\delta(\varepsilon-\varepsilon_{n\mathbf{k}})\,d\mathbf{k}
