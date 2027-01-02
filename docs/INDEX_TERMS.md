@@ -366,6 +366,7 @@ Terms and the sections that explain them.
 - Transition state: [Molecules](MOLECULE.md#4-stationary-points-and-reactions)
 - *T*₁ diagnostic: [Wavefunction methods](WAVEFUNCTION.md#is-it-safe-to-use-the-t-diagnostic)
 - Transition state theory: [Reactions in detail](REACTION_DETAILS.md#4-from-free-energy-to-the-rate)
+- Triplet energy: [Excited states in detail](EXCITED_DETAILS.md#calculating-triplet-energies)
 - Triplet instability: [Excited states in detail](EXCITED_DETAILS.md#triplet-instability)
 - Tunneling: [Reactions in detail](REACTION_DETAILS.md#5-tunneling-and-isotope-effects)
 

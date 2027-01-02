@@ -149,6 +149,60 @@ $$
 
 It is small when the orbitals hardly overlap, as for n→π\* and charge-transfer states. Molecules for thermally activated delayed fluorescence (TADF) are designed in this way.
 
+### Calculating triplet energies
+
+The energy of the lowest triplet (T₁) has the same distinctions as in [Section 1](#1-the-energies-of-absorption-and-emission). ***R***<sub>S</sub> is the optimized structure of the ground state (S₀), and ***R***<sub>T</sub> that of T₁.
+
+| Energy | Formula | Experiment to compare with |
+| :--- | :--- | :--- |
+| Vertical excitation | *E*<sub>T</sub>(***R***<sub>S</sub>) − *E*<sub>S</sub>(***R***<sub>S</sub>) | Maximum of the S₀ → T₁ absorption (very weak) |
+| Adiabatic | *E*<sub>T</sub>(***R***<sub>T</sub>) − *E*<sub>S</sub>(***R***<sub>S</sub>) | |
+| 0-0 | The adiabatic energy plus the difference of the zero-point energies | 0-0 line of the phosphorescence |
+| Vertical emission | *E*<sub>T</sub>(***R***<sub>T</sub>) − *E*<sub>S</sub>(***R***<sub>T</sub>) | Maximum of the phosphorescence band (approximate) |
+
+Calculated with one method, the values follow the order vertical excitation ≥ adiabatic ≥ vertical emission. A large difference means that the structure changes much in T₁. The "triplet energy" of a sensitizer is normally the 0-0 value. State which of them a calculated value is meant to be.
+
+T₁ is the lowest of the triplets, so an ordinary SCF calculation can also find it.
+
+| Method | Calculation | Suited to |
+| :--- | :--- | :--- |
+| ΔSCF | Difference between an unrestricted calculation with multiplicity 3 and one with multiplicity 1 | Optimization of T₁, adiabatic and 0-0 energies |
+| TD-DFT (TDA) | Excitations to triplets from the orbitals of S₀ | Vertical excitation energies, T₂ and higher states, the gap to S₁ |
+| ADC(2), EOM-CCSD | As above | Checking TD-DFT for small molecules |
+| CCSD(T) | Difference as in ΔSCF, at DFT structures | Accurate adiabatic energy of T₁ |
+
+- **Check which triplet it is**: the unrestricted calculation can converge to n→π\* or to π→π\*. Look at the spin density and take the lower one. It helps to find the order of the states with TDA first
+- **Look at ⟨*S*²⟩**: the correct value for a triplet is 2. If it is far off, the ΔSCF value is not reliable
+- **Use one method for the gap between S₁ and T₁**: S₁ from TD-DFT minus T₁ from ΔSCF contains the difference between the methods. For a gap of about 0.1 eV, as in TADF molecules, this changes the result
+- **Decide on the structures**: the vertical gap is the difference between the two states at the structure of S₀. The adiabatic gap is the difference with S₁ and T₁ each optimized
+
+<details markdown="1">
+<summary>Input (ORCA)</summary>
+
+The adiabatic and 0-0 energies need an optimization and a frequency calculation of both S₀ and T₁. The 3 in `0 3` is the multiplicity.
+
+```text
+! PBE0 D3BJ def2-TZVP TightSCF Opt Freq
+* xyzfile 0 3 start.xyz
+```
+
+For S₀, use `0 1`. The vertical emission energy needs a single point of S₀ at the structure of T₁.
+
+```text
+! PBE0 D3BJ def2-TZVP TightSCF
+* xyzfile 0 1 t1_opt.xyz
+```
+
+Vertical excitation energies with TDA. Singlets and triplets are both printed, so this also gives the gap between S₁ and T₁.
+
+```text
+! PBE0 def2-TZVP TightSCF
+%tddft nroots 5 triplets true tda true end
+* xyzfile 0 1 s0_opt.xyz
+```
+
+</details>
+
 ### Triplet instability
 
 If the ground state is close to breaking its symmetry ([Static correlation and broken symmetry](DFT_DETAILS.md#6-static-correlation-and-broken-symmetry)), the full equations give triplet energies that are too low, and finally imaginary ones [7].
