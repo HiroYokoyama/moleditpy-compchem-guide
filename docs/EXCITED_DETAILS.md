@@ -117,7 +117,7 @@ $$
 \begin{pmatrix}\mathbf{A} & \mathbf{B}\\ \mathbf{B} & \mathbf{A}\end{pmatrix}\begin{pmatrix}\mathbf{X}\\ \mathbf{Y}\end{pmatrix} = \omega\begin{pmatrix}\mathbf{1} & \mathbf{0}\\ \mathbf{0} & -\mathbf{1}\end{pmatrix}\begin{pmatrix}\mathbf{X}\\ \mathbf{Y}\end{pmatrix}
 $$
 
-***X*** contains excitations from occupied orbitals *i* to empty orbitals *a*, and ***Y*** the reverse, which are allowed because the ground state is correlated. For a functional without HF exchange,
+***X*** contains excitations from occupied orbitals *i* to empty orbitals *a*, and ***Y*** the reverse, which are allowed because the ground state is correlated. In the spin-orbital basis, for a functional without HF exchange,
 
 $$
 A_{ia,jb} = \delta_{ij}\delta_{ab}(\varepsilon_a-\varepsilon_i) + (ia|f_{\mathrm{H}}+f_{\mathrm{xc}}|jb), \qquad B_{ia,jb} = (ia|f_{\mathrm{H}}+f_{\mathrm{xc}}|bj)
@@ -401,7 +401,7 @@ $$
 k_{\mathrm{r}} \approx \frac{f\,\tilde{\nu}^2}{1.5\ \mathrm{s\,cm^{-2}}}
 $$
 
-*ν̃* is the wavenumber in cm⁻¹. With 25000 cm⁻¹ (3.1 eV) and *f* = 0.5, the rate is 2 × 10⁸ s⁻¹ and the lifetime 5 ns. Competing processes without light shorten it.
+*ν̃* is the wavenumber in cm⁻¹ (in a medium of refractive index *n*, the right-hand side is multiplied by *n*²). With 25000 cm⁻¹ (3.1 eV) and *f* = 0.5, the rate is 2 × 10⁸ s⁻¹ and the lifetime 5 ns. Competing processes without light shorten it.
 
 ## 9. Crossings of states
 

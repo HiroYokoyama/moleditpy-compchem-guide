@@ -148,7 +148,7 @@ Near the minimum all models agree with DFT. MACE-OFF23 then falls to exactly 0: 
 
 ### Adding electrostatics
 
-The charges of the atoms are predicted, and their Coulomb energy is added. If each charge is predicted from the near surroundings only, the total charge can come out wrong, and charge cannot move over a long distance. In charge equilibration, the charges *q*<sub>*i*</sub> minimize an energy of the whole system [14]:
+The charges of the atoms are predicted, and their Coulomb energy is added. If each charge is predicted from the near surroundings only, the total charge can come out wrong, and charge cannot move over a long distance. In charge equilibration, the charges *q*<sub>*i*</sub> minimize an energy of the whole system (atomic units) [14]:
 
 $$
 E(\{q\}) = \sum_i \left(\chi_i q_i + \frac{1}{2}J_i q_i^2\right) + \sum_{i<j}\frac{q_i q_j}{r_{ij}}, \qquad \sum_i q_i = Q

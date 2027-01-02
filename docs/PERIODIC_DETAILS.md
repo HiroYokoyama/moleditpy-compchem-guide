@@ -176,7 +176,7 @@ $$
 
 ### Density of states
 
-The density of states counts the states at each energy:
+The density of states counts the states at each energy (the factor of 2 assumes spin degeneracy):
 
 $$
 D(\varepsilon) = \sum_n \frac{\Omega}{(2\pi)^3}\int_{\mathrm{BZ}} 2\,\delta(\varepsilon-\varepsilon_{n\mathbf{k}})\,d\mathbf{k}

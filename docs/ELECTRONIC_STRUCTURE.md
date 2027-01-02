@@ -50,7 +50,7 @@ Not even benzene can be treated with all configurations. The aim is not the most
 
 ## 2. Hartree–Fock
 
-Each electron is placed in an orbital and moves in the average field of the others. The wavefunction is a single Slater determinant, which changes sign when two electrons are exchanged, as the Pauli principle requires. The orbitals follow from
+Each electron is placed in an orbital and moves in the average field of the others. The wavefunction is a single Slater determinant, which changes sign when two electrons are exchanged, as the Pauli principle requires. In terms of spin orbitals (atomic units), the orbitals follow from
 
 $$
 \hat{f}\,\phi_i = \varepsilon_i \phi_i, \qquad \hat{f} = -\frac{1}{2}\nabla^2 - \sum_A \frac{Z_A}{|\mathbf{r} - \mathbf{R}_A|} + \hat{J} - \hat{K}

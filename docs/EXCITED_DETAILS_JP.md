@@ -117,7 +117,7 @@ $$
 \begin{pmatrix}\mathbf{A} & \mathbf{B}\\ \mathbf{B} & \mathbf{A}\end{pmatrix}\begin{pmatrix}\mathbf{X}\\ \mathbf{Y}\end{pmatrix} = \omega\begin{pmatrix}\mathbf{1} & \mathbf{0}\\ \mathbf{0} & -\mathbf{1}\end{pmatrix}\begin{pmatrix}\mathbf{X}\\ \mathbf{Y}\end{pmatrix}
 $$
 
-***X*** は占有軌道 *i* から空軌道 *a* への励起、***Y*** はその逆向きの成分です。逆向きの成分があるのは、基底状態に電子相関があるためです。HF 交換を含まない汎関数では、次のようになります。
+***X*** は占有軌道 *i* から空軌道 *a* への励起、***Y*** はその逆向きの成分です。逆向きの成分があるのは、基底状態に電子相関があるためです。スピン軌道基底で、HF 交換を含まない汎関数では、次のようになります。
 
 $$
 A_{ia,jb} = \delta_{ij}\delta_{ab}(\varepsilon_a-\varepsilon_i) + (ia|f_{\mathrm{H}}+f_{\mathrm{xc}}|jb), \qquad B_{ia,jb} = (ia|f_{\mathrm{H}}+f_{\mathrm{xc}}|bj)
@@ -401,7 +401,7 @@ $$
 k_{\mathrm{r}} \approx \frac{f\,\tilde{\nu}^2}{1.5\ \mathrm{s\,cm^{-2}}}
 $$
 
-*ν̃* は cm⁻¹ 単位の波数です。25000 cm⁻¹（3.1 eV）、*f* = 0.5 なら、速度定数は 2 × 10⁸ s⁻¹、寿命は 5 ns です。光を出さない過程が競争すると、寿命はもっと短くなります。
+*ν̃* は cm⁻¹ 単位の波数です（屈折率 *n* の媒質中では、右辺に *n*² を掛けます）。25000 cm⁻¹（3.1 eV）、*f* = 0.5 なら、速度定数は 2 × 10⁸ s⁻¹、寿命は 5 ns です。光を出さない過程が競争すると、寿命はもっと短くなります。
 
 ## 9. 状態の交差
 
