@@ -103,7 +103,7 @@ QTAIM（atoms in molecules）[5] は、電子密度 *ρ* の傾きが 0 にな�
 
 ![ベンゼンと水の二量体の臨界点とボンドパス](../img/qtaim_points.png)
 
-*緑が結合臨界点、赤が環臨界点、橙がボンドパスです。水の二量体の破線は、密度の低い水素結合のパスです。[QTAIM Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=QTAIM%20Analyzer) で描画。*
+図 1. 緑が結合臨界点、赤が環臨界点、橙がボンドパスです。水の二量体の破線は、密度の低い水素結合のパスです。[QTAIM Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=QTAIM%20Analyzer) で描画。
 
 BCP での値から、結合の種類を読みます。単位はすべて原子単位（a.u.）です。
 
@@ -220,7 +220,7 @@ $$
 
 ![ホルムアミドの共鳴と NBO](../img/nbo_formamide.png)
 
-*(a) 共鳴構造。(b) N の孤立電子対と C=O の π\* 軌道のエネルギーと占有数。*
+図 2. (a) 共鳴構造。(b) N の孤立電子対と C=O の π\* 軌道のエネルギーと占有数。
 
 ホルムアミドの N の孤立電子対は純粋な p 軌道で、C=O の *π*\* 軌道と並んでいます。占有数は 2 でなく 1.75 で、*π*\* には 0.25 個の電子が入ります。これは、O⁻–C=N⁺ の共鳴構造が混ざることに当たります。アミドの窒素が平面になり、C–N 結合が短く、回りにくいのは、この移動のためです。
 
@@ -275,7 +275,7 @@ $$
 
 ![LiF、N₂、エチレン、アセチレンの ELF](../img/elf_surfaces.png)
 
-*ELF = 0.85 の等値面です。[ELF Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ELF%20Analyzer) で描画。*
+図 3. ELF = 0.85 の等値面です。[ELF Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ELF%20Analyzer) で描画。
 
 - N₂：2 つの孤立電子対が外側に、結合が間に見える
 - エチレン：C=C 結合の領域が、分子面の上下に伸びている
@@ -288,7 +288,7 @@ $$
 
 ![ベンゼン、水、ホルムアミドの静電ポテンシャル](../img/esp_surfaces.png)
 
-*[ESP Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ESP%20Analyzer) で描画。*
+図 4. [ESP Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ESP%20Analyzer) で描画。
 
 | 分子 | 最小（kcal/mol） | 最大（kcal/mol） |
 | :--- | ---: | ---: |
@@ -327,7 +327,7 @@ $$
 
 ![アクロレインの福井関数](../img/fukui_acrolein.png)
 
-*0.01 a.u. の等値面です。青が正、橙が負です。[Fukui Function Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Fukui%20Function%20Analyzer) で描画。*
+図 5. 0.01 a.u. の等値面です。青が正、橙が負です。[Fukui Function Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Fukui%20Function%20Analyzer) で描画。
 
 原子ごとに分けた値（Becke の分け方）です。
 
@@ -387,7 +387,7 @@ NICS [18] は、環の中心や、その上に置いた点での磁気遮蔽の�
 
 ![4 つの分子の環の上の NICSzz](../img/nics_probes.png)
 
-*環の中心から 0、0.5、1、1.5、2、3 Å の高さの NICS<sub>zz</sub>（ppm）です。青が負、赤が正です。[ORCA NICS Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20NICS%20Analyzer) で描画。*
+図 6. 環の中心から 0、0.5、1、1.5、2、3 Å の高さの NICS<sub>zz</sub>（ppm）です。青が負、赤が正です。[ORCA NICS Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20NICS%20Analyzer) で描画。
 
 ベンゼン、ピリジン、ピロールでは、この中で 1 Å の値が最も大きく負になります。シクロブタジエンでは、どの高さでも正です。
 

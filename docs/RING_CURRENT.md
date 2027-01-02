@@ -85,7 +85,7 @@ Besides the image (PNG), a cube file of ACID (`.cub`) is written. Other visualiz
 
 ![ACID of benzene and cyclobutadiene](../img/aicd_rings.png)
 
-*Figure 1. ACID isosurface (0.05) and direction of the current, PBE0/def2-TZVP. The blue arrow is the magnetic field.*
+Figure 1. ACID isosurface (0.05) and direction of the current, PBE0/def2-TZVP. The blue arrow is the magnetic field.
 
 Seen from the tip of the field arrow, arrows that run clockwise along the ring are diatropic, and counterclockwise ones paratropic.
 
@@ -228,7 +228,7 @@ This makes `jvec.vti` (vectors of the current density), `jmod.vti` (magnitude) a
 
 ![Current density of benzene and cyclobutadiene](../img/gimic_rings.png)
 
-*Figure 2. Current density 2 bohr (1.06 Å) above the plane of the ring. The magnetic field points toward the viewer. The green dashed line is the plane used for the strength of the current.*
+Figure 2. Current density 2 bohr (1.06 Å) above the plane of the ring. The magnetic field points toward the viewer. The green dashed line is the plane used for the strength of the current.
 
 Above the ring, the current is clockwise in benzene and counterclockwise in cyclobutadiene.
 

@@ -1,6 +1,6 @@
 # Analysis of the Electronic Structure
 
-[日本語](ANALYSIS_JP.md) ・ [Top](../index.html)
+[日本語](ANALYSIS_JP.md) · [Home](../index.html)
 
 How to read charges, bonds, reactive sites and aromaticity from a calculated wavefunction or electron density. Unless noted otherwise, the examples are PBE0/def2-TZVP values at PBE0-D3(BJ)/def2-TZVP structures.
 
@@ -103,7 +103,7 @@ QTAIM (atoms in molecules) [5] looks for the points where the gradient of the el
 
 ![Critical points and bond paths of benzene and the water dimer](../img/qtaim_points.png)
 
-*Green: bond critical points. Red: ring critical point. Orange: bond paths. The dashed line of the water dimer is the path of the hydrogen bond, where the density is low. Drawn with [QTAIM Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=QTAIM%20Analyzer).*
+Figure 1. Green: bond critical points. Red: ring critical point. Orange: bond paths. The dashed line of the water dimer is the path of the hydrogen bond, where the density is low. Drawn with [QTAIM Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=QTAIM%20Analyzer).
 
 The values at the BCP show the type of bond. All are in atomic units (a.u.).
 
@@ -220,7 +220,7 @@ $$
 
 ![Resonance of formamide and NBO](../img/nbo_formamide.png)
 
-*(a) Resonance structures. (b) Energies and occupations of the lone pair of N and the π\* orbital of C=O.*
+Figure 2. (a) Resonance structures. (b) Energies and occupations of the lone pair of N and the π\* orbital of C=O.
 
 The lone pair of N in formamide is a pure p orbital, aligned with the *π*\* orbital of C=O. Its occupation is 1.75 instead of 2, and *π*\* holds 0.25 electrons. This corresponds to mixing in the resonance structure O⁻–C=N⁺. The transfer is the reason why the nitrogen of an amide is planar and its C–N bond is short and hard to rotate.
 
@@ -275,7 +275,7 @@ $$
 
 ![ELF of LiF, N₂, ethylene and acetylene](../img/elf_surfaces.png)
 
-*Isosurfaces at ELF = 0.85. Drawn with [ELF Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ELF%20Analyzer).*
+Figure 3. Isosurfaces at ELF = 0.85. Drawn with [ELF Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ELF%20Analyzer).
 
 - N₂: the 2 lone pairs are on the outside and the bond is in between
 - Ethylene: the region of the C=C bond extends above and below the plane of the molecule
@@ -288,7 +288,7 @@ The electrostatic potential (ESP) is the energy of a +1 point charge at each pos
 
 ![Electrostatic potential of benzene, water and formamide](../img/esp_surfaces.png)
 
-*Drawn with [ESP Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ESP%20Analyzer).*
+Figure 4. Drawn with [ESP Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ESP%20Analyzer).
 
 | Molecule | Minimum (kcal/mol) | Maximum (kcal/mol) |
 | :--- | ---: | ---: |
@@ -327,7 +327,7 @@ All 3 densities are calculated at the structure of the neutral molecule. *f*<sup
 
 ![Fukui functions of acrolein](../img/fukui_acrolein.png)
 
-*Isosurfaces at 0.01 a.u. Blue is positive, orange is negative. Drawn with [Fukui Function Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Fukui%20Function%20Analyzer).*
+Figure 5. Isosurfaces at 0.01 a.u. Blue is positive, orange is negative. Drawn with [Fukui Function Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=Fukui%20Function%20Analyzer).
 
 Values divided among the atoms (Becke's partition):
 
@@ -387,7 +387,7 @@ NICS [18] is the magnetic shielding at the center of a ring, or at a point above
 
 ![NICSzz above the rings of 4 molecules](../img/nics_probes.png)
 
-*NICS<sub>zz</sub> in ppm at 0, 0.5, 1, 1.5, 2 and 3 Å above the center of the ring. Blue is negative, red is positive. Drawn with [ORCA NICS Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20NICS%20Analyzer).*
+Figure 6. NICS<sub>zz</sub> in ppm at 0, 0.5, 1, 1.5, 2 and 3 Å above the center of the ring. Blue is negative, red is positive. Drawn with [ORCA NICS Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20NICS%20Analyzer).
 
 For benzene, pyridine and pyrrole, the value at 1 Å is the most negative of these. For cyclobutadiene, the values are positive at every height.
 

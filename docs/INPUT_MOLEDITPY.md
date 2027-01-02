@@ -1,6 +1,6 @@
 # Using MoleditPy
 
-[日本語](INPUT_MOLEDITPY_JP.md) ・ [Top](../index.html)
+[日本語](INPUT_MOLEDITPY_JP.md) · [Home](../index.html)
 
 [MoleditPy](https://hiroyokoyama.github.io/python_molecular_editor/) is software for drawing molecules, building their 3D structures and preparing calculations. Plugins add the functions that write input files and show results. This page takes ethyl acetate from the drawing to a calculation with ORCA and its results. The same steps work for Gaussian, GAMESS, Quantum ESPRESSO and VASP.
 
