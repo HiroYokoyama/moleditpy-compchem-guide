@@ -36,12 +36,12 @@
 | [配座](MOLECULE_JP.md#2-配座) | CREST [5] で探し、r²SCAN-3c で最適化して並べ直す | CREST と GFN2-xTB だけ | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c |
 | 反応エネルギー | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c | r²SCAN-3c | *ω*B97M-V/def2-QZVPP、DLPNO-CCSD(T)/CBS |
 | [反応障壁](REACTION_DETAILS_JP.md) | *ω*B97X-D4/def2-TZVPP//PBEh-3c | PBEh-3c（遷移状態の候補を作るまで） | *ω*B97M-V/def2-QZVPP、DLPNO-CCSD(T)/CBS |
-| [分子間の相互作用エネルギー](INTERMOLECULAR_JP.md#3-相互作用エネルギーと会合エネルギー) | r²SCAN-3c | GFN2-xTB | *ω*B97M-V/def2-QZVPP、DLPNO-CCSD(T)/CBS |
+| [分子間の相互作用エネルギー](INTERMOLECULAR_JP.md#3-相互作用エネルギーと会合エネルギー) | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c | r²SCAN-3c | *ω*B97M-V/def2-QZVPP、DLPNO-CCSD(T)/CBS |
 | 溶液中の自由エネルギー | 上のエネルギーに、振動の補正（quasi-RRHO）と SMD [6] を加える | r²SCAN-3c と SMD | 溶媒分子を数個加える、AIMD |
 | p*K*<sub>a</sub>、酸化還元電位 | 溶液中の自由エネルギー。似た化合物の実測値を基準にする | | 溶媒分子を数個加える |
 | 結合の切断、ジラジカル | [CASSCF と NEVPT2](WAVEFUNCTION_JP.md#7-多参照法) | 非制限の DFT で目安をつける | 活性空間を広げる |
 
-- エネルギーには、トリプルゼータ以上の基底関数を使う。陰イオンでは def2-TZVPD のように diffuse 関数を加える
+- エネルギーには、トリプルゼータ以上の基底関数を使う。陰イオンや分子間相互作用では ma-def2-TZVPP や def2-TZVPPD のように diffuse 関数を加える
 - 分散力補正（D3、D4、VV10）は必ず付ける。*ω*B97X-D4 と r²SCAN-3c は D4 を、*ω*B97M-V は VV10 をすでに含むので、さらに加えない
 - *ω*B97X-D4 が使えないときは、ORCA では *ω*B97X-D3、Gaussian 16 では *ω*B97X-D（`wB97XD`）を使う。反応エネルギーには PW6B95-D4（Gaussian 16 では PW6B95-D3）も候補になる。VV10 は構造最適化や振動計算で重いため、*ω*B97M-V や *ω*B97X-V は一点計算だけに使う
 - DLPNO-CCSD(T) は、TightPNO と基底関数極限（CBS）への外挿を組み合わせる
