@@ -36,22 +36,22 @@ The table assumes closed-shell organic molecules described well by one electron 
 | [Conformers](MOLECULE.md#2-conformers) | Search with CREST [5], then optimize and rank with r²SCAN-3c | CREST with GFN2-xTB only | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c |
 | Reaction energy | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c | r²SCAN-3c | *ω*B97M-V/def2-QZVPP, DLPNO-CCSD(T)/CBS |
 | [Reaction barrier](REACTION_DETAILS.md) | *ω*B97X-D4/def2-TZVPP//PBEh-3c | PBEh-3c (only to find candidate transition states) | *ω*B97M-V/def2-QZVPP, DLPNO-CCSD(T)/CBS |
-| [Interaction energy between molecules](INTERMOLECULAR.md#3-interaction-energies-and-binding-energies) | r²SCAN-3c | GFN2-xTB | *ω*B97M-V/def2-QZVPP, DLPNO-CCSD(T)/CBS |
+| [Interaction energy between molecules](INTERMOLECULAR.md#3-interaction-energies-and-binding-energies) | *ω*B97X-D4/def2-TZVPP//r²SCAN-3c | r²SCAN-3c | *ω*B97M-V/def2-QZVPP, DLPNO-CCSD(T)/CBS |
 | Free energy in solution | Energy as above, plus vibrational corrections (quasi-RRHO) and SMD [6] | r²SCAN-3c and SMD | Add a few solvent molecules, AIMD |
 | p*K*<sub>a</sub>, redox potential | Free energies in solution, relative to a measured value of a similar compound | | Add a few solvent molecules |
 | Bond breaking, diradicals | [CASSCF and NEVPT2](WAVEFUNCTION.md#7-multireference-methods) | Unrestricted DFT for a first estimate | Larger active space |
 
-- Use at least a triple-zeta basis set for energies. For anions add diffuse functions, as in def2-TZVPD
+- Use at least a triple-zeta basis set for energies. For anions and noncovalent interactions add diffuse functions, as in ma-def2-TZVPP or def2-TZVPPD
 - Always include a dispersion correction (D3, D4 or VV10). *ω*B97X-D4 and r²SCAN-3c already contain D4, and *ω*B97M-V contains VV10, so do not add another one
 - Where *ω*B97X-D4 is not available, use *ω*B97X-D3 in ORCA and *ω*B97X-D (`wB97XD`) in Gaussian 16; PW6B95-D4 (PW6B95-D3 in Gaussian 16) is also an option for reaction energies. Use *ω*B97M-V and *ω*B97X-V for single points only, because VV10 is expensive in optimizations and frequencies
-- For DLPNO-CCSD(T), combine TightPNO with an extrapolation to the complete basis set limit (CBS)
+- For DLPNO-CCSD(T), NormalPNO with a triple-zeta basis set is practical for large molecules; use TightPNO with CBS extrapolation (or F12) when tight accuracy is needed, especially for noncovalent interactions, conformers and metal complexes
 - Solvation energies of ions have large errors. Rewriting the reaction so that the number of charges stays the same cancels part of them
 
 ## 3. Molecules: spectra and excited states
 
 | Purpose | Standard | More accurate | Watch out for |
 | :--- | :--- | :--- | :--- |
-| [Infrared, Raman](SPECTRA_DETAILS.md#2-infrared-spectra) | r²SCAN-3c, B3LYP-D3(BJ)/def2-TZVP | VPT2 (small molecules) | Multiply by a scaling factor |
+| [Infrared, Raman](SPECTRA_DETAILS.md#2-infrared-spectra) | r²SCAN-3c, B97-3c, B3LYP-D3(BJ)/def2-TZVP | VPT2 (small molecules) | Multiply by a scaling factor |
 | [¹H and ¹³C NMR](SPECTRA_DETAILS.md#4-nmr-chemical-shifts) | PBE0/pcSseg-2, CPCM | Average over conformers | Correct with a straight line. Carbons bonded to halogens are far off |
 | [Spin–spin coupling](SPECTRA_DETAILS.md#5-spinspin-coupling) | PBE0/pcJ-2 | Average over conformers | |
 | [EPR](SPECTRA_DETAILS.md#6-epr) | B3LYP/EPR-III | Average over vibrations | def2-SVP gives ¹³C values far from the others |
