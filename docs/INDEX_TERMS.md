@@ -399,5 +399,5 @@ Terms and the sections that explain them.
 
 ## Z
 
-- 0-0 energy: [Excited states in detail](EXCITED_DETAILS.md#1-the-energies-of-absorption-and-emission)
+- 0-0 energy: [Excited states in detail](EXCITED_DETAILS.md#the-0-0-energy)
 - Zero-point energy: [Molecules](MOLECULE.md#5-kinds-of-energy)
