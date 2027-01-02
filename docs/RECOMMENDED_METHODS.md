@@ -43,7 +43,7 @@ The table assumes closed-shell organic molecules described well by one electron 
 
 - Use at least a triple-zeta basis set for energies. For anions add diffuse functions, as in def2-TZVPD
 - Always include a dispersion correction (D3, D4 or VV10). *ω*B97X-D4 and r²SCAN-3c already contain D4, and *ω*B97M-V contains VV10, so do not add another one
-- Where *ω*B97X-D4 is not available (such as in Gaussian 16), use *ω*B97X-D3 or *ω*B97X-D; PW6B95-D4 is also an option for reaction energies. Use *ω*B97M-V and *ω*B97X-V for single points only, because VV10 is expensive in optimizations and frequencies
+- Where *ω*B97X-D4 is not available, use *ω*B97X-D3 in ORCA and *ω*B97X-D (`wB97XD`) in Gaussian 16; PW6B95-D4 (PW6B95-D3 in Gaussian 16) is also an option for reaction energies. Use *ω*B97M-V and *ω*B97X-V for single points only, because VV10 is expensive in optimizations and frequencies
 - For DLPNO-CCSD(T), combine TightPNO with an extrapolation to the complete basis set limit (CBS)
 - Solvation energies of ions have large errors. Rewriting the reaction so that the number of charges stays the same cancels part of them
 
