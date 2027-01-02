@@ -79,7 +79,7 @@ H   0.000000  -0.757200  -0.469200
 - `%Mem`：全体のメモリ。ORCA と違い、1 コアあたりではない
 - `%Chk`：軌道などを残すファイル。続きの計算や軌道の表示に使う
 - `#P` の行：方法、基底関数、計算の種類。PBE0 は `PBE1PBE` と書く
-- 空行：`#P` の行、題名、座標のあとに必ず 1 行ずつ入れる。ファイルの末尾の空行は忘れやすいので注意する
+- 空行：`#P` の行、タイトル行、座標のあとに必ず 1 行ずつ入れる。ファイルの末尾の空行は忘れやすいので注意する
 - 座標：`0.0` のように小数で書く。`0` のような整数で書くと、エラーで止まる
 
 ```text
@@ -116,7 +116,7 @@ xtb water.xyz --ohess tight --alpb water --chrg 0 --uhf 0 -P 8 > water.out
 crest molecule.xyz --gfn2 --alpb water -T 8 > crest.out
 ```
 
-最も安定な配座は `crest_best.xyz`、見つかった配座の全体は `crest_conformers.xyz` に入ります。xTB での順位は当てにならないことがあるので、上位のいくつかを DFT で計算し直します。
+最も安定な配座は `crest_best.xyz`、見つかったすべての配座は `crest_conformers.xyz` に入ります。xTB での順位は当てにならないことがあるので、上位のいくつかを DFT で計算し直します。
 
 ## 5. キーワードの対応
 
@@ -132,8 +132,8 @@ crest molecule.xyz --gfn2 --alpb water -T 8 > crest.out
 | [同位体](REACTION_DETAILS_JP.md#同位体の入力例)（重水素） | 座標の後ろに `M 2.0141` | `H(Iso=2)` | |
 | 励起状態 | `%tddft nroots 10 end` | `TD=(NStates=10)` | |
 | PBE0 | `PBE0` | `PBE1PBE` | |
-| D3(BJ) | `D3BJ` | `EmpiricalDispersion=GD3BJ` | 組み込み済み |
-| def2-TZVP | `def2-TZVP` | `Def2TZVP` | 組み込み済み |
+| D3(BJ) | `D3BJ` | `EmpiricalDispersion=GD3BJ` | 組み込み済み（GFN2 は D4） |
+| def2-TZVP | `def2-TZVP` | `Def2TZVP` | 固定の最小基底 |
 | 溶媒（水） | `SMD(water)` | `SCRF=(SMD,Solvent=Water)` | `--alpb water` |
 
 ORCA の DLPNO-CCSD(T) は、`! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF` のように、相関計算用の補助基底（`/C`）も指定します。
@@ -167,9 +167,9 @@ ORCA と xTB の[出力のサンプル](https://github.com/HiroYokoyama/moleditp
 同じ名前のキーワードでも、中身が違うことがあります。
 
 - B3LYP：ORCA と Gaussian では、局所相関の式が違う。Gaussian に合わせるには、ORCA で `B3LYP/G` と書く
-- TD-DFT：ORCA の既定は TDA という近似で、Gaussian の `TD` は近似なし。ORCA で `%tddft` に `tda false` を書くとそろう
+- TD-DFT：ORCA の既定は TDA という近似を使うのに対し、Gaussian の `TD` は TDA を使わない。ORCA で `%tddft` に `tda false` を書くとそろう
 - RI 近似：ORCA は、ハイブリッド汎関数で RIJCOSX 近似を自動で使う。全エネルギーがわずかに変わる
-- d 関数の数：Gaussian の 6-31G は 6 個、def2 系は 5 個の d 関数を使う。ORCA は常に 5 個
+- d 関数の数：Gaussian の 6-31G(d) は 6 個、def2 系は 5 個の d 関数を使う。ORCA は常に 5 個
 
 反応の中のすべての分子を、同じプログラム、同じ設定で計算します。
 
@@ -188,7 +188,7 @@ MoleditPy の操作とプラグインの入れ方は、[MoleditPy の使い方](
 
 ## さらに詳しく
 
-設定の意味と最新の書き方は、公式の説明書で確かめてください。
+設定の意味と最新の書き方は、公式マニュアルで確かめてください。
 
 - [ORCA manual](https://www.faccts.de/docs/orca/6.1/manual/)
 - [ORCA tutorials](https://www.faccts.de/docs/orca/6.1/tutorials/)：反応、分光、励起状態などの例を、入力から順に説明した公式のチュートリアル

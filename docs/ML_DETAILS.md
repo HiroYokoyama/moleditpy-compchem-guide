@@ -92,7 +92,7 @@ $$
 
 ### Message passing
 
-Instead of a fixed descriptor, each atom carries a set of numbers *h*<sub>*i*</sub> that is learned [7]. In every layer it collects messages from its neighbors and is updated:
+Instead of a fixed descriptor, each atom carries a set of numbers ***h***<sub>*i*</sub> that is learned [7]. In every layer it collects messages from its neighbors and is updated:
 
 $$
 \mathbf{m}_i = \sum_{j} M(\mathbf{h}_i,\mathbf{h}_j,\mathbf{r}_{ij})\,f_{\mathrm{c}}(r_{ij}), \qquad \mathbf{h}_i' = U(\mathbf{h}_i,\mathbf{m}_i)
@@ -223,7 +223,7 @@ Figure 3. Energy of ethane as the C–C bond is stretched, with 3 sizes of MACE-
 | 1.40 | 6.4 | 6.4 | 0.0 | 0.0 |
 | 1.70 | 7.7 | 7.8 | 0.1 | 0.1 |
 | 1.80 | 16.4 | 17.7 | 0.8 | 1.3 |
-| 1.90 | 26.4 | 35.0 | 5.4 | 8.6 |
+| 1.90 | 26.5 | 35.0 | 5.4 | 8.6 |
 | 2.10 | 47.6 | 88.6 | 8.5 | 41.0 |
 | 2.20 | 58.1 | 107.5 | 3.8 | 49.4 |
 

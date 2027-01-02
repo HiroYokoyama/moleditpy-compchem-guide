@@ -57,7 +57,7 @@ Each band holds 2 electrons per unit cell. With an odd number of electrons per c
 
 ## 2. Sums over *k* points and smearing
 
-The energy and the density are averages over the Brillouin zone, in practice weighted sums over a grid. The Monkhorst–Pack scheme [2] is the standard grid. An *N*<sub>1</sub> × *N*<sub>2</sub> × *N*<sub>3</sub> grid is equivalent to a supercell of *N*<sub>1</sub> × *N*<sub>2</sub> × *N*<sub>3</sub> cells calculated at Γ only.
+The energy and the density are averages over the Brillouin zone, in practice weighted sums over a grid. The Monkhorst–Pack scheme [2] is the standard grid. A Γ-centered *N*<sub>1</sub> × *N*<sub>2</sub> × *N*<sub>3</sub> grid is equivalent to a supercell of *N*<sub>1</sub> × *N*<sub>2</sub> × *N*<sub>3</sub> cells calculated at Γ only.
 
 - Symmetry reduces the number of points: an 8 × 8 × 8 grid for silicon has 512 points, of which 29 are calculated
 - The larger the unit cell, the fewer *k* points are needed. When the cell is doubled along one direction, halve the number of points there
@@ -135,9 +135,9 @@ Figure 2. Cubic unit cells of silicon (diamond structure) and copper (fcc). The 
 
 Figure 3. Convergence with PBE. (a) Error for silicon against the cutoff: the total energy, and the energy difference between lattice constants of 5.36 and 5.47 Å. (b) Error of the total energy against the number *N* of the *N* × *N* × *N* grid including Γ, for silicon and copper (cold smearing, 0.02 Ry). References: 80 Ry in (a), *N* = 14 for silicon and *N* = 20 for copper in (b).
 
-- At 30 Ry, the total energy of silicon is still 2.3 meV per atom too high, but the energy difference is already within 0.3 meV
+- At 30 Ry, the total energy of silicon is still 2.3 meV per atom too high, but the energy difference is already about 0.3 meV
 - The total energy falls steadily with the cutoff. With the *k* points it can also go up: a sum over a grid is not an upper bound
-- Silicon is within 0.3 meV at *N* = 10. Copper needs *N* = 16 to come within 1 meV, although its cell is smaller
+- Silicon is about 0.3 meV at *N* = 10. Copper needs *N* = 16 to come within 1 meV, both because its smaller unit cell gives a larger Brillouin zone and because it is a metal
 
 Forces, stress and phonons need tighter settings than energies. The density of states needs a finer grid than the SCF.
 

@@ -162,7 +162,7 @@ Figure 1. For the Cα atoms, (a) RMSD from the crystal structure in the 3 runs, 
 
 - The RMSD over all residues averages 1.7 to 2.1 Å and jumps up and down. Over residues 1–70 it settles at 0.9 to 1.0 Å in all 3 runs
 - The difference comes from the mobile C-terminus (residues 71–76). When the RMSD is large, first recompute it without the mobile parts
-- The mean fluctuation is 0.57 Å both in MD and from the B factors. The loop of residues 8–10 fluctuates 1.3 to 2.1 times as much in MD as in the crystal
+- Over residues 1–70, the mean fluctuation is 0.57 Å both in MD and from the B factors. The loop of residues 8–10 fluctuates 1.3 to 2.1 times as much in MD as in the crystal
 
 ![Motion of ubiquitin during 50 ns](../img/ubiquitin_md.gif)
 

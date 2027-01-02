@@ -123,7 +123,7 @@ Use a force field, water model and ion parameters that were developed together. 
 
 ## 8. ORCA input
 
-Examples of the keywords on the first line. The solvent is water.
+Examples of the keywords on the first line. The solvent is water (chloroform for NMR).
 
 | Purpose | Keywords |
 | :--- | :--- |

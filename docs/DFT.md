@@ -297,7 +297,7 @@ Integration grids, density fitting and SCF convergence are covered in [DFT in De
 13. C. Adamo, V. Barone, *J. Chem. Phys.* **1999**, *110*, 6158–6170. [doi:10.1063/1.478522](https://doi.org/10.1063/1.478522)
 14. H. Iikura, T. Tsuneda, T. Yanai, K. Hirao, *J. Chem. Phys.* **2001**, *115*, 3540–3544. [doi:10.1063/1.1383587](https://doi.org/10.1063/1.1383587)
 15. T. Yanai, D. P. Tew, N. C. Handy, *Chem. Phys. Lett.* **2004**, *393*, 51–57. [doi:10.1016/j.cplett.2004.06.011](https://doi.org/10.1016/j.cplett.2004.06.011)
-16. J. Heyd, G. E. Scuseria, M. Ernzerhof, *J. Chem. Phys.* **2003**, *118*, 8207–8215. [doi:10.1063/1.1564060](https://doi.org/10.1063/1.1564060)
+16. A. V. Krukau, O. A. Vydrov, A. F. Izmaylov, G. E. Scuseria, *J. Chem. Phys.* **2006**, *125*, 224106. [doi:10.1063/1.2404663](https://doi.org/10.1063/1.2404663)
 17. S. Grimme, *J. Chem. Phys.* **2006**, *124*, 034108. [doi:10.1063/1.2148954](https://doi.org/10.1063/1.2148954)
 18. N. Mardirossian, M. Head-Gordon, *J. Chem. Phys.* **2016**, *144*, 214110. [doi:10.1063/1.4952647](https://doi.org/10.1063/1.4952647)
 19. J.-D. Chai, M. Head-Gordon, *Phys. Chem. Chem. Phys.* **2008**, *10*, 6615–6620. [doi:10.1039/b810189b](https://doi.org/10.1039/b810189b)

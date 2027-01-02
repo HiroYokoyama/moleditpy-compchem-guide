@@ -268,7 +268,7 @@ For molecules with unpaired electrons, two quantities determine the EPR spectrum
 The isotropic part of *a* is proportional to the spin density at the nucleus.
 
 $$
-a_{\mathrm{iso}} = \frac{2\mu_0}{3}\, g_e \mu_B\, g_N \mu_N\, \frac{\rho^{\alpha-\beta}(\mathbf{R}_N)}{2S}
+a_{\mathrm{iso}} = \frac{2\mu_0}{3h}\, g_e \mu_{\mathrm{B}}\, g_{\mathrm{N}} \mu_{\mathrm{N}}\, \frac{\rho^{\alpha-\beta}(\mathbf{R}_N)}{2S}
 $$
 
 Calculated values for the methyl radical (MHz):
@@ -304,7 +304,7 @@ The g values were also calculated with B3LYP/EPR-III.
 
 The semiquinone has larger g values because much of the spin density is on oxygen, whose spin–orbit coupling is stronger than that of carbon.
 
-Figures 6 and 7 show spectra drawn from the calculated *g* and *a*. Three equivalent hydrogens split the line of the methyl radical into 4 (1:3:3:1). The 4 hydrogens of the semiquinone have nearly the same *a* (−6.40 and −6.41 MHz), so 5 lines are seen (1:4:6:4:1).
+Figures 7 and 8 show spectra drawn from the calculated *g* and *a*. Three equivalent hydrogens split the line of the methyl radical into 4 (1:3:3:1). The 4 hydrogens of the semiquinone have nearly the same *a* (−6.40 and −6.41 MHz), so 5 lines are seen (1:4:6:4:1).
 
 ![Window with the EPR spectrum of the methyl radical](../img/epr_methyl.png)
 

@@ -25,7 +25,7 @@
 
 | | Quantum ESPRESSO | VASP |
 | :--- | :--- | :--- |
-| 利用条件 | 公開 | 有償 |
+| 利用条件 | オープンソース | 有償 |
 | 入力 | 1 つのファイルと擬ポテンシャル | 4 つのファイル |
 | 擬ポテンシャル | 自分で選んで入手する（UPF） | 付属の PAW（POTCAR） |
 | エネルギーの単位 | Ry（1 Ry = 13.606 eV） | eV |
@@ -75,7 +75,7 @@ K_POINTS automatic
 - `ecutrho`：電子密度のカットオフ（Ry）。既定は `ecutwfc` の 4 倍。ウルトラソフト型では 8〜12 倍にする
 - `conv_thr`：電子状態の収束条件（Ry）。系全体の値なので、原子が多いほど厳しい条件になる
 - `ATOMIC_SPECIES`：元素、原子量、擬ポテンシャルのファイル名
-- `K_POINTS`：格子の数と、ずらすかどうか（0 か 1）
+- `K_POINTS`：メッシュの分割数と、ずらすかどうか（0 か 1）
 
 金属では、`&SYSTEM` に `occupations = 'smearing'`、`smearing = 'cold'`、`degauss = 0.02` などを加えます。
 
@@ -107,7 +107,7 @@ EDIFFG = -0.01
 
 - `ENCUT`：カットオフ（eV）。省略すると POTCAR の値になる。比べる計算どうしでそろえるため、必ず書く
 - `EDIFF`：電子状態の収束条件（eV）
-- `ISMEAR` と `SIGMA`：占有数のぼかし方と幅（eV）。0 はガウス型で、金属でも絶縁体でも使える。既定の 1 は金属用で、絶縁体に使ってはいけない
+- `ISMEAR` と `SIGMA`：スメアリング（占有数のぼかし）の種類と幅（eV）。0 はガウス型で、金属でも絶縁体でも使える。既定の 1 は金属用で、絶縁体に使ってはいけない
 - `ISIF`：3 なら格子と原子の両方、2 なら原子だけを動かす
 - `EDIFFG`：負なら、力の収束条件（eV/Å）になる
 
@@ -126,7 +126,7 @@ Direct
 0.25 0.25 0.25
 ```
 
-`KPOINTS`：*k* 点の格子。
+`KPOINTS`：*k* 点メッシュ。
 
 ```text
 Regular mesh
@@ -142,7 +142,7 @@ Gamma
 mpirun -np 16 vasp_std > vasp.out
 ```
 
-最適化した構造は `CONTCAR` に入ります。続きを計算するときは、`CONTCAR` を `POSCAR` に写します。
+最適化した構造は `CONTCAR` に入ります。続きを計算するときは、`CONTCAR` を `POSCAR` にコピーします。
 
 ## 4. 設定の対応
 
@@ -188,7 +188,7 @@ mpirun -np 16 vasp_std > vasp.out
 
 どちらも、2 回に分けて計算します。
 
-1. 普通の *k* 点の格子で、電子密度を収束させる
+1. 普通の *k* 点メッシュで、電子密度を収束させる
 2. 密度を固定し、対称性の高い点を結ぶ線の上でバンドを計算する
 
 2 回目の設定は、QE では `calculation = 'bands'` と `K_POINTS crystal_b` か `tpiba_b`、VASP では `ICHARG = 11` と、線に沿って点を取る形式（line mode）の `KPOINTS` です。QE では、続けて `bands.x` でデータを整理します。経路は、使っている単位胞に合ったものを選びます。
@@ -198,7 +198,7 @@ mpirun -np 16 vasp_std > vasp.out
 ### 状態密度
 
 1. 普通に電子密度を収束させる
-2. 細かい格子で、テトラヘドロン法を使って軌道エネルギーを求める。QE では `calculation = 'nscf'` と `occupations = 'tetrahedra_opt'`、VASP では `ICHARG = 11` と `ISMEAR = -5`
+2. 細かいメッシュで、テトラヘドロン法を使って軌道エネルギーを求める。QE では `calculation = 'nscf'` と `occupations = 'tetrahedra_opt'`、VASP では `ICHARG = 11` と `ISMEAR = -5`
 3. QE では続けて `dos.x` を実行する。軌道ごとの寄与は `projwfc.x` で求める。VASP では `DOSCAR` に書き出され、`LORBIT = 11` で寄与も加わる
 
 ```text
@@ -217,7 +217,7 @@ mpirun -np 16 vasp_std > vasp.out
 <details markdown="1">
 <summary>入力例（ph.x、q2r.x、matdyn.x）</summary>
 
-`ph.in`：格子状の *q* 点での線形応答。1 行目は題名です。
+`ph.in`：格子状の *q* 点での線形応答。1 行目はタイトル行です。
 
 ```text
 Phonons of silicon
@@ -231,7 +231,7 @@ Phonons of silicon
 /
 ```
 
-`q2r.in`：力の定数への変換。
+`q2r.in`：力定数への変換。
 
 ```text
 &INPUT
@@ -249,11 +249,12 @@ Phonons of silicon
   flfrc = 'si.fc'
   flfrq = 'si.freq'
   q_in_band_form = .true.
+  q_in_cryst_coord = .true.
 /
 3
 0.5 0.5 0.5 40
 0.0 0.0 0.0 46
-0.0 1.0 0.0 1
+0.5 0.0 0.5 1
 ```
 
 ```text
@@ -264,14 +265,14 @@ matdyn.x < matdyn.in > matdyn.out
 
 </details>
 
-- *q* 点の格子は、*k* 点の格子を割り切る大きさにする。4 × 4 × 4 なら、*k* 点は 8 × 8 × 8 など
+- *q* 点メッシュは、*k* 点メッシュを割り切る大きさにする。4 × 4 × 4 なら、*k* 点は 8 × 8 × 8 など
 - 状態密度を求めるには、`matdyn.in` で `dos = .true.` と `nk1`、`nk2`、`nk3` を指定する
 - 絶縁体では、`ldisp` を使うと、`ph.x` は Γ 点でボルン有効電荷と誘電率も求める。Γ 点だけの計算では `epsil = .true.` を指定する。極性のある結晶では、LO–TO 分裂に必要
 - `asr` と `zasr` は、Γ 点の音響モードを 0 に補正する設定
 
 ### VASP でのフォノン
 
-`IBRION = 6` は有限変位法、`IBRION = 8` は線形応答です。どちらも `POSCAR` の単位胞の Γ 点での振動数を求めます。ほかの *q* 点に必要な力の定数を得るには、スーパーセルを使います。`LEPSILON = .TRUE.` でボルン有効電荷と誘電率が求まります。分散を求めるときは、[phonopy](https://phonopy.github.io/phonopy/) がよく使われます。phonopy は QE でも使えます。
+`IBRION = 6` は有限変位法、`IBRION = 8` は線形応答です。どちらも `POSCAR` の単位胞の Γ 点での振動数を求めます。ほかの *q* 点に必要な力定数を得るには、スーパーセルを使います。`LEPSILON = .TRUE.` でボルン有効電荷と誘電率が求まります。フォノン分散を求めるときは、[phonopy](https://phonopy.github.io/phonopy/) がよく使われます。phonopy は QE でも使えます。
 
 銅の状態密度、ケイ素のフォノン、収束の確認に使ったファイルは [GitHub](https://github.com/HiroYokoyama/moleditpy-compchem-guide/tree/main/examples) に置いてあります。
 
@@ -297,7 +298,7 @@ MoleditPy の操作とプラグインの入れ方は、[MoleditPy の使い方](
 
 ## さらに詳しく
 
-設定の意味と最新の書き方は、公式の説明書で確かめてください。
+設定の意味と最新の書き方は、公式マニュアルで確かめてください。
 
 - [pw.x の入力の説明](https://www.quantum-espresso.org/Doc/INPUT_PW.html)
 - [ph.x の入力の説明](https://www.quantum-espresso.org/Doc/INPUT_PH.html)
