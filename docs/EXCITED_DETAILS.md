@@ -21,7 +21,7 @@ This page explains the ideas behind [Excited states](ELECTRONIC_STRUCTURE.md#8-e
 
 ## 1. The energies of absorption and emission
 
-Nuclei hardly move while a molecule absorbs light. The calculated excitation energy at the structure of the ground state is therefore called vertical. Afterwards the structure relaxes on the surface of the excited state.
+Nuclei hardly move while a molecule absorbs light. This is the Franck–Condon principle: electrons are much lighter than nuclei and move much faster. In Figure 1(a), absorption is an arrow straight up, with no change of the structure. The excitation energy at the structure of the ground state is therefore called vertical. Afterwards the structure relaxes on the surface of the excited state.
 
 ![Absorption and emission between two states](../img/franck_condon.png)
 
@@ -50,6 +50,41 @@ The C=O bond grows from 1.197 to 1.283 Å and the molecule becomes pyramidal, so
 Figure 2. The n orbital (HOMO), which the electron leaves in this excitation, and the π\* orbital (LUMO), which it enters. PBE0/def2-TZVP, surfaces at ±0.06. Oxygen is red, carbon black and hydrogen white; the colors of the surfaces show the sign of the orbital. Drawn with [ORCA Result Analyzer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?n=ORCA%20Result%20Analyzer).
 
 The n orbital lies in the plane of the molecule, and the π\* orbital above and below it. The π\* orbital has a node between C and O, so an electron in it weakens the C=O bond.
+
+### Vertical and adiabatic energies
+
+***R***<sub>g</sub> and ***R***<sub>e</sub> are the optimized structures of the ground and the excited state, and *E*<sub>g</sub> and *E*<sub>e</sub> the energies of these states.
+
+$$
+\begin{aligned}
+E_{\mathrm{abs}} &= E_{\mathrm{e}}(\mathbf{R}_{\mathrm{g}}) - E_{\mathrm{g}}(\mathbf{R}_{\mathrm{g}}) \\
+E_{\mathrm{ad}} &= E_{\mathrm{e}}(\mathbf{R}_{\mathrm{e}}) - E_{\mathrm{g}}(\mathbf{R}_{\mathrm{g}}) \\
+E_{\mathrm{em}} &= E_{\mathrm{e}}(\mathbf{R}_{\mathrm{e}}) - E_{\mathrm{g}}(\mathbf{R}_{\mathrm{e}})
+\end{aligned}
+$$
+
+A vertical energy is the difference between the two states at one structure. The adiabatic energy is the difference in height between the two minima. They differ by the relaxation energy, which is released when the structure changes.
+
+| Difference | Meaning | Example above (eV) |
+| :--- | :--- | ---: |
+| *E*<sub>abs</sub> − *E*<sub>ad</sub> | Relaxation on the surface of the excited state | 0.27 |
+| *E*<sub>ad</sub> − *E*<sub>em</sub> | Relaxation on the surface of the ground state, after emission | 0.59 |
+| *E*<sub>abs</sub> − *E*<sub>em</sub> | The sum of both, an estimate of the Stokes shift | 0.86 |
+
+Relaxation energies are not negative, so *E*<sub>abs</sub> ≥ *E*<sub>ad</sub> ≥ *E*<sub>em</sub> always holds. The three are close in a rigid molecule, and far apart if excitation changes the structure much.
+
+The question decides which one to use.
+
+| Question | Energy to use |
+| :--- | :--- |
+| Color or wavelength of the absorption | Vertical absorption |
+| Color or wavelength of the emission | Vertical emission |
+| Energy stored in the excited state. Whether energy or electron transfer can occur | 0-0 (adiabatic if it is not available) |
+| Accuracy of a method against experiment | 0-0 |
+
+- **The maximum of the absorption band tends to lie below the vertical energy**: in Figure 1(b), the vertical energy is 0.29 eV above the 0-0 line, and the maximum 0.16 eV above it
+- **The difference in zero-point energy is usually negative**: excitation weakens bonds and lowers the frequencies. In the example above it is −0.09 eV
+- **The adiabatic energy is not related to the adiabatic approximation**: the approximation in TD-DFT ([section 2](#2-linear-response-and-td-dft)) is about the functional, not about the relaxation of the structure
 
 ## 2. Linear response and TD-DFT
 
@@ -82,7 +117,7 @@ $$
 
 ### Vibrational structure
 
-The transition dipole changes little with the structure. The intensity of each vibrational line then follows the overlap of the vibrational wavefunctions (Franck–Condon principle). For a harmonic vibration of the same frequency in both states, starting from the lowest level,
+The transition dipole changes little with the structure. The intensity of each vibrational line then follows the square of the overlap of the vibrational wavefunctions, the Franck–Condon factor. For a harmonic vibration of the same frequency in both states, starting from the lowest level,
 
 $$
 I_{0\to n} \propto \frac{e^{-S}S^n}{n!}
